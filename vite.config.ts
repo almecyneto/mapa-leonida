@@ -31,7 +31,7 @@ function seo(env: Record<string, string>): Plugin {
 }
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '');
+  const env = loadEnv(mode, '.', '');
   return {
     base: './',
     plugins: [react(), tailwindcss(), seo(env)],
