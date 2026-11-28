@@ -1,0 +1,2 @@
+'''Millport''' is a town.
+{{LeonidaDayMap|store=yes|name=Millport|category=town|type:polygon, x:-1542, y:6246, x:-528, y:6030, x:-404, y:6288}}

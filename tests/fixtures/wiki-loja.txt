@@ -1,0 +1,10 @@
+{{Infobox business
+|name = Iron & Oak
+}}
+'''Iron & Oak''' is a gun store.
+{{LeonidaDayMap
+|store=yes
+|name=Iron & Oak
+|category=gun_store
+|x:-266, y:1839, title:Iron & Oak
+}}

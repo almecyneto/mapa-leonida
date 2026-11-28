@@ -1,0 +1,67 @@
+# Atualiza sozinho os dados do mapa (todo dia e quando você clicar em "Run workflow"):
+#   • pontos das bases abertas (Open GTA 6 Map e gtadb.org);
+#   • missões e troféus do GTA Wiki (src/wiki-base.ts);
+#   • fichas dos veículos do GTA Wiki (public/data/veiculos.json: fabricante, lugares, carroceria, preço).
+# Se algo mudou, faz commit; a Vercel publica o site de novo (e o build gera as páginas do guia e o sitemap).
+# Opcional: crie a variável CONTATO_WIKI (Settings › Secrets and variables › Actions › Variables) com um
+# contato seu (site ou e-mail); ele vai na identificação das leituras do GTA Wiki, como o wiki recomenda.
+# Precisa só de: Settings › Actions › General › Workflow permissions › "Read and write permissions".
+name: Atualizar dados das bases abertas
+
+on:
+  schedule:
+    - cron: '17 9 * * *' # todo dia, 6h17 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Baixar e converter as bases
+        continue-on-error: true
+        run: node scripts/importar-fontes.mjs --gtadb
+
+      - name: Missões e troféus (GTA Wiki)
+        continue-on-error: true
+        env:
+          CONTATO_WIKI: ${{ vars.CONTATO_WIKI }}
+        run: node scripts/importar-wiki.mjs
+
+      - name: Fichas dos veículos (GTA Wiki)
+        continue-on-error: true
+        env:
+          CONTATO_WIKI: ${{ vars.CONTATO_WIKI }}
+        run: node scripts/baixar-imagens-veiculos.mjs --fichas
+
+      - name: Conferir os dados
+        run: node scripts/validar-dados.mjs
+
+      - name: Publicar se mudou
+        run: |
+          git config user.name "mapa-leonida-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/fontes src/gtadb-base.ts src/wiki-base.ts public/data/veiculos.json
+          if git diff --cached --quiet; then
+            echo "Nada mudou nas bases."
+          else
+            git commit -m "Dados: atualiza bases abertas, missões, troféus e fichas"
+            git push
+          fi

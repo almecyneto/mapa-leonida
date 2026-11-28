@@ -1,0 +1,344 @@
+{{Title|Achievements and Trophies in ''Grand Theft Auto VI''}}
+The following is the list.
+
+==Achievements and Trophies==
+{| align="center" class="wikitable" border="1"
+|-
+! width="64" |Icon
+! width="150" |Achievement/Trophy name
+! width="100" |Gamerscore
+! width="100" |Trophy grade
+! width="200" |Requirement
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Vice Got a Price!]]
+|0{{G}}
+|{{Trophy|Platinum}}
+|Congratulations! You're a Leonida Legend.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Just Like Paradise]]
+|5{{G}}
+|{{Trophy|Bronze}}
+|Complete [[Gone Fishing (GTA VI)|Gone Fishing]].
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Paradise Lost]]
+|20{{G}}
+|{{Trophy|Bronze}}
+|Complete Chapter 1.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[T**s Ass Drug Money]]
+|20{{G}}
+|{{Trophy|Bronze}}
+|Complete Chapter 2.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Vice City, Baby!]]
+|20{{G}}
+|{{Trophy|Bronze}}
+|Complete Chapter 3.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Top Of The World, Ma]]
+|20{{G}}
+|{{Trophy|Bronze}}
+|Complete Chapter 4.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[You Gotta Know When to Get Off]]
+|50{{G}}
+|{{Trophy|Gold}}
+|Complete the final mission.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Trust (achievement)|Trust]]
+|10{{G}}
+|{{Trophy|Bronze}}
+|Complete [[Breakfast Run]].
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Break the Bank]]
+|25{{G}}
+|{{Trophy|Bronze}}
+|Complete [[The Cartel Heist]].
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Family Matters]]
+|15{{G}}
+|{{Trophy|Bronze}}
+|Complete [[Child's Play]].
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[DWNFALL]]
+|15{{G}}
+|{{Trophy|Bronze}}
+|Complete [[Headliners]].
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Hi-Jacked]]
+|25{{G}}
+|{{Trophy|Bronze}}
+|Complete [[VCIA Takedown]].
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Snow Storm (achievement)|Snow Storm]]
+|25{{G}}
+|{{Trophy|Bronze}}
+|Complete [[Operation Savage Glory]].
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[A Long Road]]
+|100{{G}}
+|{{Trophy|Gold}}
+|Attain [[100% Completion in GTA VI|100% Completion]].
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Cunning Stunts (achievement)|Cunning Stunts]]
+|40{{G}}
+|{{Trophy|Silver}}
+|Complete 250 Stunts.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Master of None]]
+|20{{G}}
+|{{Trophy|Bronze}}
+|Try each type of activity once.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[The Shootist (achievement)|The Shootist]]
+|40{{G}}
+|{{Trophy|Silver}}
+|Earn a gold medal in all Shooting Range challenges.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Top Fun (achievement)|Top Fun]]
+|15{{G}}
+|{{Trophy|Bronze}}
+|Win a [[Top Fun Drone Race]] at every location.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Earn Cash, Not Kudos]]
+|20{{G}}
+|{{Trophy|Bronze}}
+|Win 20 different races.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Baited My Tackle]]
+|10{{G}}
+|{{Trophy|Bronze}}
+|Beat [[Cal Hampton|Cal]] in a fishing challenge.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Stick Fiddler]]
+|10{{G}}
+|{{Trophy|Bronze}}
+|Complete an arcade game.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Road to Rehabilitation]]
+|15{{G}}
+|{{Trophy|Bronze}}
+|Complete the final mission for Andy.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[This Was No Boat Accident]]
+|15{{G}}
+|{{Trophy|Bronze}}
+|Complete the final mission for [[Kenton Rees|Kenton]].
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[The Lone Rider]]
+|15{{G}}
+|{{Trophy|Bronze}}
+|Complete the final mission for [[Billy]].
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Strangers & Freaks (achievement)|Strangers & Freaks]]
+|30{{G}}
+|{{Trophy|Silver}}
+|Complete 8 mission strands for strangers across the state of [[State of Leonida|Leonida]].
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Supply & Demand (achievement)|Supply & Demand]]
+|20{{G}}
+|{{Trophy|Bronze}}
+|Complete the final mission for [[Randy (GTA VI)|Randy]].
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Spin On This!]]
+|15{{G}}
+|{{Trophy|Bronze}}
+|Complete the final mission for [[Tyrone Russo|Tyrone]].
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Positive Mental Attitude]]
+|10{{G}}
+|{{Trophy|Bronze}}
+|Meditate at every spot across Leonida.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Fair Game (achievement)|Fair Game]]
+|15{{G}}
+|{{Trophy|Bronze}}
+|Hunt a unique animal for Bret.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Don't Touch My Deck]]
+|30{{G}}
+|{{Trophy|Silver}}
+|Complete 3 [[Collectible Card Sets]].
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[You WAiNKer!]]
+|30{{G}}
+|{{Trophy|Silver}}
+|[[WAiNK]] It at 100 locations.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[One Last Thing (achievement)|One Last Thing]]
+|5{{G}}
+|{{Trophy|Bronze}}
+|Complete 50 [[Challenges]].
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Hot Together]]
+|20{{G}}
+|{{Trophy|Bronze}}
+|Lose a 4 star [[Wanted Level in GTA VI|Wanted Level]] with your partner and escape the heat.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Retail Therapy (GTA VI)|Retail Therapy]]
+|20{{G}}
+|{{Trophy|Bronze}}
+|Rob 3 shops back-to-back with your partner without losing your Wanted Level.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Whip It Good]]
+|20{{G}}
+|{{Trophy|Bronze}}
+|Discover 100 [[Vehicles in GTA VI|vehicles]].
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Gunslinger]]
+|10{{G}}
+|{{Trophy|Bronze}}
+|Take down 5 enemies in a single use of Combat Focus.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Catch Me If You Can]]
+|10{{G}}
+|{{Trophy|Bronze}}
+|Make an unscheduled departure at [[VCIA]].
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Challenging Tank]]
+|10{{G}}
+|{{Trophy|Bronze}}
+|Kinda hot in these [[Rhino Tank|Rhinos]].
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Sneakthief]]
+|10{{G}}
+|{{Trophy|Bronze}}
+|Rob a jewelry store without being detected.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Maximum Withdrawal]]
+|40{{G}}
+|{{Trophy|Silver}}
+|Rob 5 Bank Vaults and escape.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[A Classic Blitz Play]]
+|10{{G}}
+|{{Trophy|Bronze}}
+|Rob an Armored Truck and escape.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[The Goodtime State (achievement)|The Goodtime State]]
+|20{{G}}
+|{{Trophy|Bronze}}
+|Explore all of Leonida.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Pest Control (GTA VI achievement)|Pest Control]]
+|20{{G}}
+|{{Trophy|Bronze}}
+|Rob an Illegal Operation belonging to each gang.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[In The Beginning... (achievement)|In The Beginning...]]
+|5{{G}}
+|{{Trophy|Bronze}}
+|Enjoy a cocktail with a view on Ocean Beach.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Capital Offense]]
+|5{{G}}
+|{{Trophy|Bronze}}
+|Smash your way out of a vehicle showroom in classic style.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Let's Go Bowling]]
+|5{{G}}
+|{{Trophy|Bronze}}
+|Follow-through at the [[Kolt & Associates]]' bowling alley.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Personal Best]]
+|5{{G}}
+|{{Trophy|Bronze}}
+|A partnership with mass appeal.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Actions Speak Louder]]
+|5{{G}}
+|{{Trophy|Bronze}}
+|Choices made (for better or worse).
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Bad Luck, I Guess]]
+|5{{G}}
+|{{Trophy|Bronze}}
+|Second time's the charm.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[The Truth Is Out There (achievement)|The Truth Is Out There]]
+|5{{G}}
+|{{Trophy|Bronze}}
+|What the hell just happened?
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Ten Pin]]
+|5{{G}}
+|{{Trophy|Bronze}}
+|Bowl 'em over with a melee drive-by.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Dime on the Dollar]]
+|20{{G}}
+|{{Trophy|Bronze}}
+|Earn [[Money|$]]250,000 laundering Marked Bills through your contacts.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Treat Yo Self]]
+|15{{G}}
+|{{Trophy|Bronze}}
+|Spend $100,000 across all shops.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[Little Boxes]]
+|15{{G}}
+|{{Trophy|Bronze}}
+|Purchase all garage properties.
+|-
+|[[File:Trophies-GTAVI-X.png|center|64px]]
+|[[On the Spot]]
+|15{{G}}
+|{{Trophy|Bronze}}
+|Register 10 vehicles to the [[Scooter Bros]] app.
+|}
+==Trivia==
+*The achievements "A Long Road" and "Hot Together" are references.

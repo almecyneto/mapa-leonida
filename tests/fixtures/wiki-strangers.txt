@@ -1,0 +1,33 @@
+==List of Missions==
+===Chapter 1===
+====[[Cal Hampton]]====
+{| class="zebratable" style="text-align: center;" width="100%"
+|-
+! class="sortable" |Name & Image
+! class="sortable" width="300"|Location
+|-
+|[[File:OfficialScreenshots-GTAVI-PromotionalWebsite-JasonDuval-SS6.jpg|thumb|center|250px|'''[[Catch a Bigger Fish]]''']]
+|{{LeonidaDayMap|x:-3848, y:-5802|width=300|height=200|zoom=3}}
+|Jason only {{Small|(after [[Feng Shui]])}}
+|{{QT|Texto do jogo.}}
+|{{No|No}}
+|-
+|'''[[Find the Lost Drugs]]'''
+|
+|}
+====[[Kirk]] (Part 1)====
+{| class="zebratable"
+|-
+|'''[[Search for Tree Effigies]]'''
+|{{LeonidaDayMap|x:-3611, y:-3710|x:-3814, y:-3834|x:-4011, y:-3584|width=300|height=200|zoom=3}}
+|Jason & Lucia
+|}
+====[[Yago Jiménez]]====
+{| class="zebratable"
+|-
+|'''[[Brother To Brother]]'''
+|{{LeonidaDayMap|x:-1153, y:15|width=300|height=200|zoom=3}}
+|-
+|'''[[Attend Eddie Acosta's Party]]'''
+|{{LeonidaDayMap|x:2054, y:1610|width=300|height=200|zoom=3}}
+|}

@@ -1,0 +1,39 @@
+{
+  "name": "mapa-leonida",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Mapa interativo gratuito de Leonida (GTA VI) — projeto de fã, sem afiliação com a Rockstar Games.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/gerar-paginas.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/leitores.test.mjs",
+    "validar-dados": "node scripts/validar-dados.mjs",
+    "importar-fontes": "node scripts/importar-fontes.mjs",
+    "importar-wiki": "node scripts/importar-wiki.mjs",
+    "fichas-veiculos": "node scripts/baixar-imagens-veiculos.mjs --fichas",
+    "gerar-paginas": "node scripts/gerar-paginas.mjs",
+    "gerar-gtadb": "python3 scripts/gerar_gtadb.py",
+    "baixar-imagens-veiculos": "node scripts/baixar-imagens-veiculos.mjs",
+    "baixar-tiles": "node scripts/baixar-tiles.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-icons": "^5.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.1.0"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

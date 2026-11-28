@@ -1,0 +1,2387 @@
+{
+ "app": "gta6-leonida-mapa",
+ "tipo": "dataset",
+ "schemaVersion": 4,
+ "atualizadoEm": "2026-11-28T15:45:21.381Z",
+ "mapa": null,
+ "marcadores": [
+  {
+   "id": "lg-hyde-island",
+   "title": "Hyde Island",
+   "region": "lummox",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    578,
+    125
+   ],
+   "description": "Área natural de Lummox County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-saint-attaway-islands",
+   "title": "Saint Attaway Islands",
+   "region": "lummox",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    530,
+    144
+   ],
+   "description": "Área natural de Lummox County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-frampton-islands",
+   "title": "Frampton Islands",
+   "region": "lummox",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    657,
+    165
+   ],
+   "description": "Área natural de Lummox County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-featherstone-islands",
+   "title": "Featherstone Islands",
+   "region": "lummox",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    372,
+    185
+   ],
+   "description": "Área natural de Lummox County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-zephyr-islands",
+   "title": "Zephyr Islands",
+   "region": "lummox",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    231,
+    329
+   ],
+   "description": "Área natural de Lummox County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-bonanza",
+   "title": "Bonanza",
+   "region": "lummox",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    483,
+    154
+   ],
+   "description": "Cidade ou bairro de Lummox County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-moreau",
+   "title": "Moreau",
+   "region": "lummox",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    516,
+    199
+   ],
+   "description": "Cidade ou bairro de Lummox County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-macalister-gold-mine",
+   "title": "MacAlister Gold Mine",
+   "region": "lummox",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    468,
+    199
+   ],
+   "description": "Ponto de referência de Lummox County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-tallaloko-lakeside-resort",
+   "title": "Tallaloko Lakeside Resort",
+   "region": "lummox",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    613,
+    218
+   ],
+   "description": "Ponto de referência de Lummox County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-mount-kalaga-national-park",
+   "title": "Mount Kalaga National Park",
+   "region": "lummox",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    497,
+    287
+   ],
+   "description": "Área natural de Lummox County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-grayson",
+   "title": "Grayson",
+   "region": "lummox",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    372,
+    266
+   ],
+   "description": "Cidade ou bairro de Lummox County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-millport",
+   "title": "Millport",
+   "region": "lummox",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    667,
+    285
+   ],
+   "description": "Cidade ou bairro de Lummox County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-little-hardin-island",
+   "title": "Little Hardin Island",
+   "region": "leonard",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    795,
+    315
+   ],
+   "description": "Área natural de Leonard County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-richard-barebone-state-park",
+   "title": "Richard Barebone State Park",
+   "region": "leonard",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    732,
+    341
+   ],
+   "description": "Área natural de Leonard County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ],
+   "ficha": {
+    "inspirado": "Black Rock Beach (Jacksonville, FL)"
+   },
+   "fonte": "Mapa oficial da Rockstar Games · inspiração real: gtadb.org e colaboradores (CC BY 4.0)"
+  },
+  {
+   "id": "lg-mount-hailes-country-club",
+   "title": "Mount Hailes Country Club",
+   "region": "leonard",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    678,
+    355
+   ],
+   "description": "Ponto de referência de Leonard County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-lake-leonida",
+   "title": "Lake Leonida",
+   "region": "leonard",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    613,
+    411
+   ],
+   "description": "Área natural de Leonard County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ],
+   "ficha": {
+    "inspirado": "Lake Okeechobee (FL, EUA)"
+   },
+   "fonte": "Mapa oficial da Rockstar Games · inspiração real: gtadb.org e colaboradores (CC BY 4.0)"
+  },
+  {
+   "id": "lg-draper-island",
+   "title": "Draper Island",
+   "region": "lummox",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    234,
+    387
+   ],
+   "description": "Área natural de Lummox County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-manifest-canyon",
+   "title": "Manifest Canyon",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    381,
+    385
+   ],
+   "description": "Área natural de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ],
+   "ficha": {
+    "inspirado": "Lumpkin, GA"
+   },
+   "fonte": "Mapa oficial da Rockstar Games · inspiração real: gtadb.org e colaboradores (CC BY 4.0)"
+  },
+  {
+   "id": "lg-father-scrumpy-s-red-apple-orchard",
+   "title": "Father Scrumpy's Red Apple Orchard",
+   "region": "lummox",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    337,
+    377
+   ],
+   "description": "Ponto de referência de Lummox County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-thrillbilly-mud-club",
+   "title": "Thrillbilly Mud Club",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    476,
+    412
+   ],
+   "description": "Ponto de referência de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ],
+   "ficha": {
+    "inspirado": "Redneck Mud Park (Punta Gorda, FL)"
+   },
+   "fonte": "Mapa oficial da Rockstar Games · inspiração real: gtadb.org e colaboradores (CC BY 4.0)"
+  },
+  {
+   "id": "lg-ambrosia-raceway-park",
+   "title": "Ambrosia Raceway Park",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    541,
+    399
+   ],
+   "description": "Ponto de referência de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ],
+   "ficha": {
+    "inspirado": "Hendry County Motorsports Park (Clewiston, FL)"
+   },
+   "fonte": "Mapa oficial da Rockstar Games · inspiração real: gtadb.org e colaboradores (CC BY 4.0)"
+  },
+  {
+   "id": "lg-ambrosia-rodeo-association",
+   "title": "Ambrosia Rodeo Association",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    531,
+    435
+   ],
+   "description": "Ponto de referência de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-ambrosia",
+   "title": "Ambrosia",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    556,
+    471
+   ],
+   "description": "Cidade ou bairro de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-allied-crystal",
+   "title": "Allied Crystal",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    547,
+    499
+   ],
+   "description": "Ponto de referência de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-frogswater",
+   "title": "Frogswater",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    439,
+    459
+   ],
+   "description": "Cidade ou bairro de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-waning-sands",
+   "title": "Waning Sands",
+   "region": "leonard",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    761,
+    422
+   ],
+   "description": "Cidade ou bairro de Leonard County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-sabal-palms",
+   "title": "Sabal Palms",
+   "region": "leonard",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    719,
+    425
+   ],
+   "description": "Cidade ou bairro de Leonard County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-vinewood-beach",
+   "title": "Vinewood Beach",
+   "region": "leonard",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    815,
+    447
+   ],
+   "description": "Cidade ou bairro de Leonard County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-evergreen-mall-of-waning-sands",
+   "title": "Evergreen Mall of Waning Sands",
+   "region": "leonard",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    737,
+    458
+   ],
+   "description": "Ponto de referência de Leonard County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-port-gellhorn",
+   "title": "Port Gellhorn",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    291,
+    471
+   ],
+   "description": "Cidade ou bairro de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-wild-hog-airfield",
+   "title": "Wild Hog Airfield",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "aeroporto",
+   "coordinates": [
+    248,
+    503
+   ],
+   "description": "Aeroporto ou porto de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-wild-hog-point",
+   "title": "Wild Hog Point",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    228,
+    523
+   ],
+   "description": "Área natural de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-howe-dairy",
+   "title": "Howe Dairy",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    431,
+    504
+   ],
+   "description": "Ponto de referência de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-tucker-s-citrus-farms",
+   "title": "Tucker's Citrus Farms",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    468,
+    515
+   ],
+   "description": "Ponto de referência de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-chateau-cellerica",
+   "title": "Chateau Cellerica",
+   "region": "leonard",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    643,
+    510
+   ],
+   "description": "Ponto de referência de Leonard County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-belville",
+   "title": "Belville",
+   "region": "leonard",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    668,
+    528
+   ],
+   "description": "Cidade ou bairro de Leonard County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-sandbars",
+   "title": "Sandbars",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    116,
+    550
+   ],
+   "description": "Área natural de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ],
+   "ficha": {
+    "inspirado": "Anclote Keys (Florida, EUA)"
+   },
+   "fonte": "Mapa oficial da Rockstar Games · inspiração real: gtadb.org e colaboradores (CC BY 4.0)"
+  },
+  {
+   "id": "lg-emerald-springs",
+   "title": "Emerald Springs",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    458,
+    570
+   ],
+   "description": "Cidade ou bairro de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-gellhorn-raceway",
+   "title": "Gellhorn Raceway",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    284,
+    590
+   ],
+   "description": "Ponto de referência de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-gellhorn",
+   "title": "Gellhorn",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    341,
+    612
+   ],
+   "description": "Cidade ou bairro de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-leonida-state-prison",
+   "title": "Leonida State Prison",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    397,
+    628
+   ],
+   "description": "Ponto de referência de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ],
+   "ficha": {
+    "inspirado": "Augusta State Medical Prison (Grovetown, GA)"
+   },
+   "fonte": "Mapa oficial da Rockstar Games · inspiração real: gtadb.org e colaboradores (CC BY 4.0)"
+  },
+  {
+   "id": "lg-buckskin-swamp",
+   "title": "Buckskin Swamp",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    479,
+    647
+   ],
+   "description": "Área natural de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-crude-islands",
+   "title": "Crude Islands",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    165,
+    597
+   ],
+   "description": "Área natural de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ],
+   "ficha": {
+    "inspirado": "Snake Key (Florida, EUA)"
+   },
+   "fonte": "Mapa oficial da Rockstar Games · inspiração real: gtadb.org e colaboradores (CC BY 4.0)"
+  },
+  {
+   "id": "lg-leaf-links",
+   "title": "Leaf Links",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    793,
+    568
+   ],
+   "description": "Ponto de referência de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-decor-district",
+   "title": "Decor District",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    742,
+    588
+   ],
+   "description": "Cidade ou bairro de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-washington-beach",
+   "title": "Washington Beach",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    891,
+    607
+   ],
+   "description": "Cidade ou bairro de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-washington-island",
+   "title": "Washington Island",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    854,
+    588
+   ],
+   "description": "Área natural de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-penmarch-isle",
+   "title": "Penmarch Isle",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    820,
+    605
+   ],
+   "description": "Área natural de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-stockyard",
+   "title": "Stockyard",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    740,
+    616
+   ],
+   "description": "Cidade ou bairro de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-oldby-island",
+   "title": "Oldby Island",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    860,
+    623
+   ],
+   "description": "Área natural de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-la-perle",
+   "title": "La Perle",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    692,
+    637
+   ],
+   "description": "Cidade ou bairro de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-rialto-islands",
+   "title": "Rialto Islands",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    786,
+    637
+   ],
+   "description": "Área natural de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-bayside",
+   "title": "Bayside",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    735,
+    649
+   ],
+   "description": "Cidade ou bairro de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-casanova-island",
+   "title": "Casanova Island",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    817,
+    646
+   ],
+   "description": "Área natural de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-catalan-island",
+   "title": "Catalan Island",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    766,
+    658
+   ],
+   "description": "Área natural de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-vespucci-island",
+   "title": "Vespucci Island",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    795,
+    666
+   ],
+   "description": "Área natural de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-salton-memorial-island",
+   "title": "Salton Memorial Island",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    812,
+    677
+   ],
+   "description": "Área natural de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-starfish-island",
+   "title": "Starfish Island",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    807,
+    707
+   ],
+   "description": "Área natural de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-ocean-beach",
+   "title": "Ocean Beach",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    889,
+    724
+   ],
+   "description": "Cidade ou bairro de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-vice-beach",
+   "title": "Vice Beach",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    876,
+    664
+   ],
+   "description": "Cidade ou bairro de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-balsero",
+   "title": "Balsero",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    593,
+    689
+   ],
+   "description": "Cidade ou bairro de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-rockridge",
+   "title": "Rockridge",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    663,
+    686
+   ],
+   "description": "Cidade ou bairro de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-crosstown",
+   "title": "Crosstown",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    713,
+    684
+   ],
+   "description": "Cidade ou bairro de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-tisha-wocka-flea-market",
+   "title": "Tisha Wocka Flea Market",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    557,
+    688
+   ],
+   "description": "Ponto de referência de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-sahara-arena",
+   "title": "Sahara Arena",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    737,
+    709
+   ],
+   "description": "Ponto de referência de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ],
+   "ficha": {
+    "inspirado": "Kaseya Center (Miami, FL)"
+   },
+   "fonte": "Mapa oficial da Rockstar Games · inspiração real: gtadb.org e colaboradores (CC BY 4.0)"
+  },
+  {
+   "id": "lg-flam",
+   "title": "FLAM",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    733,
+    696
+   ],
+   "description": "Ponto de referência de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-little-cuba",
+   "title": "Little Cuba",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    672,
+    738
+   ],
+   "description": "Cidade ou bairro de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-downtown",
+   "title": "Downtown",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    716,
+    740
+   ],
+   "description": "Cidade ou bairro de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-salton",
+   "title": "Salton",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    628,
+    749
+   ],
+   "description": "Cidade ou bairro de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-waxman-island",
+   "title": "Waxman Island",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    790,
+    738
+   ],
+   "description": "Área natural de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-port-vice-city",
+   "title": "Port Vice City",
+   "region": "vice-city",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    827,
+    772
+   ],
+   "description": "Ponto de referência de Vice City, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-vice-city-international-airport-vcia",
+   "title": "Vice City International Airport (VCIA)",
+   "region": "vice-dale",
+   "category": "lugares",
+   "subcategory": "aeroporto",
+   "coordinates": [
+    569,
+    785
+   ],
+   "description": "Aeroporto ou porto de Vice-Dale County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-capri",
+   "title": "Capri",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    272,
+    721
+   ],
+   "description": "Cidade ou bairro de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-tortoise-lake",
+   "title": "Tortoise Lake",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    299,
+    716
+   ],
+   "description": "Área natural de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ],
+   "ficha": {
+    "inspirado": "Lake Mirror (Lakeland, FL)"
+   },
+   "fonte": "Mapa oficial da Rockstar Games · inspiração real: gtadb.org e colaboradores (CC BY 4.0)"
+  },
+  {
+   "id": "lg-belpoint",
+   "title": "Belpoint",
+   "region": "kelly",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    152,
+    761
+   ],
+   "description": "Área natural de Kelly County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-breakwater-quarry",
+   "title": "Breakwater Quarry",
+   "region": "vice-dale",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    428,
+    811
+   ],
+   "description": "Ponto de referência de Vice-Dale County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-tequesta",
+   "title": "Tequesta",
+   "region": "vice-dale",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    686,
+    830
+   ],
+   "description": "Cidade ou bairro de Vice-Dale County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-tequesta-retreat",
+   "title": "Tequesta Retreat",
+   "region": "vice-dale",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    745,
+    822
+   ],
+   "description": "Ponto de referência de Vice-Dale County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-dalton-island",
+   "title": "Dalton Island",
+   "region": "vice-dale",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    892,
+    829
+   ],
+   "description": "Área natural de Vice-Dale County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-big-pine",
+   "title": "Big Pine",
+   "region": "mariana",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    385,
+    870
+   ],
+   "description": "Cidade ou bairro de Mariana County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-sahara-network-data-center",
+   "title": "Sahara Network Data Center",
+   "region": "vice-dale",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    464,
+    864
+   ],
+   "description": "Ponto de referência de Vice-Dale County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-vice-city-oceanarium",
+   "title": "Vice City Oceanarium",
+   "region": "vice-dale",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    755,
+    852
+   ],
+   "description": "Ponto de referência de Vice-Dale County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ],
+   "ficha": {
+    "inspirado": "Key Biscayne, FL"
+   },
+   "fonte": "Mapa oficial da Rockstar Games · inspiração real: gtadb.org e colaboradores (CC BY 4.0)"
+  },
+  {
+   "id": "lg-courtland-park",
+   "title": "Courtland Park",
+   "region": "vice-dale",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    732,
+    870
+   ],
+   "description": "Área natural de Vice-Dale County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-gloriana-key",
+   "title": "Gloriana Key",
+   "region": "vice-dale",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    821,
+    873
+   ],
+   "description": "Área natural de Vice-Dale County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-bluegrass",
+   "title": "Bluegrass",
+   "region": "vice-dale",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    565,
+    884
+   ],
+   "description": "Cidade ou bairro de Vice-Dale County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-peacock-bay",
+   "title": "Peacock Bay",
+   "region": "vice-dale",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    676,
+    893
+   ],
+   "description": "Cidade ou bairro de Vice-Dale County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-catalan-key",
+   "title": "Catalan Key",
+   "region": "vice-dale",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    745,
+    897
+   ],
+   "description": "Área natural de Vice-Dale County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-bobcat-key",
+   "title": "Bobcat Key",
+   "region": "mariana",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    317,
+    893
+   ],
+   "description": "Área natural de Mariana County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ],
+   "ficha": {
+    "inspirado": "Panther Key (Florida, EUA)"
+   },
+   "fonte": "Mapa oficial da Rockstar Games · inspiração real: gtadb.org e colaboradores (CC BY 4.0)"
+  },
+  {
+   "id": "lg-henry-j-edwards-airport",
+   "title": "Henry J Edwards Airport",
+   "region": "mariana",
+   "category": "lugares",
+   "subcategory": "aeroporto",
+   "coordinates": [
+    354,
+    917
+   ],
+   "description": "Aeroporto ou porto de Mariana County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ],
+   "ficha": {
+    "inspirado": "Cedar Key Airport (Cedar Key, FL)"
+   },
+   "fonte": "Mapa oficial da Rockstar Games · inspiração real: gtadb.org e colaboradores (CC BY 4.0)"
+  },
+  {
+   "id": "lg-southside",
+   "title": "Southside",
+   "region": "vice-dale",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    632,
+    909
+   ],
+   "description": "Cidade ou bairro de Vice-Dale County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-peacock-estates",
+   "title": "Peacock Estates",
+   "region": "vice-dale",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    670,
+    920
+   ],
+   "description": "Cidade ou bairro de Vice-Dale County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-grassrivers",
+   "title": "Grassrivers",
+   "region": "mariana",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    448,
+    923
+   ],
+   "description": "Área natural de Mariana County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-paradise-rv-park",
+   "title": "Paradise RV Park",
+   "region": "mariana",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    473,
+    950
+   ],
+   "description": "Ponto de referência de Mariana County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-hamlet",
+   "title": "Hamlet",
+   "region": "vice-dale",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    564,
+    954
+   ],
+   "description": "Cidade ou bairro de Vice-Dale County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-hamlet-correctional-institution",
+   "title": "Hamlet Correctional Institution",
+   "region": "vice-dale",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    556,
+    936
+   ],
+   "description": "Ponto de referência de Vice-Dale County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-south-vice-dale",
+   "title": "South Vice-Dale",
+   "region": "vice-dale",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    628,
+    946
+   ],
+   "description": "Cidade ou bairro de Vice-Dale County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-boone-speedway",
+   "title": "Boone Speedway",
+   "region": "mariana",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    552,
+    977
+   ],
+   "description": "Ponto de referência de Mariana County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ],
+   "ficha": {
+    "inspirado": "Bubba Raceway Park (Ocala, FL)"
+   },
+   "fonte": "Mapa oficial da Rockstar Games · inspiração real: gtadb.org e colaboradores (CC BY 4.0)"
+  },
+  {
+   "id": "lg-watson-bay",
+   "title": "Watson Bay",
+   "region": "mariana",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    426,
+    979
+   ],
+   "description": "Cidade ou bairro de Mariana County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-j-h-power-station",
+   "title": "J.H. Power Station",
+   "region": "vice-dale",
+   "category": "lugares",
+   "subcategory": "atracao",
+   "coordinates": [
+    639,
+    995
+   ],
+   "description": "Ponto de referência de Vice-Dale County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-pelican-valley",
+   "title": "Pelican Valley",
+   "region": "mariana",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    523,
+    1031
+   ],
+   "description": "Cidade ou bairro de Mariana County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-corsair-key",
+   "title": "Corsair Key",
+   "region": "mariana",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    688,
+    1035
+   ],
+   "description": "Área natural de Mariana County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ],
+   "ficha": {
+    "inspirado": "North Key Largo, FL"
+   },
+   "fonte": "Mapa oficial da Rockstar Games · inspiração real: gtadb.org e colaboradores (CC BY 4.0)"
+  },
+  {
+   "id": "lg-shoeless-keys",
+   "title": "Shoeless Keys",
+   "region": "mariana",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    612,
+    1066
+   ],
+   "description": "Área natural de Mariana County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-key-lento",
+   "title": "Key Lento",
+   "region": "mariana",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    573,
+    1171
+   ],
+   "description": "Cidade ou bairro de Mariana County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-riquezas-keys",
+   "title": "Riquezas Keys",
+   "region": "mariana",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    199,
+    1174
+   ],
+   "description": "Área natural de Mariana County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ],
+   "ficha": {
+    "inspirado": "Barracuda Keys (Florida, EUA)"
+   },
+   "fonte": "Mapa oficial da Rockstar Games · inspiração real: gtadb.org e colaboradores (CC BY 4.0)"
+  },
+  {
+   "id": "lg-goose-key",
+   "title": "Goose Key",
+   "region": "mariana",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    262,
+    1199
+   ],
+   "description": "Área natural de Mariana County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-permit-keys",
+   "title": "Permit Keys",
+   "region": "mariana",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    343,
+    1194
+   ],
+   "description": "Área natural de Mariana County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-southwind",
+   "title": "Southwind",
+   "region": "mariana",
+   "category": "lugares",
+   "subcategory": "bairro",
+   "coordinates": [
+    315,
+    1201
+   ],
+   "description": "Cidade ou bairro de Mariana County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-mile-zero-air-station",
+   "title": "Mile Zero Air Station",
+   "region": "mariana",
+   "category": "lugares",
+   "subcategory": "aeroporto",
+   "coordinates": [
+    259,
+    1225
+   ],
+   "description": "Aeroporto ou porto de Mariana County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ],
+   "ficha": {
+    "inspirado": "Naval Air Station Key West, FL"
+   },
+   "fonte": "Mapa oficial da Rockstar Games · inspiração real: gtadb.org e colaboradores (CC BY 4.0)"
+  },
+  {
+   "id": "lg-maroon-key",
+   "title": "Maroon Key",
+   "region": "mariana",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    444,
+    1215
+   ],
+   "description": "Área natural de Mariana County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  },
+  {
+   "id": "lg-abisma-key",
+   "title": "Abisma Key",
+   "region": "mariana",
+   "category": "lugares",
+   "subcategory": "natural",
+   "coordinates": [
+    446,
+    1267
+   ],
+   "description": "Área natural de Mariana County, com o nome e a posição conferidos no mapa oficial de Leonida publicado pela Rockstar Games.",
+   "howToSteps": [],
+   "requirements": {
+    "character": "ambos"
+   },
+   "rewards": [],
+   "status": "verificado",
+   "tags": [
+    "mapa-oficial"
+   ]
+  }
+ ]
+}

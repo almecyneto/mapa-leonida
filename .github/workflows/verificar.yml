@@ -1,0 +1,53 @@
+# Confere cada envio (push) e cada pull request: tipos do TypeScript, dados e o build completo
+# (app + páginas do guia + sitemap). Se algo quebrar, o GitHub avisa antes de ir para o ar.
+name: Verificar o projeto
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package.json
+
+      - name: Instalar dependências
+        run: npm install --no-audit --no-fund
+
+      - name: Tipos (TypeScript)
+        run: npm run typecheck
+
+      - name: Dados (markers.json e bases abertas)
+        run: npm run validar-dados
+
+      - name: Testes dos leitores do wiki e da tradução
+        run: npm test
+
+      - name: Build (app + páginas do guia + sitemap)
+        run: npm run build
+
+      - name: Conferir o resultado
+        run: |
+          test -f dist/index.html
+          test -f dist/guia/index.html
+          test -f dist/guia/trofeus/index.html
+          test -f dist/guia/historia/index.html
+          grep -q "/guia/" dist/sitemap.xml
+          echo "Páginas do guia: $(find dist/guia -name index.html | wc -l)"

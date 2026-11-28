@@ -1,0 +1,1297 @@
+{{Released|game=VI|new=y|leaked=y}}
+{{Spoiler|game=VI}}
+The following is a list of '''[[missions]]''' appearing in {{VI}}.
+
+{{Toc|position=left}}
+{{Clear}}
+==Prologue==
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Prologue]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+==Chapter 1: Just Like Paradise==
+[[File:Chapter1-GTAVI-Logo.png|link=|alt=Just Like Paradise|frameless]]
+
+===[[Cal Hampton]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Gone Fishing]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Unwanted Attention]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Brian Heder]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Lab Fees]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Pipework]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Jason Duval]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Gear Up]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Joey]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Just a Scratch]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Brian Heder]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Hey Arnold!]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Kenton Rees]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Island Dreams]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Cal Hampton]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Feng Shui]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Andy Lee-Scott]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[If the Clothes Fit]] {{Small|(Optional)}}
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Lucia Caminos]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Coming Home]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Buck Me]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Donnie]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Clean Up After Donnie]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Brian Heder]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Down to Earth]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Mattia Tauro]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Day Release]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Donnie]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Clear Skies]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Brian Heder]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Swamped]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Don Gone]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Lucia Caminos]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Recalibration]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Tourist Trap]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Home Sweet Home (GTA VI)|Home Sweet Home]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Discharge Time]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+==Chapter 2: Paradise Lost==
+[[File:Chapter2-GTAVI-Logo.png|link=|alt=Paradise Lost|frameless]]
+
+===[[Lucia Caminos]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[What's in the Bag?]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Ambulance Chaser]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Just Moved In]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Girls' Trip]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Moses Watkins]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Moses (mission)|Moses]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Daily Driver]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Dunk Porter]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Slam Dunk]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Jason Duval]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Breakfast Run]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Coffee Break]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Vicki (GTA VI)|Vicki]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Afternoon Delight]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Dre'Quan Priest]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Checking Out]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+==Chapter 3: Tits Ass Drug Money==
+[[File:Chapter3-GTAVI-Logo.png|link=|alt=Tits Ass Drug Money|frameless]]
+
+===[[Dre'Quan Priest]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Welcome to Vice City]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Dealer's Choice]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Jason Duval]]/[[Lucia Caminos]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Dubious Provenance]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Tyrone Russo]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Tyrone]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Here, Kitty Kitty]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Boobie Ike]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Boobie Time]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Mia Caminos]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Mami Knows Best]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[South Leonida Real Estate]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Brian Heder]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Meet the Heders]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Raul Bautista]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Car Service]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[First Impressions]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Crosstown Traffic]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Credit Check]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Sinfrontera National Bank (mission)|Sinfrontera National Bank]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Security Expert]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Randy Kozlov]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Clonin' Keys, Makin' Gs]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Brian Heder]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Company Property]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Nicole Park]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Safe Word]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Andrea]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[The Missing Link]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Jason Duval]]/[[Lucia Caminos]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Caught Slipping]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Dre'Quan Priest]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Top Billing]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Ride or Die]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Cooties]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Karim]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Hidden Charges]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Boobie Ike]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Bricked Up]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Raul Bautista]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[The Cartel Heist]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+==Chapter 4: Vice City, Baby==
+[[File:Chapter4-GTAVI-Logo.png|link=|alt=Vice City, Baby|frameless]]
+
+===[[Raul Bautista]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Ocean Beach (mission)|Ocean Beach]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Another Life]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+=== [[Santino]] ===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Company Cars]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+=== [[Abraham Gonzalez]] ===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Lawyer Up]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+=== [[Valentina]] ===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Party Hard]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+=== [[Jason Duval]]/[[Lucia Caminos]] ===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Heavy Lifting]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+=== [[Dre'Quan Priest]] ===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Photo/Shoot]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+===[[Raul Bautista]]===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Making Gainz]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+=== [[Dre'Quan Priest]] ===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Watch It]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+=== [[Nate Bozer]] ===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Blood Sweat and Gear]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Cash Injections]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+=== [[Francisco Delgado]] ===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Amateur Hour]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Dirty Work]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+=== [[Andrea]] ===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Too Much Baggage]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+=== [[Andrés de León]] ===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Adventures In Babysitting]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+=== [[Dre'Quan Priest]] ===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Fresh Evidence]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+=== [[Kordell Grant]] ===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Power Play Mission|Power Play]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+=== [[Andrés de León]] ===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Child's Play]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Headliners]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+=== [[Karim]] ===
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Close Surveilance]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Delivery Method]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Team Building]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Fully Catered]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[VCIA Takedown]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Sunset]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Starting From Zero]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+==Chapter 5: Top of the World, Ma==
+[[File:Chapter5-GTAVI-Logo.png|link=|alt=Top of the World, Ma|frameless]]
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Bird In The Hand]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Taking Liberties]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[VC Baby]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Doggie Bag]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Operation Savage Glory]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[Protective Custody]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|[[File:X-GTAVI-Thumbnail.png|thumb|center|200px]]
+|[[The End Of The Road]]
+|{{Quote|Texto do wiki com [[Link]] no meio.}}
+|-
+|}
+
+==Side Missions==
+*[[Wyman's Car Collection]] - Track down abandoned classic cars for Wynman.
+===[[Strangers & Freaks in GTA VI|Strangers and Freaks]]===
+Meet random characters and do various jobs for them.
+====[[Alvan West]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Gellhorn’s Missing Tourists]]
+|
+|-
+|
+|[[Missing Person]]
+|
+|-
+|}
+====[[Andy Lee-Scott]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Climbing the Cellerichain]]
+|
+|-
+|
+|[[Pay the Cellerica Fee]]
+|
+|-
+|
+|[[Peach!]]
+|
+|-
+|
+|[[Read the Label]]
+|
+|-
+|
+|[[Puff Puff Pass]]
+|
+|-
+|}
+====[[Billy]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Thrillbillies]]
+|
+|-
+|
+|[[Twist Wrist, Smash, Grab]]
+|
+|-
+|
+|[[Mall Rats]]
+|
+|-
+|
+|[[The Impaler]]
+|
+|-
+|
+|[[Hometown Heroes]]
+|
+|-
+|}
+====[[Bret Vogel]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Veteran Hunted]]
+|
+|-
+|
+|[[Bret's Hunting Decks]]
+|
+|-
+|}
+====[[Cal Hampton]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Catch a Bigger Fish]]
+|
+|-
+|
+|[[Find the Lost Drugs]]
+|
+|-
+|
+|[[Ring the Bell!]]
+|
+|-
+|}
+====[[Dodo Rising]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Sisters of the Sea]]
+|
+|-
+|
+|[[Bring Out the Chimp]]
+|
+|-
+|
+|[[Twin Flames]]
+|
+|-
+|
+|[[Dodo, Rise!]]
+|
+|-
+|}
+====[[Dr. Merle]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[The Final Flush]]
+|
+|-
+|}
+====[[Dunk Porter]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Dunk's Robbery Tips]]
+|
+|-
+|}
+====[[Eddie Acosta]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Attend Eddie Acosta’s Party]]
+|
+|-
+|}
+====[[Felipe (GTA VI)|Felipe]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Bad Driver!]]
+|
+|-
+|}
+====[[Freddie]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Retest Freddie’s Defenses]]
+|
+|-
+|}
+====[[Kenton Rees]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Search the Dive Sites]]
+|
+|-
+|
+|[[Check in with Kenton]]
+|
+|-
+|
+|[[Maritime Disputes]]
+|
+|-
+|}
+====[[Kirk]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Skunk Apeology 101]]
+|
+|-
+|
+|[[Search for Tree Effigies]]
+|
+|-
+|
+|[[Advanced Skunk Apeonomics]]
+|
+|-
+|}
+====[[Kyle McKittrick]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Aerial Application]]
+|
+|-
+|
+|[[Hazardous Materials]]
+|
+|-
+|
+|[[Buddy?]]
+|
+|-
+|}
+====[[Moses Watkins]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Steal Vehicles for Moses]]
+|
+|-
+|
+|[[Collect Moses' Gift]]
+|
+|-
+|}
+====[[Papa AudaCity]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[The Unknown Stuntman]]
+|
+|-
+|
+|[[Trial by Tire]]
+|
+|-
+|
+|[[Quit Your Job, Sell Your House]]
+|
+|-
+|
+|[[AudaCity Stunts]]
+|
+|-
+|
+|[[Catching a Whale]]
+|
+|-
+|
+|[[The AudaCity]]
+|
+|-
+|}
+====[[Pilot Pete]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[The Last Mile: Passing the Torch]]
+|
+|-
+|
+|[[The Last Mile: Backseat Pilot]]
+|
+|-
+|
+|[[The Last Mile: Hostile Takeover]]
+|
+|-
+|
+|[[The Last Mile: Stormy Weather]]
+|
+|-
+|
+|[[The Last Mile: Over and Out]]
+|
+|-
+|}
+====[[Randy Kozlov]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Randy's Wish List]]
+|
+|-
+|
+|[[¡Dale Mamba!]]
+|
+|-
+|
+|[[Mansion Thrax]]
+|
+|-
+|
+|[[Delivery Day]]
+|
+|-
+|
+|[[Collect the Tempesta]]
+|
+|-
+|}
+====[[Scarlet]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Scarlet Sun]]
+|
+|-
+|}
+====[[Shayna]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[This is a Free Call From...]]
+|
+|-
+|}
+====[[Shirley Baker]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Get Shirley's Rum]]
+|
+|-
+|
+|[[Steal the Scooter]]
+|
+|-
+|}
+====[[Tyrone Russo]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Take Out Kitty Litter]]
+|
+|-
+|
+|[[Spin On This]]
+|
+|-
+|
+|[[Tyrone's Robbery Tips]]
+|
+|-
+|}
+====[[Yago Jiménez]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Join a Street Race]]
+|
+|-
+|
+|[[Bumper to Bumper]]
+|
+|-
+|
+|[[Race Against Yago]]
+|
+|-
+|
+|[[Brother to Brother]]
+|
+|-
+|}
+====[[Yasmani Cabrera]]====
+{| class="wikitable" width="100%"
+!width="220px"|Image
+!width="10%"|Mission
+!Description
+|-
+|
+|[[Yasmani's Jewelry Jobs]]
+|
+|-
+|
+|[[Yasmani's ATM Jobs]]
+|
+|-
+|
+|[[Yasmani's Payday Loans Jobs]]
+|
+|-
+|
+|[[Steal the Gold Blammer]]
+|
+|-
+|
+|[[Yasmani's Bank Jobs]]
+|
+|-
+|
+|[[That's Where the Money Is…]]
+|
+|-
+|
+|[[Tail the Security Van]]
+|
+|-
+|}
+
+==Previewed Missions==
+===Trailer 1===
+*A sequence in which [[Jason Duval|Jason]] drives a [[Zorrusso]].
+{| class="wikitable"
+|-
+|[[Not A Mission]]
+|}
+==References==
+{{Ref List}}

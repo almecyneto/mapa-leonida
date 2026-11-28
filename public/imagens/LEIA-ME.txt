@@ -1,0 +1,4 @@
+Fotos dos pins.
+O modo editor exporta um pacote (Dados e mapa-base › Fotos › Baixar fotos .zip).
+Descompacte dentro de public/ (os arquivos já vêm com o caminho imagens/...).
+Use capturas suas do jogo ou fotos com permissão, e preencha o crédito de cada uma.

@@ -1,0 +1,9 @@
+{{Infobox vehicle
+|name            = Stallion Hellcat
+|games           = {{games|VI=y}}
+|body_style      = 2-door coupe
+|capacity        = 4
+|manufacturer    = [[Declasse]]
+|make_year       = 1970s
+|price           = [[Money|$]]48,500 ([[Southern San Andreas Super Autos|SSASA]])
+}}

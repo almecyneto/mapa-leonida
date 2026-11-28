@@ -1,0 +1,15 @@
+==Locations==
+===The Sniper of La Perle===
+{| class="wikitable"
+! Name
+! Image
+! style="width:300px;" | Location
+|-
+|[[Aunt Zola’s Soul Food]] - [[La Perle]]
+|
+|{{LeonidaDayMap|x:-940, y:1312|width=300|height=200|zoom=3}}
+|-
+|[[Jack of Hearts]] - [[Crosstown]]
+|
+|{{LeonidaDayMap|x:-682, y:1204|width=300|height=200|zoom=3}}
+|}

@@ -1,0 +1,20 @@
+{{Released|game=VI}}
+{{Infobox vehicle
+|style           =
+|name            = Zorrusso
+|image_label     = VI
+|front_image     = Zorrusso-GTAVI-FrontQuarter.png
+|caption         = A '''Zorrusso''' in {{VI}}.
+|games           = {{games|O={{E|EE&E}} {{DLC|mpvinewood}}|VI=y}}
+|type            = supercar
+|class           = [[:Category:Super class|Super]] {{Small|(''GTA Online'')}}
+|body_style      = [[:Category:Roadsters|2-door roadster]]
+|capacity        = 2 {{Small|(driver and passenger)}}
+|manufacturer    =
+*[[Pegassi]] {{Small|(''GTA Online'')}}
+*[[GranForma]] {{Small|(''GTA VI'')}}
+|make_year       =
+|price           = [[Money|$]]1,925,000 {{Small|(''GTA Online'') ([[Legendary Motorsport]])}}
+|spawn           = No {{Small|(''GTA Online'')}}
+}}
+{{Quote|It takes a special kind of visionary.|[[Legendary Motorsport]] description, ''GTA Online''.}}
