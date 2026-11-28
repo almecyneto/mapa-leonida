@@ -120,6 +120,7 @@ export const MISSOES: WikiMissao[] = [
   ["Catch a Bigger Fish", -1, "Cal Hampton", "", 0],
   ["Find the Lost Drugs", -1, "Cal Hampton", "", 0],
   ["Ring the Bell!", -1, "Cal Hampton", "", 0],
+  ["By Invitation Only", -1, "Capri Police Department", "", 0],
   ["Sisters of the Sea", -1, "Dodo Rising", "", 0],
   ["Bring Out the Chimp", -1, "Dodo Rising", "", 0],
   ["Twin Flames", -1, "Dodo Rising", "", 0],
@@ -245,6 +246,6 @@ export const TOTAIS_WIKI: WikiTotal[] = [
   ["Luxury Watches", 34, 0, 0],
   ["Magazine Tattoos", 17, 0, 0],
   ["Magazines, Books & Comics", 27, 0, 0],
-  ["Unique Playlists", 2, 0, 5],
+  ["Unique Playlists", 2, 0, 0],
   ["WAiNK Scans", 100, 0, 0],
 ];
