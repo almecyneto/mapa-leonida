@@ -92,7 +92,7 @@ export const MISSOES: WikiMissao[] = [
   ["Close Surveilance", 4, "Karim", "", 0],
   ["Delivery Method", 4, "Karim", "", 0, "Raul's Planning Room|Stockyard"],
   ["Team Building", 4, "Karim", "", 0],
-  ["Fully Catered", 4, "Karim", "", 0],
+  ["Fully Catered", 4, "Karim", "", 0, "Plane & Simple Catering|Vice City International Airport"],
   ["VCIA Takedown", 4, "Karim", "", 0],
   ["Sunset", 4, "Karim", "", 0],
   ["Starting From Zero", 4, "Karim", "", 0],
