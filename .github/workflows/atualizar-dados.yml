@@ -1,8 +1,10 @@
-# Atualiza sozinho os dados do mapa (todo dia e quando você clicar em "Run workflow"):
+# Atualiza sozinho os dados do mapa (todo dia, quando você clicar em "Run workflow" e quando um envio para a main
+# mexe nos dados ou nos conversores, por exemplo ao extrair o zip de uma versão nova: assim os dados nunca voltam no tempo):
 #   • pontos das bases abertas (Open GTA 6 Map e gtadb.org);
 #   • missões e troféus do GTA Wiki (src/wiki-base.ts);
 #   • fichas dos veículos do GTA Wiki (public/data/veiculos.json: fabricante, lugares, carroceria, preço).
-# Se algo mudou, faz commit; a Vercel publica o site de novo (e o build gera as páginas do guia e o sitemap).
+# Se algo mudou, faz commit. Logo depois, a ação "Gerar site" (gerar-site.yml) monta o site completo com esses dados
+# e deixa o zip pronto para baixar na release "site-pronto" (a publicação no seu site continua manual).
 # Opcional: crie a variável CONTATO_WIKI (Settings › Secrets and variables › Actions › Variables) com um
 # contato seu (site ou e-mail); ele vai na identificação das leituras do GTA Wiki, como o wiki recomenda.
 # Precisa só de: Settings › Actions › General › Workflow permissions › "Read and write permissions".
@@ -12,6 +14,19 @@ on:
   schedule:
     - cron: '17 9 * * *' # todo dia, 6h17 em Brasília
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'public/data/fontes/**'
+      - 'public/data/veiculos.json'
+      - 'src/gtadb-base.ts'
+      - 'src/wiki-base.ts'
+      - 'src/fontes/**'
+      - 'scripts/importar-fontes.mjs'
+      - 'scripts/importar-wiki.mjs'
+      - 'scripts/baixar-imagens-veiculos.mjs'
+      - 'scripts/gerar_gtadb.py'
+      - 'scripts/lib/**'
 
 permissions:
   contents: write

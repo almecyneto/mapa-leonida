@@ -1,0 +1,12 @@
+<!-- Modelo de e-mail do código de entrada (O Corre).
+     Cole em Supabase › Authentication › Emails › Templates, nos modelos "Magic Link" e "Confirm signup".
+     Assunto sugerido: Seu código para entrar no O Corre
+     {{ .Token }} = o código; {{ .ConfirmationURL }} = o link que também entra (no mesmo aparelho). -->
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;background:#0D0F20;color:#F4F2FF;border-radius:16px">
+  <h2 style="margin:0 0 8px;font-size:22px;color:#FFB84D">Seu código para entrar no O Corre</h2>
+  <p style="margin:0 0 16px;color:#C4C2E0">Digite este código no mapa para salvar o seu progresso na nuvem:</p>
+  <p style="margin:0 0 16px;font-size:34px;font-weight:bold;letter-spacing:8px;color:#FFFFFF">{{ .Token }}</p>
+  <p style="margin:0 0 16px;color:#C4C2E0">Ou toque no botão, neste mesmo aparelho:</p>
+  <p style="margin:0 0 20px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:12px 20px;border-radius:10px;background:#FF2A85;color:#FFFFFF;text-decoration:none;font-weight:bold">Entrar no O Corre</a></p>
+  <p style="margin:0;font-size:13px;color:#9A98BE">O código vale por 1 hora. Se não foi você que pediu, é só ignorar este e-mail: ninguém entra sem o código.</p>
+</div>

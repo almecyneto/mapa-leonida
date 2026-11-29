@@ -25,6 +25,10 @@ const POR_PAGINA = [
   [/^Smash 'n' Grabs$/, (p) => ({ sub: /pawn|penhor|empeñ/i.test(`${p.linha} ${p.titulo}`) ? 'penhor' : 'joalheria', titulo: p.titulo || p.linha || "Smash 'n' Grab" })],
   [/^Payday Loans$/, (p) => ({ sub: 'agiota', titulo: p.titulo || p.linha || 'Payday Loans' })],
   [/^Weapon Stores in GTA VI$/, (p) => ({ sub: 'loja-armas', titulo: p.titulo || p.linha || 'Loja de armas' })],
+  // easter egg em etapas: a torre de rádio de Key Lento, as 12 subestações da LPL e o reator
+  [/^3D Universe Portal$/, (p, pg, n) => ({ sub: 'easter', titulo: /substation/i.test(p.secao) ? `Portal do Universo 3D: subestação ${n}` : `Portal do Universo 3D${p.titulo ? `: ${p.titulo}` : p.secao && !/^description$/i.test(p.secao) ? `: ${p.secao}` : ''}` })],
+  // navios parados que viram ponto de referência
+  [/^(Delmar|Reef Clipper II)$/, (p, pg) => ({ sub: 'atracao', titulo: `Navio ${pg.titulo}` })],
 ];
 /** Categoria guardada pelo wiki (store=yes) -> subcategoria. "town" e áreas ficam de fora (são regiões, não pontos). */
 const POR_CATEGORIA = { gun_store: 'loja-armas', building: 'predio', gas_station: 'posto', hospital: 'hospital', police_station: 'policia', fire_station: 'bombeiros', airport: 'aeroporto', safehouse: 'esconderijo' };
@@ -46,13 +50,23 @@ export function converterPinsWiki(paginas, ctx = {}) {
   const rel = { paginas: paginas.length, pins: 0, convertidos: 0, porSub: {}, ignoradas: {}, foraDoMapa: 0 };
   const out = [], vistos = new Set(), lugares = new Set();
   const missaoPorSlug = new Map((ctx.missoes ?? []).map(m => [slug(m.nome), m]));
-  const veiculoPorNome = new Map((ctx.veiculos ?? []).map(v => [slug(v.title.replace(/\(.*?\)/g, '')), v]));
+  // várias variantes têm o mesmo nome-base (Stanier G2, Stanier G2 (táxi)…): guarda todas e escolhe pela página
+  const veiculoPorNome = new Map();
+  for (const v of ctx.veiculos ?? []) { const k = slug(v.title.replace(/\(.*?\)/g, '')); veiculoPorNome.set(k, [...(veiculoPorNome.get(k) ?? []), v]); }
+  const VARIANTE = [[/police|sheriff|cop/i, /pol[ií]cia|xerife/i, 'polícia'], [/taxi|cab\b/i, /t[áa]xi/i, 'táxi']];
+  const escolherVeiculo = (lista, pagina) => {
+    const q = VARIANTE.find(([re]) => re.test(pagina));
+    const v = (q && lista.find(x => q[1].test(x.title))) ?? lista.find(x => !/\(/.test(x.title)) ?? lista[0];
+    const base = v.title.replace(/\s*\(.*?\)/g, '').trim();
+    return { v, titulo: `Onde achar: ${base}${q ? ` (${q[2]})` : ''}` };
+  };
   for (const pg of paginas) {
     const pins = lerPinsLeonida(pg.texto);
     rel.pins += pins.length;
     const regra = POR_PAGINA.find(([re]) => re.test(pg.titulo))?.[1];
-    const usadosNaPagina = new Set();
+    const usadosNaPagina = new Set(), porSecao = new Map();
     for (const p of pins) {
+      porSecao.set(p.secao, (porSecao.get(p.secao) ?? 0) + 1);
       let r = null;
       if (regra === 'MISSAO') {
         // ponto de início de missão secundária: id igual ao do item da lista (ms-…), então o progresso continua
@@ -63,12 +77,12 @@ export function converterPinsWiki(paginas, ctx = {}) {
         const serie = SERIES_CARTAS.find(([, ks]) => ks.some(k => p.secao.toLowerCase().includes(k)))?.[0];
         if (serie) r = { sub: serie, titulo: `${p.secao}${p.linha ? ` #${p.linha}` : ''}` };
       } else if (typeof regra === 'function') {
-        r = regra(p, pg);
+        r = regra(p, pg, porSecao.get(p.secao));
       } else if (p.guardar?.categoria && POR_CATEGORIA[p.guardar.categoria]) {
         r = { sub: POR_CATEGORIA[p.guardar.categoria], titulo: (p.guardar.nome || pg.titulo).replace(/\s*\((manufacturer|business|GTA VI)\)$/i, '') };
       } else {
-        const v = veiculoPorNome.get(slug(pg.titulo.replace(/\(.*?\)/g, '')));
-        if (v) r = { sub: 'spawn', titulo: `Onde achar: ${v.title}${/police/i.test(pg.titulo) && !/polícia/i.test(v.title) ? ' (polícia)' : ''}` };
+        const lista = veiculoPorNome.get(slug(pg.titulo.replace(/\(.*?\)/g, '')));
+        if (lista) r = { sub: 'spawn', titulo: escolherVeiculo(lista, pg.titulo).titulo };
         else {
           const porNome = POR_NOME.find(([re]) => re.test(pg.titulo))?.[1];
           if (porNome && pins.length <= 3) r = { sub: porNome, titulo: p.titulo || pg.titulo };

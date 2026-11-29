@@ -20,8 +20,20 @@ export const FONTE_OPENGTA6 = {
   licenca: 'CC BY 4.0',
   url: 'https://github.com/fbritoferreira/gta6',
   dados: 'https://fbritoferreira.github.io/gta6/data/locations.json',
+  lugares: 'https://fbritoferreira.github.io/gta6/data/places.json', // lugares com nome (prédios, lojas, hotéis, natureza…)
   credito: 'Open GTA 6 Map (fbritoferreira), CC BY 4.0',
+  /* As capturas de tela ficam no site do projeto (o README convida a usar por lá). São imagens do jogo, da Rockstar:
+     não entram na licença CC BY dos dados, por isso cada foto leva o crédito da Rockstar e o caminho do projeto. */
+  base: 'https://fbritoferreira.github.io/gta6/',
+  creditoFoto: 'Rockstar Games (captura via Open GTA 6 Map)',
 };
+
+/** Foto real do lugar (captura do jogo), quando a base tem. Só aceita um arquivo de imagem dentro de screenshots/. */
+export function fotoDe(r) {
+  const shot = typeof r?.screenshot === 'string' ? r.screenshot.trim() : '';
+  if (!/^screenshots\/[\w.-]+\.(?:webp|jpe?g|png)$/i.test(shot) || shot.includes('..')) return null;
+  return { src: FONTE_OPENGTA6.base + shot, legenda: 'Captura do local no jogo', credito: FONTE_OPENGTA6.creditoFoto };
+}
 
 /* Mesma afinidade dos blocos do gtadb no App.tsx (P0 = a·mundo + b). */
 const AX = 0.447038, BX = 175.4749, AY = 0.446994, BY = 174.9066;
@@ -48,23 +60,23 @@ const REGRAS = [
   ['magazine', /styl|tattoo/i, 'revista-estilo'], ['magazine', null, 'revista'],
   ['meditation', null, 'meditacao'], ['underwater', null, 'subaquatico'], ['playlist', null, 'playlist'],
   ['hoop', null, 'basquete'], ['bret', null, 'caca-local'], ['stunt', null, 'salto'],
-  ['race', /challenge/i, 'contra'], ['race', /meet/i, 'encontro'], ['race', null, 'corrida-rua'],
+  ['race', /challenge|\btrial\b|stunt run/i, 'contra'], ['race', /meet/i, 'encontro'], ['race', null, 'corrida-rua'],
   ['drone', null, 'drone'], ['range', null, 'tiro'],
   ['arcade', /pool|billiard|snooker/i, 'sinuca'], ['arcade', /mini ?golf/i, 'minigolfe'], ['arcade', null, 'fliperama'],
   ['gang', /compound/i, 'complexo'], ['gang', null, 'gangue'],
   ['bank', null, 'BANCO'],
   ['smash', /pawn/i, 'penhor'], ['smash', null, 'joalheria'],
   ['store', /liquor/i, 'bebidas'], ['store', /fast ?food|burger|diner|taco|chicken|pizza|donut|waffle/i, 'lanchonete'], ['store', null, 'conveniencia'],
-  ['fence', /pay ?n'? ?spray/i, 'repintura'], ['fence', null, 'receptador'],
+  ['fence', /pay ?'?n'? ?spray/i, 'repintura'], ['fence', null, 'receptador'],
   ['package', null, 'pacote'], ['meteorite', null, 'meteorito'], ['treasure', null, 'tesouro'], ['bottle', null, 'garrafa'],
   ['bookswap', null, 'livro'], ['mural', null, 'mural'], ['streetart', null, 'arte'], ['vehicle', null, 'especial'],
   ['bridge', null, 'ponte'], ['knife', null, 'faca'],
   ['basejump', /parachute/i, 'paraquedas'], ['basejump', null, 'basejump'],
-  ['fishing', null, 'pesca'], ['hunting', /spot|ground|area|location|lodge/i, 'caca-local'], ['hunting', null, 'caca'],
+  ['fishing', null, 'pesca'], ['hunting', /\bspot\b|ground|\barea\b|location|lodge|^albino gators$/i, 'caca-local'], ['hunting', null, 'caca'],
   ['event', null, 'evento'], ['safe', null, 'cofre'], ['towatm', null, 'caixa'], ['payday', null, 'agiota'],
   ['weapon', /unique/i, 'arma-unica'], ['weapon', /parachute/i, 'paraquedas'], ['weapon', /armou?r|vest|ammo/i, 'protecao'], ['weapon', null, 'arma'],
   ['safehouse', /garage/i, 'garagem'], ['safehouse', null, 'esconderijo'],
-  ['shop', /gas/i, 'posto'], ['shop', /mod shop|customs|tuning/i, 'tuning'], ['shop', /pay ?n'? ?spray/i, 'repintura'],
+  ['shop', /gas/i, 'posto'], ['shop', /mod shop|customs|tuning/i, 'tuning'], ['shop', /pay ?'?n'? ?spray/i, 'repintura'],
   ['shop', /ammu|gun/i, 'loja-armas'], ['shop', /hair|barber|salon|beauty/i, 'beleza'], ['shop', /tattoo/i, 'tatuagem'],
   ['shop', /phone/i, 'celular'], ['shop', /electronic/i, 'eletronico'], ['shop', /shoe/i, 'calcado'], ['shop', /thrift|second.?hand/i, 'brecho'],
   ['shop', /sport/i, 'esportiva'], ['shop', /formal|suit|tailor/i, 'social'], ['shop', /beach|souvenir|swim/i, 'praia'],
@@ -84,6 +96,11 @@ const REGRAS = [
   ['kenton', null, 'tesouro'],
   // 'other' de tipo desconhecido (ex.: peças dos carros do Wyman) não vira pacote: cai em "Outros pontos das bases" e sai no relatório
 ];
+/* Tipos da fonte que valem mais que o "kind" (a mesma coisa aparece com kinds diferentes, ex.: encomenda como vehicle e como shop). */
+const POR_TIPO = [
+  [/^vehicle request$/i, 'encomenda'], [/^wyman car$/i, 'wyman'], [/^vehicle spawn$/i, 'spawn'], [/^kitty litter lab$/i, 'lab'],
+  [/^waink no ?flusher$/i, 'flusher'], [/^comics?$/i, 'revista'],
+];
 /* O id da fonte também diz o que o ponto é (easter-egg-049, random-event-358…), mesmo quando o nome não diz. */
 const POR_ID = [
   [/^easter-egg-/, 'easter'], [/^random-event-/, 'evento'], [/^yellow-loot-box-/, 'caixa-amarela'],
@@ -98,29 +115,113 @@ const POR_NOME = [
   [/\bscoop (shipping )?container\b/i, 'container'], [/\bmeteorite\b/i, 'meteorito'], [/\bluxury watch\b/i, 'relogio'],
   [/\bmagazine tattoo\b|\bstyl(e|ing) magazine\b/i, 'revista-estilo'], [/\bmessage in a bottle\b/i, 'garrafa'],
   [/\bbook swap\b/i, 'livro'], [/\btowable atm\b/i, 'caixa'],
+  [/\bpee ?wee'?s? billboard\b/i, 'placa'], [/^(\d+ )?parachutes?\b/i, 'paraquedas'],
+  // roupas e acessórios para pegar no chão (a fonte guarda como loja, pacote ou evento)
+  [/^scuba gear\b|^(aviator sunglasses|donnie's aviators|snakeskin bucket hat|gentrificator mask|yard sale \(arthur morgan hat\))$/i, 'peca'],
 ];
+/* Lojas de roupa: a fonte diz o estilo na descrição ("Style: Formal"); vale mais que o nome. */
+const ESTILO_ROUPA = [[/sportswear/i, 'esportiva'], [/formal/i, 'social'], [/thrift/i, 'brecho'], [/souvenir|swimwear|beach/i, 'praia'], [/casual|streetwear/i, 'casual']];
 
-/* Nomes genéricos em inglês → português (o resto do nome fica como na fonte). */
+/*
+ * Nomes: primeiro o dicionário (public/data/traducoes/opengta6-pt.json, traduzido à mão); o que não estiver
+ * lá (ponto novo na fonte) passa por estas regras: a parte genérica vira português e o nome próprio fica.
+ */
 const TITULOS = [
-  [/^yellow loot box\b/i, 'Caixa amarela'], [/^scoop container\b/i, 'Contêiner SCOOP'], [/^safe\b/i, 'Cofre'],
-  [/^meteorite fragment\b/i, 'Fragmento de meteorito'], [/^meteorite\b/i, 'Meteorito'], [/^styling magazine:/i, 'Revista de estilo:'],
-  [/^style magazine:/i, 'Revista de estilo:'], [/^ahol street art:/i, 'Arte Ahol:'], [/^message in a bottle\b/i, 'Mensagem na garrafa'],
-  [/^hidden package\b/i, 'Pacote escondido'], [/^treasure\b/i, 'Tesouro'], [/^book swap\b/i, 'Troca de livros'],
-  [/^towable atm\b/i, 'Caixa eletrônico para rebocar'], [/^cocaine flamingo\b/i, 'Flamingo de cocaína'], [/^easter egg:/i, 'Easter egg:'],
+  [/^yellow loot box\b/i, 'Caixa amarela'], [/^scoop container\b/i, 'Contêiner SCOOP'], [/^safe\s*-\s*/i, 'Cofre: '], [/^safe\b/i, 'Cofre'],
+  [/^meteorite fragments?\b/i, 'Fragmento de meteorito'], [/^meteorite\b/i, 'Meteorito'], [/^styling magazine:/i, 'Revista de estilo:'],
+  [/^style magazine:/i, 'Revista de estilo:'], [/^tattoo magazine:/i, 'Revista de tatuagem:'], [/^ahol street art:/i, 'Arte de rua Ahol:'],
+  [/^message in a bottle\b/i, 'Mensagem na garrafa'], [/^hidden package\b/i, 'Pacote escondido'], [/^treasure\b/i, 'Tesouro'],
+  [/^book swap\b/i, 'Troca de livros'], [/^book:/i, 'Livro:'], [/^towable atm\b/i, 'Caixa eletrônico rebocável'],
+  [/^cocaine flamingo\b/i, 'Flamingo da cocaína'], [/^easter egg:/i, 'Easter egg:'], [/^helipad:/i, 'Heliponto:'],
+  [/^luxury watch:/i, 'Relógio de luxo:'], [/^luxury watch\b/i, 'Relógio de luxo'], [/^under the bridge:\s*/i, 'Debaixo da ponte: '],
+  [/^opponent pool\s*-\s*/i, 'Sinuca contra adversário: '], [/^pool\s*-\s*/i, 'Sinuca: '], [/^hoop (\d+)\b/i, 'Cesta $1'],
+  [/^hotspot\s*-\s*/i, 'Ponto de pesca: '], [/^random event:?\s*/i, 'Evento: '], [/^kitty litter lab:/i, 'Laboratório Kitty Litter:'],
+  [/^knife flight:\s*/i, 'Voo de faca · '], [/^stun?s?t jump\s+/i, 'Salto · '],
 ];
-const SUFIXOS = [[/\s+stunt jump$/i, 'Salto'], [/\s+knife flight$/i, 'Voo de faca'], [/\s+base jump$/i, 'Salto BASE'], [/\s+under the bridge$/i, 'Debaixo da ponte']];
+const SUFIXOS = [
+  [/\s+stunt jump$/i, 'Salto'], [/\s+knife flights?$/i, 'Voo de faca'], [/\s+base jump$/i, 'Salto BASE'], [/\s+under the bridge$/i, 'Debaixo da ponte'],
+  [/\s+hunting spot$/i, 'Área de caça'],
+];
+/* "Nome (cor)" das cartas: cor ou raridade em português. */
+const CORES = {
+  standard: 'comum', silver: 'prata', gold: 'ouro', bronze: 'bronze', purple: 'roxa', 'deep red': 'vermelho-escura', pink: 'rosa',
+  blue: 'azul', 'navy blue': 'azul-marinho', 'dusty pink': 'rosa-antigo', maroon: 'bordô', orange: 'laranja', teal: 'azul-petróleo',
+  red: 'vermelha', yellow: 'amarela', white: 'branca', 'light blue': 'azul-clara', green: 'verde', 'bright orange': 'laranja-viva',
+  black: 'preta', premium: 'premium', rookie: 'novata', 'hotshot rookie': 'novata promissora', underdog: 'azarã', primo: 'primo',
+};
+const POR_TIPO_NOME = {
+  station: [[/^(.+?) train station$/i, 'Estação de trem de $1'], [/^(.+?) metromover station$/i, 'Estação do Metromover de $1'],
+    [/^(.+?) metro station$/i, 'Estação de metrô de $1'], [/^(.+?) station$/i, 'Estação $1']],
+  'police station': [[/^(.+?) police (station|department)$/i, 'Delegacia de $1']],
+  'fire station': [[/^(.+?) fire (station|department|dept)$/i, 'Corpo de bombeiros de $1']],
+  airport: [[/^(.+?) airfield$/i, 'Campo de pouso de $1'], [/^(.+?) airport$/i, 'Aeroporto de $1']],
+  marina: [[/^(.+?) marina$/i, 'Marina de $1']],
+  garage: [[/^(.+?) garage$/i, 'Garagem: $1']],
+  hospital: [[/^(.+?) hospital$/i, 'Hospital de $1']],
+  'gas station': [[/^(.+?) gas station\b(.*)$/i, 'Posto $1$2']],
+  'convenience store': [[/^(.+?) convenience store\b(.*)$/i, 'Loja de conveniência $1$2']],
+};
 
-function titulo(nome) {
+function titulo(nome, tipo = '') {
   let t = String(nome || '').trim();
+  const carta = t.match(/^(?:the )?(.+?) card(?::\s*(.+?))?(?:\s*\(([^)]+)\))?$/i);
+  if (carta && /card$/i.test(tipo)) {
+    const cor = carta[3] ? CORES[carta[3].toLowerCase()] ?? carta[3] : '';
+    return `Carta ${carta[1]}${carta[2] ? `: ${carta[2]}` : ''}${cor ? ` (${cor})` : ''}`;
+  }
   for (const [re, pt] of TITULOS) if (re.test(t)) return t.replace(re, pt);
   for (const [re, pt] of SUFIXOS) if (re.test(t)) return `${pt} · ${t.replace(re, '')}`;
+  for (const [re, pt] of POR_TIPO_NOME[String(tipo).toLowerCase()] ?? []) if (re.test(t)) return t.replace(re, pt);
+  t = t.replace(/\s+part (\d+)\/(\d+)$/i, ': peça $1/$2').replace(/\s*\((\w+)'s? request\)$/i, ' (encomenda do $1)');
   return t;
 }
 
 const dinheiroBR = v => '$' + String(v).replace(/[^\d]/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 76);
 
-/** Lê o que a descrição diz de útil para a ficha (valores, código do cofre, especialidade…). */
+/* O que as lojas vendem, como a base descreve ("selling sandals, sneakers, and accessories"). Item sem tradução aqui fica de fora. */
+const PRODUTOS = {
+  'accessories': 'acessórios', 'footwear': 'calçados', 'headphones': 'fones de ouvido', 'earbuds': 'fones intra-auriculares',
+  'phone cases': 'capinhas de celular', 'summer wear': 'roupas de verão', 'sandals': 'sandálias', 'boots': 'botas',
+  'facial jewelry': 'joias faciais (piercing)', 'everyday attire': 'roupas do dia a dia', 'sneakers': 'tênis', 'denim': 'jeans',
+  'athletic clothing': 'roupa esportiva', 'vibrant clubwear': 'roupas de balada', 'high-end clothes': 'roupas de grife', 'clothing': 'roupas',
+  'accessories at a bargain': 'acessórios baratos', 'dress shoes': 'sapatos sociais', 'discount sneakers': 'tênis baratos', 'jerseys': 'camisas de time',
+  'team apparel': 'roupas de time', 'streetwear': 'streetwear', 'branded apparel': 'roupas de marca', 'cuban apparel': 'roupas cubanas',
+  'casual wear': 'roupa casual', 'swimwear': 'moda praia', 'simple everyday styles': 'estilos simples do dia a dia', 'classic styles': 'estilos clássicos',
+  'quick trims': 'aparos rápidos', 'basic cuts': 'cortes básicos', 'braids': 'tranças', 'trendy braids': 'tranças da moda', 'waves': 'cabelo ondulado',
+  'curls': 'cachos', 'fades': 'degradê', 'tapers': 'corte disfarçado', 'day-to-night styling': 'penteados de dia e de noite', 'uniquely conformative styles': 'estilos únicos',
+};
+/* Estilo da loja ou do estúdio ("Style: Sportswear"). */
+const ESTILOS = {
+  'sportswear': 'Esportiva', 'formal': 'Social', 'thrift': 'Brechó', 'souvenir': 'Lembranças', 'swimwear': 'Moda praia', 'beach': 'Praia',
+  'casual': 'Casual', 'streetwear': 'Streetwear', 'unisex': 'Unissex', 'beauty salon': 'Salão de beleza', 'barber': 'Barbearia',
+  'american traditional': 'Tradicional americano', 'black & gray': 'Preto e cinza', 'anime': 'Anime', 'illustrative': 'Ilustrativo',
+  'new school': 'New school', 'old school': 'Old school', 'neo-traditional': 'Neotradicional', 'geometric & blackwork': 'Geométrico e blackwork',
+  'lettering': 'Lettering (letras)', 'stick & poke': 'Stick and poke (à mão)',
+};
+const SUBS_LOJA = new Set(['casual', 'esportiva', 'social', 'praia', 'brecho', 'calcado', 'beleza', 'tatuagem', 'eletronico', 'celular']);
+/* Bichos das áreas de caça ("a good place to find black bears and wild boars"), em português. */
+const ANIMAIS = {
+  'american alligator': 'Jacaré-americano', 'black fox': 'Raposa-negra', 'leonida panther': 'Pantera de Leonida', 'black bear': 'Urso-negro',
+  'leonida bobcat': 'Lince de Leonida', 'wild boar': 'Javali', 'wild white turkey': 'Peru-branco selvagem', 'deer': 'Cervo', 'albino gator': 'Jacaré albino',
+};
+const singular = s => s.replace(/(fox)es$/, '$1').replace(/s$/, '');
+export function animaisDe(texto) {
+  const m = String(texto || '').match(/(?:place to find|spot for|good for)\s+([^.(]+)/i);
+  if (!m) return [];
+  return [...new Set(m[1].split(/,\s*(?:and\s+)?|\s+and\s+/).map(x => ANIMAIS[singular(x.trim().toLowerCase())]).filter(Boolean))];
+}
+function produtosDe(d) {
+  const out = [];
+  for (const m of d.matchAll(/(?:selling|sells|specializing in|specialising in|offering)\s+([^.;]+)/gi))
+    for (let it of m[1].split(/,\s*(?:and\s+)?|\s+and\s+/)) {
+      it = it.trim().toLowerCase().replace(/^(?:its|a range of|selling|also offering|offering|the best in)\s+/, '');
+      if (PRODUTOS[it] && !out.includes(PRODUTOS[it])) out.push(PRODUTOS[it]);
+    }
+  return out;
+}
+
+/** Lê o que a descrição diz de útil para a ficha (valores, segurança, gangue, o que a loja vende, bichos da área de caça…). */
 function fichaDe(r, sub) {
   const d = String(r.description || ''), ficha = {};
   const take = d.match(/take value:\s*\$?([\d.,]+)\s*(?:-|–|to)\s*\$?([\d.,]+)/i);
@@ -131,7 +232,36 @@ function fichaDe(r, sub) {
   if (valor && ['pacote', 'tesouro', 'subaquatico'].includes(sub)) ficha.valor = Number(valor[1].replace(/[^\d]/g, ''));
   const esp = d.match(/specialty:\s*([^;.]+)/i);
   if (esp && sub === 'tuning') ficha.oferece = [`Especialidade: ${esp[1].trim()}`];
-  if (/robbery:\s*vault/i.test(d)) ficha.procurado = 4;
+  const tipoRoubo = d.match(/robbery:\s*(vault|teller)/i);
+  if (tipoRoubo) ficha.tipo = /vault/i.test(tipoRoubo[1]) ? 'Cofre-forte' : 'Caixa do balcão';
+  const nivel = d.match(/security:\s*(low|medium|high)/i);
+  if (nivel) ficha.nivel = { low: 'Baixa', medium: 'Média', high: 'Alta' }[nivel[1].toLowerCase()];
+  const gangue = d.match(/gang:\s*([^;.]+)/i);
+  if (gangue) ficha.gangue = gangue[1].trim();
+  if (/dye pack jammer/i.test(d)) ficha.precisa = 'Bloqueador de tinta (dye pack jammer)';
+  if (/only open with the ultimate edition/i.test(d)) ficha.desbloqueio = 'Só com a Ultimate Edition';
+  if (SUBS_LOJA.has(sub)) {
+    const est = d.match(/style:\s*([^;.]+)/i);
+    if (est && ESTILOS[est[1].trim().toLowerCase()]) ficha.estilo = ESTILOS[est[1].trim().toLowerCase()];
+    const vende = produtosDe(d);
+    if (/over 50 signature tattoos/i.test(d)) vende.unshift('mais de 50 tatuagens exclusivas do coletivo FAILE');
+    if (sub === 'tatuagem' && ficha.estilo) vende.unshift(`tatuagens no estilo ${ficha.estilo.toLowerCase()}`);
+    if (vende.length) ficha.destaques = vende;
+    const faixa = d.match(/^(high-end|low-end|luxury|discount)\b/i) || d.match(/\b(high-end|low-end|discount)\s+(?:shoe|clothing|clothes)/i);
+    if (faixa) ficha.faixa = { 'high-end': 'Luxo', luxury: 'Luxo', 'low-end': 'Popular', discount: 'Barata' }[faixa[1].toLowerCase()];
+  }
+  if (sub === 'caca-local') {
+    const bichos = animaisDe(d);
+    if (bichos.length) ficha.animais = bichos;
+    const arma = d.match(/recommended weapon:\s*([^;.]+)/i);
+    if (arma) ficha.arma = arma[1].trim().replace(/\s+rifle$/i, '').replace(/^/, 'Rifle ');
+  }
+  if (sub === 'caca') {
+    const vale = d.match(/worth (?:up to |~)?\$([\d,.]+)/i);
+    if (vale) ficha.valor = Number(vale[1].replace(/[^\d]/g, ''));
+    if (/unique|legendary|albino|mutant/i.test(String(r.name || ''))) ficha.raridade = 'Único';
+    if (/bret vogel/i.test(d)) ficha.comprador = 'Bret Vogel';
+  }
   if (r.area && typeof r.area === 'string') ficha.endereco = r.area;
   return ficha;
 }
@@ -212,6 +342,20 @@ function trecho(t) {
   if (c2) return `${c2[1] === 'f' ? 'Uma' : 'Um'} ${c2[0]}`;
   return null;
 }
+/** Divide a descrição em frases do mesmo jeito que o dicionário foi feito. */
+export const frasesDe = texto => String(texto || '').trim().split(/(?<=[.!?;])\s+/).map(f => f.trim()).filter(Boolean);
+/** Descrição pelo dicionário: só quando todas as frases estão lá (frase vazia = foi juntada na anterior). */
+export function traduzirPeloDicionario(texto, frases) {
+  if (!frases) return null;
+  const pt = [];
+  for (const f of frasesDe(texto)) {
+    const t = frases[f];
+    if (typeof t !== 'string') return null;
+    if (t.trim()) pt.push(t.trim());
+  }
+  if (!pt.length) return null;
+  return pt.join(' ').replace(/([.!?])\s*;/g, '$1').replace(/;\s*$/, '.');
+}
 /** Descrição inteira em português, ou null quando algum trecho não tem tradução segura. */
 export function traduzirDescricao(texto) {
   const partes = String(texto || '').split(/;\s*|(?<=\.)\s+(?=[A-Z])/).filter(p => fim(p).length);
@@ -224,10 +368,12 @@ export function traduzirDescricao(texto) {
 /**
  * Converte a lista da fonte para marcações do app.
  * @param {unknown} lista conteúdo de locations.json (array de registros)
+ * @param {{ traducoes?: { nomes?: Record<string, string>, frases?: Record<string, string> } }} [opcoes] dicionário de tradução (public/data/traducoes/opengta6-pt.json)
  * @returns {{ marcadores: object[], relatorio: { total: number, convertidos: number, porSub: Record<string, number>, ignorados: Record<string, number>, foraDoMapa: number } }}
  */
-export function converterOpenGta6(lista) {
-  const rel = { total: 0, convertidos: 0, porSub: {}, ignorados: {}, foraDoMapa: 0 };
+export function converterOpenGta6(lista, { traducoes, lugares } = {}) {
+  const rel = { total: 0, convertidos: 0, porSub: {}, ignorados: {}, foraDoMapa: 0, traduzidos: { nomes: 0, descricoes: 0, descricoesEmIngles: 0 } };
+  const dicNomes = traducoes?.nomes ?? {}, dicFrases = traducoes?.frases ?? null;
   const out = [], vistos = new Set();
   if (!Array.isArray(lista)) return { marcadores: out, relatorio: rel };
   for (const r of lista) {
@@ -236,12 +382,15 @@ export function converterOpenGta6(lista) {
     const kind = String(r.kind || ''), tipo = String(r.type || ''), nome = String(r.name || '');
     const regra = REGRAS.find(([k, re]) => k === kind && (!re || re.test(tipo) || re.test(nome)));
     const idFonte = String(r.id || '');
-    let sub = POR_NOME.find(([re]) => re.test(nome))?.[1] ?? POR_ID.find(([re]) => re.test(idFonte))?.[1] ?? (regra ? regra[2] : null);
+    let sub = POR_NOME.find(([re]) => re.test(nome))?.[1] ?? POR_TIPO.find(([re]) => re.test(tipo))?.[1] ?? POR_ID.find(([re]) => re.test(idFonte))?.[1] ?? (regra ? regra[2] : null);
     if (sub === 'CARTA') {
       const txt = `${nome} ${tipo} ${r.description || ''}`.toLowerCase();
       sub = (SERIES_CARTAS.find(([, ks]) => ks.some(k => txt.includes(k))) || ['carta-outras'])[0]; // série que não deu para ler: entra assim mesmo
     } else if (sub === 'BANCO') {
       sub = /vault/i.test(`${tipo} ${r.description || ''}`) ? 'banco-grande' : 'agencia';
+    } else if (/^clothes shop$/i.test(tipo) && sub !== 'peca') {
+      const estilo = String(r.description || '').match(/\bStyle:\s*([^.;]+)/i)?.[1];
+      sub = (estilo && ESTILO_ROUPA.find(([re]) => re.test(estilo))?.[1]) ?? (/souvenir|gift/i.test(nome) ? 'praia' : sub);
     }
     const chave = `${kind}${tipo ? ' · ' + tipo : ''}`;
     if (!sub) { rel.ignorados[chave] = (rel.ignorados[chave] || 0) + 1; sub = 'outro'; } // tipo novo: entra em "Outros pontos das bases" e aparece no relatório
@@ -252,17 +401,107 @@ export function converterOpenGta6(lista) {
     let id = 'og-' + slug(r.id || `${kind}-${nome}-${x}-${y}`);
     while (vistos.has(id)) id += '-b';
     vistos.add(id);
-    const desc = String(r.description || '').trim();
-    const ue = /ultimate edition/i.test(desc), pt = desc ? traduzirDescricao(desc) : null;
+    const desc = String(r.description || '').trim(), nomeLimpo = nome.trim();
+    const ue = /ultimate edition/i.test(desc);
+    const ptDic = desc ? traduzirPeloDicionario(desc, dicFrases) : null, ptAuto = desc && !ptDic ? traduzirDescricao(desc) : null;
+    if (ptDic) rel.traduzidos.descricoes++; else if (desc && !ptAuto) rel.traduzidos.descricoesEmIngles++;
+    const tituloPt = dicNomes[nomeLimpo] ?? titulo(nomeLimpo, tipo);
+    if (dicNomes[nomeLimpo]) rel.traduzidos.nomes++;
     out.push({
-      id, title: titulo(nome) || tipo || 'Sem nome', region: '', subcategory: sub, coordinates: [wx, wy],
-      description: desc ? (pt ? `${pt} (tradução automática)` : `${desc} (texto da fonte, em inglês)`) : '',
+      id, title: tituloPt || tipo || 'Sem nome', region: '', subcategory: sub, coordinates: [wx, wy],
+      ...(nomeLimpo && tituloPt !== nomeLimpo ? { tituloOriginal: nomeLimpo } : {}),
+      description: desc ? (ptDic ?? (ptAuto ? `${ptAuto} (tradução automática)` : `${desc} (texto da fonte, em inglês)`)) : '',
       howToSteps: [], requirements: { character: 'ambos', ...(ue ? { notes: 'Só com a Ultimate Edition' } : {}) }, rewards: [],
       status: r.confidence === 'verified' ? 'verificado' : 'nao-verificado',
       tags: ['fonte-externa', 'opengta6'], ficha: fichaDe(r, sub), fonte: FONTE_OPENGTA6.credito,
+      ...(fotoDe(r) ? { midia: [fotoDe(r)] } : {}),
     });
+    if (fotoDe(r)) rel.comFoto = (rel.comFoto || 0) + 1;
     rel.convertidos++;
     rel.porSub[sub] = (rel.porSub[sub] || 0) + 1;
   }
+  if (Array.isArray(lugares)) converterLugares(lugares, Array.isArray(lista) ? lista : [], { out, rel, vistos, dicNomes });
   return { marcadores: out, relatorio: rel };
+}
+
+/*
+ * Lugares com nome (places.json): prédios, hotéis, lojas, natureza, transporte. A própria base mostra uma vez só
+ * o lugar que também está em locations.json (mesmo nome a até 1 unidade; mesma categoria no mesmo ponto ou a até
+ * 0,5 unidade com uma palavra em comum; ou "same_as"): a mesma regra vale aqui. Nome só genérico ("Bridge",
+ * "Parking Lot", "Bus Stop") fica de fora: não diz que lugar é e encheria o mapa de pins iguais.
+ */
+const GENERICAS = new Set(('bridge bridges bus stop parking lot lots train tunnel prison building buildings lake lakes lifeguard tower towers water park parks ' +
+  'river construction site warehouse tank tanks cell tennis court courts street vendor radio church garage metro station canal mast guard booth pier ' +
+  'footbridge lock turn food fence mod shop hair salon marina pool runway boat ramp railyard public restrooms shoe gun gas supermarket clothes ' +
+  'gate hangar dock docks jetty power plant substation pump house beach island islands swamp pond creek bay inlet field farm barn silo shed ' +
+  'office offices store market mall hotel motel apartments apartment condos condo school hospital clinic police fire rail yard road highway ' +
+  'overpass underpass airfield airport heliport helipad helicopter landing pad terminal bar cafe restaurant diner liquor pawn the of and north south east west ' +
+  'old new main big small upper lower central entrance exit area zone point container crane cranes turn turns pit pits grandstand ' +
+  'stand stands track paddock control room sculpture statue racetrack interchange grandstands electric electrical substation transformer radar ' +
+  'weather broadcast blimp sewage treatment fast tattoo parlour pharmacy casino cash jewelry jewellery grocery minimarket house houses refinery ' +
+  'factory empty golf carts soccer baseball football stadium trailer dry submerged car excavator covered dam port cove lighthouse strip volleyball ' +
+  'bingo hall sugar mill yellow white fake mural sign welcome smokestack a b c d e f').split(' '));
+const semNumero = nome => String(nome).toLowerCase().replace(/\((\d+|[nsew]|ne|nw|se|sw)\)|#\s*\d+|\b\d+[a-z]?\b/g, ' ').replace(/\s+/g, ' ').trim();
+const soGenerico = nome => { const ws = semNumero(nome).match(/[a-z']+/g) ?? []; return ws.length > 0 && ws.every(w => GENERICAS.has(w.replace(/'s$/, ''))); };
+const palavras = s => new Set((String(s).toLowerCase().match(/[a-z0-9]+/g) ?? []).filter(w => w.length >= 4));
+
+function converterLugares(lugares, locais, { out, rel, vistos, dicNomes }) {
+  rel.lugares = { total: lugares.length, convertidos: 0, repetidos: 0, genericos: 0, ignorados: {} };
+  const grade = new Map();
+  for (const l of locais) {
+    const x = Number(l?.x), y = Number(l?.y);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
+    const k = `${Math.floor(x)}|${Math.floor(y)}`; grade.set(k, [...(grade.get(k) ?? []), l]);
+  }
+  const repetido = p => {
+    const x = Number(p.x), y = Number(p.y), nome = String(p.name || '').trim().toLowerCase(), pw = palavras(p.name);
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const l of grade.get(`${Math.floor(x) + dx}|${Math.floor(y) + dy}`) ?? []) {
+      const d = Math.hypot(Number(l.x) - x, Number(l.y) - y);
+      if (d <= 1 && String(l.name || '').trim().toLowerCase().replace(/^the /, '') === nome.replace(/^the /, '')) return true;
+      if (l.kind === p.kind && (d < 0.01 || (d <= 0.5 && [...palavras(l.name)].some(w => pw.has(w))))) return true;
+    }
+    return false;
+  };
+  // partes de um mesmo lugar com o mesmo nome ("Fuzzard Power Station (1)", "(N)"…): um pin só
+  const jaTem = new Map();
+  const parteDeOutro = p => {
+    const k = semNumero(p.name), x = Number(p.x), y = Number(p.y);
+    const l = jaTem.get(k) ?? [];
+    if (l.some(([a, b]) => Math.hypot(a - x, b - y) <= 25)) return true;
+    jaTem.set(k, [...l, [x, y]]); return false;
+  };
+  for (const p of lugares) {
+    if (!p || typeof p !== 'object') continue;
+    const nome = String(p.name || '').trim(), kind = String(p.kind || ''), tipo = String(p.service || '');
+    if (p.same_as || repetido(p)) { rel.lugares.repetidos++; continue; }
+    if (!nome || soGenerico(nome) || /\?|\.\.\.|…/.test(nome)) { rel.lugares.genericos++; continue; } // "?" e "..." = nome ainda incerto na base
+    if (parteDeOutro(p)) { rel.lugares.repetidos++; continue; }
+    const regra = REGRAS.find(([k, re]) => k === kind && (!re || re.test(tipo) || re.test(nome)));
+    const sub = POR_NOME.find(([re]) => re.test(nome))?.[1] ??
+      (kind === 'building' && (/\b(island|islands|keys?|bay|lake|river|creek|swamp|springs?|inlet|lagoon|reef|hill|marsh|sound|canyon|sandbars|ridge|point)$/i.test(nome) || /^(lake|mount|cape)\b/i.test(nome)) ? 'natural' : null) ??
+      (/raceway|speedway|mud club|race ?track/i.test(nome) && ['building', 'leisure'].includes(kind) ? 'autodromo' : null) ??
+      (/police|sheriff/i.test(nome) ? 'policia' : /fire (station|rescue|department|dept)/i.test(nome) ? 'bombeiros' : /hospital|medical center/i.test(nome) ? 'hospital' : null) ?? regra?.[2];
+    if (!sub || sub === 'CARTA' || sub === 'BANCO') { const k = `${kind}${tipo ? ' · ' + tipo : ''}`; rel.lugares.ignorados[k] = (rel.lugares.ignorados[k] || 0) + 1; continue; }
+    const x = Number(p.x), y = Number(p.y);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
+    const wx = Math.round(((x - BX) / AX) * 10) / 10, wy = Math.round(((y - BY) / AY) * 10) / 10;
+    if (wx < 0 || wx > 1000 || wy < 0 || wy > 1396) { rel.foraDoMapa++; continue; }
+    let id = 'og-' + slug(p.id || `${kind}-${nome}-${x}-${y}`);
+    while (vistos.has(id)) id += '-b';
+    vistos.add(id);
+    const area = typeof p.area === 'string' ? p.area.trim() : '', real = typeof p.real_life === 'string' ? p.real_life.trim() : '';
+    const tituloPt = dicNomes[nome] ?? titulo(nome, tipo);
+    const ficha = {};
+    if (area) ficha.endereco = area;
+    if (real) ficha.inspirado = real;
+    out.push({
+      id, title: tituloPt, region: '', subcategory: sub, coordinates: [wx, wy],
+      ...(tituloPt !== nome ? { tituloOriginal: nome } : {}),
+      description: `${area ? `Em ${area}.` : 'Lugar com nome no mapa.'}${real ? ` Inspiração na vida real: ${real.replace(/\.$/, '')}.` : ''}`,
+      howToSteps: [], requirements: { character: 'ambos' }, rewards: [], status: 'nao-verificado',
+      tags: ['fonte-externa', 'opengta6', 'lugar'], ficha, fonte: FONTE_OPENGTA6.credito,
+    });
+    rel.lugares.convertidos++; rel.convertidos++;
+    rel.porSub[sub] = (rel.porSub[sub] || 0) + 1;
+  }
 }

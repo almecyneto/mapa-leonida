@@ -1,0 +1,192 @@
+# Versões do O Corre (mapa 100% do GTA VI)
+
+Cada versão traz o site completo: a versão mais nova já inclui tudo das anteriores.
+O número aparece no rodapé do painel do mapa e em "Dúvidas e atalhos".
+
+Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · **4.0.0** = mudança grande (visual, organização).
+
+---
+
+## 3.7.0 — 29/11/2026 · Site pronto no GitHub
+
+Inclui tudo da 3.6.0 (e, com ela, das anteriores).
+
+- **Zip do site pronto no GitHub**: a nova ação "Gerar site" monta o site completo (todas as versões + os dados do dia) e deixa o zip
+  na release **site-pronto** do repositório, sempre no mesmo endereço. Roda sozinha depois do robô de dados (todo dia, 6h17),
+  a cada envio para a `main` e pelo botão *Run workflow*. Vão dois arquivos iguais: `o-corre-site.zip` (endereço fixo) e
+  `o-corre-vX.Y.Z-site.zip` (com o número da versão). A publicação no site continua manual.
+- **Antes de montar, confere**: dados, testes, build, páginas do guia, novidades e o endereço do site; se algo falhar, não sai zip quebrado.
+- **Dados nunca voltam no tempo**: o robô de dados também roda quando um envio para a `main` mexe nos dados ou nos conversores
+  (por exemplo, ao extrair o zip de uma versão nova por cima): ele baixa as bases de novo e, em seguida, sai um zip novo do site.
+- O comentário do robô de dados não fala mais em Vercel.
+
+## 3.6.0 — 29/11/2026 · Créditos e apoio
+
+Inclui tudo da 3.5.0 (e, com ela, das anteriores).
+
+- **Créditos**: "Desenvolvido por @eunetomachado · totalmente grátis" na tela "O que você quer ver?", no rodapé do painel Camadas,
+  em "Dúvidas e atalhos" e no rodapé das páginas do guia, com link para o Instagram.
+- **Apoio com Pix**: convite discreto para ajudar este e outros projetos, com o botão "Copiar chave Pix" (chave aleatória).
+  É opcional e não muda nada no que dá para usar no mapa.
+- **Privacidade**: o responsável e o contato agora são o Instagram @eunetomachado (sem nome nem e-mail pessoal), e a página explica
+  que a doação é feita no app do banco e o site não recebe dado de pagamento.
+
+## 3.5.0 — 29/11/2026 · Perto daqui, Próximo e Novidades
+
+Inclui tudo da 3.4.0 (e, com ela, das anteriores).
+
+- **"Aproveite: falta perto daqui"** em cada ficha: o que ainda falta para os 100% em volta daquele ponto, de qualquer categoria,
+  do mais perto ao mais longe, com "Ver no mapa". Dá para limpar uma área inteira de uma vez.
+- **Botão Próximo**: depois de marcar um ponto como visitado, o rodapé da ficha leva direto ao que falta da mesma camada mais perto dali
+  (o próximo meteorito, o próximo relógio…). No computador, a tecla **N** faz o mesmo.
+- **Novidades**: janela com todas as versões do site (no rodapé do painel, na versão, e em "Dúvidas e atalhos") e a página
+  `guia/novidades/` com o histórico completo. Quem já usava o site vê um aviso discreto quando sai uma versão nova.
+- **"Onde fica no mapa" mais nítido** em celular e telas retina (usa os blocos do nível seguinte do mapa detalhado).
+- **Progresso mais leve**: a lista "Faltam no mapa" abre aos poucos ("Mostrar mais"), em vez de milhares de linhas de uma vez.
+
+## 3.4.0 — 29/11/2026 · Onde fica, mapa de calor e card de progresso
+
+Inclui tudo da 3.3.0 (e, com ela, das anteriores).
+
+- **"Onde fica no mapa" em todas as fichas**: além da foto do jogo (quando existe), cada pin com posição mostra um recorte aproximado
+  do mapa detalhado com o pin no meio, com zoom. Pins sem foto abrem direto nessa vista (e continuam pedindo uma foto real).
+  É o mapa (gtadb.org, CC BY 4.0), não uma imagem inventada, e a ficha diz isso.
+- **Prévia com foto ao passar o mouse** nos pins que têm captura do jogo (1.470), sem precisar abrir a ficha.
+- **Miniaturas** nos itens das coleções (aba Colecionáveis) que têm foto.
+- **Mapa de calor** (botão de chama no dock): mostra onde ainda falta mais coisa para pegar, nas camadas ligadas ou em tudo o que conta
+  para os 100%, em 5 níveis (de "falta pouco" a "falta muito", com escala na tela). Some conforme você marca as coisas como feitas.
+- **Card de progresso para compartilhar**: no Progresso, "Compartilhar meu progresso" monta uma imagem (1080 × 1350) com a sua
+  porcentagem e as categorias em que você mais avançou. No celular abre o compartilhar; no computador, baixa a imagem.
+- **Mais easter eggs com passo a passo**: de 27 para 46 dos 67 no mapa (Giant Grab com os códigos, cama do observatório, bloco do Mario,
+  panfleto do Skunk Ape, torre de Moreau, instalações submarinas…). Os outros 21: a fonte só diz o que é e onde fica.
+
+## 3.3.0 — 29/11/2026 · Mais filtros
+
+Inclui tudo da 3.2.0 (e, com ela, das anteriores).
+
+- **Toda camada com pin agora está em algum botão da barra de filtros** (antes, 3.187 pins só apareciam pelo painel ou por "Mostrar tudo").
+  Botões novos: **Colecionáveis**, **Armas** (armas, armas únicas, paraquedas, coletes e Ammu-Nation), **Saltos e manobras**
+  (saltos, BASE, voos de faca, debaixo da ponte), **Corridas e atividades** (corridas, drones, desafios, basquete, fliperama, sinuca, tiro…),
+  **Missões e contratos** e **Serviços** (esconderijos, hospitais, delegacias, Pay 'n' Spray, oficinas, postos, garagens, caixas eletrônicos…).
+  Os laboratórios de Kitty Litter e os complexos de gangue entraram em Operações ilegais; cabelo e beleza, eletrônicos e roupas para pegar, em Estilo.
+- **Botão "Mais ▾"**: Comer e beber, Transporte e Lugares e prédios (pontos de consulta).
+- **Segunda linha de filtros**: com um grupo sozinho no mapa, aparecem os filtros finos dele, com a contagem:
+  Carros por tipo (superesportivos e luxo, off-road, dia a dia, motos, aviões e helicópteros, barcos, Wyman, encomendas);
+  Grana e roubos por segurança, "precisa do bloqueador de tinta" e "rende $50 mil ou mais"; Estilo pelo que a loja vende e pela faixa de preço;
+  Operações ilegais pela gangue; Animais pela espécie e "únicos e lendários"; Eventos pelo tipo; e cada camada do grupo.
+- **Botão "Filtros ▾"**: condado, "só pins com foto real" e "só da Ultimate Edition", além de "esconder o que já fiz".
+- **Bairro e condado na ficha** (ex.: "Ocean Beach, Vice Beach · Vice City") e nas listas, quando a base diz o bairro.
+- Restaurantes que dá para assaltar mostram quanto rendem e a segurança.
+- **Contagens**: quando o mesmo título (revista, livro, carta) aparece em vários lugares, a ficha avisa e mostra todos; na aba Colecionáveis,
+  coleções com mais lugares que itens explicam o porquê (mesmo item em vários pontos, ou versões de cor e raridade das cartas).
+- Desenhos novos de pin e na legenda: arma, salto, corrida, missão, hospital, oficina, comer e beber, ônibus, colecionável e lugar.
+
+## 3.2.0 — 29/11/2026 · Abas Roubos e Colecionáveis
+
+Inclui tudo da 3.1.0 (e, com ela, das anteriores).
+
+- **Chip mostra só aquilo**: na barra de filtros, tocar em Relógios, Cofres, Meteoritos… deixa no mapa só aquele grupo e enquadra os pins.
+  Tocar de novo no mesmo chip limpa o mapa. Para juntar grupos: Shift, Ctrl ou ⌘ + clique.
+- **Limpar mapa limpa de verdade**: tira as camadas, a busca, o destaque, a rota, o "estou aqui" e os marcadores pessoais, e não abre o convite.
+- O convite "O que você quer ver?" só aparece ao abrir o site, até a primeira escolha, e tem **Só o mapa, sem nenhum pin** e um X para fechar.
+- **Aba Roubos**: tudo que dá para roubar (lojas, joalherias, bancos, agiotas, operações ilegais, caixas eletrônicos e onde vender),
+  com **quanto rende** e a **segurança** em cada um, ordem por valor, segurança ou nome, e o que precisa levar.
+  O que ainda não se sabe aparece como "a confirmar". A ficha de todo roubo também mostra sempre valor e segurança.
+- **Aba Colecionáveis**: todas as coleções (relíquias, cartas, mídia e exploração) com o progresso de cada uma; tocar na coleção mostra só ela no mapa.
+- **Direto ao ponto**: tocar num lugar das abas Roubos e Colecionáveis, ou em "Onde achar no mapa" na ficha de um veículo, fecha a tela,
+  vai até o ponto e deixa o pin em destaque (os outros ficam apagados até você tocar no mapa). "Ver os N lugares no mapa" mostra todos de uma vez.
+- Ao entrar nas abas Roubos, Colecionáveis e Easter eggs, o mapa mostra só o daquela aba. A aba Veículos abre o catálogo sem mexer no mapa.
+
+## 3.1.0 — 29/11/2026 · Login com e-mail
+
+Inclui tudo da 3.0.0 (e, com ela, das anteriores).
+
+- **Login com e-mail, sem senha**: o jogador digita o e-mail, recebe um código de 6 números (o e-mail também traz um link que entra)
+  e o progresso passa a ficar guardado na nuvem: achados, notas, marcadores pessoais e atalhos.
+- O progresso junta sozinho entre PC, celular e segunda tela, inclusive quando a pessoa volta para a aba.
+- Botão **Entrar** no topo (no celular, ao lado da busca); com login, a inicial do e-mail e o estado da sincronização.
+  Convite para entrar no Progresso, em Exportar/Importar e no painel Camadas (só quando a conta está configurada).
+- **Sua conta**: sincronizar agora, sair (o progresso continua no navegador) e **apagar minha conta** (LGPD).
+- Liga sem montar o site de novo: basta criar `data/nuvem.json` no servidor (modelo em `data/nuvem.exemplo.json`).
+  O site recusa a chave secreta do Supabase, se for colada por engano.
+- Funciona com as chaves novas do Supabase (`sb_publishable_…`) e com a antiga `anon`. Google continua opcional.
+- Modelo do e-mail com o código em `supabase/email-codigo.html`; `supabase/schema.sql` ganhou a função `apagar_minha_conta`.
+- Política de privacidade atualizada para o login com e-mail.
+
+## 3.0.0 — 29/11/2026 · HUD do jogo e mapa limpo
+
+Inclui tudo da 2.1.0 (e, com ela, das anteriores).
+
+- **Visual Sunset Noir**: fundo #070913, painéis de vidro com desfoque, pôr do sol em coral, magenta e dourado, detalhes em ciano neon.
+  Letras Bebas Neue (títulos) e Plus Jakarta Sans (texto).
+- **Mapa em tela cheia com HUD flutuando por cima**, como no jogo:
+  - barra do topo com o logo, as abas Mapa / Veículos / Easter eggs, a busca e o anel de progresso;
+  - barra de filtros com chips: Só os importantes, Mostrar tudo, Limpar mapa e um chip por grupo (Grana e roubos, Cofres, Relógios de luxo,
+    Meteoritos, Easter eggs, Animais, Carros que valem a pena, Estilo, Eventos aleatórios, Operações ilegais, WAiNK), com o desenho e o número de pins;
+  - dock de ferramentas na lateral (no celular, embaixo): Camadas, Rota de coleta, Estou aqui, Achei aqui, Comparar com amigo, marcador pessoal,
+    Segunda tela, esconder pins e ajuda;
+  - o painel de camadas e listas virou um painel flutuante que abre pelo dock;
+  - zoom e camada do mapa no canto de baixo, à direita; legenda no canto de baixo, à esquerda.
+- **O mapa abre limpo, sem pins.** Você liga o que quer ver pela barra de filtros, pela busca (que acha em todas as camadas) ou pelas ferramentas.
+  O convite do mapa vazio tem Só os importantes, Mostrar tudo e **Continuar de onde parei** (as camadas da última visita).
+- **Um desenho próprio para cada tipo de pin**: carro de luxo ≠ carro comum ≠ moto ≠ barco ≠ avião, banco, joalheria, cofre, grana, loja para assaltar,
+  loja de bebidas, operação ilegal, caixa eletrônico, carro-forte, relógio, meteorito, easter egg, cada animal, roupas, calçados, lembranças,
+  tatuagem, evento e os lugares do WAiNK. Legenda com todos.
+- **Ficha nova**: foto real do lugar quando existe (1.470 capturas do jogo, com crédito); onde não há, a ficha diz "Ainda sem foto real" e tem
+  "Enviar uma foto" (nada de imagem inventada). Atalhos para as partes da ficha (Resumo, Passo a passo, Ficha, Requisitos, Notas).
+- **Easter eggs com passo a passo numerado**: o que levar antes, os passos, o que acontece e a referência (com aviso quando é só teoria dos jogadores).
+- Ações na ficha: **Marcar como visitado** e **Rota até aqui** (de onde você está, ou do centro do mapa).
+- Ferramentas funcionam com o mapa limpo: a rota e o "Estou aqui" usam os itens importantes e ligam no mapa as camadas das paradas.
+- Bancos de informação separados: pinos (`public/data` + conversores), tipos de pin (`src/dados/tipos-de-pin.tsx`),
+  guias de easter egg (`src/dados/guias-easter-eggs.ts`) e regiões (`src/dados/regioes.ts`).
+- O progresso salvo continua valendo (mesma chave no navegador).
+
+## 2.1.0 — 29/11/2026 · Novo nome: O Corre
+
+Inclui tudo da 2.0.0.
+
+- O site passa a se chamar **O Corre** (antes "Mapa de Leonida"). Leonida continua sendo o nome do estado do jogo no mapa.
+- Logo novo: o pino de mapa é o "O" do nome, com linhas de velocidade e as listras do pôr do sol
+  (`public/icons/logo-o-corre.svg`). Ícones do site e imagem de compartilhamento novos.
+- Nome novo no topo do mapa, no título das páginas, nas páginas do guia, no app instalado e na página de privacidade.
+- O progresso salvo continua valendo: a troca de nome não mexe nos dados do navegador.
+
+## 2.0.0 — 29/11/2026 · Nova cara: pôr do sol em Vice
+
+Inclui tudo das versões 1.1.0, 1.2.0 e 1.3.0.
+
+- Visual novo: noite roxa com o pôr do sol (rosa, laranja, dourado), logo próprio (sol listrado com palmeira),
+  ícones do site e imagem de compartilhamento novos.
+- Ao abrir, só as camadas importantes ficam ligadas (roubos, cofres, relógios, meteoritos, easter eggs, animais,
+  carros que valem a pena, lojas de estilo, eventos aleatórios e WAiNK). Botões Importantes / Tudo / Nada.
+- Painel organizado pelo que o jogador quer fazer, com as camadas em botões de liga e desliga.
+- Fichas com o que cada loja vende, estilo e faixa de preço; nos roubos, quanto rende, tipo, segurança, gangue e o que precisa.
+- Animais no mapa: cada espécie nas áreas de caça onde vive; animais únicos com ponto próprio.
+- Ferramentas: Rota de coleta, Estou aqui, Achei aqui, Comparar com amigo e Segunda tela.
+- Aba Veículos por tipo, com cartões e o filtro "Valem a pena".
+- A aba Platina saiu do mapa (os troféus continuam em /guia/trofeus/).
+
+## 1.3.0 — 28/11/2026 · Tudo que abre leva ao mapa
+
+- Missões viram pin no local informado pelo GTA Wiki (as aproximadas vêm marcadas).
+- Peixes no ponto de pesca de cada espécie.
+- Veículos do catálogo levam o mapa até os pins deles, ou até onde costumam aparecer (delegacias, marinas…).
+- Itens que nenhuma base localizou viraram um contador "+N ainda sem local" com +1/−1.
+
+## 1.2.0 — 28/11/2026 · Varredura dos pins
+
+- Pins que estavam faltando (corridas, desafios, drones, Pay 'n' Spray, lojas por estilo, outdoors).
+- Lugares com nome do Open GTA 6 Map; camadas vazias somem da lista.
+
+## 1.1.0 — 28/11/2026 · Tudo em português
+
+- Nomes e descrições das bases abertas traduzidos; a busca também acha pelo nome em inglês.
+- Carros do catálogo ligados aos pins do mapa.
+
+## 1.0.1 — 27/11/2026
+
+- Correção da verificação automática e das ações do GitHub.
+
+## 1.0.0 — 27/11/2026 · Primeira versão
+
+- Mapa interativo de Leonida com categorias, progresso salvo, catálogo de veículos e atualização diária das bases abertas.

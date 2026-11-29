@@ -4,7 +4,7 @@
  * quem passa a missão, grau do troféu, gamerscore e requisito curto. Este arquivo segue a mesma licença.
  */
 export interface WikiFonte { nome: string; url: string; licenca: string; credito: string; geradoEm: string; paginas: string[] }
-export const WIKI_FONTE: WikiFonte = {"nome":"GTA Wiki","url":"https://gta.wiki","licenca":"CC BY-NC-SA 3.0","credito":"GTA Wiki e colaboradores (CC BY-NC-SA 3.0)","geradoEm":"2026-11-29","paginas":["https://gta.wiki/w/Missions_in_GTA_VI","https://gta.wiki/w/Achievements_and_Trophies_in_GTA_VI"]};
+export const WIKI_FONTE: WikiFonte = {"nome":"GTA Wiki","url":"https://gta.wiki","licenca":"CC BY-NC-SA 3.0","credito":"GTA Wiki e colaboradores (CC BY-NC-SA 3.0)","geradoEm":"2026-11-28","paginas":["https://gta.wiki/w/Missions_in_GTA_VI","https://gta.wiki/w/Achievements_and_Trophies_in_GTA_VI"]};
 /** Nomes dos capítulos da história (0 = prólogo). */
 export const CAPITULOS_WIKI: Record<number, string> = {"0":"Prologue","1":"Just Like Paradise","2":"Paradise Lost","3":"Tits Ass Drug Money","4":"Vice City, Baby","5":"Top of the World, Ma"};
 /** [nome, capítulo (0 = prólogo, 1–5; -1 = missão secundária), quem passa, página no wiki ('' = o próprio nome), opcional (1/0)] */
@@ -84,7 +84,7 @@ export const MISSOES: WikiMissao[] = [
   ["Amateur Hour", 4, "Francisco Delgado", "", 0],
   ["Dirty Work", 4, "Francisco Delgado", "", 0],
   ["Too Much Baggage", 4, "Andrea", "", 0],
-  ["Adventures in Babysitting", 4, "Andrés de León", "", 0],
+  ["Adventures In Babysitting", 4, "Andrés de León", "", 0],
   ["Fresh Evidence", 4, "Dre'Quan Priest", "", 0],
   ["Power Play", 4, "Kordell Grant", "Power Play Mission", 0],
   ["Child's Play", 4, "Andrés de León", "", 0],
@@ -103,10 +103,6 @@ export const MISSOES: WikiMissao[] = [
   ["Operation Savage Glory", 5, "", "", 0],
   ["Protective Custody", 5, "", "", 0],
   ["The End Of The Road", 5, "", "", 0],
-  ["Defeat Satan", -1, "", "", 0],
-  ["Manhunt", -1, "", "Manhunt (mission)", 0],
-  ["Mushroom Trip", -1, "", "", 0],
-  ["UFO Abduction", -1, "", "", 0],
   ["Gellhorn’s Missing Tourists", -1, "Alvan West", "", 0],
   ["Missing Person", -1, "Alvan West", "", 0],
   ["Climbing the Cellerichain", -1, "Andy Lee-Scott", "", 0],
@@ -125,7 +121,6 @@ export const MISSOES: WikiMissao[] = [
   ["Find the Lost Drugs", -1, "Cal Hampton", "", 0],
   ["Ring the Bell!", -1, "Cal Hampton", "", 0],
   ["By Invitation Only", -1, "Capri Police Department", "", 0],
-  ["No Paws Clause", -1, "Chase", "", 0],
   ["Sisters of the Sea", -1, "Dodo Rising", "", 0],
   ["Bring Out the Chimp", -1, "Dodo Rising", "", 0],
   ["Twin Flames", -1, "Dodo Rising", "", 0],
@@ -135,8 +130,6 @@ export const MISSOES: WikiMissao[] = [
   ["Attend Eddie Acosta’s Party", -1, "Eddie Acosta", "", 0],
   ["Bad Driver!", -1, "Felipe", "", 0],
   ["Retest Freddie’s Defenses", -1, "Freddie", "", 0],
-  ["President Russo's Bunkers", -1, "José Bermúdez", "", 0],
-  ["Brainwashing", -1, "José Bermúdez", "", 0],
   ["Search the Dive Sites", -1, "Kenton Rees", "", 0],
   ["Check in with Kenton", -1, "Kenton Rees", "", 0],
   ["Maritime Disputes", -1, "Kenton Rees", "", 0],

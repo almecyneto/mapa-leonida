@@ -6,6 +6,7 @@
  *                                        os pontos já no mapa e os itens sem local (missões com nome)
  *   dist/guia/trofeus/index.html         os troféus do jogo, em português
  *   dist/guia/catalogo-de-veiculos/     o catálogo de veículos com a ficha
+ *   dist/guia/novidades/index.html     todas as versões (do CHANGELOG.md) · dist/data/novidades.json para a janela "Novidades"
  *   dist/sitemap.xml                     o mapa do site com todas essas páginas
  *
  * HTML puro, leve, sem JavaScript: o Google lê tudo, e cada item tem link que abre o mapa
@@ -16,6 +17,11 @@
  * Uso: npm run build  (roda sozinho depois do vite build)   ·   node scripts/gerar-paginas.mjs
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { lerChangelog, mdParaHtml } from './novidades.mjs';
+// quem faz o site (o mesmo de src/dados/autor.ts, lido como texto para não precisar do TypeScript aqui)
+const AUTOR_TS = readFileSync(new URL('../src/dados/autor.ts', import.meta.url), 'utf8');
+const AUTOR_NOME = (AUTOR_TS.match(/nome: '(@[\w.]+)'/) ?? [])[1] ?? '';
+const AUTOR_URL = (AUTOR_TS.match(/instagram: '(https:\/\/www\.instagram\.com\/[\w.]+\/?)'/) ?? [])[1] ?? '';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -42,7 +48,7 @@ async function carregarApp() {
   const cache = join(RAIZ, '.cache'); mkdirSync(cache, { recursive: true });
   const saida = join(cache, 'seo-app.mjs');
   await esbuild.build({
-    stdin: { contents: "export { CATEGORIES, CHAPTERS, REGIONS, TOTAL_DO_JOGO, trophiesData, itensDaSub, montarConjunto } from './src/App';\nexport { WIKI_FONTE, CAPITULOS_WIKI } from './src/wiki-base';", resolveDir: RAIZ, loader: 'ts' },
+    stdin: { contents: "export { CATEGORIES, CHAPTERS, REGIONS, TOTAL_DO_JOGO, trophiesData, itensDaSub, subTemConteudo, montarConjunto } from './src/App';\nexport { WIKI_FONTE, CAPITULOS_WIKI } from './src/wiki-base';", resolveDir: RAIZ, loader: 'ts' },
     bundle: true, platform: 'node', format: 'esm', outfile: saida, jsx: 'automatic', logLevel: 'error',
     define: { 'process.env.NODE_ENV': '"production"', 'import.meta.env': '{"VITE_FONTES_REMOTAS":"0"}' },
     loader: { '.css': 'empty', '.png': 'empty', '.webp': 'empty', '.svg': 'empty' },
@@ -64,15 +70,15 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const idOk = id => /^[a-z0-9][a-z0-9-]{0,120}$/i.test(id);
 const num = n => Number(n).toLocaleString('pt-BR');
 const HOJE = new Date().toISOString().slice(0, 10);
-const CSS = `:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0B0512;color:#F8F9FA;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:#7FE3F7}a:hover{color:#FFD166}header,main,footer{max-width:980px;margin:0 auto;padding:16px 20px}header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid #2E1A47}
-.marca{font-weight:800;letter-spacing:.02em;color:#FF2A85;text-decoration:none;font-size:18px}.abrir{background:#FF2A85;color:#0B0512;font-weight:700;padding:9px 14px;border-radius:12px;text-decoration:none}.abrir:hover{background:#FFD166;color:#0B0512}
-h1{font-size:30px;line-height:1.15;margin:18px 0 8px}h2{font-size:21px;margin:30px 0 8px;color:#FFD166}h3{font-size:17px;margin:20px 0 6px;color:#00F5D4}p{color:#C2B6D6}
-nav.trilha{font-size:14px;color:#8F81A8}nav.trilha a{color:#C2B6D6}.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;padding:0;list-style:none}
-.grade li{border:1px solid #2E1A47;border-radius:14px;padding:12px;background:rgba(255,255,255,.02)}.grade b{display:block}.grade span{color:#8F81A8;font-size:14px}
-ul.itens{columns:2 260px;column-gap:28px;padding-left:18px}ul.itens li{break-inside:avoid;margin:2px 0}.meta{color:#8F81A8;font-size:14px}
-table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid #2E1A47;padding:8px 6px;text-align:left;vertical-align:top}th{color:#8F81A8;font-weight:600}
-.selo{display:inline-block;border:1px solid #3a2758;border-radius:999px;padding:1px 9px;font-size:13px;color:#C2B6D6}footer{border-top:1px solid #2E1A47;font-size:13px;color:#8F81A8;margin-top:40px}footer p{color:#8F81A8}`;
+const CSS = `:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#070913;color:#F4F2FF;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:#7FE3F7}a:hover{color:#FFB84D}header,main,footer{max-width:980px;margin:0 auto;padding:16px 20px}header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid #272B4D}
+.marca{font-weight:800;letter-spacing:.02em;color:#FF2A85;text-decoration:none;font-size:18px}.abrir{background:#FF2A85;color:#070913;font-weight:700;padding:9px 14px;border-radius:12px;text-decoration:none}.abrir:hover{background:#FFB84D;color:#070913}
+h1{font-size:30px;line-height:1.15;margin:18px 0 8px}h2{font-size:21px;margin:30px 0 8px;color:#FFB84D}h3{font-size:17px;margin:20px 0 6px;color:#FFB84D}p{color:#C4C2E0}
+nav.trilha{font-size:14px;color:#9A98BE}nav.trilha a{color:#C4C2E0}.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;padding:0;list-style:none}
+.grade li{border:1px solid #272B4D;border-radius:14px;padding:12px;background:rgba(255,255,255,.02)}.grade b{display:block}.grade span{color:#9A98BE;font-size:14px}
+ul.itens{columns:2 260px;column-gap:28px;padding-left:18px}ul.itens li{break-inside:avoid;margin:2px 0}.meta{color:#9A98BE;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid #272B4D;padding:8px 6px;text-align:left;vertical-align:top}th{color:#9A98BE;font-weight:600}
+code{background:rgba(255,255,255,.07);border-radius:4px;padding:0 4px;font-size:14px}.selo{display:inline-block;border:1px solid #272B4D;border-radius:999px;padding:1px 9px;font-size:13px;color:#C4C2E0}footer{border-top:1px solid #272B4D;font-size:13px;color:#9A98BE;margin-top:40px}footer p{color:#9A98BE}`;
 function pagina({ caminho, titulo, descricao, h1, trilha = [], corpo, profundidade }) {
   const raiz = '../'.repeat(profundidade);
   const canon = `${SITE}/${caminho}`;
@@ -81,20 +87,20 @@ function pagina({ caminho, titulo, descricao, h1, trilha = [], corpo, profundida
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(titulo)}</title>
+<title>${esc(titulo)} · O Corre</title>
 <meta name="description" content="${esc(descricao)}">
 <link rel="canonical" href="${esc(canon)}">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(descricao)}">
 <meta property="og:url" content="${esc(canon)}"><meta property="og:image" content="${esc(SITE)}/og-image.png">
-<meta name="theme-color" content="#0B0512">
+<meta name="theme-color" content="#070913">
 <link rel="icon" href="${raiz}icons/icon-192.png">
 <style>${CSS}</style>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'Mapa', url: `${SITE}/` }, { name: 'Guia', url: `${SITE}/guia/` }, ...trilha.map(t => ({ name: t.nome, url: `${SITE}/${t.caminho}` }))].map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, item: t.url })) }).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
-<header><a class="marca" href="${raiz}">Mapa de Leonida · GTA VI</a><a class="abrir" href="${raiz}">Abrir o mapa interativo</a></header>
+<header><a class="marca" href="${raiz}"><img src="${raiz}icons/favicon.svg" width="30" height="30" alt="" style="vertical-align:middle;margin-right:8px">O Corre · mapa 100% do GTA VI</a><a class="abrir" href="${raiz}">Abrir o mapa interativo</a></header>
 <main>
 <nav class="trilha" aria-label="Você está em"><a href="${raiz}">Mapa</a> › <a href="${raiz}guia/">Guia</a>${trilha.map(t => ` › ${esc(t.nome)}`).join('')}</nav>
 <h1>${esc(h1)}</h1>
@@ -103,7 +109,7 @@ ${corpo}
 <footer>
 <p>Projeto de fã, gratuito e sem fins comerciais. Não é afiliado à Rockstar Games nem à Take-Two. Grand Theft Auto, GTA VI e Leonida são marcas da Take-Two Interactive.</p>
 <p>Dados: gtadb.org e colaboradores (CC BY 4.0) · Open GTA 6 Map (fbritoferreira, CC BY 4.0) · GTA Wiki e colaboradores (CC BY-NC-SA 3.0) · Rockstar Games. Página gerada em ${HOJE.split('-').reverse().join('/')}.</p>
-<p><a href="${raiz}privacidade.html">Privacidade e créditos</a></p>
+<p>Desenvolvido por <a href="${AUTOR_URL}" rel="noopener">${AUTOR_NOME}</a> · totalmente grátis · <a href="${raiz}privacidade.html">Privacidade e créditos</a></p>
 </footer>
 </body>
 </html>
@@ -136,7 +142,9 @@ async function main() {
   for (const c of app.CATEGORIES) {
     const daCat = marcadores.filter(m => m.category === c.id);
     let corpo = '', totalCat = 0, noMapa = 0;
-    for (const s of c.subs) {
+    const subs = c.subs.filter(s => app.subTemConteudo(s.id)); // camada vazia (sem pin e sem total) não vira seção
+    if (!subs.length) continue;
+    for (const s of subs) {
       const it = app.itensDaSub(s.id);
       const pins = daCat.filter(m => m.subcategory === s.id && idOk(m.id)).sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'));
       const pend = pendentes.filter(m => m.subcategory === s.id);
@@ -154,7 +162,7 @@ async function main() {
         corpo += `<p class="meta">Nomes, capítulos e contatos: <a href="${esc(app.WIKI_FONTE.paginas[0])}" rel="noopener">GTA Wiki</a> (CC BY-NC-SA 3.0).</p>\n`;
       }
     }
-    const intro = `<p>${esc(c.label)} em Leonida (GTA VI): ${totalCat ? `${num(totalCat)} itens no jogo, ` : ''}${num(noMapa)} já com local no mapa interativo. Toque num item para abrir o mapa direto no ponto e marcar o seu progresso, sem cadastro.</p>\n<p>${c.subs.map(s => `<a href="#${esc(s.id)}">${esc(s.label)}</a>`).join(' · ')}</p>\n`;
+    const intro = `<p>${esc(c.label)} em Leonida (GTA VI): ${totalCat ? `${num(totalCat)} itens no jogo, ` : ''}${num(noMapa)} já com local no mapa interativo. Toque num item para abrir o mapa direto no ponto e marcar o seu progresso, sem cadastro.</p>\n<p>${subs.map(s => `<a href="#${esc(s.id)}">${esc(s.label)}</a>`).join(' · ')}</p>\n`;
     const caminho = `guia/${c.id}/`;
     gravar(caminho, pagina({
       caminho, profundidade: 2, h1: `${c.label} no GTA VI: lista completa e mapa`, trilha: [{ nome: c.label, caminho }],
@@ -195,6 +203,25 @@ ${tr.map(t => `<tr><td><b>${esc(t.title)}</b></td><td>${esc(graus[t.tier] ?? t.t
     }));
   }
 
+  // novidades: todas as versões do CHANGELOG.md (página e o JSON da janela "Novidades" do mapa)
+  const changelog = join(RAIZ, 'CHANGELOG.md');
+  const versoes = existsSync(changelog) ? lerChangelog(readFileSync(changelog, 'utf8')) : [];
+  if (versoes.length) {
+    mkdirSync(join(DIST, 'data'), { recursive: true });
+    writeFileSync(join(DIST, 'data', 'novidades.json'), JSON.stringify({ gerado: HOJE, versoes }));
+    const corpo = `<p>Tudo o que mudou no O Corre, da versão mais nova à primeira. Cada versão inclui tudo o que veio antes; o seu progresso salvo continua valendo em todas.</p>
+<p>${versoes.map(v => `<a href="#v${v.versao.replace(/\./g, '-')}">${esc(v.versao)}</a>`).join(' · ')}</p>
+${versoes.map(v => `<h2 id="v${v.versao.replace(/\./g, '-')}">${esc(v.versao)}${v.titulo ? ` · ${esc(v.titulo)}` : ''}</h2>
+<p class="meta">${esc(v.data)}${v.nota ? ` · ${mdParaHtml(v.nota)}` : ''}</p>
+<ul>${v.itens.map(i => `<li>${mdParaHtml(i.t)}${i.sub?.length ? `<ul>${i.sub.map(x => `<li>${mdParaHtml(x)}</li>`).join('')}</ul>` : ''}</li>`).join('\n')}</ul>`).join('\n')}`;
+    gravar('guia/novidades/', pagina({
+      caminho: 'guia/novidades/', profundidade: 2, h1: `Novidades do O Corre (${versoes.length} versões)`, trilha: [{ nome: 'Novidades', caminho: 'guia/novidades/' }],
+      titulo: 'Novidades: todas as versões do mapa 100% do GTA VI',
+      descricao: `O que mudou em cada versão do O Corre, o mapa interativo gratuito do GTA VI. Versão atual: ${versoes[0].versao}${versoes[0].titulo ? ` (${versoes[0].titulo})` : ''}.`,
+      corpo,
+    }));
+  }
+
   // índice
   const totalJogo = app.TOTAL_DO_JOGO;
   gravar('guia/', pagina({
@@ -206,6 +233,7 @@ ${tr.map(t => `<tr><td><b>${esc(t.title)}</b></td><td>${esc(graus[t.tier] ?? t.t
 ${resumo.map(({ c, totalCat, noMapa }) => `<li><a href="${esc(c.id)}/"><b>${esc(c.label)}</b></a><span>${totalCat ? `${num(totalCat)} no jogo · ` : ''}${num(noMapa)} no mapa</span></li>`).join('\n')}
 <li><a href="trofeus/"><b>Troféus</b></a><span>${tr.length} troféus · ${gs} G</span></li>
 ${veiculos.length ? `<li><a href="catalogo-de-veiculos/"><b>Catálogo de veículos</b></a><span>${num(veiculos.length)} veículos com ficha</span></li>` : ''}
+${versoes.length ? `<li><a href="novidades/"><b>Novidades</b></a><span>${versoes.length} versões · atual ${esc(versoes[0].versao)}</span></li>` : ''}
 </ul>`,
   }));
 

@@ -5,6 +5,7 @@
  *   npm run importar-fontes                 baixa e converte as bases (hoje: Open GTA 6 Map, CC BY 4.0)
  *   npm run importar-fontes -- --gtadb      também baixa o landmarks.json do gtadb (GitHub) e refaz src/gtadb-base.ts
  *   npm run importar-fontes -- --arquivo=caminho/locations.json   converte um arquivo já baixado (sem internet)
+ *   npm run importar-fontes -- --arquivo=locations.json --lugares=places.json   idem, com os lugares com nome
  *
  * O site lê public/data/fontes/index.json e junta os pontos por cima dos dados próprios, sem duplicar
  * (mesma subcategoria, quase no mesmo lugar = um ponto só). O GitHub Actions (.github/workflows/
@@ -52,7 +53,23 @@ async function importarOpenGta6() {
       texto = readFileSync(cache, 'utf8');
     }
   }
-  const { marcadores, relatorio } = converterOpenGta6(JSON.parse(texto));
+  // dicionário de tradução (feito à mão, no repositório): nomes e frases das descrições em português
+  const arqTrad = join(RAIZ, 'public', 'data', 'traducoes', 'opengta6-pt.json');
+  let traducoes;
+  try { traducoes = JSON.parse(readFileSync(arqTrad, 'utf8')); }
+  catch (e) { console.warn(`  ! sem dicionário de tradução (${e.code ?? e.message}): textos novos ficam em inglês`); }
+  // lugares com nome (places.json), da mesma base: baixa junto; sem eles, segue só com locations.json
+  let lugares;
+  const arqLugares = arg('lugares', null);
+  try {
+    if (typeof arqLugares === 'string') lugares = JSON.parse(readFileSync(arqLugares, 'utf8'));
+    else if (typeof local !== 'string') {
+      const cacheL = join(CACHE, 'opengta6-places.json');
+      try { lugares = JSON.parse(await baixar(FONTE_OPENGTA6.lugares, cacheL)); }
+      catch (e) { if (!existsSync(cacheL)) throw e; console.warn(`  ! ${e.message}: usando a cópia anterior dos lugares`); lugares = JSON.parse(readFileSync(cacheL, 'utf8')); }
+    }
+  } catch (e) { console.warn(`  ! lugares com nome não baixados (${e.message}): seguem só os pontos`); }
+  const { marcadores, relatorio } = converterOpenGta6(JSON.parse(texto), { traducoes, lugares });
   if (!marcadores.length) throw new Error('a base veio vazia ou num formato desconhecido; nada foi trocado');
   mkdirSync(SAIDA, { recursive: true });
   const destino = join(SAIDA, 'opengta6.json');
@@ -66,11 +83,15 @@ async function importarOpenGta6() {
     } catch { /* arquivo antigo estragado: reescreve */ }
   }
   const cabecalho = { app: 'gta6-leonida-mapa', tipo: 'fonte', fonte: FONTE_OPENGTA6, geradoEm,
-    aviso: 'Pontos convertidos da base Open GTA 6 Map (fbritoferreira), sob CC BY 4.0. Nomes genéricos traduzidos; descrições no original em inglês; coordenadas convertidas para o mapa do site.', relatorio };
+    aviso: 'Pontos convertidos da base Open GTA 6 Map (fbritoferreira), sob CC BY 4.0. Nomes e descrições traduzidos para o português (public/data/traducoes/opengta6-pt.json); coordenadas convertidas para o mapa do site.', relatorio };
   writeFileSync(destino, JSON.stringify(cabecalho).replace(/}$/, ',"marcadores":[\n') + linhas.join(',\n') + '\n]}\n');
-  console.log(`Open GTA 6 Map: ${relatorio.convertidos} de ${relatorio.total} registros convertidos (${relatorio.foraDoMapa} fora do mapa).`);
+  console.log(`Open GTA 6 Map: ${relatorio.convertidos} de ${relatorio.total + (relatorio.lugares?.total ?? 0)} registros convertidos (${relatorio.foraDoMapa} fora do mapa)${relatorio.comFoto ? `, ${relatorio.comFoto} com foto real do lugar` : ""}.`);
   const subs = Object.entries(relatorio.porSub).sort((a, b) => b[1] - a[1]).map(([s, n]) => `${s} ${n}`).join(' · ');
   console.log(`  por subcategoria: ${subs}`);
+  if (relatorio.lugares) { const lg = relatorio.lugares; console.log(`  lugares com nome: ${lg.convertidos} no mapa, ${lg.repetidos} já nos pontos, ${lg.genericos} só com nome genérico${Object.keys(lg.ignorados).length ? `, sem regra: ${JSON.stringify(lg.ignorados)}` : ''}`); }
+  const tr = relatorio.traduzidos;
+  console.log(`  tradução: ${tr.descricoes} descrições pelo dicionário, ${tr.descricoesEmIngles} ainda em inglês; ${tr.nomes} nomes pelo dicionário`);
+  if (tr.descricoesEmIngles) console.log('  (frases novas na fonte: rode "npm run frases-novas" para listar o que falta traduzir)');
   const ign = Object.entries(relatorio.ignorados);
   if (ign.length) console.log(`  tipos sem regra (entraram em "Outros pontos das bases"; vale criar regra em src/fontes/opengta6.js): ${ign.map(([k, n]) => `${k} (${n})`).join(', ')}`);
   return { id: FONTE_OPENGTA6.id, arquivo: 'opengta6.json', nome: FONTE_OPENGTA6.nome, licenca: FONTE_OPENGTA6.licenca, url: FONTE_OPENGTA6.url, credito: FONTE_OPENGTA6.credito, total: marcadores.length, geradoEm };

@@ -1,7 +1,9 @@
 -- =====================================================================
--- Mapa Interativo de Leonida — banco (Supabase, plano gratuito)
+-- O Corre (mapa do GTA VI) — banco (Supabase, plano gratuito)
 -- Rode no Supabase › SQL Editor. Cria as tabelas de progresso e de
--- relatórios com RLS (cada usuário só vê e altera a própria linha).
+-- relatórios com RLS (cada usuário só vê e altera a própria linha) e a
+-- função para o jogador apagar a própria conta (LGPD).
+-- Pode rodar de novo sem medo: tudo usa "if not exists" / "or replace".
 -- =====================================================================
 
 create table if not exists public.progresso (
@@ -45,3 +47,17 @@ create policy "relatorios: enviar" on public.relatorios
   with check (user_id is null or user_id = auth.uid());
 
 create index if not exists relatorios_marker_idx on public.relatorios (marker_id, criado_em desc);
+
+-- Apagar a própria conta (botão "Apagar minha conta" no site).
+-- Apaga o usuário do login; o progresso some junto (on delete cascade) e os
+-- relatórios enviados ficam sem dono (on delete set null).
+create or replace function public.apagar_minha_conta()
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  delete from auth.users where id = auth.uid();
+$$;
+revoke all on function public.apagar_minha_conta() from public, anon;
+grant execute on function public.apagar_minha_conta() to authenticated;

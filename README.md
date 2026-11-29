@@ -1,4 +1,4 @@
-# Mapa Interativo de Leonida (GTA VI)
+# O Corre · mapa 100% do GTA VI (Leonida)
 
 Mapa interativo **gratuito e sem bloqueios** para o 100% em Leonida: missões, roubos, colecionáveis, veículos, mistérios, serviços e atividades.
 React 19 + TypeScript + Tailwind CSS v4 + ícones Lucide (via `react-icons/lu`), sem servidor obrigatório.
@@ -9,27 +9,101 @@ React 19 + TypeScript + Tailwind CSS v4 + ícones Lucide (via `react-icons/lu`),
 > Vêm cadastrados **110 lugares reais** lidos do mapa oficial (cidades, bairros, ilhas, aeroportos e atrações), divididos nos condados reais.
 > Missões, colecionáveis e atividades entram pelo modo editor conforme forem confirmados no jogo.
 
+## Versões
+
+O site se chama **O Corre** e tem número de versão (hoje **3.7.0**), que aparece no rodapé do painel Camadas e em "Dúvidas e atalhos". O que mudou em cada uma está
+no [CHANGELOG.md](CHANGELOG.md). Cada versão é entregue completa: a mais nova já inclui tudo das anteriores.
+O build transforma o CHANGELOG na página `guia/novidades/` e no `data/novidades.json` da janela "Novidades" do mapa
+(`scripts/novidades.mjs`): o site publicado sempre mostra o histórico de todas as versões.
+
+- **`o-corre-vX.Y.Z-projeto.zip`**: o projeto inteiro (código, dados, imagens, scripts). Extraia por cima da pasta do repositório e faça commit.
+- **`o-corre-vX.Y.Z-site.zip`**: o site pronto para subir (o conteúdo da pasta `dist/`), já com o endereço do site.
+- Ao mudar a versão, troque o número em `package.json`, `src/versao.ts` e `public/sw.js` (o teste confere os três com o topo do CHANGELOG).
+  Trocar o número no `sw.js` faz quem já visitou o site receber os arquivos novos.
+- Marque a versão no Git para achar depois: `git tag v3.7.0 && git push --tags`.
+
 ## O que já vem pronto
 
-- 8 seções, 24 categorias e 161 subcategorias próprias; **Destaques** (filtros prontos), **Meus atalhos** (estrela), botão **Só esta** e filtro por **capítulo** na História.
-- Abas Leonida / Veículos / Easter Eggs / Platina (troféus), busca com atalho `/`, link direto para cada ponto (`#id`).
+- **Visual Sunset Noir (3.0)**: fundo #070913, painéis de vidro com desfoque (`.vidro`), pôr do sol em coral #FF5E62, magenta #FF2A85 e
+  dourado #FFB84D, detalhes em ciano #00F0FF; letras Bebas Neue e Plus Jakarta Sans. Logo próprio do O Corre (`LogoCorre` e `public/icons/`).
+  O logo oficial do GTA VI é da Rockstar e não é usado nem imitado.
+- **Mapa em tela cheia com HUD flutuante**: barra do topo (logo, abas, busca, anel de progresso), **barra de filtros** com chips
+  (`BarraFiltros` e `GRUPOS_FILTRO`), **dock de ferramentas** na lateral (no celular, embaixo), painel Camadas flutuante, zoom e camada do mapa
+  no canto de baixo à direita e **legenda** no canto de baixo à esquerda.
+- **O mapa abre limpo** (`PADRAO_CAMADAS = 3`): nenhuma camada ligada. O jogador liga pela barra de filtros (Só os importantes, Mostrar tudo,
+  Limpar mapa ou um grupo), pela busca (com 2 letras ou mais, acha em todas as camadas) ou pelas ferramentas. O convite do mapa vazio tem
+  **Continuar de onde parei**, que volta as camadas da última visita (`ultimaSelecao` no progresso salvo; saves da 2.x também valem).
+- **Desenho próprio por tipo de pin** (`src/dados/tipos-de-pin.tsx`): carro de luxo ≠ carro comum (pela classe no catálogo), moto, barco, avião,
+  banco, joalheria, cofre, grana, loja para assaltar, bebidas, operação ilegal, caixa eletrônico, carro-forte, relógio, meteorito, easter egg,
+  área de caça, mamífero, peixe, ave, réptil, roupas, calçados, lembranças, tatuagem, evento e WAiNK. A cor do pin é a da categoria.
+- **Seções pelo que o jogador quer fazer** no painel Camadas: Grana e roubos, Coleção, Animais e natureza, Carros e veículos, Estilo, Mundo,
+  História, Lazer e cidade, Lugares e transporte, com as camadas em chips (toque liga e desliga) e a setinha para a lista detalhada.
+- Abas **Mapa / Roubos / Colecionáveis / Veículos / Easter eggs** (a aba Platina saiu), busca com atalho `/`, link direto para cada ponto (`#id`).
+  - **Roubos** (`ListaRoubos`, `GRUPOS_ROUBO`): tudo que dá para roubar, com quanto rende e a segurança (ou "a confirmar"), ordem por valor, segurança ou nome.
+  - **Colecionáveis** (`ListaColecionaveis`): cada coleção com o progresso; tocar mostra só ela no mapa.
+  - Tocar num item das listas (ou em "Onde achar no mapa" do veículo) vai **direto ao ponto**: fecha a tela e destaca o pin.
+- **Chips exclusivos**: cada chip da barra de filtros mostra só aquele grupo (Shift/Ctrl + clique soma); tocar de novo ou "Limpar mapa" limpa tudo.
+- **Toda camada com pin tem um botão** (`GRUPOS_FILTRO` e `GRUPOS_MAIS`; o teste confere que nenhuma fica de fora nem em dois grupos).
+  **Segunda linha de filtros** (`opcoesRefino`): com um grupo sozinho no mapa, filtros finos pela classe do carro, segurança do roubo,
+  o que a loja vende, gangue, espécie, tipo de evento e camada. **Filtros ▾**: condado, só com foto real, só da Ultimate Edition.
+- **Bairro e condado** em cada ficha e lista (`ondeFica`), e aviso quando o mesmo título aparece em vários lugares (`mesmoItem`).
+- **Onde fica no mapa** (`VistaDoLocal`): recorte dos blocos do mapa detalhado com o pin no meio, em toda ficha com posição (aba ao lado da foto).
+  **Prévia com foto** ao passar o mouse nos pins com captura. **Mapa de calor** do que falta (botão de chama no dock).
+  **Card de progresso** para compartilhar (`cardDeProgresso`, PNG feito no navegador).
+- **Créditos e apoio** (`src/dados/autor.ts`): quem faz o site (Instagram) e a chave Pix aleatória do botão "Copiar chave Pix".
+  Para trocar, edite só esse arquivo: o app e o rodapé das páginas do guia leem dele.
+- **Perto daqui e Próximo** (`faltandoPerto`): na ficha, o que falta em volta do ponto (raio `RAIO_PERTO`) e, depois de marcar,
+  o botão Próximo (tecla N) para o que falta da mesma camada mais perto dali.
+- **Ficha do pin**: foto real do lugar quando a base tem (capturas do jogo, com crédito); sem foto, a ficha diz "Ainda sem foto real" e pede uma
+  (nunca imagem inventada). Atalhos para as partes (Resumo, Passo a passo, Ficha, Requisitos, Notas), **passo a passo numerado dos easter eggs**
+  (`src/dados/guias-easter-eggs.ts`), e as ações **Marcar como visitado** e **Rota até aqui**.
+- **Ferramentas no dock** (com o mapa limpo, a rota e o "Estou aqui" usam os itens importantes):
+  - **Rota de coleta**: o caminho mais curto entre o que falta (vizinho mais próximo + 2-opt, 10, 20 ou 30 paradas), desenhado no mapa e
+    listado em ordem. Em linha reta, não segue as ruas.
+  - **Estou aqui**: você toca onde está no jogo e vê os 12 itens que faltam mais perto, com a direção (a nordeste, a sul…).
+  - **Achei aqui**: achou um item que ainda não tem local? Marca no mapa: entra no progresso, vira marcador seu e vai para a comunidade
+    conferir pelo mesmo canal do "Reportar problema" (Supabase ou `REPORT_ENDPOINT`; sem nenhum, o texto é copiado).
+  - **Comparar com amigo**: o link leva a lista do que você achou (compactada, dentro do próprio endereço `#amigo=…`, sem servidor). Quem abre vê
+    o que só um ou só o outro achou e pode mostrar no mapa só o que o amigo achou.
+  - **Segunda tela**: a tela fica acesa (Wake Lock, quando o navegador deixa), o painel fecha e os pins ficam maiores.
+- **Fichas tiradas das descrições** (`fichaDe` em `src/fontes/opengta6.js`): o que cada loja vende ("sapatos sociais, botas, sandálias"),
+  estilo da loja ou do estúdio de tatuagem, faixa de preço; nos roubos, quanto rende, tipo (cofre-forte ou caixa do balcão), nível de segurança,
+  gangue e o que precisa (bloqueador de tinta). Nada é inventado: só o que a descrição diz.
+- **Animais no mapa**: as áreas de caça dizem quais espécies vivem nelas; cada espécie vira um pin em "Animais de caça" e, ao abrir, o mapa mostra
+  todas as áreas dela. Os animais únicos (cervo lendário, jacaré albino, crocodilo mutante…) têm ponto próprio, com valor e comprador quando a
+  fonte diz. Aves, pets e vida marinha ficam no contador até alguma base publicar onde estão.
+- **Veículos por tipo**: chips de tipo (e "Valem a pena": os que têm versão especial, encomenda ou peça do Wyman no mapa) e cartões com foto.
 - **Ficha completa em cada pin**: fotos com tela cheia, destaques, campos por categoria (veículos com rastreador, venda, registro e desempenho) e o que falta preencher.
 - **Catálogo com 329 veículos** (aba Veículos) e **ficha completa em cada pin**: fotos com tela cheia, destaques, campos por categoria e o que falta preencher.
-- **Totais do jogo**: 125 subcategorias com o total de itens do jogo (6.922 ao todo; os de colecionáveis conferidos com o GTA Wiki) e contador X/Y; o que ainda não tem local vira lista numerada marcável ("Cofre #142").
+- **Totais do jogo**: 125 subcategorias com o total de itens do jogo (6.922 ao todo; os de colecionáveis conferidos com o GTA Wiki) e contador X/Y; o que ainda não tem local vira um contador "+N ainda sem local" com +1/−1.
 - **Missões reais**: as 93 missões principais (por capítulo, com quem passa cada uma) e 71 secundárias (Strangers & Freaks), com nome, marcáveis.
-- **Os 55 troféus oficiais** na aba Platina, em português; os ligados a missões, colecionáveis e atividades avançam sozinhos.
+- **Os 55 troféus oficiais** em português na página do guia (`/guia/trofeus/`); a aba Platina saiu do mapa.
 - **Fichas dos veículos** (fabricante, lugares, carroceria, preço) lidas do GTA Wiki por script.
-- **Tradução**: descrições das bases em inglês viram português automático quando o texto é de molde conhecido; as outras ganham o botão "Traduzir".
+- **Tradução**: nomes e descrições das bases abertas em português, por um dicionário feito à mão (`public/data/traducoes/opengta6-pt.json`); a busca também acha pelo nome original em inglês.
 - **Páginas do guia para o Google** (`/guia/…`, uma por categoria, troféus e veículos) e sitemap completo, gerados no build.
 - **Fotos de 287 veículos** já ligadas no catálogo (`public/imagens/veiculos/`, WebP).
 - **Pontos automáticos de três bases abertas**: gtadb.org (926 pontos embutidos: prédios, serviços, 91 lugares para assaltar), Open GTA 6 Map
   (colecionáveis, cofres, caixas amarelas, saltos, eventos…) e os pins do mapa do GTA Wiki (início de 28 missões secundárias, 23 lojas de armas,
   5 pôsteres de playlist…), atualizados todo dia por um GitHub Action, sem cadastro manual.
-- Progresso salvo no navegador, notas, marcadores pessoais, save JSON para levar a outro aparelho.
+- Progresso salvo no navegador, notas, marcadores pessoais, progresso exportável (JSON) para levar a outro aparelho.
 - **Modo editor**: clique no mapa para criar, edite/mova/exclua, troque o mapa-base por uma imagem sua e exporte `markers.json`.
 - Mapa fluido com milhares de pins, também no celular: agrupamento até perto do chão + janela de pins (só os da área em volta da vista viram elementos).
-- Opcional: **login Google + sincronização** e **relatórios de erro** (Supabase, plano gratuito).
+- Opcional: **login com e-mail (sem senha) + sincronização entre aparelhos**, Google opcional, **apagar conta** e **relatórios de erro** (Supabase, plano gratuito).
 - SEO (Open Graph, sitemap, robots), PWA com modo offline, página de privacidade (LGPD) e aviso de fã.
+
+## Bancos de informação
+
+Cada tipo de informação mora num lugar só, para dar para atualizar sem mexer no resto:
+
+| Banco | Onde fica | O que guarda |
+|---|---|---|
+| Pinos (`pinsDatabase`) | `public/data/` (markers.json, fontes/*.json) e os conversores em `src/fontes/` e `scripts/` | cada ponto: id, tipo (subcategoria), posição, ficha, fotos, fonte. O Action atualiza as bases abertas todo dia. |
+| Tipos de pin (`pinTypesConfig`) | `src/dados/tipos-de-pin.tsx` | o desenho de cada tipo, qual camada usa qual desenho e a legenda |
+| Guias de easter egg (`easterEggsGuides`) | `src/dados/guias-easter-eggs.ts` | o passo a passo de cada segredo, pelo id do pin (antes de ir, passos, o que acontece, referência) |
+| Regiões (`regionsDatabase`) | `src/dados/regioes.ts` | os condados: nome, contorno, onde fica o rótulo e o cenário |
+
+Para dar o passo a passo de um easter egg novo, acrescente uma entrada em `guias-easter-eggs.ts` com o id do pin (o teste confere se o pin existe).
+Só entra o que a fonte diz; o que ninguém sabe ainda fica fora (a ficha mostra "o que falta").
 
 ## Rodar no computador
 
@@ -44,14 +118,22 @@ npm run typecheck         # checagem de tipos
 npm test                  # testes dos leitores do wiki e da tradução (sem dependências)
 ```
 
-## Publicar de graça (Vercel)
+## Publicar no seu site
 
-1. Suba esta pasta para um repositório no GitHub.
-2. Em vercel.com › Add New › Project, importe o repositório. O Vercel detecta o Vite sozinho (build `npm run build`, saída `dist`).
-3. Em Settings › Environment Variables, adicione `VITE_SITE_URL` com o endereço final (ex.: `https://mapaleonida.com.br`) e faça um novo deploy.
-4. (Opcional) Conecte seu domínio em Settings › Domains.
+O site é publicado à mão, na pasta `mapa-gta6` do onzeinicial.com.br.
 
-Netlify e Cloudflare Pages funcionam igual: comando `npm run build`, pasta `dist`.
+- **Jeito recomendado (zip pronto no GitHub):** a ação `.github/workflows/gerar-site.yml` monta o site completo, com todas as versões
+  e os dados do dia, e deixa o zip na release **site-pronto** do repositório
+  (`https://github.com/<usuário>/<repositório>/releases/tag/site-pronto`). Ela roda sozinha depois do robô de dados (todo dia),
+  a cada envio para a `main` e quando você clica em *Actions › Gerar site › Run workflow*. Baixe o `o-corre-vX.Y.Z-site.zip`
+  (ou o `o-corre-site.zip`, mesmo arquivo com endereço fixo), extraia e suba **o conteúdo** para a pasta `mapa-gta6`.
+  O endereço do site vem da variável `SITE_URL` (*Settings › Secrets and variables › Actions › Variables*); sem ela, usa
+  `https://www.onzeinicial.com.br/mapa-gta6`. Se já configurou o login, não apague o `data/nuvem.json` do servidor.
+- **Zip da entrega:** o `o-corre-vX.Y.Z-site.zip` que vem junto de cada versão também serve (extraia e suba o conteúdo),
+  mas leva os dados do dia em que foi montado; o da release site-pronto está sempre com os dados mais novos.
+- **Gerando você mesmo:** crie uma vez o arquivo `.env` com `VITE_SITE_URL=https://www.onzeinicial.com.br/mapa-gta6`,
+  rode `npm run build` e suba o conteúdo da pasta `dist/`. Os caminhos funcionam dentro de uma subpasta.
+- Depois de subir, confira o número da versão no rodapé do painel do mapa.
 
 ## Cadastrar os dados reais
 
@@ -108,6 +190,12 @@ e gera `src/wiki-base.ts`. O GitHub Action roda isso todo dia; à mão: `npm run
 - **Missões principais (93)** e **secundárias (71)** viram itens com nome dentro de História, agrupados por capítulo (principais) ou por quem
   passa a missão (secundárias), cada um marcável e com link para a página da missão no wiki. O filtro de capítulo da História vale para a lista.
   Ids fixos `#ms-gone-fishing`, `#ms-the-cartel-heist`… Se alguém cadastrar o ponto de início de uma missão com o mesmo nome, o item vira esse pin.
+- **Missões no mapa:** o script também lê, na página de cada missão, o campo *Location* da caixa de informações (o item marcado "(start)",
+  ou o primeiro) e, se não houver, a frase de abertura ("…arrives at Mandy's house"). Isso vai para a 6ª coluna de `MISSOES`
+  (`"Gambit Bay|Mariana County"`). No mapa, a missão vira pin no lugar com esse nome que já existe nas bases (mesmo id `ms-…`,
+  então o progresso salvo continua valendo). Quando o lugar exato ainda não está em nenhuma base, o pin fica no próximo nome da lista
+  (bairro, cidade, condado) e a ficha avisa: **"Local aproximado: o pin marca X"**, com a etiqueta `local-aproximado`.
+  Missão sem local no wiki continua na lista, sem pin, e vira pin sozinha quando o wiki informar.
 - **Troféus (55, 1000 G)** na aba Platina, com grau, gamerscore e o requisito em português. Regras que avançam sozinhas:
   missões ("Conclua Gone Fishing", capítulos, missão final, séries de Andy/Kenton/Billy/Randy/Tyrone, 8 séries de estranhos),
   colecionáveis e atividades (250 manobras, meditação, estande de tiro, drones, 20 corridas, 3 séries de cartas, 100 WAiNK, 5 cofres de banco,
@@ -126,14 +214,48 @@ o que vale para o GTA VI: **fabricante, lugares, carroceria e era**, e o **preç
 Campo que já tem valor (do editor ou seu) não é trocado (`--forcar-fichas` troca). Valores marcados como do GTA Online ficam de fora,
 e o **desempenho** também (o wiki só tem números do GTA Online/GTA V; entram pelo editor quando alguém medir no GTA VI).
 
-## Tradução das descrições
+## Tradução (nomes e descrições)
 
-As bases abertas escrevem em inglês. O conversor (`src/fontes/opengta6.js`) traduz sozinho as frases de molde conhecido
-("A gas station in Port Gellhorn." → "Um posto de gasolina em Port Gellhorn.", "Take value: $X - $Y" → "Valor do roubo: $X a $Y",
-códigos, especialidades, Ultimate Edition…) e marca "(tradução automática)". O que não dá para traduzir com segurança fica no original,
-com "(texto da fonte, em inglês)", e o painel do pin mostra **Traduzir para português**: usa o tradutor embutido do navegador (Chrome 138+,
-roda no aparelho, não manda o texto para ninguém) ou, sem ele, abre o Google Tradutor. Para traduzir mais frases, aumente as listas
-`COISAS` e `FRASES` no conversor.
+As bases abertas escrevem em inglês. Tudo o que a Open GTA 6 Map traz foi traduzido à mão e guardado num dicionário:
+`public/data/traducoes/opengta6-pt.json`, com duas partes:
+
+- `frases`: cada frase das descrições, em inglês → português (frase com tradução vazia = foi juntada na anterior, ex.: "B.A.M." / "flag.").
+- `nomes`: nomes descritivos ("Swamp Monster" → "Monstro do pântano", "Hotspot - Cobia" → "Ponto de pesca: bijupirá").
+  Nomes próprios (lojas, bares, veículos, lugares do jogo) ficam como no jogo.
+
+O conversor (`src/fontes/opengta6.js`) usa o dicionário primeiro. Nome que não está lá passa por regras (cartas, cestas, pontes,
+estações, cofres, caixas amarelas…: a parte genérica vira português e o nome próprio fica). Descrição só sai em português quando
+**todas** as frases estão no dicionário; senão fica o original com "(texto da fonte, em inglês)" e o botão **Traduzir para português**.
+O nome original fica guardado no pin (`tituloOriginal`): aparece como "Na fonte: …" no painel e a busca também acha por ele
+("Jimmy the Drunk" acha "Jimmy, o bêbado").
+
+**Quando a fonte ganha texto novo** (o Action avisa no log: "N ainda em inglês"):
+
+```bash
+npm run importar-fontes        # baixa a base (fica em .cache/)
+npm run frases-novas           # gera .cache/traduzir.tsv com o que falta (tipo, inglês, tradução vazia)
+# preencha a 3ª coluna do .cache/traduzir.tsv (nome próprio: deixe vazio)
+npm run frases-novas -- --juntar=.cache/traduzir.tsv
+git add public/data/traducoes && git commit -m "Traduções novas" && git push
+```
+
+Para corrigir uma tradução, edite o dicionário direto (é JSON comum). O Action usa o arquivo novo na próxima atualização
+(ou rode **Run workflow** em "Atualizar dados das bases abertas").
+
+## Catálogo ↔ mapa
+
+Os pins de veículos (especiais, encomendas do Moses/Randy/Wyman, peças dos carros do Wyman, "onde achar") são ligados ao modelo do
+catálogo pelo nome original ("Annis '95 Hellion" → Hellion (1995); "Bravado Driveshaft Banshee" → Banshee). Na ficha do catálogo
+aparece **Onde achar no mapa** (até 12 locais, cada um abre o pin); no pin aparece **Ficha no catálogo**, com a foto e a classe.
+
+**Clicou, o mapa mostra.** Abrir um veículo do catálogo leva o mapa até os pins dele (um pin: voa até ele; vários: enquadra todos).
+Veículo sem pin próprio mostra **onde costuma aparecer**, pelo tipo, usando lugares que já estão no mapa (função `ondeProcurar`):
+viaturas → delegacias, ambulâncias → hospitais, bombeiros → quartéis, trens → estações, veículos de aeroporto → aeroportos,
+ônibus → pontos de ônibus, salva-vidas → praias, reboque de barco ou jet ski → marinas, barcos → marinas, aeronaves → aeroportos e helipontos.
+A ficha diz que não é um ponto exato do veículo. Carro comum de trânsito não tem lugar fixo: a ficha diz isso e o mapa não se move.
+
+**Peixes:** cada espécie tem o seu ponto de pesca no Open GTA 6 Map ("Hotspot - Cobia"). A espécie vira pin ali, na camada Peixes
+(`#peixe-cobia`), além do pin em Locais de pesca.
 
 ## Páginas do guia (SEO)
 
@@ -142,7 +264,7 @@ O `npm run build` roda `scripts/gerar-paginas.mjs` depois do Vite e gera página
 - `/guia/` (índice), `/guia/<categoria>/` (24 páginas: totais do jogo, cada ponto com local e as missões com nome),
   `/guia/trofeus/` (os 55, em português) e `/guia/catalogo-de-veiculos/` (os 329, com a ficha).
 - Cada item tem link que abre o mapa direto no ponto (`/#id`). O painel lateral do mapa tem o link **Guia em listas**.
-- O `sitemap.xml` passa a listar todas essas páginas. Os links canônicos usam `VITE_SITE_URL`; no Vercel, sem ela, entra o domínio de produção.
+- O `sitemap.xml` passa a listar todas essas páginas. Os links canônicos usam `VITE_SITE_URL` (o `.env` com o endereço do seu site).
 - As páginas usam os mesmos dados do app (o script empacota o `src/App.tsx` com o esbuild do Vite) e as bases de `public/data/fontes`.
 
 ## Verificação automática (CI)
@@ -150,6 +272,9 @@ O `npm run build` roda `scripts/gerar-paginas.mjs` depois do Vite e gera página
 `.github/workflows/verificar.yml` roda a cada envio e pull request: instala, checa os tipos (`npm run typecheck`), confere os dados,
 roda os testes (`npm test`) e faz o build completo, conferindo se as páginas do guia e o sitemap saíram. Se algo quebrar, o GitHub avisa
 antes de ir para o ar.
+
+`.github/workflows/gerar-site.yml` monta o site completo e publica o zip na release **site-pronto** (veja "Publicar no seu site").
+Se o zip daquele commit já existe, ela não faz nada; pelo *Run workflow* monta de novo mesmo assim.
 
 ## Desempenho no celular
 
@@ -202,21 +327,32 @@ Nada de cadastro manual. O site junta, por cima dos seus dados, os pontos de bas
 
 **Atualização automática (configure uma vez):** suba o projeto para o GitHub e, em *Settings › Actions › General › Workflow permissions*,
 marque **Read and write permissions**. O workflow `.github/workflows/atualizar-dados.yml` roda todo dia às 6h17 (Brasília): baixa as
-bases, converte, confere e faz commit se algo mudou; a Vercel publica sozinha. Dá para rodar na hora em *Actions › Atualizar dados › Run workflow*.
+bases, converte, confere e faz commit se algo mudou; logo depois a ação "Gerar site" deixa o zip completo na release site-pronto
+(veja "Publicar no seu site"). Ele também roda quando um envio para a `main` mexe nos dados ou nos conversores (ex.: ao extrair o zip de uma
+versão por cima), para os dados nunca ficarem mais velhos que os da fonte. Dá para rodar na hora em *Actions › Atualizar dados › Run workflow*.
 
-- `npm run importar-fontes` faz a mesma coisa no seu computador (`--gtadb` inclui o gtadb; `--arquivo=locations.json` converte um arquivo já baixado).
+- `npm run importar-fontes` faz a mesma coisa no seu computador (`--gtadb` inclui o gtadb; `--arquivo=locations.json --lugares=places.json` converte arquivos já baixados).
 - Sem o arquivo local (antes do primeiro Action), o site baixa a base direto da fonte e converte no navegador. Para desligar isso: `VITE_FONTES_REMOTAS=0`.
 - **Sem duplicar:** mesmo lugar nas duas bases (mesma subcategoria, quase no mesmo ponto) vira um pin só, com as informações das duas.
   Ex.: a agência do gtadb que a outra base diz ter caixa-forte sobe para "Bancos com cofre-forte" e ganha o valor daquela agência.
+  Cada pin absorve **no máximo um** ponto de cada base: três cursos de drone no mesmo lugar, numa base, continuam sendo três itens.
+- **Lugares com nome** (`places.json` da Open GTA 6 Map: hotéis, prédios, ilhas, lagos, autódromos…): entram junto com os pontos.
+  Fica de fora o lugar que a própria base já mostra nos pontos, o de nome só genérico ("Bridge", "Parking Lot", "Bus Stop") e as partes
+  repetidas de um mesmo lugar. Lugar que outra base já tem com o mesmo nome perto (em qualquer subcategoria) não vira pin novo: o pin
+  que já existe ganha a "inspiração na vida real".
+- **Camadas vazias** (sem pin e sem total do jogo, ex.: OVNIs, Radares) não aparecem na lista lateral nem no guia; voltam sozinhas
+  quando ganharem pontos (editor ou bases).
 - **Nada inventado, nada jogado fora:** todo ponto da Open GTA 6 Map entra. Tipo que o conversor não reconhece vai para
   "Exploração › Outros pontos das bases" (e aparece no relatório do script); carta de série que ainda não existe no site vai para
   "Cartas de série a confirmar". Quando o nome do ponto diz o que ele é (Cocaine Flamingo, Luxury Watch, Book Swap, Message in a Bottle…),
   o nome vale mais que o tipo; depois vem o id da fonte (`easter-egg-…`, `random-event-…`, `luxury-watch-…`), que pega os easter eggs
   cujo nome não diz "Easter Egg". Ponto "other" de tipo desconhecido (ex.: peças dos carros do Wyman) não vira pacote escondido.
+  Lojas de roupa seguem o estilo que a base escreve ("Style: Formal/Sportswear/Thrift/Souvenir"); equipamento de mergulho, óculos e
+  chapéus para pegar vão para "Roupas para pegar"; "Trial"/"Stunt Run" são "Desafios de corrida"; Pay 'n' Spray sai dos receptadores.
   As regras estão em `src/fontes/opengta6.js`.
 - **Editor:** ponto de base que você edita ou move vira seu (mesmo id, o progresso dos jogadores continua); ponto que você exclui
   fica escondido (lista `ocultos` no `markers.json`). O `markers.json` exportado leva só os pontos próprios.
-- Nomes genéricos são traduzidos (Yellow Loot Box → Caixa amarela, Safe → Cofre…); as descrições também, quando o molde é conhecido (veja "Tradução das descrições").
+- Nomes e descrições são traduzidos pelo dicionário (veja "Tradução (nomes e descrições)"). Tipos novos na fonte também têm regra: encomendas de veículos, peças do Wyman, laboratórios Kitty Litter, spawns de veículos e marcas No Flusher.
 - Cada pin mostra a fonte na ficha, e o rodapé do mapa e a página de privacidade dão o crédito.
 - **Procedência:** a Open GTA 6 Map publica os dados sob CC BY 4.0, mas não detalha como os pontos foram coletados (o mantenedor diz
   que um grupo reúne tudo num repositório privado). Se a licença dela mudar ou alguém contestar, desligue a base apagando
@@ -246,8 +382,9 @@ subcategorias com total, somando **6.922 itens** (cofres 306, caixas amarelas 58
 - O contador de cada subcategoria, categoria e o progresso geral usam esse total (`X/306`), não só o que já está no mapa.
 - **Ninguém inventa posição.** A diferença entre o total e os pins que já têm local vira **itens sem local**, numerados
   (`Cofre #1` … `Cofre #306`; em Casas de penhor, que já têm 10 no mapa, `Casa de penhor #11` … `#15`).
-- Na barra lateral, abra a subcategoria pela setinha: aparece o bloco "N sem local" com **+1 / −1** (contar rápido) e os números.
-  Cada número abre a ficha do item, com "Marcar como encontrado". Link direto: `#ck-cofre-142`.
+- Na barra lateral, abra a subcategoria pela setinha: aparece o contador **"+N ainda sem local nas bases · achei K"** com **+1 / −1**.
+  Não há lista de números para clicar: um item sem posição não tem nada para mostrar no mapa. Os ids continuam `ck-cofre-142`
+  (o progresso salvo e os links antigos `#ck-…` continuam valendo).
 - Quando a posição real entra numa base aberta (ou no editor), a lista encolhe sozinha: sai o **último** número
   (marque sempre do menor para o maior e nada se perde).
 - Os itens sem local não aparecem no mapa nem na busca, e não têm região (o "Por região" do progresso conta só os pins).
@@ -300,19 +437,46 @@ De onde vêm os blocos:
 Em **Dados e mapa-base › Enviar imagem** dá para testar outra imagem (nesse caso os blocos ficam desligados, porque não se alinham a ela);
 o botão "Voltar ao mapa oficial" desfaz.
 
-## Login Google e sincronização (opcional, gratuito)
+## Login com e-mail e sincronização (opcional, gratuito)
 
-Sem estas variáveis, o botão de conta nem aparece e tudo continua funcionando localmente.
+O jogador entra **só com o e-mail, sem senha**: o site manda um código de 6 números (e um link que também entra).
+O progresso (achados, notas, marcadores, atalhos) fica guardado na conta e junta sozinho entre PC, celular e segunda tela,
+inclusive quando a pessoa volta para a aba. Sem conta configurada, o botão nem aparece e tudo continua funcionando no navegador.
 
-1. Crie um projeto em supabase.com (plano Free).
-2. Em **SQL Editor**, rode `supabase/schema.sql` (cria as tabelas `progresso` e `relatorios` com RLS).
-3. Em **Authentication › Providers › Google**, ative o Google com o Client ID e o Secret criados no Google Cloud Console
-   (tipo "Aplicativo da Web", URI de redirecionamento autorizado: `https://SEU-PROJETO.supabase.co/auth/v1/callback`).
-4. Em **Authentication › URL Configuration**, coloque o endereço do site em *Site URL* e em *Redirect URLs* (inclua `http://localhost:5173` para testar).
-5. Em **Project Settings › API**, copie a URL e a `anon key` para `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (no `.env` e no Vercel).
+**1. Banco e login (Supabase, plano Free)**
+1. Crie um projeto em supabase.com.
+2. Em **SQL Editor**, rode `supabase/schema.sql` (tabelas `progresso` e `relatorios` com RLS e a função `apagar_minha_conta`). Pode rodar de novo quando o arquivo mudar.
+3. Em **Authentication › Sign In / Providers**, deixe **Email** ligado.
+4. Em **Authentication › URL Configuration**: *Site URL* = `https://www.onzeinicial.com.br/mapa-gta6/` e, em *Redirect URLs*, o mesmo endereço
+   (e `http://localhost:5173/` para testar no computador).
 
-A `anon key` é pública por design; quem protege os dados são as regras RLS do `schema.sql`.
-Os relatórios enviados pelos jogadores aparecem na tabela `relatorios` (Table Editor) para moderação.
+**2. Envio dos e-mails (obrigatório para o público)**
+O e-mail que vem com o Supabase só entrega para os membros do seu time no Supabase e manda pouquíssimos por hora: serve só para testar.
+Para qualquer jogador receber o código, ligue um **SMTP próprio** em **Authentication › Emails › SMTP Settings**. Um caminho gratuito é o
+Brevo (plano Free com 300 e-mails por dia): crie a conta, confirme o domínio `onzeinicial.com.br` (para não cair no spam), gere uma chave SMTP
+e preencha host, porta, usuário e a chave **direto no painel do Supabase** (nunca no código nem no site). Depois, em **Rate Limits**, ajuste
+quantos e-mails por hora o login pode mandar.
+
+**3. Modelo do e-mail com o código**
+Em **Authentication › Emails › Templates**, nos modelos **Magic Link** e **Confirm signup**, cole o conteúdo de `supabase/email-codigo.html`
+(assunto: "Seu código para entrar no O Corre"). É o `{{ .Token }}` que faz o código aparecer no e-mail. Se mudar a validade do código
+(padrão: 1 hora), ajuste a frase no fim do modelo.
+
+**4. Ligar no site** (escolha um)
+- **Sem montar de novo** (bom para quem sobe o zip do site): no servidor, crie `data/nuvem.json` (ao lado de `markers.json`) copiando
+  `data/nuvem.exemplo.json`, com a URL do projeto e a **chave pública** (Project Settings › API Keys: `sb_publishable_…`, ou a antiga `anon`).
+  Esse arquivo não vem nos zips, então não some quando você sobe uma versão nova.
+- **No build**: `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no `.env` (o build vence o `nuvem.json`).
+
+A chave pública é feita para ficar no site; quem protege os dados são as regras RLS do `schema.sql`. **Nunca use a chave secreta**
+(`sb_secret_…` ou a antiga `service_role`): o site recusa essa chave e não liga a conta.
+
+**Google (opcional)**: em **Authentication › Providers › Google**, ative com o Client ID e o Secret do Google Cloud Console (URI de
+redirecionamento `https://SEU-PROJETO.supabase.co/auth/v1/callback`) e ponha `"google": true` no `nuvem.json` (ou `VITE_LOGIN_GOOGLE=sim`).
+
+**Apagar conta (LGPD)**: o jogador apaga a conta pelo próprio site (Sua conta › Apagar minha conta). Os relatórios enviados pelos jogadores
+aparecem na tabela `relatorios` (Table Editor) para moderação. Antes de divulgar o login, preencha o nome e o contato do responsável em
+`public/privacidade.html`.
 
 ## Estatísticas de acesso (opcional)
 
@@ -332,7 +496,10 @@ Defina `VITE_PLAUSIBLE_DOMAIN` com o seu domínio para contar visitas sem cookie
 ```
 index.html                SEO, Open Graph, fontes
 src/main.tsx              carrega dados e login, registra o service worker
-src/App.tsx               o app inteiro (tipos, catálogo, mapa, painéis, editor, nuvem) + nota técnica no fim
+src/App.tsx               o app inteiro (tipos, catálogo, mapa, HUD, painéis, editor, nuvem) + nota técnica no fim
+src/dados/tipos-de-pin.tsx  desenho de cada tipo de pin e a legenda (pinTypesConfig)
+src/dados/guias-easter-eggs.ts  passo a passo dos easter eggs (easterEggsGuides)
+src/dados/regioes.ts      os condados de Leonida (regionsDatabase)
 src/gtadb-base.ts         pontos do gtadb (gerado por scripts/gerar_gtadb.py)
 src/wiki-base.ts          missões e troféus do GTA Wiki (gerado por scripts/importar-wiki.mjs)
 src/veiculos-base.ts      lista de veículos (gerada por scripts/gerar_veiculos.py)
@@ -341,7 +508,10 @@ public/data/veiculos.json catálogo de veículos com as fotos
 public/imagens/veiculos/  fotos dos veículos (WebP) + creditos.json
 public/sw.js              modo offline
 public/privacidade.html   privacidade (LGPD) e aviso de fã
-supabase/schema.sql       banco opcional (progresso + relatórios)
+supabase/schema.sql       banco opcional (progresso + relatórios + apagar conta)
+supabase/email-codigo.html  modelo do e-mail com o código de entrada
+src/conta.ts              login com e-mail: configuração (data/nuvem.json), chave secreta recusada, mensagens de erro
+public/data/nuvem.exemplo.json  modelo do data/nuvem.json que liga o login no site
 scripts/validar-dados.mjs checagem do markers.json e das bases
 scripts/importar-fontes.mjs baixa e converte as bases abertas
 scripts/importar-wiki.mjs   missões e troféus do GTA Wiki
@@ -362,7 +532,10 @@ Para usar o pacote oficial `lucide-react` em vez de `react-icons/lu`, troque o b
 - Prédios, serviços, transporte e lugares para assaltar: nomes, posições, tipos e inspiração real de [gtadb.org](https://gtadb.org) e colaboradores (CC BY 4.0).
   Alterações: nomes genéricos traduzidos, endereços reais reduzidos a nome do lugar e cidade, pontos repetidos unidos.
 - Colecionáveis, atividades e demais pontos: "Map data from Open GTA 6 Map (fbritoferreira), CC BY 4.0" ([repositório](https://github.com/fbritoferreira/gta6)).
-  Alterações: coordenadas convertidas, nomes genéricos traduzidos, tipos reagrupados nas subcategorias do site, pontos repetidos unidos. Capturas de tela da base não são usadas.
+  Alterações: coordenadas convertidas, nomes e descrições traduzidos para o português, tipos reagrupados nas subcategorias do site, pontos repetidos unidos.
+- Fotos dos lugares: capturas de tela do jogo, © Rockstar Games, hospedadas pela Open GTA 6 Map (que convida o uso dos arquivos em outros mapas,
+  mas avisa que a licença dela não cobre as capturas). Aparecem na ficha com o crédito "Rockstar Games (captura via Open GTA 6 Map)", carregadas
+  do site do projeto, sem cópia neste repositório. Se o dono pedir, saem (é só tirar o campo `midia` em `fotoDe`, em `src/fontes/opengta6.js`).
 - Valores dos assaltos: faixas típicas por tipo de roubo citadas em guias de jogadores (fatos do jogo, reescritos), marcadas como "a confirmar".
 - Lista e fichas de veículos, missões, troféus, totais de colecionáveis e os pins do mapa do wiki (nome, posição, link): [GTA Wiki](https://gta.wiki) e colaboradores, sob [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.pt_BR).
   Essa licença **não permite uso comercial** (nada de anúncios ou venda nessa parte) e pede que `veiculos.json`, `wiki-base.ts` e `gtawiki.json` derivados sigam sob a mesma licença.

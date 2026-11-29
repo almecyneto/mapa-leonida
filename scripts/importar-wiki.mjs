@@ -30,7 +30,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { lerMissoes, lerTotalColecionavel, lerTrofeus } from './lib/wiki.mjs';
+import { lerLocalMissao, lerMissoes, lerTotalColecionavel, lerTrofeus } from './lib/wiki.mjs';
 import { FONTE_GTAWIKI, converterPinsWiki } from './lib/wiki-pins.mjs';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -97,11 +97,38 @@ async function textos(titulos, seccao0 = false) {
   return out;
 }
 
+/**
+ * Onde cada missão acontece: o topo de cada página (infobox "location" e a frase de abertura), 50 páginas por pedido.
+ * Devolve Map(nome da missão -> "Lugar|Bairro|Condado"). Redirecionamentos e títulos normalizados voltam para o nome pedido.
+ */
+async function locaisDasMissoes(missoes) {
+  const porPagina = new Map(missoes.map(m => [(m.pagina || m.nome), m.nome])), out = new Map();
+  const titulos = [...porPagina.keys()];
+  for (let i = 0; i < titulos.length; i += 50) {
+    const lote = titulos.slice(i, i + 50);
+    const j = await api({ action: 'query', prop: 'revisions', rvprop: 'content', rvslots: 'main', rvsection: '0', redirects: '1', titles: lote.join('|') });
+    const volta = new Map(); // título final -> título pedido
+    for (const t of lote) volta.set(t, t);
+    for (const n of j.query?.normalized ?? []) volta.set(n.to, volta.get(n.from) ?? n.from);
+    for (const r of j.query?.redirects ?? []) volta.set(r.to, volta.get(r.from) ?? r.from);
+    for (const p of j.query?.pages ?? []) {
+      const texto = p.revisions?.[0]?.slots?.main?.content, pedido = volta.get(p.title) ?? p.title;
+      const nome = porPagina.get(pedido);
+      if (!texto || !nome) continue;
+      const lugares = lerLocalMissao(texto);
+      if (lugares.length) out.set(nome, lugares.join('|'));
+    }
+    await pausa();
+  }
+  return out;
+}
+
 /** Totais dos colecionáveis do GTA VI (Category:Collectibles, infobox com VI=y). */
 async function totaisColecionaveis() {
   const membros = await listar({ list: 'categorymembers', cmtitle: 'Category:Collectibles', cmnamespace: '0', cmlimit: '500' }, 'categorymembers');
   const out = [];
-  for (const p of await textos(membros.map(m => m.title), true)) {
+  // a página inteira: o "a total of N collectibles" costuma ficar na seção Overview, não no topo
+  for (const p of await textos(membros.map(m => m.title))) {
     const t = lerTotalColecionavel(p.texto);
     if (t) out.push({ pagina: p.titulo, ...t });
   }
@@ -147,7 +174,7 @@ function atual() {
 
 const j = v => JSON.stringify(v);
 function gerar({ missoes, capitulos, trofeus, totais, geradoEm }) {
-  const linhasM = missoes.map(m => `  [${j(m.nome)}, ${m.capitulo}, ${j(m.contato)}, ${j(m.pagina === m.nome ? '' : m.pagina)}, ${m.opcional ? 1 : 0}],`);
+  const linhasM = missoes.map(m => `  [${j(m.nome)}, ${m.capitulo}, ${j(m.contato)}, ${j(m.pagina === m.nome ? '' : m.pagina)}, ${m.opcional ? 1 : 0}${m.local ? `, ${j(m.local)}` : ''}],`);
   const linhasT = trofeus.map(t => `  [${j(t.nome)}, ${j(t.grau)}, ${t.gamerscore}, ${j(t.requisito)}, ${j(t.pagina === t.nome ? '' : t.pagina)}],`);
   return `/*
  * GERADO por scripts/importar-wiki.mjs. Não edite à mão: rode o script (o GitHub Action roda todo dia).
@@ -158,8 +185,8 @@ export interface WikiFonte { nome: string; url: string; licenca: string; credito
 export const WIKI_FONTE: WikiFonte = ${JSON.stringify({ nome: 'GTA Wiki', url: 'https://gta.wiki', licenca: 'CC BY-NC-SA 3.0', credito: 'GTA Wiki e colaboradores (CC BY-NC-SA 3.0)', geradoEm, paginas: Object.values(PAGINAS).map(p => `https://gta.wiki/w/${p}`) })};
 /** Nomes dos capítulos da história (0 = prólogo). */
 export const CAPITULOS_WIKI: Record<number, string> = ${JSON.stringify({ 0: 'Prologue', ...capitulos })};
-/** [nome, capítulo (0 = prólogo, 1–5; -1 = missão secundária), quem passa, página no wiki ('' = o próprio nome), opcional (1/0)] */
-export type WikiMissao = [nome: string, capitulo: number, contato: string, pagina: string, opcional: number];
+/** [nome, capítulo (0 = prólogo, 1–5; -1 = missão secundária), quem passa, página no wiki ('' = o próprio nome), opcional (1/0), onde acontece ("Lugar|Bairro|Condado", do infobox)] */
+export type WikiMissao = [nome: string, capitulo: number, contato: string, pagina: string, opcional: number, local?: string];
 export const MISSOES: WikiMissao[] = [
 ${linhasM.join('\n')}
 ];
@@ -214,6 +241,15 @@ async function main() {
   // ids estáveis: nome repetido ganha o capítulo
   const vistos = new Set();
   for (const m of missoes) { const k = m.nome.toLowerCase(); if (vistos.has(k)) m.nome = `${m.nome} (${m.capitulo >= 0 ? `cap. ${m.capitulo}` : 'secundária'})`; vistos.add(m.nome.toLowerCase()); }
+
+  // onde cada missão acontece (topo da página de cada uma); se falhar, fica o que já estava no arquivo
+  const locaisAntes = new Map([...(antes.texto.split('export const MISSOES')[1] ?? '').split('\n];')[0].matchAll(/^\s*\[("(?:[^"\\]|\\.)*"), -?\d+, "(?:[^"\\]|\\.)*", "(?:[^"\\]|\\.)*", \d, ("(?:[^"\\]|\\.)*")\]/gm)].map(m => [JSON.parse(m[1]), JSON.parse(m[2])]));
+  let locais = locaisAntes;
+  if (!arg('arquivo-missoes', '')) {
+    try { locais = await locaisDasMissoes(missoes); console.log(`  local no wiki: ${locais.size} de ${missoes.length} missões`); }
+    catch (e) { aviso(`local das missões: ${e.message}. Mantive os do arquivo atual.`); }
+  }
+  for (const m of missoes) { const l = locais.get(m.nome); if (l) m.local = l; }
 
   // mantém a data quando nada mudou (evita commit diário sem mudança)
   const semData = t => t.replace(/"geradoEm":"[^"]*"/, '');

@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { lerMissoes, lerTrofeus, fichaDoInfobox } from '../scripts/lib/wiki.mjs';
+import { lerMissoes, lerTrofeus, fichaDoInfobox, lerLocalMissao } from '../scripts/lib/wiki.mjs';
 import { traduzirDescricao, converterOpenGta6 } from '../src/fontes/opengta6.js';
 
 const fx = nome => readFileSync(new URL(`./fixtures/${nome}`, import.meta.url), 'utf8');
@@ -103,4 +103,344 @@ test('conversor: nome manda mais que o tipo, nada some', () => {
   ]);
   assert.deepEqual(marcadores.map(m => m.subcategory), ['flamingo', 'carta-outras', 'tesouro', 'outro']);
   assert.equal(relatorio.ignorados['tipo-novo'], 1);
+});
+
+test('tradução pelo dicionário: nomes e frases, original guardado para a busca', () => {
+  const traducoes = {
+    nomes: { 'Swamp Monster': 'Monstro do pântano' },
+    frases: { 'On the sofa by the B.A.M.': 'No sofá perto da bandeira do B.A.M.', 'flag.': '', 'It eats a deer;': 'Ele come um cervo;', 'if you follow it, you pass out.': 'se você seguir, você desmaia.' },
+  };
+  const { marcadores, relatorio } = converterOpenGta6([
+    { id: 'random-event-1', kind: 'event', type: 'Random event', name: 'Swamp Monster', description: 'It eats a deer; if you follow it, you pass out.', x: 600, y: 600 },
+    { id: 'b', kind: 'package', name: 'Weed', description: 'On the sofa by the B.A.M. flag.', x: 600, y: 600 },
+    { id: 'c', kind: 'package', name: 'Weed', description: 'A sentence nobody translated.', x: 600, y: 600 },
+    { id: 'd', kind: 'card', type: 'Delights card', name: 'Delights card: Jason (Standard)', x: 600, y: 600 },
+    { id: 'e', kind: 'hoop', name: 'Hoop 33 - Vice-Dale County', x: 600, y: 600 },
+  ], { traducoes });
+  assert.equal(marcadores[0].title, 'Monstro do pântano');
+  assert.equal(marcadores[0].tituloOriginal, 'Swamp Monster');
+  assert.equal(marcadores[0].description, 'Ele come um cervo; se você seguir, você desmaia.');
+  assert.equal(marcadores[1].description, 'No sofá perto da bandeira do B.A.M.', 'frase vazia = juntada na anterior');
+  assert.match(marcadores[2].description, /em inglês/, 'frase fora do dicionário: fica o original, avisado');
+  assert.equal(marcadores[3].title, 'Carta Delights: Jason (comum)');
+  assert.equal(marcadores[4].title, 'Cesta 33 - Vice-Dale County');
+  assert.equal(marcadores[1].tituloOriginal, undefined, 'nome que não mudou não repete');
+  assert.deepEqual(relatorio.traduzidos, { nomes: 1, descricoes: 2, descricoesEmIngles: 1 });
+});
+
+test('dicionário publicado: JSON válido, sem nome vazio', () => {
+  const d = JSON.parse(readFileSync(new URL('../public/data/traducoes/opengta6-pt.json', import.meta.url), 'utf8'));
+  assert.ok(Object.keys(d.frases).length > 3000 && Object.keys(d.nomes).length > 1000);
+  for (const [en, pt] of Object.entries(d.frases)) assert.equal(typeof pt, 'string', en);
+  assert.ok(!Object.values(d.nomes).some(v => !v.trim()), 'nome traduzido nunca vazio');
+});
+
+test('pins do wiki: etapas do Portal do Universo 3D viram easter eggs numerados', () => {
+  const texto = `==Description==\n===Key Lento Radio Tower===\n{{LeonidaDayMap|x:-200, y:-3000|width=300}}\n====Substation Locations====\n{| class="wikitable"\n|-\n|1\n|L\n|{{LeonidaDayMap|x:-900, y:1300}}\n|-\n|2\n|iF\n|{{LeonidaDayMap|x:-500, y:900}}\n|}`;
+  const { marcadores, relatorio } = converterPinsWiki([{ titulo: '3D Universe Portal', texto }, { titulo: 'Delmar', texto: '{{LeonidaDayMap|x:-1500, y:600}}' }]);
+  assert.deepEqual(marcadores.map(m => [m.subcategory, m.title]), [
+    ['easter', 'Portal do Universo 3D: Key Lento Radio Tower'],
+    ['easter', 'Portal do Universo 3D: subestação 1'],
+    ['easter', 'Portal do Universo 3D: subestação 2'],
+    ['atracao', 'Navio Delmar'],
+  ]);
+  assert.deepEqual(relatorio.ignoradas, {});
+});
+
+test('mescla das fontes não engole itens diferentes da mesma base no mesmo lugar', () => {
+  const src = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(src, /absorveu\.get\(i\)\?\.has\(info\.id\)/, 'um ponto absorve no máximo um ponto de cada base');
+});
+
+test('lugares com nome: repetidos e só genéricos ficam de fora; resto vira pin com a inspiração real', () => {
+  const locais = [{ id: 'bar-1', kind: 'food', type: 'Bar', name: 'The Rusty Anchor', x: 400, y: 400 }];
+  const lugares = [
+    { id: 'L1', kind: 'hotel', name: 'Vice Regal', x: 410, y: 410, area: 'Washington Beach', real_life: 'The Ritz-Carlton Bal Harbour' },
+    { id: 'L2', kind: 'food', name: 'The Rusty Anchor', x: 400.3, y: 400.2 },
+    { id: 'L3', kind: 'building', name: 'Bridge', x: 420, y: 420 },
+    { id: 'L4', kind: 'building', name: 'Tola Bay', x: 430, y: 430 },
+    { id: 'L5', kind: 'fence', name: 'Watkins Auto Parts', x: 440, y: 440, same_as: 'fence-007' },
+  ];
+  const { marcadores, relatorio } = converterOpenGta6(locais, { lugares });
+  const lg = marcadores.filter(m => m.tags.includes('lugar'));
+  assert.deepEqual(lg.map(m => [m.title, m.subcategory]), [['Vice Regal', 'predio'], ['Tola Bay', 'natural']]);
+  assert.match(lg[0].description, /Washington Beach.*Ritz-Carlton/);
+  assert.equal(lg[0].ficha.inspirado, 'The Ritz-Carlton Bal Harbour');
+  assert.deepEqual([relatorio.lugares.repetidos, relatorio.lugares.genericos], [2, 1]);
+});
+
+test('reclassificação pela fonte: estilo das lojas de roupa, Pay \'n\' Spray, provas e outdoors', () => {
+  const { marcadores } = converterOpenGta6([
+    { id: 'clothing-034', kind: 'shop', type: 'Clothes shop', name: 'Ferruccio Tucci - Capri', description: 'Fashion store. Style: Formal.', x: 600, y: 600 },
+    { id: 'clothing-066', kind: 'shop', type: 'Clothes shop', name: 'Nifty Threads Island Wear', description: 'Thrift store. Style: Thrift.', x: 600, y: 600 },
+    { id: 'clothing-071', kind: 'shop', type: 'Clothes shop', name: 'Scuba Gear', x: 600, y: 600 },
+    { id: 'fence-010', kind: 'fence', type: 'Pay n Spray', name: "Pay 'n' Spray - Hamlet", x: 600, y: 600 },
+    { id: 'race-020', kind: 'race', type: 'Race', name: 'Boone Speedway - Speedway Trial', x: 600, y: 600 },
+    { id: 'waink-1', kind: 'waink', type: 'WAiNK curiosity', name: "Pee Wee's Billboard (Vice-Dale)", x: 600, y: 600 },
+  ]);
+  assert.deepEqual(marcadores.map(m => m.subcategory), ['social', 'brecho', 'peca', 'repintura', 'contra', 'placa']);
+});
+
+test('local das missões no wiki: infobox (com "(start)"), {{Location}} e frase de abertura', () => {
+  const ib = loc => `{{Infobox gameplay\n|style = VI\n|location = ${loc}\n|fail = \n}}\n`;
+  assert.deepEqual(lerLocalMissao(ib('[[Gambit Bay]], [[Mariana County]]')), ['Gambit Bay', 'Mariana County']);
+  assert.deepEqual(lerLocalMissao(ib("*[[Jason's House]], [[Key Lento]] {{Small|(start)}}\n*[[Grassrivers Visitor Center|Visitor Center]], [[Grassrivers]]")), ["Jason's House", 'Key Lento']);
+  assert.deepEqual(lerLocalMissao(ib("*[[Starlet Motel]], [[Kelly County]]\n*[[Hank's Waffles]] {{Small|(start)}}")), ["Hank's Waffles"]);
+  assert.deepEqual(lerLocalMissao(ib('[[Hamlet Correctional Facility]], {{Location|vi-hamlet|2}}')), ['Hamlet Correctional Facility', 'Hamlet']);
+  assert.deepEqual(lerLocalMissao(ib('[[Island Dreams (business)|Island Dreams]], [[Key Lento]]')), ['Island Dreams', 'Key Lento']);
+  assert.deepEqual(lerLocalMissao(ib('') + "'''Pipework''' is a mission in {{VI}}, given to [[Jason Duval]] by [[Brian Heder]]. It begins once Jason arrives at [[Mandy|Mandy's]] house."), ["Mandy's house"]);
+  assert.deepEqual(lerLocalMissao(ib('') + "'''Prologue''' is the first mission in {{VI}}, involving [[Jason Duval]] and [[Lucia Caminos]]."), []);
+});
+
+test('missões com local viram pin (mesmo id do item da lista) e o aproximado avisa', () => {
+  const src = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(src, /function pinsDeMissao/);
+  assert.match(src, /list = \[\.\.\.list, \.\.\.pinsDeMissao\(list\)\]/);
+  assert.match(src, /Local aproximado: o pin marca/);
+});
+
+test('tudo que abre leva ao mapa: peixes nos pontos de pesca, veículo vai aos pins ou a onde costuma aparecer', () => {
+  const src = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(src, /list = \[\.\.\.list, \.\.\.pinsDePeixe\(list\)\]/);
+  assert.match(src, /\^hotspot\\s\*-\\s\*\(\.\+\)\$/);
+  assert.match(src, /export function ondeProcurar/);
+  assert.match(src, /export function alvosNoMapa/);
+  assert.match(src, /const alvo = fly \? alvosNoMapa\(m\) : \[\]/);
+  // itens numerados sem posição: só contador, nenhuma lista de botões que abre ficha sem mapa
+  const ini = src.indexOf('function PendentesNumerados('), contador = src.slice(ini, src.indexOf('\n}\n', ini));
+  assert.doesNotMatch(contador, /onOpen/);
+  assert.match(contador, /ainda sem local/);
+});
+
+test('fichas pela descrição: o que a loja vende, estilo, segurança, gangue e os bichos de cada área de caça', () => {
+  const { marcadores } = converterOpenGta6([
+    { id: 'c1', kind: 'shop', type: 'Shoe shop', name: 'Callus - Capri', x: 295, y: 501, description: 'High-end shoe store specializing in dress shoes, boots, and sandals.' },
+    { id: 't1', kind: 'shop', type: 'Tattoo parlour', name: 'Dominion Ink', x: 487, y: 521, description: 'Tattoo parlor known for designs inspired by Japanese animation, also offering facial jewelry.; Style: Anime' },
+    { id: 'g1', kind: 'gang', type: 'Gang operation', name: 'Fishing Shacks', x: 300, y: 300, description: 'The Kingfishers traffic cocaine here.; Gang: Kingfishers; Security: High; Take value: $4,000 - $16,000' },
+    { id: 'b1', kind: 'bank', type: 'Bank', name: 'Fleeca - Ocean Beach', x: 560, y: 520, description: 'Large bank with marked bills on site. A viable robbery target now that you have a dye pack jammer.; Robbery: Vault; Take value: $75,000 - $135,000' },
+    { id: 'h1', kind: 'hunting', type: 'Hunting', name: 'Gellhorn Hunting Spot', x: 333, y: 461, description: 'A hunting magazine marks this as a good spot for wild boars, wild white turkeys, Leonida panthers and black foxes. Recommended weapon: Shrewsbury SM-69 rifle.' },
+    { id: 'h2', kind: 'hunting', type: 'Hunting', name: 'Unique Rabbit (soot-spotted cottontail)', x: 340, y: 470, description: '' },
+  ]);
+  const por = id => marcadores.find(m => m.id.endsWith(id));
+  assert.deepEqual(por('c1').ficha.destaques, ['sapatos sociais', 'botas', 'sandálias']);
+  assert.equal(por('c1').ficha.faixa, 'Luxo');
+  assert.equal(por('t1').ficha.estilo, 'Anime');
+  assert.ok(por('t1').ficha.destaques.includes('joias faciais (piercing)'));
+  assert.deepEqual([por('g1').ficha.gangue, por('g1').ficha.nivel, por('g1').ficha.ganho], ['Kingfishers', 'Alta', '$4.000 a $16.000']);
+  assert.equal(por('b1').ficha.tipo, 'Cofre-forte');
+  assert.equal(por('b1').ficha.procurado, undefined, 'nível de procurado não está na fonte: não inventa');
+  assert.equal(por('h1').subcategory, 'caca-local');
+  assert.deepEqual(por('h1').ficha.animais, ['Javali', 'Peru-branco selvagem', 'Pantera de Leonida', 'Raposa-negra']);
+  assert.equal(por('h1').ficha.arma, 'Rifle Shrewsbury SM-69');
+  assert.equal(por('h2').subcategory, 'caca', '"soot-spotted" não é "spot": o coelho único é um animal, não uma área');
+});
+
+test('rota de coleta: vizinho mais próximo + 2-opt não fica mais longa que a ordem ingênua; direção pelo norte do mapa', async () => {
+  const src = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const ini = src.indexOf('const dist = (a: Coords'), fim = src.indexOf('/* Comparar com amigo');
+  const ts = await import('typescript').catch(() => import('/opt/npm-tools/node_modules/typescript/lib/typescript.js')).catch(() => null);
+  if (!ts) return; // sem o TypeScript à mão, o teste do app no navegador cobre a rota
+  const js = ts.default.transpileModule(src.slice(ini, fim).replace(/export /g, ''), { compilerOptions: { target: 99 } }).outputText;
+  const { calcularRota, tamanhoRota, direcao } = new Function(`${js}; return { calcularRota, tamanhoRota, direcao };`)();
+  let s = 7; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647) * 600;
+  const pins = Array.from({ length: 40 }, (_, i) => ({ id: `p${i}`, coordinates: [Math.round(r()), Math.round(r())] }));
+  const rota = calcularRota([300, 300], pins, 25);
+  assert.equal(rota.length, 25);
+  assert.equal(new Set(rota.map(p => p.id)).size, 25);
+  const ingenua = pins.map(p => ({ p, d: Math.hypot(p.coordinates[0] - 300, p.coordinates[1] - 300) })).sort((a, b) => a.d - b.d).slice(0, 25).map(x => x.p);
+  assert.ok(tamanhoRota([300, 300], rota) <= tamanhoRota([300, 300], ingenua));
+  assert.equal(direcao([100, 100], [100, 50]), 'norte');
+  assert.equal(direcao([100, 100], [150, 150]), 'sudeste');
+});
+
+test('camadas: o mapa abre limpo; "Só os importantes" liga a lista certa; Platina saiu das abas', () => {
+  const src = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(src, /export const IMPORTANTES: SubcategoryId\[\] = \[/);
+  for (const s of ['agencia', 'banco-grande', 'agiota', 'gangue', 'cofre', 'relogio', 'meteorito', 'easter', 'caca', 'especial', 'tatuagem', 'calcado', 'praia', 'evento', 'curiosidade'])
+    assert.ok(new RegExp(`'${s}'`).test(src.slice(src.indexOf('export const IMPORTANTES'), src.indexOf('];', src.indexOf('export const IMPORTANTES')))), s);
+  assert.match(src, /const PADRAO_CAMADAS = 3;/);
+  assert.match(src, /useState<Set<SubcategoryId>>\(\(\) => new Set\(ALL_SUBS\)\)/, 'todas as camadas começam escondidas');
+  assert.match(src, /const mostrarImportantes = \(\) => \{ setHiddenSubs\(new Set\(OCULTAS_PADRAO\)\)/);
+  assert.match(src, /const STORAGE_KEY = 'gta6-leonida-mapa:v1';/, 'a chave do progresso salvo não muda');
+  assert.doesNotMatch(src, /\{ id: 'platina', label: 'Platina' \}/);
+});
+
+test('continuar de onde parei: lê a última escolha (3.0) ou as camadas ligadas de um save da 2.x', async () => {
+  const src = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const ini = src.indexOf('export function selecaoSalva'), fim = src.indexOf('\n}\n', ini) + 2;
+  const ts = await import('typescript').catch(() => import('/opt/npm-tools/node_modules/typescript/lib/typescript.js')).catch(() => null);
+  if (!ts) return;
+  const js = ts.default.transpileModule(src.slice(ini, fim).replace('export ', ''), { compilerOptions: { target: 99 } }).outputText;
+  const SUB = { a: {}, b: {}, c: {} }, ALL_SUBS = ['a', 'b', 'c'];
+  const selecaoSalva = new Function('SUB', 'ALL_SUBS', `${js}; return selecaoSalva;`)(SUB, ALL_SUBS);
+  assert.deepEqual(selecaoSalva({ ultimaSelecao: ['b', 'x'] }), ['b'], 'camada que não existe mais é ignorada');
+  assert.equal(selecaoSalva({}), null, 'primeira visita: nada para continuar');
+  assert.deepEqual(selecaoSalva({ padrao: 2, hiddenSubs: ['a'], knownSubs: ['a', 'b'] }), ['b'], 'save 2.x: a camada nova (c) não conta');
+  assert.equal(selecaoSalva({ padrao: 2, hiddenSubs: ['a', 'b', 'c'], knownSubs: ['a', 'b', 'c'] }), null);
+});
+
+test('tipos de pin: cada camada e cada chip da barra de filtros têm um desenho próprio; legenda só com desenhos que existem', () => {
+  const tp = readFileSync(new URL('../src/dados/tipos-de-pin.tsx', import.meta.url), 'utf8');
+  const tipos = [...tp.slice(tp.indexOf('export type TipoIcone'), tp.indexOf(';', tp.indexOf('export type TipoIcone'))).matchAll(/'([a-z-]+)'/g)].map(m => m[1]);
+  const icones = tp.slice(tp.indexOf('export const ICONES'), tp.indexOf('\n};', tp.indexOf('export const ICONES')));
+  for (const t of tipos) assert.ok(new RegExp(`\\n  '?${t}'?: <`).test(icones), `desenho de ${t}`);
+  assert.ok(tipos.includes('carro-luxo') && tipos.includes('carro'), 'carro de luxo e carro comum são desenhos diferentes');
+  const usados = (trecho) => [...trecho.matchAll(/:\s*'([a-z-]+)'/g)].map(m => m[1]);
+  const camadas = tp.slice(tp.indexOf('export const ICONE_DA_CAMADA'), tp.indexOf('};', tp.indexOf('export const ICONE_DA_CAMADA')));
+  for (const t of usados(camadas)) assert.ok(tipos.includes(t), `camada usa ${t}`);
+  const legenda = tp.slice(tp.indexOf('export const LEGENDA'), tp.indexOf('];', tp.indexOf('export const LEGENDA')));
+  for (const m of legenda.matchAll(/\['([a-z-]+)', '/g)) assert.ok(tipos.includes(m[1]), `legenda usa ${m[1]}`);
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const grupos = app.slice(app.indexOf('export const GRUPOS_FILTRO'), app.indexOf('];', app.indexOf('export const GRUPOS_MAIS')));
+  for (const id of ['roubos', 'cofres', 'relogios', 'meteoritos', 'colecao', 'easter', 'animais', 'carros', 'armas', 'estilo', 'manobras', 'atividades', 'missoes', 'eventos', 'ilegais', 'servicos', 'waink', 'comida', 'transporte', 'lugares'])
+    assert.match(grupos, new RegExp(`id: '${id}'`), id);
+  for (const m of grupos.matchAll(/tipo: '([a-z-]+)'/g)) assert.ok(tipos.includes(m[1]), `chip usa ${m[1]}`);
+});
+
+test('barra de filtros: toda camada está em algum chip (ou no "Mais"), e nenhuma em dois', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const grupos = app.slice(app.indexOf('export const GRUPOS_FILTRO'), app.indexOf('];', app.indexOf('export const GRUPOS_MAIS')));
+  const viaCategoria = new Set([...grupos.matchAll(/subsDe\(\[([^\]]*)\]/g)].flatMap(m => [...m[1].matchAll(/'([a-z-]+)'/g)].map(x => x[1])));
+  const literais = [...grupos.replace(/subsDe\(\[[^\]]*\](, \[[^\]]*\])?\)/g, '').replace(/(id|tipo|label|cor): '[^']*'/g, '').matchAll(/'([a-z0-9-]+)'/g)].map(m => m[1]);
+  const cats = app.slice(app.indexOf('export const CATEGORIES'), app.indexOf('\n];', app.indexOf('export const CATEGORIES')));
+  const blocos = cats.split(/\n  cat\(/).slice(1);
+  assert.ok(blocos.length > 20);
+  for (const b of blocos) {
+    const id = b.match(/^'([a-z-]+)'/)[1];
+    if (id === 'cem' || viaCategoria.has(id)) continue;
+    for (const m of b.matchAll(/\['([a-z0-9-]+)', '/g)) assert.ok(literais.includes(m[1]), `camada ${m[1]} (${id}) sem chip`);
+  }
+  for (const m of grupos.matchAll(/subsDe\(\[[^\]]*\], \[([^\]]*)\]\)/g)) for (const x of m[1].matchAll(/'([a-z0-9-]+)'/g)) assert.ok(literais.includes(x[1]), `${x[1]} tirada de um grupo e sem outro`);
+  const contagem = {}; literais.forEach(x => { contagem[x] = (contagem[x] ?? 0) + 1; });
+  assert.deepEqual(Object.entries(contagem).filter(([, n]) => n > 1), [], 'camada em dois grupos');
+});
+
+test('guias de easter egg: cada guia tem passos e aponta para um pin que existe', () => {
+  const g = readFileSync(new URL('../src/dados/guias-easter-eggs.ts', import.meta.url), 'utf8');
+  const ids = [...g.matchAll(/^  '([a-z0-9-]+)': \{/gm)].map(m => m[1]);
+  assert.ok(ids.length >= 20);
+  for (const bloco of g.split(/^  '[a-z0-9-]+': \{/m).slice(1)) assert.match(bloco, /passos: \[\s*'/);
+  let pins = null;
+  try { pins = JSON.parse(readFileSync(new URL('../public/data/fontes/opengta6.json', import.meta.url), 'utf8')); } catch { /* sem o arquivo gerado: só confere o formato */ }
+  if (pins) {
+    const todos = new Set((Array.isArray(pins) ? pins : pins.marcadores).map(m => m.id));
+    for (const id of ids) assert.ok(todos.has(id), `pin ${id}`);
+  }
+});
+
+test('foto real do lugar: só captura dentro de screenshots/, com o crédito da Rockstar', async () => {
+  const { fotoDe } = await import('../src/fontes/opengta6.js');
+  const f = fotoDe({ screenshot: 'screenshots/easter-egg-049.webp' });
+  assert.equal(f.src, 'https://fbritoferreira.github.io/gta6/screenshots/easter-egg-049.webp');
+  assert.match(f.credito, /Rockstar Games/);
+  for (const ruim of ['screenshots/../x.jpg', 'https://outro.site/a.jpg', 'screenshots/a.svg', 'screenshots/a b.jpg', null]) assert.equal(fotoDe({ screenshot: ruim }), null, String(ruim));
+  const { marcadores } = converterOpenGta6([
+    { id: 'e1', kind: 'easter_egg', type: 'Easter egg', name: 'Old Goliath Tree Carving', x: 300, y: 300, description: '', screenshot: 'screenshots/easter-egg-049.webp' },
+    { id: 'e2', kind: 'easter_egg', type: 'Easter egg', name: 'Sem foto', x: 310, y: 300, description: '' },
+  ]);
+  assert.equal(marcadores.find(m => m.id.endsWith('e1')).midia.length, 1);
+  assert.equal(marcadores.find(m => m.id.endsWith('e2')).midia, undefined, 'sem captura: nada de imagem inventada');
+});
+
+test('login com e-mail: lê data/nuvem.json, recusa a chave secreta e traduz os erros do servidor', async () => {
+  const ts = await import('typescript').catch(() => import('/opt/npm-tools/node_modules/typescript/lib/typescript.js')).catch(() => null);
+  if (!ts) return; // sem o TypeScript à mão, o teste do app no navegador cobre o login
+  const src = readFileSync(new URL('../src/conta.ts', import.meta.url), 'utf8');
+  const js = ts.default.transpileModule(src, { compilerOptions: { target: 99, module: 99 } }).outputText;
+  const c = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'));
+  const jwt = role => `eyJhbGciOiJIUzI1NiJ9.${Buffer.from(JSON.stringify({ role })).toString('base64url')}.assinatura`;
+  assert.deepEqual(c.lerConfigNuvem({ supabaseUrl: 'https://abc.supabase.co/', chavePublica: 'sb_publishable_xyz' }), { url: 'https://abc.supabase.co', chave: 'sb_publishable_xyz', google: false });
+  assert.equal(c.lerConfigNuvem({ supabaseUrl: 'https://abc.supabase.co', anonKey: jwt('anon'), google: true }).google, true, 'aceita a chave anon antiga');
+  assert.equal(c.lerConfigNuvem({ supabaseUrl: 'https://abc.supabase.co', chavePublica: 'sb_secret_abc' }), null, 'chave secreta nova: recusa');
+  assert.equal(c.lerConfigNuvem({ supabaseUrl: 'https://abc.supabase.co', chavePublica: jwt('service_role') }), null, 'service_role: recusa');
+  assert.equal(c.lerConfigNuvem({ supabaseUrl: 'http://abc.supabase.co', chavePublica: 'sb_publishable_x' }), null, 'só https');
+  assert.equal(c.lerConfigNuvem({ supabaseUrl: 'https://SEU-PROJETO.supabase.co' }), null, 'sem chave: desligado');
+  assert.equal(c.lerConfigNuvem(null), null);
+  assert.ok(c.emailValido('jogador@exemplo.com.br') && !c.emailValido('jogador@') && !c.emailValido('a b@c.com'));
+  assert.equal(c.codigoLimpo(' 12 34-56 '), '123456');
+  assert.match(c.mensagemDeErroConta({ status: 429, codigo: 'over_email_send_rate_limit', msg: '' }), /Espere um minuto/);
+  assert.match(c.mensagemDeErroConta({ status: 403, codigo: 'otp_expired', msg: 'Token has expired or is invalid' }), /Código errado ou vencido/);
+  assert.match(c.mensagemDeErroConta({ status: 400, codigo: 'email_address_not_authorized', msg: 'Email address not authorized' }), /envio de e-mails/);
+  assert.match(c.mensagemDeErroConta({ status: 400, codigo: 'email_address_invalid', msg: '' }), /não parece válido/);
+  assert.match(c.mensagemDeErroConta({ status: 0, codigo: 'rede', msg: '' }), /Sem conexão/);
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /\/auth\/v1\/otp\?redirect_to=/, 'pede o código pelo e-mail');
+  assert.match(app, /'\/auth\/v1\/verify', \{ method: 'POST', body: JSON\.stringify\(\{ type: 'email'/, 'confere o código');
+  assert.match(app, /if \(token\) h\.Authorization = `Bearer \$\{token\}`;/, 'chave pública não vai como Bearer');
+  const sql = readFileSync(new URL('../supabase/schema.sql', import.meta.url), 'utf8');
+  assert.match(sql, /function public\.apagar_minha_conta\(\)[\s\S]*security definer[\s\S]*delete from auth\.users where id = auth\.uid\(\)/);
+  assert.match(sql, /grant execute on function public\.apagar_minha_conta\(\) to authenticated/);
+  assert.match(readFileSync(new URL('../supabase/email-codigo.html', import.meta.url), 'utf8'), /\{\{ \.Token \}\}/);
+});
+
+test('versão: package.json, src/versao.ts, cache do sw.js e o topo do CHANGELOG dizem o mesmo número', () => {
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
+  const ts = readFileSync(new URL('../src/versao.ts', import.meta.url), 'utf8').match(/VERSAO = '([\d.]+)'/)?.[1];
+  const sw = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8').match(/VERSAO = 'mapa-leonida-([\d.]+)'/)?.[1];
+  const log = readFileSync(new URL('../CHANGELOG.md', import.meta.url), 'utf8').match(/^## ([\d.]+) /m)?.[1];
+  assert.equal(ts, pkg); assert.equal(sw, pkg); assert.equal(log, pkg);
+});
+
+test('novidades: o CHANGELOG vira a lista de todas as versões (a mais nova primeiro), sem HTML solto', async () => {
+  const { lerChangelog, mdParaHtml } = await import('../scripts/novidades.mjs');
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
+  const vs = lerChangelog(readFileSync(new URL('../CHANGELOG.md', import.meta.url), 'utf8'));
+  assert.equal(vs[0].versao, pkg, 'a versão atual é a primeira');
+  assert.equal(vs.at(-1).versao, '1.0.0', 'a primeira versão também entra');
+  const n = v => v.split('.').map(Number).reduce((a, x) => a * 1000 + x, 0);
+  vs.forEach((v, i) => { assert.ok(v.itens.length > 0, `${v.versao} tem itens`); if (i) assert.ok(n(vs[i - 1].versao) > n(v.versao), 'em ordem, sem repetir'); });
+  const hud = vs.find(v => v.versao === '3.0.0').itens.find(i => i.sub);
+  assert.ok(hud.sub.length >= 4, 'subitens recuados viram lista dentro do item');
+  assert.ok(!vs.some(v => v.itens.some(i => /^\s|\s$/.test(i.t))), 'linhas de continuação juntas no item');
+  assert.equal(mdParaHtml('**Mapa** `x` <script>'), '<b>Mapa</b> <code>x</code> &lt;script&gt;');
+});
+
+test('perto daqui: só o que falta e conta para os 100%, do mais perto; próximo da mesma camada em qualquer distância', async () => {
+  const src = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const ini = src.indexOf('export const RAIO_PERTO'), fim = src.indexOf('/** Onde fica: bairro');
+  const ts = await import('typescript').catch(() => import('/opt/npm-tools/node_modules/typescript/lib/typescript.js')).catch(() => null);
+  if (!ts) return;
+  const js = ts.default.transpileModule(src.slice(ini, fim).replace(/export /g, ''), { compilerOptions: { target: 99 } }).outputText;
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), contaNoProgresso = m => m.conta !== false;
+  const pins = [
+    { id: 'aqui', subcategory: 'meteorito', coordinates: [100, 100] },
+    { id: 'm-longe', subcategory: 'meteorito', coordinates: [400, 400] },
+    { id: 'm-feito', subcategory: 'meteorito', coordinates: [101, 101] },
+    { id: 'r-perto', subcategory: 'relogio', coordinates: [105, 100] },
+    { id: 'r-mais-perto', subcategory: 'relogio', coordinates: [102, 100] },
+    { id: 'loja', subcategory: 'comida', coordinates: [100, 103], conta: false },
+    { id: 'sem-local', subcategory: 'relogio', coordinates: [100, 100], pendente: true },
+  ];
+  const faltandoPerto = new Function('dist', 'contaNoProgresso', 'markersData', `${js}; return faltandoPerto;`)(dist, contaNoProgresso, pins);
+  const r = faltandoPerto(pins[0], new Set(['m-feito']));
+  assert.deepEqual(r.perto.map(m => m.id), ['r-mais-perto', 'r-perto']);
+  assert.equal(r.total, 2);
+  assert.equal(r.proximo.id, 'm-longe', 'o próximo meteorito que falta, mesmo longe');
+  assert.equal(faltandoPerto(pins[0], new Set(['m-feito', 'm-longe'])).proximo, null, 'camada completa: sem próximo');
+  assert.deepEqual(faltandoPerto(pins[6], new Set()).perto, [], 'item sem local não tem "perto daqui"');
+});
+
+test('créditos e apoio: chave Pix aleatória (nunca CPF, e-mail ou telefone) e privacidade sem campos em branco', () => {
+  const autor = readFileSync(new URL('../src/dados/autor.ts', import.meta.url), 'utf8');
+  const pix = (autor.match(/PIX_APOIO = '([^']+)'/) ?? [])[1];
+  assert.match(pix, /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/, 'chave aleatória (formato UUID)');
+  assert.match(autor, /nome: '@eunetomachado'/);
+  const priv = readFileSync(new URL('../public/privacidade.html', import.meta.url), 'utf8');
+  assert.ok(!/\[seu /.test(priv), 'nenhum [seu nome]/[seu e-mail] esquecido');
+  assert.ok(!/@gmail\.|@hotmail\.|@outlook\./i.test(priv), 'sem e-mail pessoal na página');
+  assert.match(priv, /instagram\.com\/eunetomachado/);
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok((app.match(/<Apoio /g) ?? []).length >= 3, 'crédito na abertura, no rodapé do painel e na ajuda');
+});
+
+test('zip pronto no GitHub: a ação "Gerar site" escuta o robô pelo nome certo e publica na release site-pronto', () => {
+  const ler = f => readFileSync(new URL(`../.github/workflows/${f}`, import.meta.url), 'utf8');
+  const robo = ler('atualizar-dados.yml'), site = ler('gerar-site.yml');
+  const nomeRobo = (robo.match(/^name: (.+)$/m) ?? [])[1]?.trim();
+  assert.ok(nomeRobo, 'o robô tem nome');
+  assert.ok(site.includes(`workflows: ['${nomeRobo}']`), 'workflow_run aponta para o nome atual do robô (se renomear um, renomeie o outro)');
+  for (const trecho of ['workflow_dispatch', 'branches: [main]', 'contents: write', 'npm run build', 'site-pronto', 'o-corre-site.zip', 'VITE_SITE_URL'])
+    assert.ok(site.includes(trecho), `gerar-site.yml tem ${trecho}`);
+  assert.ok(!/vercel/i.test(robo), 'o robô não fala mais em Vercel');
+  assert.ok(/push:\s*\n\s*branches: \[main\]\s*\n\s*paths:/.test(robo) && robo.includes("'public/data/fontes/**'"), 'envio que mexe nos dados roda o robô (os dados não voltam no tempo)');
 });

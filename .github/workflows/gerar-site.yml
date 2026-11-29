@@ -1,0 +1,134 @@
+# Monta o site COMPLETO (todas as versões + os dados do dia) e deixa o zip pronto para baixar em Releases.
+#
+# Roda sozinho:
+#   • depois do robô de dados (atualizar-dados.yml, todo dia às 6h17), se ele terminou bem;
+#   • a cada envio para a main (por exemplo, quando você sobe uma versão nova);
+#   • quando você clicar em Actions › Gerar site › Run workflow (aí monta de novo mesmo sem mudança).
+#
+# O zip fica sempre no mesmo lugar, na release "site-pronto":
+#   página:   https://github.com/<usuário>/<repositório>/releases/tag/site-pronto
+#   download: https://github.com/<usuário>/<repositório>/releases/download/site-pronto/o-corre-site.zip
+# Vão dois arquivos iguais: o-corre-site.zip (endereço fixo) e o-corre-vX.Y.Z-site.zip (com o número da versão).
+#
+# A publicação continua manual: baixe, extraia e suba o conteúdo para a pasta do site (mapa-gta6).
+# Endereço público usado nos links do Google e no sitemap: variável SITE_URL
+# (Settings › Secrets and variables › Actions › Variables). Sem ela, usa https://www.onzeinicial.com.br/mapa-gta6.
+# Precisa de: Settings › Actions › General › Workflow permissions › "Read and write permissions" (a mesma do robô).
+name: Gerar site (zip completo)
+
+on:
+  workflow_run:
+    workflows: ['Atualizar dados das bases abertas'] # tem que ser igual ao "name:" do atualizar-dados.yml
+    types: [completed]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gerar-site
+  cancel-in-progress: true # se chegar um pedido novo, vale só o mais novo
+
+jobs:
+  site:
+    # depois do robô, só se ele terminou bem
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VITE_SITE_URL: ${{ vars.SITE_URL || 'https://www.onzeinicial.com.br/mapa-gta6' }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main # sempre o último commit, já com o que o robô acabou de salvar
+
+      - name: Ver se já existe zip deste commit
+        id: mudou
+        run: |
+          atual=$(git rev-parse HEAD)
+          anterior=$(git ls-remote --tags origin refs/tags/site-pronto | cut -f1)
+          if [ "$atual" = "$anterior" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            echo "O zip da release site-pronto já é deste commit ($atual). Nada a fazer."
+            echo "pular=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v5
+        if: steps.mudou.outputs.pular != '1'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package.json
+
+      - name: Instalar dependências
+        if: steps.mudou.outputs.pular != '1'
+        run: npm install --no-audit --no-fund
+
+      - name: Conferir dados e testes
+        if: steps.mudou.outputs.pular != '1'
+        run: |
+          npm run validar-dados
+          npm test
+
+      - name: Build (app + páginas do guia + novidades + sitemap)
+        if: steps.mudou.outputs.pular != '1'
+        run: npm run build
+
+      - name: Conferir o site montado
+        if: steps.mudou.outputs.pular != '1'
+        run: |
+          for f in index.html sw.js robots.txt sitemap.xml privacidade.html guia/index.html guia/novidades/index.html data/novidades.json data/fontes/index.json; do
+            test -s "dist/$f" || { echo "Faltou dist/$f"; exit 1; }
+          done
+          ls dist/assets/*.js dist/assets/*.css > /dev/null
+          if grep -q "seu-dominio" dist/index.html dist/sitemap.xml; then echo "Endereço do site não configurado"; exit 1; fi
+          echo "Páginas do guia: $(find dist/guia -name index.html | wc -l)"
+
+      - name: Montar o zip
+        if: steps.mudou.outputs.pular != '1'
+        run: |
+          VERSAO=$(node -p "require('./package.json').version")
+          DADOS=$(node -p "const d = JSON.parse(require('fs').readFileSync('public/data/fontes/index.json', 'utf8')).atualizadoEm; d ? new Date(d).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' }) : 'sem data'")
+          (cd dist && zip -qr -X ../o-corre-site.zip .)
+          cp o-corre-site.zip "o-corre-v${VERSAO}-site.zip"
+          {
+            echo "VERSAO=$VERSAO"
+            echo "DADOS=$DADOS"
+            echo "COMMIT=$(git rev-parse --short HEAD)"
+          } >> "$GITHUB_ENV"
+          ls -la ./*.zip
+
+      - name: Publicar o zip na release site-pronto
+        if: steps.mudou.outputs.pular != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git tag -f site-pronto HEAD
+          git push -f origin refs/tags/site-pronto
+          cat > notas.md <<EOF
+          Site completo do **O Corre**, pronto para subir: versão **${VERSAO}**, com os dados das bases de **${DADOS}** (horário de Brasília).
+          Inclui tudo das versões anteriores. Gerado automaticamente a partir do commit ${COMMIT}.
+
+          **Como publicar**
+          1. Baixe **o-corre-v${VERSAO}-site.zip** (o **o-corre-site.zip** é o mesmo arquivo, com endereço fixo).
+          2. Extraia e envie **o conteúdo** para a pasta \`mapa-gta6\` do site, substituindo o que estiver lá.
+             Se já configurou o login, não apague o \`data/nuvem.json\` que está no servidor.
+          3. Confira a versão no rodapé do painel Camadas.
+          EOF
+          TITULO="Site pronto · versão ${VERSAO} · dados de ${DADOS}"
+          if gh release view site-pronto > /dev/null 2>&1; then
+            gh release edit site-pronto --title "$TITULO" --notes-file notas.md --latest
+          else
+            gh release create site-pronto --title "$TITULO" --notes-file notas.md --latest --verify-tag
+          fi
+          # tira os zips de versões antigas e sobe os novos
+          for nome in $(gh release view site-pronto --json assets --jq '.assets[].name'); do
+            case "$nome" in
+              o-corre-site.zip | "o-corre-v${VERSAO}-site.zip") ;;
+              *) gh release delete-asset site-pronto "$nome" -y ;;
+            esac
+          done
+          gh release upload site-pronto o-corre-site.zip "o-corre-v${VERSAO}-site.zip" --clobber
+          echo "Pronto: versão ${VERSAO}, dados de ${DADOS}." >> "$GITHUB_STEP_SUMMARY"
+          echo "Baixe em: ${{ github.server_url }}/${{ github.repository }}/releases/tag/site-pronto" >> "$GITHUB_STEP_SUMMARY"

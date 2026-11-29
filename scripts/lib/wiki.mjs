@@ -280,3 +280,49 @@ export function lerPinsLeonida(wikitexto) {
   }
   return out;
 }
+
+/* ---------------------------- local das missões ---------------------------- */
+
+/** Bloco {{Infobox gameplay ...}} com chaves balanceadas. */
+function blocoGameplay(txt) {
+  const i = txt.search(/\{\{\s*Infobox[ _]gameplay/i);
+  if (i < 0) return '';
+  let n = 0;
+  for (let k = i; k < txt.length - 1; k++) {
+    if (txt[k] === '{' && txt[k + 1] === '{') { n++; k++; } else if (txt[k] === '}' && txt[k + 1] === '}') { n--; k++; if (!n) return txt.slice(i + 2, k - 1); }
+  }
+  return '';
+}
+/** Nomes de lugar de um trecho: links ([[Página|Rótulo]] -> Rótulo sem "(business)") e {{Location|vi-hamlet}} -> Hamlet. */
+function lugaresDoTrecho(s) {
+  const out = [];
+  const re = /\[\[([^\]|]+)(?:\|([^\]]*))?\]\]([’']s)?(\s+(?:house|trailer|apartment|home|place|garage|office|shop|store|bar))?|\{\{\s*Location\s*\|\s*vi-([a-z0-9-]+)[^}]*\}\}/gi;
+  for (const m of String(s).matchAll(re)) {
+    if (m[5]) { out.push(m[5].split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ')); continue; }
+    const pagina = m[1].trim();
+    if (/^(File|Image|Arquivo|Category|Categoria):/i.test(pagina)) continue;
+    let nome = textoLimpo(m[2] ?? pagina).replace(/\s*\((business|GTA VI|HD Universe|location|mission)\)$/i, '').trim();
+    if (m[4]) nome = `${nome.replace(/[’']s$/i, '')}'s ${m[4].trim()}`; // "[[Mandy|Mandy's]] house" -> "Mandy's house"
+    if (nome && !out.includes(nome)) out.push(nome);
+  }
+  return out;
+}
+/**
+ * Onde a missão acontece, pelo infobox ("|location = [[Starlet Motel]], [[Kelly County]]"). Com vários lugares,
+ * vale o marcado "(start)", senão o primeiro. Sem infobox, a frase de abertura ("from the [[Fleeca]] branch in
+ * [[Key Lento]]", "arrives at [[Mandy|Mandy's]] house"). Saída: nomes, do lugar mais exato para a região.
+ */
+export function lerLocalMissao(wikitexto) {
+  const t = String(wikitexto), ib = parametros(blocoGameplay(t));
+  const loc = String(ib.location ?? '').trim();
+  if (loc) {
+    const itens = loc.split(/\n\s*\*|^\s*\*/).map(x => x.trim()).filter(Boolean);
+    const escolhido = itens.find(x => /\(start\)/i.test(textoLimpo(x))) ?? itens[0];
+    const nomes = lugaresDoTrecho(escolhido);
+    if (nomes.length) return nomes;
+  }
+  // frase de abertura (depois do infobox): primeira frase com "from/at/in/inside/enters" seguida de link
+  const resto = t.slice(t.search(/\n'''/) >= 0 ? t.search(/\n'''/) : 0);
+  const frase = resto.match(/\b(?:from|at|in|inside|enters|outside|takes place at)\s+(?:the\s+|an?\s+|his\s+|her\s+|their\s+)?(?:[a-z]+\s+){0,4}?(\[\[[^\]]+\]\][^.\n]*)/i);
+  return frase ? lugaresDoTrecho(frase[1]).filter(n => !/^(Jason|Lucia)\b/.test(n)) : [];
+}
