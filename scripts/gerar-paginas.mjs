@@ -19,6 +19,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { lerChangelog, mdParaHtml } from './novidades.mjs';
 import { expandirBase } from '../src/fontes/compactar.js';
+import { subtituloDe } from '../src/fontes/guias-rotulos.js';
 // quem faz o site (o mesmo de src/dados/autor.ts, lido como texto para não precisar do TypeScript aqui)
 const AUTOR_TS = readFileSync(new URL('../src/dados/autor.ts', import.meta.url), 'utf8');
 const AUTOR_NOME = (AUTOR_TS.match(/nome: '(@[\w.]+)'/) ?? [])[1] ?? '';
@@ -71,7 +72,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const idOk = id => /^[a-z0-9][a-z0-9-]{0,120}$/i.test(id);
 const num = n => Number(n).toLocaleString('pt-BR');
 const HOJE = new Date().toISOString().slice(0, 10);
-const CSS = `:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#070913;color:#F4F2FF;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+const CSS = `.guia-it{margin-bottom:6px}.guia-it details{margin:2px 0 8px}.guia-it summary{cursor:pointer;color:#C4C2E0;font-size:14px}.guia-it ol{margin:6px 0;padding-left:22px}.guia-it .nota{font-size:14px;color:#C4C2E0;margin:4px 0}
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#070913;color:#F4F2FF;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 a{color:#7FE3F7}a:hover{color:#FFB84D}header,main,footer{max-width:980px;margin:0 auto;padding:16px 20px}header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid #272B4D}
 .marca{font-weight:800;letter-spacing:.02em;color:#FF2A85;text-decoration:none;font-size:18px}.abrir{background:#FF2A85;color:#070913;font-weight:700;padding:9px 14px;border-radius:12px;text-decoration:none}.abrir:hover{background:#FFB84D;color:#070913}
 h1{font-size:30px;line-height:1.15;margin:18px 0 8px}h2{font-size:21px;margin:30px 0 8px;color:#FFB84D}h3{font-size:17px;margin:20px 0 6px;color:#FFB84D}p{color:#C4C2E0}
@@ -132,6 +134,23 @@ async function main() {
   const { marcadores, pendentes } = app.montarConjunto(proprios?.marcadores ?? proprios ?? [], fontes);
   const regiao = Object.fromEntries(app.REGIONS.map(r => [r.id, r.label]));
   const veiculos = lerJson(join(DIST, 'data', 'veiculos.json'))?.veiculos ?? [];
+  // easter eggs e eventos: título com o tipo, passo a passo e o que rende (tudo do guia do pin)
+  const itemComGuia = m => {
+    const g = m.guia, sub = g ? subtituloDe(g, m.subcategory) : '', rr = g?.recompensaOuReferencia ?? {};
+    const meta = [regiao[m.region], sub && `(${sub})`].filter(Boolean).join(' · ');
+    if (!g) return `<li class="guia-it"><a href="${linkMapa(2, m.id)}">${esc(m.title)}</a>${meta ? ` <span class="meta">· ${esc(meta)}</span>` : ''}</li>`;
+    const pre = [g.prerequisitos.horario, g.prerequisitos.clima, g.prerequisitos.missao, g.prerequisitos.personagem && `só com ${g.prerequisitos.personagem}`, ...(g.prerequisitos.itens ?? []).map(x => `leve: ${x.toLowerCase()}`), ...(g.prerequisitos.outros ?? [])].filter(Boolean);
+    const notas = [
+      pre.length && `<b>Antes de ir:</b> ${esc(pre.join(' · '))}`,
+      rr.desfecho?.length && `<b>O que acontece:</b> ${esc(rr.desfecho.join(' '))}`,
+      (rr.recompensa?.length || rr.itens?.length) && `<b>Recompensa:</b> ${esc([...(rr.recompensa ?? []), ...(rr.itens ?? [])].join(' · '))}`,
+      rr.referencia && `<b>Referência:</b> ${esc(rr.referencia)}${rr.explicacao ? ` ${esc(rr.explicacao)}` : ''}`,
+      g.alertas?.length && `<b>Atenção:</b> ${esc(g.alertas.join(' '))}`,
+      g.faltaSaber?.length && `<span class="meta">A fonte ainda não diz: ${esc(g.faltaSaber.join(' · '))}.</span>`,
+    ].filter(Boolean).map(x => `<p class="nota">${x}</p>`).join('');
+    return `<li class="guia-it"><a href="${linkMapa(2, m.id)}">${esc(m.title)}</a> <span class="meta">· ${esc(meta)}</span>`
+      + `<details><summary>Passo a passo (${g.etapas.length})</summary><ol>${g.etapas.map(e => `<li>${esc(e)}</li>`).join('')}</ol>${notas}</details></li>`;
+  };
 
   const base = join(DIST, 'guia');
   rmSync(base, { recursive: true, force: true });
@@ -152,8 +171,11 @@ async function main() {
       totalCat += s.total ?? 0; noMapa += pins.length;
       corpo += `<h2 id="${esc(s.id)}">${esc(s.label)}</h2>\n<p>${s.total ? `<span class="selo">${num(s.total)} no jogo</span> ` : ''}<span class="selo">${num(pins.length)} no mapa</span>${pend.length && !pend[0].tags?.includes('missao') ? ` <span class="selo">${num(pend.length)} sem local ainda</span>` : ''}</p>\n`;
       if (pins.length) {
-        const mostra = pins.slice(0, 400);
-        corpo += `<ul class="itens">${mostra.map(m => `<li><a href="${linkMapa(2, m.id)}">${esc(m.title)}</a>${regiao[m.region] ? ` <span class="meta">· ${esc(regiao[m.region])}</span>` : ''}</li>`).join('')}</ul>\n`;
+        const comGuia = pins.some(m => m.guia);
+        const mostra = pins.slice(0, comGuia ? 800 : 400);
+        corpo += comGuia
+          ? `<ul class="guias">${mostra.map(itemComGuia).join('')}</ul>\n<p class="meta">Passo a passo montado a partir do texto do Open GTA 6 Map (CC BY 4.0); o que a fonte não diz aparece como “a fonte ainda não diz”.</p>\n`
+          : `<ul class="itens">${mostra.map(m => `<li><a href="${linkMapa(2, m.id)}">${esc(m.title)}</a>${regiao[m.region] ? ` <span class="meta">· ${esc(regiao[m.region])}</span>` : ''}</li>`).join('')}</ul>\n`;
         if (pins.length > mostra.length) corpo += `<p>E mais ${num(pins.length - mostra.length)} pontos: veja todos no <a href="../../">mapa interativo</a>.</p>\n`;
       }
       if (pend[0]?.tags?.includes('missao')) {

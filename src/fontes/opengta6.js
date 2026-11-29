@@ -13,6 +13,9 @@
  * Nada é inventado: registro sem tipo conhecido ou sem posição fica de fora e aparece no relatório.
  */
 
+import { guiaDe, ligarGuias, mesclarGuia, dinheiroDe } from './guias.js';
+import { GUIAS_CURADAS } from '../dados/guias-curadas.js';
+
 export const FONTE_OPENGTA6 = {
   id: 'opengta6',
   nome: 'Open GTA 6 Map',
@@ -100,6 +103,7 @@ const REGRAS = [
 const POR_TIPO = [
   [/^vehicle request$/i, 'encomenda'], [/^wyman car$/i, 'wyman'], [/^vehicle spawn$/i, 'spawn'], [/^kitty litter lab$/i, 'lab'],
   [/^waink no ?flusher$/i, 'flusher'], [/^comics?$/i, 'revista'],
+  [/^easter egg$/i, 'easter'], // a base guarda alguns easter eggs na camada de pacotes ("Exploding Beached Whale"): o tipo diz o que são
 ];
 /* O id da fonte também diz o que o ponto é (easter-egg-049, random-event-358…), mesmo quando o nome não diz. */
 const POR_ID = [
@@ -257,8 +261,6 @@ export function referenciaDe(texto) {
   const d = String(texto || '');
   const serie = d.match(/\bfrom the ([A-Z][\w'&-]*(?: [A-Z][\w'&-]*)*) (series|show|movies?|films?)\b/) || d.match(/\btake on the ([A-Z][\w'&-]*(?: [A-Z][\w'&-]*)*) (series|show|movies?|films?)\b/);
   if (serie) return `${serie[1]} (${/series|show/i.test(serie[2]) ? 'série' : 'filme'})`;
-  const visto = d.match(/\bas seen (?:at the end of|in) ([A-Z][^.,;:]{1,60})/);
-  if (visto) return visto[1].trim();
   const m = d.match(/\b(?:a )?(?:nod|reference|homage|tribute|throwback) to (?:the )?([^.;:(\n]{2,80})/i);
   if (!m) return '';
   let r = m[1].replace(/\s+(and|with|where|which|that|in the)\b.*$/i, '').trim();
@@ -341,7 +343,7 @@ function fichaDe(r, sub) {
   if (sub === 'evento' || sub === 'easter') {
     const quando = quandoDe(d);
     if (quando.length) ficha.gatilho = quando.join(' · ').replace(/^./, c => c.toUpperCase());
-    const valor = maiorValorDe(d);
+    const valor = dinheiroDe(d).ganho; // o que a cena pede ("conselho por $5") é custo, não pagamento
     if (valor) { if (sub === 'evento') ficha.pagamento = valor; else ficha.recompensa = dinheiroBR(valor); }
   }
   if (sub === 'easter') { const ref = referenciaDe(d); if (ref) ficha.referencia = ref; }
@@ -469,7 +471,7 @@ export function traduzirDescricao(texto) {
 export function converterOpenGta6(lista, { traducoes, lugares } = {}) {
   const rel = { total: 0, convertidos: 0, porSub: {}, ignorados: {}, foraDoMapa: 0, traduzidos: { nomes: 0, descricoes: 0, descricoesEmIngles: 0 } };
   const dicNomes = traducoes?.nomes ?? {}, dicFrases = traducoes?.frases ?? null;
-  const out = [], vistos = new Set();
+  const out = [], vistos = new Set(), originais = new Map();
   if (!Array.isArray(lista)) return { marcadores: out, relatorio: rel };
   for (const r of lista) {
     rel.total++;
@@ -510,11 +512,23 @@ export function converterOpenGta6(lista, { traducoes, lugares } = {}) {
       status: r.confidence === 'verified' ? 'verificado' : 'nao-verificado',
       tags: ['fonte-externa', 'opengta6', ...etiquetasDe(r, sub)], ficha: fichaDe(r, sub), fonte: FONTE_OPENGTA6.credito,
       ...(fotoDe(r) ? { midia: [fotoDe(r)] } : {}),
+      ...(sub === 'easter' || sub === 'evento' ? { guia: guiaDe(r, sub, { frases: dicFrases }) } : {}),
     });
+    const pers = sub === 'evento' || sub === 'easter' ? desc.match(/\bonly as (jason|lucia)\b/i) : null;
+    if (pers) out[out.length - 1].requirements.character = pers[1].toLowerCase();
+    originais.set(id, { name: nomeLimpo, description: desc });
     if (fotoDe(r)) rel.comFoto = (rel.comFoto || 0) + 1;
     rel.convertidos++;
     rel.porSub[sub] = (rel.porSub[sub] || 0) + 1;
   }
+  // guias: séries (cadeias), itens que são recompensa de um evento e os guias revisados à mão
+  ligarGuias(out, originais);
+  for (const m of out) if (m.guia?.recompensaOuReferencia?.referencia) {
+    // referência explicada no guia também conta para o filtro "Referências" e para a ficha
+    if (!m.tags.includes('referencia')) m.tags.push('referencia');
+    if (!m.ficha.referencia) m.ficha.referencia = m.guia.recompensaOuReferencia.referencia;
+  }
+  for (const m of out) if (m.guia) { m.guia = mesclarGuia(m.guia, GUIAS_CURADAS[m.id]); rel.guias = (rel.guias || 0) + 1; if (m.guia.curado) rel.guiasRevisados = (rel.guiasRevisados || 0) + 1; }
   if (Array.isArray(lugares)) converterLugares(lugares, Array.isArray(lista) ? lista : [], { out, rel, vistos, dicNomes });
   return { marcadores: out, relatorio: rel };
 }

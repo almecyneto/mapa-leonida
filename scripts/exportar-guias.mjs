@@ -1,0 +1,96 @@
+#!/usr/bin/env node
+/*
+ * Exporta as listas completas de easter eggs e eventos aleatórios, no esquema unificado do guia (3.10),
+ * com os nomes de campo pedidos para o portal: tipo_ativacao, prerequisitos (horario, clima, missao…),
+ * etapas [], recompensa_ou_referencia, alertas. Lê as bases publicadas em public/data/fontes/ (as mesmas
+ * que o site usa), então roda sem internet. Não muda nenhum arquivo do projeto.
+ *
+ *   npm run exportar-guias                       grava em ./exportacao/
+ *   npm run exportar-guias -- --saida=pasta      grava em outra pasta
+ *   npm run exportar-guias -- --site=https://…   endereço usado nos links (padrão: o do site)
+ */
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expandirBase } from '../src/fontes/compactar.js';
+import { TIPOS_ATIVACAO, subtituloDe, nomeCompletoDe } from '../src/fontes/guias-rotulos.js';
+
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
+const arg = n => (process.argv.find(a => a.startsWith(`--${n}=`)) ?? '').split('=').slice(1).join('=');
+const SAIDA = resolve(arg('saida') || join(RAIZ, 'exportacao'));
+const SITE = (arg('site') || 'https://www.onzeinicial.com.br/mapa-gta6').replace(/\/+$/, '');
+const pkg = JSON.parse(readFileSync(join(RAIZ, 'package.json'), 'utf8'));
+const pasta = join(RAIZ, 'public', 'data', 'fontes');
+const idx = existsSync(join(pasta, 'index.json')) ? JSON.parse(readFileSync(join(pasta, 'index.json'), 'utf8')) : { fontes: [] };
+const pontos = [];
+for (const f of idx.fontes ?? []) {
+  const p = join(pasta, f.arquivo);
+  if (existsSync(p)) for (const m of expandirBase(JSON.parse(readFileSync(p, 'utf8')))) pontos.push({ ...m, _fonte: f });
+}
+
+// condados (src/dados/regioes.ts, lido como texto para não precisar do TypeScript aqui): o mesmo cálculo do app
+const REGIOES = [...readFileSync(join(RAIZ, 'src', 'dados', 'regioes.ts'), 'utf8').matchAll(/id: '([a-z-]+)', label: '([^']+)'[\s\S]*?poly: (\[\[[\d,\s[\]]+\]\])/g)]
+  .map(m => ({ id: m[1], label: m[2], poly: JSON.parse(m[3]) }));
+const dentro = ([x, y], poly) => { let d = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) d = !d; } return d; };
+const regiaoDe = c => (Array.isArray(c) ? REGIOES.find(r => dentro(c, r.poly))?.label ?? null : null);
+
+const ESQUEMA = {
+  tipo_ativacao: Object.fromEntries(Object.entries(TIPOS_ATIVACAO).map(([k, v]) => [k, `${v.label}: ${v.dica}`])),
+  prerequisitos: 'horario, clima, missao (progresso na história), personagem, itens [] e outros []; null = a fonte não diz',
+  etapas: 'passo a passo numerado, em português, na ordem',
+  recompensa_ou_referencia: 'desfecho [], recompensa [], dinheiro (ganho, em $ do jogo), custo (o que a cena pede), itens [] (pontos ligados), referencia + explicacao (referência cultural), relatos [] (relatos de jogadores, não confirmados)',
+  alertas: 'avisos que a fonte dá (evento que continua dias depois, item que some, posição aproximada…)',
+  falta_saber: 'o que nenhuma fonte aberta diz ainda (não é inventado)',
+};
+const nulo = v => (v === undefined || v === '' || (Array.isArray(v) && !v.length) ? null : v);
+function item(m) {
+  const g = m.guia, rr = g?.recompensaOuReferencia ?? {}, p = g?.prerequisitos ?? {};
+  return {
+    id: m.id,
+    nome: m.title,
+    nome_completo: nomeCompletoDe(m.title, g, m.subcategory),
+    subtitulo: subtituloDe(g, m.subcategory) || null,
+    categoria: m.subcategory === 'easter' ? 'Easter Egg' : 'Evento Aleatório',
+    tipo_ativacao: g ? TIPOS_ATIVACAO[g.tipoAtivacao].label : null,
+    tipo_ativacao_id: g?.tipoAtivacao ?? null,
+    prerequisitos: { horario: nulo(p.horario), clima: nulo(p.clima), missao: nulo(p.missao), personagem: nulo(p.personagem), itens: nulo(p.itens), outros: nulo(p.outros) },
+    etapas: g?.etapas ?? [],
+    recompensa_ou_referencia: {
+      desfecho: nulo(rr.desfecho), recompensa: nulo(rr.recompensa), dinheiro: rr.dinheiro ?? null, custo: rr.custo ?? null, itens: nulo(rr.itens),
+      referencia: nulo(rr.referencia), explicacao: nulo(rr.explicacao), referencia_confirmada: rr.referencia ? rr.confirmada !== false : null, relatos: nulo(rr.relatos),
+    },
+    alertas: g?.alertas ?? [],
+    dicas: g?.dicas ?? [],
+    falta_saber: g?.faltaSaber ?? [],
+    serie: g?.cadeia ? { id: g.cadeia.id, nome: g.cadeia.nome, total: g.cadeia.total ?? null } : null,
+    ligados: (g?.ligados ?? []).map(l => ({ id: l.id, nome: l.titulo, link: `${SITE}/#${l.id}` })),
+    regiao: regiaoDe(m.coordinates),
+    area: typeof m.ficha?.endereco === 'string' ? m.ficha.endereco : null,
+    coordenadas: m.coordinates,
+    link: `${SITE}/#${m.id}`,
+    descricao_da_fonte: m.description || null,
+    nome_na_fonte: m.tituloOriginal ?? m.title,
+    foto: m.midia?.[0]?.src ?? null,
+    verificado_pela_fonte: m.status === 'verificado',
+    revisado_a_mao: !!g?.curado,
+    fonte: m.fonte ?? m._fonte?.nome ?? null,
+  };
+}
+const ordem = (a, b) => a.nome.localeCompare(b.nome, 'pt-BR') || a.id.localeCompare(b.id);
+mkdirSync(SAIDA, { recursive: true });
+for (const [sub, arquivo, titulo] of [['easter', 'easter-eggs.json', 'Easter eggs'], ['evento', 'eventos-aleatorios.json', 'Eventos aleatórios']]) {
+  const itens = pontos.filter(m => m.subcategory === sub).map(item).sort(ordem);
+  const porTipo = {}; itens.forEach(i => { porTipo[i.tipo_ativacao ?? 'sem guia'] = (porTipo[i.tipo_ativacao ?? 'sem guia'] ?? 0) + 1; });
+  const doc = {
+    app: 'o-corre', tipo: 'lista-de-guias', titulo: `${titulo} do GTA VI (Leonida): lista completa com passo a passo`,
+    versao: pkg.version, geradoEm: new Date().toISOString(), dadosAtualizadosEm: idx.atualizadoEm ?? null,
+    total: itens.length, porTipoDeAtivacao: porTipo,
+    revisadosAMao: itens.filter(i => i.revisado_a_mao).length, comRecompensaOuReferencia: itens.filter(i => Object.values(i.recompensa_ou_referencia).some(v => v !== null)).length,
+    fontes: [...new Set(pontos.filter(m => m.subcategory === sub).map(m => `${m._fonte?.nome ?? ''} (${m._fonte?.licenca ?? ''})`))],
+    aviso: 'Projeto de fã, gratuito e sem fins comerciais. Texto da fonte traduzido e organizado em passos; o que nenhuma fonte aberta diz fica em "falta_saber", sem invenção.',
+    esquema: ESQUEMA,
+    itens,
+  };
+  writeFileSync(join(SAIDA, arquivo), JSON.stringify(doc, null, 2) + '\n');
+  console.log(`${titulo}: ${itens.length} → ${join(SAIDA, arquivo)}  (${Object.entries(porTipo).map(([k, n]) => `${k} ${n}`).join(' · ')})`);
+}

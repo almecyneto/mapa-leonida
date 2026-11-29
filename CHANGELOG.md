@@ -7,6 +7,36 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.10.0 — 29/11/2026 · Guias passo a passo de easter eggs e eventos
+
+Inclui tudo da 3.9.0 (e, com ela, das anteriores).
+
+- **Todo easter egg e todo evento aleatório agora tem guia** (71 easter eggs e 450 eventos, 100% das bases abertas), no mesmo modelo:
+  - **tipo de ativação**: Passivo/Visual, Interação no Local, Gatilho de Horário/Clima, Múltiplas Etapas, Encontro Dinâmico ou
+    Investigação por Pistas;
+  - **subtítulo padronizado** embaixo do nome, também na busca e na prévia do mapa: "(Aparição Noturna - Gatilho de Horário/Clima)",
+    "(À Meia-noite - Múltiplas Etapas)", "(Evento Aleatório - Encontro Dinâmico)";
+  - **selos** de horário (até o exato, quando a fonte diz: "Por volta das 3h da madrugada", "À meia-noite", "Por volta das 21h40"),
+    clima, missão/capítulo, personagem, quanto rende e quanto pedem;
+  - **"Antes de ir"** (o que levar: faca, cigarro, barco, dinheiro), **passos numerados**, **o que acontece**, **recompensa** (com link
+    para a arma ou item que é o prêmio), **referência explicada** (Dexter, Breaking Bad, Scarface, Super Mario, Grove Street, Michael
+    De Santa…), relatos de jogadores separados, **alertas** ("a história continua: volte dias depois", "se não pegar, perde para sempre",
+    "posição aproximada") e **séries** (Skunk Ape, OVNIs, bases submarinas e meteoritos, #NoFlushers, desaparecidos de Port Gellhorn…);
+  - **"A fonte ainda não diz"**: horário, recompensa ou se o evento se repete ficam marcados como desconhecidos, sem inventar.
+- **Revisados à mão**: os 49 easter eggs com guia (os 46 da 3.4 no modelo novo + QR codes e a casa de Brian e Lori) e os eventos com várias
+  etapas ou recompensa escondida em outro ponto: Navio fantasma (com o mergulho da Faca Amaldiçoada à 1h30), Policiais de Capri sequestram
+  você (escopeta CPD Moreland 850), Caçadores (rifle Laird 350), Iate da cocaína, Emboscada dos Kingfishers, Kyle volta, Kolt & Associates.
+- **Auditoria dos easter eggs**: 4 segredos que a base guardava na camada de pacotes (baleia que explode, sapo lambível, caranguejo
+  gigante mutante, Fonte da Juventude) foram para **Easter eggs** (67 → 71). O progresso salvo não muda (o id é o mesmo).
+- **Filtros novos** em Easter eggs e Eventos aleatórios: por tipo de ativação e por série. "Referências" agora pega também as referências
+  explicadas no guia (easter eggs 5 → 15, eventos 1 → 19).
+- **Dinheiro certo**: o que a cena **pede** (a cartomante, "pede $2.000") não conta mais como pagamento do evento: o filtro
+  "Pagam em dinheiro" passa de 30 para 23 eventos, e 6 deles mostram "Pedem até $X" no guia.
+- **Requisitos honestos**: em easter eggs e eventos, horário e clima sem informação aparecem como "A fonte não diz" (antes: "Qualquer horário").
+- **Páginas do guia** (Mistérios e Acontecimentos) com o subtítulo e o passo a passo de cada item.
+- **Listas completas para o portal**: `npm run exportar-guias` grava `easter-eggs.json` e `eventos-aleatorios.json` com
+  `tipo_ativacao`, `prerequisitos`, `etapas`, `recompensa_ou_referencia` e `alertas`.
+
 ## 3.9.0 — 29/11/2026 · Menus que rolam, nova ordem e dados
 
 Inclui tudo da 3.8.0 (e, com ela, das anteriores).

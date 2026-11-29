@@ -6,3 +6,4 @@ dist
 *.log
 imagens-veiculos/
 .cache/
+exportacao/

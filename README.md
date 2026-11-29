@@ -66,8 +66,15 @@ O build transforma o CHANGELOG na página `guia/novidades/` e no `data/novidades
 - **Perto daqui e Próximo** (`faltandoPerto`): na ficha, o que falta em volta do ponto (raio `RAIO_PERTO`) e, depois de marcar,
   o botão Próximo (tecla N) para o que falta da mesma camada mais perto dali.
 - **Ficha do pin**: foto real do lugar quando a base tem (capturas do jogo, com crédito); sem foto, a ficha diz "Ainda sem foto real" e pede uma
-  (nunca imagem inventada). Atalhos para as partes (Resumo, Passo a passo, Ficha, Requisitos, Notas), **passo a passo numerado dos easter eggs**
-  (`src/dados/guias-easter-eggs.ts`), e as ações **Marcar como visitado** e **Rota até aqui**.
+  (nunca imagem inventada). Atalhos para as partes (Resumo, Passo a passo, Ficha, Requisitos, Notas), **guia de interação dos easter eggs
+  e eventos** (`GuiaInteracaoView`: subtítulo com o tipo, selos de horário/clima/missão/dinheiro, passos numerados, desfecho, recompensa,
+  referência explicada, alertas, série e "a fonte ainda não diz"), e as ações **Marcar como visitado** e **Rota até aqui**.
+- **Guia de interação (3.10)**: esquema único para easter eggs e eventos em `src/fontes/guias.js` (gerado do texto da fonte, frase a frase,
+  pelo dicionário de tradução) + `src/dados/guias-curadas.js` (revisados à mão, campo a campo). Campos: `tipoAtivacao` (passivo,
+  interacao, horario-clima, etapas, encontro, pistas), `prerequisitos` (horario, clima, missao, personagem, itens, outros), `etapas`,
+  `recompensaOuReferencia`, `alertas`, `dicas`, `faltaSaber`, `cadeia` (série) e `ligados` (itens que são recompensa).
+  `npm run exportar-guias` grava as listas completas (`exportacao/easter-eggs.json` e `exportacao/eventos-aleatorios.json`) com os
+  nomes de campo do portal: `tipo_ativacao`, `prerequisitos`, `etapas`, `recompensa_ou_referencia`, `alertas`.
 - **Ferramentas no dock** (com o mapa limpo, a rota e o "Estou aqui" usam os itens importantes):
   - **Rota de coleta**: o caminho mais curto entre o que falta (vizinho mais próximo + 2-opt, 10, 20 ou 30 paradas), desenhado no mapa e
     listado em ordem. Em linha reta, não segue as ruas.
@@ -110,11 +117,12 @@ Cada tipo de informação mora num lugar só, para dar para atualizar sem mexer 
 |---|---|---|
 | Pinos (`pinsDatabase`) | `public/data/` (markers.json, fontes/*.json) e os conversores em `src/fontes/` e `scripts/` | cada ponto: id, tipo (subcategoria), posição, ficha, fotos, fonte. O Action atualiza as bases abertas todo dia. |
 | Tipos de pin (`pinTypesConfig`) | `src/dados/tipos-de-pin.tsx` | o desenho de cada tipo, qual camada usa qual desenho e a legenda |
-| Guias de easter egg (`easterEggsGuides`) | `src/dados/guias-easter-eggs.ts` | o passo a passo de cada segredo, pelo id do pin (antes de ir, passos, o que acontece, referência) |
+| Guias de interação (`easterEggsGuides` + eventos) | `src/fontes/guias.js` (automático) e `src/dados/guias-curadas.js` (revisados à mão) | tipo de ativação, pré-requisitos, passo a passo, desfecho/recompensa/referência e alertas de cada easter egg e evento, pelo id do pin |
 | Regiões (`regionsDatabase`) | `src/dados/regioes.ts` | os condados: nome, contorno, onde fica o rótulo e o cenário |
 
-Para dar o passo a passo de um easter egg novo, acrescente uma entrada em `guias-easter-eggs.ts` com o id do pin (o teste confere se o pin existe).
-Só entra o que a fonte diz; o que ninguém sabe ainda fica fora (a ficha mostra "o que falta").
+Todo easter egg e evento novo das bases já ganha um guia automático no robô de dados. Para revisar um à mão, acrescente uma entrada em
+`guias-curadas.js` com o id do pin (o teste confere se o pin existe): `etapas` troca a lista inteira, os outros campos valem chave a chave
+e `null` apaga o que o automático pôs. Só entra o que a fonte diz; o que ninguém sabe ainda fica em "a fonte ainda não diz".
 
 ## Rodar no computador
 
@@ -509,7 +517,8 @@ index.html                SEO, Open Graph, fontes
 src/main.tsx              carrega dados e login, registra o service worker
 src/App.tsx               o app inteiro (tipos, catálogo, mapa, HUD, painéis, editor, nuvem) + nota técnica no fim
 src/dados/tipos-de-pin.tsx  desenho de cada tipo de pin e a legenda (pinTypesConfig)
-src/dados/guias-easter-eggs.ts  passo a passo dos easter eggs (easterEggsGuides)
+src/dados/guias-curadas.js  guias revisados à mão dos easter eggs e eventos (easterEggsGuides)
+src/fontes/guias.js       gerador do guia de interação (tipo de ativação, passos, recompensa…) · guias-rotulos.js: rótulos e subtítulo
 src/dados/regioes.ts      os condados de Leonida (regionsDatabase)
 src/gtadb-base.ts         pontos do gtadb (gerado por scripts/gerar_gtadb.py)
 src/wiki-base.ts          missões e troféus do GTA Wiki (gerado por scripts/importar-wiki.mjs)

@@ -36,10 +36,20 @@ for (const [id, t] of Object.entries(TEMAS)) {
   const etiquetas = Object.fromEntries(t.etiquetas.map(e => [e, ms.filter(m => m.tags?.includes(e)).length]));
   const vagos = ms.filter(vago).map(m => ({ id: m.id, titulo: m.title, descricao: m.description || '' }));
   const comFoto = ms.filter(m => m.midia?.length).length;
-  rel.temas[id] = { nome: t.nome, total: ms.length, comFoto, campos, etiquetas, vagos };
+  // guia de interação (3.10): tipo de ativação, revisados à mão e o que a fonte ainda não diz
+  const comGuia = ms.filter(m => m.guia);
+  const guia = comGuia.length ? {
+    comGuia: comGuia.length, revisados: comGuia.filter(m => m.guia.curado).length,
+    tipos: comGuia.reduce((a, m) => ({ ...a, [m.guia.tipoAtivacao]: (a[m.guia.tipoAtivacao] ?? 0) + 1 }), {}),
+    comRecompensaOuReferencia: comGuia.filter(m => m.guia.recompensaOuReferencia).length,
+    series: [...new Set(comGuia.map(m => m.guia.cadeia?.nome).filter(Boolean))],
+    faltaSaber: comGuia.reduce((a, m) => { (m.guia.faltaSaber ?? []).forEach(x => { a[x] = (a[x] ?? 0) + 1; }); return a; }, {}),
+  } : null;
+  rel.temas[id] = { nome: t.nome, total: ms.length, comFoto, campos, etiquetas, vagos, ...(guia ? { guia } : {}) };
   console.log(`\n${t.nome}: ${ms.length} pontos (${comFoto} com foto do jogo)`);
   console.log(`  campos estruturados: ${Object.entries(campos).map(([c, n]) => `${c} ${n}`).join(' · ')}`);
   console.log(`  filtros: ${Object.entries(etiquetas).map(([e, n]) => `${e} ${n}`).join(' · ')}`);
+  if (guia) console.log(`  guia: ${guia.comGuia} com passo a passo (${guia.revisados} revisados à mão) · ${Object.entries(guia.tipos).map(([k, n]) => `${k} ${n}`).join(' · ')}\n  falta saber: ${Object.entries(guia.faltaSaber).map(([k, n]) => `${k} ${n}`).join(' · ') || 'nada'}`);
   console.log(`  sem descrição ou vagos (dependem da fonte): ${vagos.length}${vagos.length ? ` — ex.: ${vagos.slice(0, 5).map(v => v.titulo).join('; ')}` : ''}`);
 }
 const saida = arg('json');

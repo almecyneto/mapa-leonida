@@ -26,7 +26,8 @@ export const PIX_COPIA_E_COLA = brCodePix({ chave: PIX_APOIO, nome: PIX_NOME, ci
 import { VERSAO, VERSAO_DATA, VERSAO_TITULO } from './versao';
 import { REGIOES } from './dados/regioes';
 import { ICONE_DA_CAMADA, CAMADAS_DE_CARRO, IconeTipo, LEGENDA, type TipoIcone } from './dados/tipos-de-pin';
-import { GUIAS_EASTER_EGGS, type GuiaEasterEgg } from './dados/guias-easter-eggs';
+import { ORDEM_TIPOS, TIPOS_ATIVACAO, subtituloDe } from './fontes/guias-rotulos.js';
+import type { GuiaInteracao, TipoAtivacao } from './fontes/guias';
 import { chaveSecreta, codigoLimpo, emailValido, lerConfigNuvem, mensagemDeErroConta, type ErroConta } from './conta';
 import { createPortal } from 'react-dom';
 import type { CSSProperties, HTMLAttributes, MouseEvent as RMouseEvent, PointerEvent as RPointerEvent, ReactNode, Ref, RefObject } from 'react';
@@ -130,6 +131,7 @@ export interface MapMarker {
   semLocal?: boolean;                   // item do catálogo de veículos: sem posição no mapa
   pendente?: boolean;                   // item numerado de uma subcategoria com total conhecido, ainda sem local no mapa
   estreia?: 'novo' | 'retorno';         // catálogo: novo no GTA VI ou volta da série
+  guia?: GuiaInteracao;                 // easter eggs e eventos: tipo de ativação, pré-requisitos, passo a passo, recompensa (3.10)
 }
 /** Foto de um ponto. src: caminho relativo (imagens/…) ou https. */
 export interface Midia { src: string; legenda?: string; credito?: string }
@@ -2597,7 +2599,7 @@ function MapViewport({ ref, markers, completed, selectedId, destaques, layer, on
           <img src={imgSrc(previa.m.midia[0].src)} alt="" />
           <div className="px-3 py-2">
             <b className="block truncate text-[14px]">{previa.m.title}</b>
-            <small className="block truncate text-[12px] text-[#9A98BE]">{SUB[previa.m.subcategory].label} · clique para abrir</small>
+            <small className="block truncate text-[12px] text-[#9A98BE]">{subtituloDoPin(previa.m) || `${SUB[previa.m.subcategory].label} · clique para abrir`}</small>
           </div>
         </div>
       )}
@@ -2805,7 +2807,7 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
                 <span className="min-w-0 flex-1">
                   <b className="block truncate text-[15px] font-semibold">{highlight(h.kind === 'marker' ? h.m.title : h.c.title, q)}</b>
                   <small className="block truncate text-[13px] text-[#C4C2E0]">
-                    {h.kind === 'marker' ? (h.m.semLocal ? `Catálogo de veículos · ${String(h.m.ficha?.classe ?? '')}` : `${ondeFica(h.m)} · ${SUB[h.m.subcategory].label}`) : 'Meu marcador'}
+                    {h.kind === 'marker' ? (h.m.semLocal ? `Catálogo de veículos · ${String(h.m.ficha?.classe ?? '')}` : `${ondeFica(h.m)} · ${subtituloDoPin(h.m) || SUB[h.m.subcategory].label}`) : 'Meu marcador'}
                   </small>
                 </span>
                 {h.kind === 'marker' && completed.has(h.m.id) && <Check size={16} className="text-[#00F0FF]" />}
@@ -3512,7 +3514,13 @@ export function opcoesRefino(g: GrupoFiltro): OpcaoRefino[] {
     etiqueta('garagem', 'Em garagens', 'garagem'); etiqueta('rosa', 'Carros rosa', 'rosa'); etiqueta('homenagem', 'Homenagens', 'homenagem'); etiqueta('noite-v', 'Só à noite', 'noite');
     CLASSES_REFINO.forEach(([id, label, cs]) => out.push(contar(pins, { id: `classe-${id}`, label, tipo: 'atributo', teste: m => cs.includes(classeDoPin(m)) })));
   }
-  if (g.id === 'easter') { etiqueta('referencia-ee', 'Referências a filmes, séries e jogos', 'referencia'); etiqueta('noite-ee', 'À noite', 'noite'); }
+  // tipo de ativação e séries do guia (3.10): "Só ver", "Interação", "Horário", "Etapas", "Encontro", "Pistas"
+  const porGuia = () => {
+    ORDEM_TIPOS.forEach(t => { const o = contar(pins, { id: `tipo-${t}`, label: TIPOS_ATIVACAO[t].label, tipo: 'atributo', teste: m => m.guia?.tipoAtivacao === t }); if (o.n) out.push(o); });
+    const series = new Map<string, string>(); pins.forEach(m => { const c = m.guia?.cadeia; if (c && (c.total ?? 0) > 1) series.set(c.id, c.nome); });
+    [...series].sort((a, b) => a[1].localeCompare(b[1])).forEach(([id, nome]) => out.push(contar(pins, { id: `serie-${id}`, label: `Série: ${nome}`, tipo: 'atributo', teste: m => m.guia?.cadeia?.id === id })));
+  };
+  if (g.id === 'easter') { etiqueta('referencia-ee', 'Referências (filmes, séries, jogos e lendas)', 'referencia'); etiqueta('noite-ee', 'À noite', 'noite'); porGuia(); }
   if (g.id === 'roubos') {
     (['Baixa', 'Média', 'Alta'] as const).forEach(nv => out.push(contar(pins, { id: `nivel-${nv}`, label: `Segurança ${nv.toLowerCase()}`, tipo: 'atributo', teste: m => m.ficha?.nivel === nv })));
     out.push(contar(pins, { id: 'bloqueador', label: 'Precisa do bloqueador de tinta', tipo: 'atributo', teste: m => /bloqueador/i.test(String(m.ficha?.precisa ?? '')) }));
@@ -3534,6 +3542,7 @@ export function opcoesRefino(g: GrupoFiltro): OpcaoRefino[] {
     { const o = contar(pins, { id: 'pagam', label: 'Pagam em dinheiro', tipo: 'atributo', teste: m => Number(m.ficha?.pagamento) > 0 }); if (o.n) out.push(o); }
     { const o = contar(pins, { id: 'rendem', label: 'Rendem algo ou liberam missão', tipo: 'atributo', teste: m => !!m.ficha?.consequencia }); if (o.n) out.push(o); }
     etiqueta('historia-ev', 'Ligados à história', 'historia'); etiqueta('referencia-ev', 'Referências', 'referencia');
+    porGuia();
     const tipos = new Map<string, number>(); pins.filter(m => m.subcategory === 'evento').forEach(m => tipos.set(m.title, (tipos.get(m.title) ?? 0) + 1));
     [...tipos].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).forEach(([x]) => out.push(contar(pins, { id: `evento-${x}`, label: x, tipo: 'atributo', teste: m => m.title === x })));
   }
@@ -4528,32 +4537,120 @@ function MidiaDoPin({ m, cor, tiles, onAmpliar, onReport }: { m: MapMarker; cor:
 }
 
 /** Passo a passo de um easter egg (easterEggsGuides): antes de ir, passos numerados, o que acontece e a referência. */
-function GuiaEasterEggView({ g, H4 }: { g: GuiaEasterEgg; H4: string }) {
+/* ---------- Guia de interação (easter eggs e eventos, 3.10): selos, passo a passo, desfecho e recompensa ---------- */
+const fmtMoney = (n: number) => `$${BRL.format(n)}`;
+const ICONE_TIPO: Record<TipoAtivacao, Icon> = { passivo: Eye, interacao: MousePointer2, 'horario-clima': Clock, etapas: ListOrdered, encontro: Shuffle, pistas: Search };
+const COR_TIPO: Record<TipoAtivacao, string> = { passivo: '#4CC9F0', interacao: '#34D399', 'horario-clima': '#B15CFF', etapas: '#FF7B00', encontro: '#FF6FB5', pistas: '#FFB84D' };
+/** Subtítulo padronizado do pin ("Aparição Noturna - Gatilho de Horário/Clima"); vazio quando não há guia. */
+export const subtituloDoPin = (m: MapMarker) => (m.guia ? subtituloDe(m.guia, m.subcategory) : '');
+let cadeiasDe: [MapMarker[], Map<string, MapMarker[]>] | null = null;
+/** Pontos da mesma série (cadeia) do guia, na ordem do mapa. */
+export function membrosDaCadeia(id: string): MapMarker[] {
+  if (!cadeiasDe || cadeiasDe[0] !== markersData) {
+    const g = new Map<string, MapMarker[]>();
+    markersData.forEach(x => { const c = x.guia?.cadeia?.id; if (c) g.set(c, [...(g.get(c) ?? []), x]); });
+    cadeiasDe = [markersData, g];
+  }
+  return cadeiasDe[1].get(id) ?? [];
+}
+function Selo({ icon: I, cor, children, title, ...rest }: { icon: Icon; cor: string; children: ReactNode; title?: string } & HTMLAttributes<HTMLSpanElement>) {
   return (
-    <div data-guia-ee>
-      <h4 className={H4}><ListOrdered size={16} />Como desbloquear · passo a passo</h4>
-      {g.preRequisitos?.length ? (
-        <div className="mb-3 rounded-xl border border-[#FFB84D]/35 bg-[#FFB84D]/[.07] px-3 py-2.5">
+    <span {...rest} title={title} className="inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-[13px] font-semibold leading-tight text-[#F4F2FF]" style={{ borderColor: `${cor}66`, background: `${cor}1f` }}>
+      <I size={14} className="shrink-0" style={{ color: cor }} /><span className="min-w-0">{children}</span>
+    </span>
+  );
+}
+function GuiaInteracaoView({ m, g, H4, onOpen, onIrVarios }: { m: MapMarker; g: GuiaInteracao; H4: string; onOpen?(id: string): void; onIrVarios?(ids: string[]): void }) {
+  const tipo = TIPOS_ATIVACAO[g.tipoAtivacao], TI = ICONE_TIPO[g.tipoAtivacao], cor = COR_TIPO[g.tipoAtivacao];
+  const p = g.prerequisitos, rr = g.recompensaOuReferencia ?? {};
+  const serie = g.cadeia ? membrosDaCadeia(g.cadeia.id) : [];
+  const outros = serie.filter(x => x.id !== m.id);
+  const ligados = (g.ligados ?? []).filter(l => markersData.some(x => x.id === l.id));
+  const temRecompensa = !!(rr.recompensa?.length || rr.dinheiro || rr.itens?.length);
+  return (
+    <div data-guia data-guia-tipo={g.tipoAtivacao}>
+      <h4 className={H4}><ListOrdered size={16} />{m.subcategory === 'easter' ? 'Como desbloquear' : 'Como acontece'} · passo a passo</h4>
+      <div className="mb-3 flex flex-wrap gap-1.5" data-selos>
+        <Selo icon={TI} cor={cor} title={tipo.dica} data-selo="tipo">{tipo.label}</Selo>
+        {p.horario && <Selo icon={Clock} cor="#B15CFF" data-selo="horario">{p.horario}</Selo>}
+        {p.clima && <Selo icon={CloudSun} cor="#4CC9F0" data-selo="clima">{p.clima}</Selo>}
+        {p.missao && <Selo icon={Flag} cor="#FF2A85" data-selo="missao">{p.missao}</Selo>}
+        {p.personagem && <Selo icon={User} cor="#00F0FF" data-selo="personagem">Só com {p.personagem}</Selo>}
+        {rr.dinheiro ? <Selo icon={Coins} cor="#FFB84D" data-selo="dinheiro">Rende {fmtMoney(rr.dinheiro)}</Selo> : null}
+        {rr.custo ? <Selo icon={HandCoins} cor="#FF7B00" data-selo="custo">Pedem até {fmtMoney(rr.custo)}</Selo> : null}
+        {g.cadeia && serie.length > 1 && <Selo icon={Route} cor="#D49BFF" data-selo="cadeia">Série: {g.cadeia.nome}</Selo>}
+      </div>
+      {(p.itens?.length || p.outros?.length) ? (
+        <div className="mb-3 rounded-xl border border-[#FFB84D]/35 bg-[#FFB84D]/[.07] px-3 py-2.5" data-antes>
           <p className="m-0 mb-1 text-[12px] font-bold uppercase tracking-[.08em] text-[#FFB84D]">Antes de ir</p>
-          <ul className="m-0 grid gap-1 pl-4 text-[15px] leading-snug">{g.preRequisitos.map(x => <li key={x}>{x}</li>)}</ul>
+          <ul className="m-0 grid gap-1 pl-4 text-[15px] leading-snug">
+            {p.itens?.length ? <li><b>Leve:</b> {p.itens.map(x => x.replace(/^\S/, c => c.toLowerCase())).join(' · ')}</li> : null}
+            {p.outros?.map(x => <li key={x}>{x}</li>)}
+          </ul>
         </div>
       ) : null}
       <ol className="m-0 grid list-none gap-3 p-0" data-passos>
-        {g.passos.map((x, i) => (
+        {g.etapas.map((x, i) => (
           <li key={i} className="grid grid-cols-[30px_1fr] items-start gap-3">
             <span className="ff-display grid h-[30px] w-[30px] place-items-center rounded-full border border-[#FF2A85]/45 bg-[#FF2A85]/15 text-base text-[#FF2A85]">{i + 1}</span>
             <span className="pt-1 leading-snug">{x}</span>
           </li>
         ))}
       </ol>
-      {g.resultado && <p className="m-0 mt-3 rounded-xl border border-[#00F0FF]/35 bg-[#00F0FF]/[.07] px-3 py-2.5 text-[15px] leading-snug"><b className="text-[#00F0FF]">O que acontece: </b>{g.resultado}</p>}
-      {g.referencia && (
-        <p className="m-0 mt-3 text-[14px] leading-snug text-[#C4C2E0]"><b className="text-[#F4F2FF]">Referência: </b>{g.referencia.texto}
-          {!g.referencia.confirmada && <span className="ml-1.5 inline-block rounded-full border border-[#B15CFF]/50 bg-[#B15CFF]/10 px-2 py-0.5 align-middle text-[12px] font-semibold text-[#D49BFF]">teoria, não confirmada</span>}
-        </p>
+      {rr.desfecho?.length ? (
+        <div className="m-0 mt-3 rounded-xl border border-[#00F0FF]/35 bg-[#00F0FF]/[.07] px-3 py-2.5 text-[15px] leading-snug" data-desfecho>
+          <b className="text-[#00F0FF]">{m.subcategory === 'easter' ? 'O que acontece: ' : 'Desfecho: '}</b>{rr.desfecho.join(' ')}
+        </div>
+      ) : null}
+      {temRecompensa && (
+        <div className="mt-3 rounded-xl border border-[#FFB84D]/40 bg-[#FFB84D]/[.08] px-3 py-2.5 text-[15px] leading-snug" data-recompensa>
+          <p className="m-0 mb-1 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[.08em] text-[#FFB84D]"><Gift size={14} />Recompensa</p>
+          {rr.recompensa?.map(x => <p key={x} className="m-0">{x}</p>)}
+          {rr.dinheiro && !rr.recompensa?.some(x => x.includes('$')) ? <p className="m-0">Até {fmtMoney(rr.dinheiro)}, segundo a fonte.</p> : null}
+          {rr.itens?.length ? (
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {rr.itens.map(x => { const l = ligados.find(y => y.titulo === x); return l && onOpen
+                ? <button key={x} onClick={() => onOpen(l.id)} className={cx(SMALL_BTN, 'h-auto min-h-8 py-1 text-left')} data-ligado={l.id}><Award size={13} />{x}<ChevronRight size={13} /></button>
+                : <span key={x} className="inline-flex items-center gap-1.5 text-[14px]"><Award size={13} className="text-[#FFB84D]" />{x}</span>; })}
+            </div>
+          ) : null}
+        </div>
       )}
+      {rr.referencia && (
+        <div className="mt-3 text-[14px] leading-snug text-[#C4C2E0]" data-referencia>
+          <p className="m-0"><b className="text-[#F4F2FF]">Referência: </b>{rr.referencia}
+            {rr.confirmada === false && <span className="ml-1.5 inline-block rounded-full border border-[#B15CFF]/50 bg-[#B15CFF]/10 px-2 py-0.5 align-middle text-[12px] font-semibold text-[#D49BFF]">teoria, não confirmada</span>}
+          </p>
+          {rr.explicacao && <p className="m-0 mt-1 text-[13px] text-[#9A98BE]">{rr.explicacao}</p>}
+        </div>
+      )}
+      {rr.relatos?.length ? (
+        <div className="mt-3 text-[14px] leading-snug text-[#C4C2E0]" data-relatos>
+          <p className="m-0 mb-0.5 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[.08em] text-[#9A98BE]"><Users size={13} />Relatos de jogadores (não confirmados)</p>
+          {rr.relatos.map(x => <p key={x} className="m-0">{x}</p>)}
+        </div>
+      ) : null}
       {g.dicas?.length ? <ul className="m-0 mt-3 grid gap-1 pl-4 text-[14px] leading-snug text-[#C4C2E0]">{g.dicas.map(x => <li key={x}><b className="text-[#F4F2FF]">Dica: </b>{x}</li>)}</ul> : null}
-      {g.avisos?.length ? <div className="mt-3 grid gap-1.5">{g.avisos.map(x => <p key={x} className="m-0 flex gap-2 rounded-xl border border-[#FF7B00]/40 bg-[#FF7B00]/[.08] px-3 py-2 text-[14px] leading-snug"><TriangleAlert size={16} className="mt-0.5 shrink-0 text-[#FF7B00]" />{x}</p>)}</div> : null}
+      {g.alertas?.length ? <div className="mt-3 grid gap-1.5" data-alertas>{g.alertas.map(x => <p key={x} className="m-0 flex gap-2 rounded-xl border border-[#FF7B00]/40 bg-[#FF7B00]/[.08] px-3 py-2 text-[14px] leading-snug"><TriangleAlert size={16} className="mt-0.5 shrink-0 text-[#FF7B00]" />{x}</p>)}</div> : null}
+      {g.cadeia && outros.length > 0 && (
+        <div className="mt-3 rounded-xl border border-[#D49BFF]/35 bg-[#B15CFF]/[.07] px-3 py-2.5" data-cadeia>
+          <p className="m-0 flex flex-wrap items-center gap-2 text-[14px]"><Route size={15} className="text-[#D49BFF]" /><span className="min-w-0 flex-1">Faz parte de <b>{g.cadeia.nome}</b> · {serie.length} pontos</span>
+            {onIrVarios && <button onClick={() => onIrVarios(serie.map(x => x.id))} className={cx(SMALL_BTN, 'h-7')}><MapPin size={13} />Ver a série</button>}
+          </p>
+          {onOpen && (
+            <ul className="m-0 mt-1.5 grid list-none gap-0.5 p-0">
+              {outros.slice(0, 6).map(x => (
+                <li key={x.id}><button onClick={() => onOpen(x.id)} className={cx('flex w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left text-[14px] transition hover:bg-white/5', FOCUS)}>
+                  <IconeDoPin m={x} cor={CATEGORY[x.category].color} size={22} /><span className="min-w-0 flex-1 truncate">{x.title}</span><ChevronRight size={14} className="shrink-0 text-[#9A98BE]" />
+                </button></li>
+              ))}
+              {outros.length > 6 && <li className="px-1.5 text-[13px] text-[#9A98BE]">e mais {outros.length - 6}…</li>}
+            </ul>
+          )}
+        </div>
+      )}
+      {g.faltaSaber?.length ? <p className="m-0 mt-3 flex items-start gap-1.5 text-[13px] leading-snug text-[#9A98BE]" data-falta-saber><CircleHelp size={14} className="mt-0.5 shrink-0" />A fonte ainda não diz: {g.faltaSaber.join(' · ')}.</p> : null}
+      <p className="m-0 mt-2 text-[12px] leading-snug text-[#7E7CA3]">{g.curado ? 'Passo a passo revisado à mão a partir das fontes abertas.' : 'Passo a passo montado frase a frase a partir do texto da fonte, sem inventar o que ela não diz.'}</p>
     </div>
   );
 }
@@ -4815,7 +4912,8 @@ function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, on
   const H4 = 'ff-display m-0 mb-2.5 mt-6 flex items-center gap-2 text-[16px] uppercase tracking-[.06em] text-[#00F0FF]';
   const rolagem = useRef<HTMLDivElement>(null);
   useEffect(() => { rolagem.current?.scrollTo({ top: 0 }); }, [marker?.id]);
-  const guia = m ? GUIAS_EASTER_EGGS[m.id] : undefined;
+  const guia = m?.guia;
+  const subtitulo = m ? subtituloDoPin(m) : '';
   const temPassos = !!guia || !!m?.howToSteps.length;
   const secoes: [string, string][] = [['resumo', 'Resumo'], ...(temPassos ? [['passos', guia ? 'Passo a passo' : 'Como fazer'] as [string, string]] : []), ['ficha', 'Ficha'], ['requisitos', 'Requisitos'], ['notas', 'Notas']];
   const navSecoes = useRolagemHorizontal<HTMLElement>();
@@ -4899,6 +4997,11 @@ function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, on
             )}
             <MidiaDoPin m={m} cor={cat.color} tiles={tiles} onAmpliar={setFoto} onReport={onReport} />
             <h3 id="pin-title" className="ff-display m-0 mt-4 text-[34px] uppercase leading-[1.02] [text-wrap:balance]">{m.title}</h3>
+            {guia && subtitulo && (
+              <p className="m-0 mt-1.5 inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[13px] font-semibold text-[#F4F2FF]" style={{ borderColor: `${COR_TIPO[guia.tipoAtivacao]}66`, background: `${COR_TIPO[guia.tipoAtivacao]}1a` }} data-subtitulo>
+                {(() => { const I = ICONE_TIPO[guia.tipoAtivacao]; return <I size={13} className="shrink-0" style={{ color: COR_TIPO[guia.tipoAtivacao] }} />; })()}<span className="min-w-0">({subtitulo})</span>
+              </p>
+            )}
             {m.tituloOriginal && <p className="m-0 mt-1 text-[13px] text-[#9A98BE]" lang="en">Na fonte: {m.tituloOriginal}</p>}
             <p className="m-0 mt-2 flex items-center gap-2 text-sm text-[#C4C2E0]">
               <IconeDoPin m={m} cor={cat.color} size={26} />
@@ -4946,7 +5049,7 @@ function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, on
 
             {temPassos && (
               <div data-secao="passos" className="scroll-mt-14">
-                {guia ? <GuiaEasterEggView g={guia} H4={H4} /> : (
+                {guia ? <GuiaInteracaoView m={m} g={guia} H4={H4} onOpen={onOpen} onIrVarios={onIrNoMapaVarios} /> : (
                   <>
                     <h4 className={H4}><ListOrdered size={16} />Guia passo a passo · {cat.guide}</h4>
                     <ol className="m-0 grid list-none gap-3 p-0" data-passos>
@@ -4969,8 +5072,9 @@ function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, on
               <div className="grid gap-1.5">
                 {[
                   { icon: User, k: 'Personagem', v: CHARACTER_LABEL[req.character] },
-                  { icon: Clock, k: 'Horário no jogo', v: req.timeWindow ? `${req.timeWindow.from} – ${req.timeWindow.to}` : 'Qualquer horário' },
-                  { icon: CloudSun, k: 'Clima', v: req.weather?.length ? req.weather.map(w => WEATHER_LABEL[w]).join(' ou ') : 'Qualquer clima' },
+                  { icon: Clock, k: 'Horário no jogo', v: req.timeWindow ? `${req.timeWindow.from} – ${req.timeWindow.to}` : guia ? (guia.prerequisitos.horario ?? 'A fonte não diz') : 'Qualquer horário' },
+                  { icon: CloudSun, k: 'Clima', v: req.weather?.length ? req.weather.map(w => WEATHER_LABEL[w]).join(' ou ') : guia ? (guia.prerequisitos.clima ?? 'A fonte não diz') : 'Qualquer clima' },
+                  ...(guia?.prerequisitos.missao ? [{ icon: Flag, k: 'Progresso na história', v: guia.prerequisitos.missao }] : []),
                   ...(req.prerequisite ? [{ icon: Lock, k: 'Pré-requisito', v: req.prerequisite }] : []),
                   ...(req.notes ? [{ icon: Info, k: 'Observação', v: req.notes }] : []),
                 ].map(({ icon: RIcon, k, v }) => (
@@ -6130,6 +6234,7 @@ function HelpModal({ onClose, onNovidades, onPix, onQr, onInstalar }: { onClose(
     ['O que são Meus atalhos?', 'As camadas que você marcou com estrela (abra a categoria pela setinha para ver a estrela). O botão de alvo ao lado de cada categoria mostra só ela.'],
     ['Qual versão do site estou usando?', `A ${VERSAO}, de ${VERSAO_DATA.split('-').reverse().join('/')} (${VERSAO_TITULO})${DADOS_EM ? `, com os pontos das bases atualizados em ${dataCurta(DADOS_EM)}` : ''}. A versão só muda quando o site ganha funções novas; os pontos são atualizados todo dia. O número também aparece no rodapé do painel Camadas; toque nele (ou em “Novidades”, aqui embaixo) para ver o que mudou em cada versão.`],
     ['A barra de cima não cabe na tela. Como vejo o resto?', 'No computador: clique, segure e arraste a barra para os lados, use a roda do mouse em cima dela ou as setas ‹ › que aparecem nas pontas. No celular, é só deslizar o dedo. Vale para os filtros finos, os tipos de veículo, as fotos e as partes da ficha.'],
+    ['Como funciona o passo a passo dos easter eggs e eventos?', 'Abra o pin: embaixo do nome aparece o tipo, como “Aparição Noturna - Gatilho de Horário/Clima” ou “Evento Aleatório - Múltiplas Etapas”. Em “Passo a passo” vêm os selos (horário, clima, missão, dinheiro), o que levar, os passos numerados, o que acontece, a recompensa, a referência explicada e os avisos. Tudo sai do texto das bases abertas; o que nenhuma fonte diz aparece como “a fonte ainda não diz”, sem inventar. Em “Easter eggs” e “Eventos aleatórios”, a segunda linha de filtros separa por tipo (Só ver, Interação, Horário, Etapas, Encontro, Pistas) e por série (Skunk Ape, OVNIs…).'],
     ['Como acho os carros em garagens, os rosa ou a homenagem ao Paul Walker?', 'Toque em “Carros e veículos” na barra de cima: na segunda linha aparecem “Em garagens”, “Carros rosa”, “Homenagens” e “Só à noite”. Na ficha de cada veículo, “Onde e como pegar” diz se ele fica numa garagem, se precisa do clonador de chave e se tem rastreador, sempre como a base aberta descreve.'],
     ['Como evito spoiler da história?', 'Em Camadas › História › Missões principais, escolha “Sem spoiler” e diga em que capítulo você está. Os nomes das missões (e dos capítulos) que vêm depois ficam escondidos; toque em “ver” se quiser ver um. Ao marcar uma missão de um capítulo à frente como feita, o site entende que você chegou lá. A escolha fica só no seu navegador.'],
     ['O que é o botão “Novos”?', 'As bases abertas ganham pontos quase todo dia. Quando você volta ao site, o botão “Novos” na barra de filtros mostra só o que entrou desde a sua última visita. O site guarda no seu navegador um resumo do que você já viu, nada sai do aparelho.'],
@@ -6304,8 +6409,10 @@ export function safeImageSrc(v: unknown): string {
   return src.startsWith('//') ? '' : src;
 }
 /** Fotos, ficha, fonte e data de atualização (todos opcionais). */
-function sanitizeExtras(o: Record<string, unknown>): Pick<MapMarker, 'midia' | 'ficha' | 'fonte' | 'fonteUrl' | 'tituloOriginal' | 'atualizadoEm'> {
-  const out: Pick<MapMarker, 'midia' | 'ficha' | 'fonte' | 'fonteUrl' | 'tituloOriginal' | 'atualizadoEm'> = {};
+function sanitizeExtras(o: Record<string, unknown>): Pick<MapMarker, 'midia' | 'ficha' | 'fonte' | 'fonteUrl' | 'tituloOriginal' | 'atualizadoEm' | 'guia'> {
+  const out: Pick<MapMarker, 'midia' | 'ficha' | 'fonte' | 'fonteUrl' | 'tituloOriginal' | 'atualizadoEm' | 'guia'> = {};
+  const guia = sanitizeGuia(o.guia);
+  if (guia) out.guia = guia;
   if (Array.isArray(o.midia)) {
     const midia = o.midia.flatMap((x): Midia[] => {
       if (!x || typeof x !== 'object') return [];
@@ -6335,6 +6442,41 @@ function sanitizeExtras(o: Record<string, unknown>): Pick<MapMarker, 'midia' | '
   if (tituloOriginal) out.tituloOriginal = tituloOriginal;
   if (typeof o.atualizadoEm === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.atualizadoEm)) out.atualizadoEm = o.atualizadoEm;
   return out;
+}
+/** Guia de interação (easter eggs e eventos): só textos curtos, listas limitadas e o tipo conhecido. */
+export function sanitizeGuia(raw: unknown): GuiaInteracao | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const o = raw as Record<string, unknown>;
+  const tipo = o.tipoAtivacao as TipoAtivacao;
+  if (!ORDEM_TIPOS.includes(tipo)) return null;
+  const lista = (v: unknown, n = 12, max = 400) => (Array.isArray(v) ? v.map(x => str(x, max).trim()).filter(Boolean).slice(0, n) : []);
+  const txt = (v: unknown, max = 200) => str(v, max).trim();
+  const pr = (o.prerequisitos && typeof o.prerequisitos === 'object' ? o.prerequisitos : {}) as Record<string, unknown>;
+  const prerequisitos: GuiaInteracao['prerequisitos'] = {};
+  for (const k of ['horario', 'clima', 'missao', 'personagem'] as const) { const v = txt(pr[k]); if (v) prerequisitos[k] = v; }
+  for (const k of ['itens', 'outros'] as const) { const v = lista(pr[k], 8, 300); if (v.length) prerequisitos[k] = v; }
+  const etapas = lista(o.etapas, 20);
+  if (!etapas.length) return null;
+  const g: GuiaInteracao = { tipoAtivacao: tipo, prerequisitos, etapas };
+  if (o.recompensaOuReferencia && typeof o.recompensaOuReferencia === 'object') {
+    const r = o.recompensaOuReferencia as Record<string, unknown>, rr: NonNullable<GuiaInteracao['recompensaOuReferencia']> = {};
+    for (const k of ['desfecho', 'recompensa', 'itens', 'relatos'] as const) { const v = lista(r[k], 8, 300); if (v.length) rr[k] = v; }
+    for (const k of ['dinheiro', 'custo'] as const) { const n = Number(r[k]); if (Number.isFinite(n) && n > 0 && n < 1e9) rr[k] = Math.round(n); }
+    const ref = txt(r.referencia, 240), exp = txt(r.explicacao, 400);
+    if (ref) { rr.referencia = ref; rr.confirmada = r.confirmada !== false; if (exp) rr.explicacao = exp; }
+    if (Object.keys(rr).length) g.recompensaOuReferencia = rr;
+  }
+  for (const k of ['alertas', 'dicas', 'faltaSaber'] as const) { const v = lista(o[k], 8, 300); if (v.length) g[k] = v; }
+  if (o.cadeia && typeof o.cadeia === 'object') {
+    const c = o.cadeia as Record<string, unknown>, id = txt(c.id, 40), nome = txt(c.nome, 80);
+    if (/^[a-z0-9-]+$/.test(id) && nome) g.cadeia = { id, nome, ...(Number(c.total) > 1 ? { total: Math.round(Number(c.total)) } : {}) };
+  }
+  if (Array.isArray(o.ligados)) {
+    const l = o.ligados.flatMap(x => { const r = (x ?? {}) as Record<string, unknown>, id = txt(r.id, 80), titulo = txt(r.titulo, 120); return id && titulo ? [{ id, titulo }] : []; }).slice(0, 8);
+    if (l.length) g.ligados = l;
+  }
+  if (o.curado === true) g.curado = true;
+  return g;
 }
 function sanitizeMapConfig(raw: unknown): MapConfig | null {
   if (!raw || typeof raw !== 'object') return null;

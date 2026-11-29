@@ -315,17 +315,105 @@ test('barra de filtros: toda camada está em algum chip (ou no "Mais"), e nenhum
   assert.deepEqual(Object.entries(contagem).filter(([, n]) => n > 1), [], 'camada em dois grupos');
 });
 
-test('guias de easter egg: cada guia tem passos e aponta para um pin que existe', () => {
-  const g = readFileSync(new URL('../src/dados/guias-easter-eggs.ts', import.meta.url), 'utf8');
-  const ids = [...g.matchAll(/^  '([a-z0-9-]+)': \{/gm)].map(m => m[1]);
-  assert.ok(ids.length >= 20);
-  for (const bloco of g.split(/^  '[a-z0-9-]+': \{/m).slice(1)) assert.match(bloco, /passos: \[\s*'/);
+test('guias revisados à mão: cada um aponta para um pin que existe e só usa campos do esquema', async () => {
+  const { GUIAS_CURADAS } = await import('../src/dados/guias-curadas.js');
+  const ids = Object.keys(GUIAS_CURADAS);
+  assert.ok(ids.length >= 50);
+  const CAMPOS = new Set(['tipoAtivacao', 'prerequisitos', 'etapas', 'recompensaOuReferencia', 'alertas', 'dicas', 'cadeia', 'ligados', 'faltaSaber', 'repete']);
+  for (const [id, g] of Object.entries(GUIAS_CURADAS)) {
+    assert.match(id, /^og-(easter-egg|random-event|hidden-package)-\d+$/, id);
+    for (const k of Object.keys(g)) assert.ok(CAMPOS.has(k), `${id}: campo ${k}`);
+    if (g.etapas) assert.ok(g.etapas.length >= 1 && g.etapas.every(e => typeof e === 'string' && e.length > 3), `${id}: etapas`);
+  }
   let pins = null;
   try { pins = JSON.parse(readFileSync(new URL('../public/data/fontes/opengta6.json', import.meta.url), 'utf8')); } catch { /* sem o arquivo gerado: só confere o formato */ }
   if (pins) {
-    const todos = new Set((Array.isArray(pins) ? pins : pins.marcadores).map(m => m.id));
+    const todos = new Map((Array.isArray(pins) ? pins : pins.marcadores).map(m => [m.id, m]));
     for (const id of ids) assert.ok(todos.has(id), `pin ${id}`);
+    for (const id of ids) assert.equal(todos.get(id).guia?.curado, true, `${id} mesclado`);
   }
+});
+
+test('guia de interação: tipo de ativação, horário, dinheiro e passos saem do texto da fonte', async () => {
+  const gs = await import('../src/fontes/guias.js');
+  assert.equal(gs.horarioDe('At midnight, drink with the bikers').texto, 'à meia-noite');
+  assert.equal(gs.horarioDe('Drive here around 3 am: fog covers').texto, 'por volta das 3h da madrugada');
+  assert.equal(gs.horarioDe('At night (around 9:40 pm) the street goes foggy').texto, 'por volta das 21h40');
+  assert.equal(gs.horarioDe('Around 19:00 you hear shouts').texto, 'por volta das 19h');
+  assert.equal(gs.horarioDe('then dive there at 1:30 AM').texto, 'à 1h30 da madrugada');
+  assert.equal(gs.horarioDe('robbing the liquor store late at night').texto, 'tarde da noite');
+  assert.equal(gs.horarioDe('A nightclub on the beach'), null);
+  assert.equal(gs.climaDe('fog covers this short stretch of road'), '', 'neblina como efeito não é condição');
+  assert.equal(gs.climaDe('Only when it rains, a frog choir sings'), 'com chuva');
+  assert.deepEqual(gs.dinheiroDe('bad advice for $1, good advice for $5, your future for $1,000'), { ganho: 0, custo: 1000 });
+  assert.deepEqual(gs.dinheiroDe('help push it out for $200'), { ganho: 200, custo: 0 });
+  assert.deepEqual(gs.dinheiroDe('a man asks you for $2,000'), { ganho: 0, custo: 2000 });
+  assert.deepEqual(gs.dinheiroDe('roughly $1.8k in drugs'), { ganho: 1800, custo: 0 });
+  assert.equal(gs.missaoDe('After completing the chapter 2 mission "Slam Dunk" and gain'), 'Depois da missão “Slam Dunk” (capítulo 2)');
+  assert.equal(gs.missaoDe('During Chapter 2, a dumpster diver'), 'Durante o capítulo 2');
+  assert.ok(gs.ehImperativo('Ajude a empurrar a van para fora da lama.'));
+  assert.ok(gs.ehImperativo('Com a faca, suba ao topo do farol'));
+  assert.ok(!gs.ehImperativo('Dois homens estão com a van atolada.'));
+  assert.ok(!gs.ehImperativo('De noite, a rua fica vazia.'), '"de" sem acento não é o verbo "dê"');
+  const frases = {
+    'Two men are stuck with their van in the mud: help push it out for $200.': 'Dois homens estão com a van atolada: ajude a empurrar e ganhe $200.',
+    'A warehouse full of sex dolls.': 'Um armazém cheio de bonecas sexuais.',
+    'Go to the roof at night and sit on the chair: after a few seconds you see the spaceship.': 'Vá ao telhado à noite e sente na cadeira: depois de alguns segundos você vê a nave espacial.',
+    'Plane crashed with a shipment of drugs > Collect it > Kill the NPCs > Watch out, cops are coming > Sell the drugs': 'Avião caiu com um carregamento de drogas > pegue a carga > mate os NPCs > cuidado, a polícia está chegando > venda as drogas',
+    'Read the clues on the wall to find the code.': 'Leia as pistas na parede para achar o código.',
+    'Break the block to unlock the hats.': 'Quebre o bloco para liberar os chapéus.',
+  };
+  const g = (name, description, sub = 'evento', area) => gs.guiaDe({ name, description, area }, sub, { frases });
+  const van = g('Van Stuck in the Mud', 'Two men are stuck with their van in the mud: help push it out for $200.', 'evento', 'Hamlet');
+  assert.equal(van.tipoAtivacao, 'encontro');
+  assert.deepEqual(van.etapas, ['Vá até o ponto marcado no mapa, em Hamlet.', 'Procure a cena: dois homens estão com a van atolada.', 'Ajude a empurrar.']);
+  assert.equal(van.recompensaOuReferencia.dinheiro, 200);
+  assert.ok(van.faltaSaber.includes('horário') && van.faltaSaber.includes('se repete ou é único') && !van.faltaSaber.includes('recompensa'));
+  assert.equal(g('Sex Doll Warehouse', 'A warehouse full of sex dolls.', 'easter').tipoAtivacao, 'passivo');
+  const nave = g('Spaceship Sighting', 'Go to the roof at night and sit on the chair: after a few seconds you see the spaceship.', 'easter');
+  assert.equal(nave.tipoAtivacao, 'horario-clima');
+  assert.equal(nave.prerequisitos.horario, 'À noite');
+  assert.deepEqual(nave.recompensaOuReferencia.desfecho, ['Depois de alguns segundos você vê a nave espacial.']);
+  assert.equal(gs.subtituloDe(nave, 'easter'), 'Aparição Noturna - Gatilho de Horário/Clima');
+  assert.equal(gs.nomeCompletoDe('Avistamento da nave', nave, 'easter'), 'Avistamento da nave (Aparição Noturna - Gatilho de Horário/Clima)');
+  const aviao = g('Plane crash', 'Plane crashed with a shipment of drugs > Collect it > Kill the NPCs > Watch out, cops are coming > Sell the drugs');
+  assert.equal(aviao.tipoAtivacao, 'etapas');
+  assert.deepEqual(aviao.etapas.slice(2), ['Pegue a carga.', 'Mate os NPCs.', 'Venda as drogas.']);
+  assert.deepEqual(aviao.alertas, ['Cuidado, a polícia está chegando.']);
+  assert.equal(gs.subtituloDe(aviao, 'evento'), 'Evento Aleatório - Múltiplas Etapas');
+  assert.equal(g('Wall Code', 'Read the clues on the wall to find the code.', 'easter').tipoAtivacao, 'pistas');
+  assert.equal(g('Mario Block', 'Break the block to unlock the hats.', 'easter').tipoAtivacao, 'interacao');
+  const vazio = g('Killer Whale', '', 'easter');
+  assert.deepEqual([vazio.etapas.length, vazio.faltaSaber], [1, ['o que acontece no local']]);
+  const dex = g("Dexter's Garage", "A serial killer's kill room in a garage, a nod to Dexter.", 'easter');
+  assert.equal(dex.recompensaOuReferencia.referencia, 'Dexter (série)');
+  assert.match(dex.recompensaOuReferencia.explicacao, /serial killer/);
+  // mescla com o revisado à mão: vale campo a campo, null apaga
+  const m = gs.mesclarGuia(van, { etapas: ['Empurre a van.'], prerequisitos: { horario: 'De dia' }, recompensaOuReferencia: { dinheiro: null } });
+  assert.deepEqual([m.etapas, m.prerequisitos.horario, m.recompensaOuReferencia, m.curado], [['Vá até o ponto marcado no mapa, em Hamlet.', 'Empurre a van.'], 'De dia', { recompensa: ['Ganhe $200.'] }, true]);
+  assert.deepEqual(gs.mesclarGuia(van, { etapas: ['Vá ao galpão.', 'Empurre a van.'] }).etapas, ['Vá ao galpão.', 'Empurre a van.'], 'quem já diz como chegar não ganha o 1º passo');
+  assert.equal(van.recompensaOuReferencia.dinheiro, 200, 'a mescla não mexe no guia original');
+  assert.ok(!m.faltaSaber.includes('horário'));
+});
+
+test('guia de interação: séries e itens que são recompensa ficam ligados no conversor', () => {
+  const { marcadores, relatorio } = converterOpenGta6([
+    { id: 'random-event-950', kind: 'event', type: 'Random event', name: 'Hunter Shoots His Friend', x: 500, y: 650, description: 'Get both hunters into your vehicle and drive them to the hospital.' },
+    { id: 'random-event-951', kind: 'event', type: 'Random event', name: 'Bud the Alien Hunter', x: 502, y: 650, description: 'Bud hopes to draw aliens.' },
+    { id: 'weapon-spawn-950', kind: 'weapon', type: 'Weapon pickup', name: 'Laird 350 Longarm Rifle (Hunters event reward)', x: 504, y: 650, description: "You get this rifle after the random event with the two hunters, once you've dropped the injured hunter at the hospital." },
+    { id: 'easter-egg-950', kind: 'other', type: 'Easter Egg', name: 'Skunk Ape Flyer', x: 506, y: 650, description: 'Starts the Skunk Ape story line.' },
+    { id: 'random-event-952', kind: 'event', type: 'Random event', name: 'Skunk Ape Effigy', x: 508, y: 650, description: 'One of the three skunk ape effigies.' },
+    { id: 'random-event-953', kind: 'event', type: 'Random event', name: 'Blow Dart Kidnapping', x: 510, y: 650, description: 'Only as Jason: approach the wooden box on the beach, then survive.' },
+  ]);
+  const por = id => marcadores.find(m => m.id === `og-${id}`);
+  assert.equal(relatorio.guias, 5);
+  assert.deepEqual(por('random-event-950').guia.ligados.map(l => l.id), ['og-weapon-spawn-950']);
+  assert.equal(por('random-event-951').guia.ligados, undefined, 'só "hunter" no nome não basta');
+  assert.deepEqual([por('easter-egg-950').guia.cadeia.id, por('easter-egg-950').guia.cadeia.total, por('random-event-952').guia.tipoAtivacao], ['skunk-ape', 2, 'etapas']);
+  assert.equal(por('random-event-951').guia.cadeia, undefined, 'série com 1 ponto só não vale');
+  assert.equal(por('random-event-953').requirements.character, 'jason');
+  assert.equal(por('random-event-953').guia.prerequisitos.personagem, 'Jason');
+  assert.equal(por('weapon-spawn-950').guia, undefined);
 });
 
 test('foto real do lugar: só captura dentro de screenshots/, com o crédito da Rockstar', async () => {
