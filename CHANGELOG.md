@@ -7,6 +7,45 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.9.0 — 29/11/2026 · Menus que rolam, nova ordem e dados
+
+Inclui tudo da 3.8.0 (e, com ela, das anteriores).
+
+- **Menus que não ficam cortados (computador)**: a barra de filtros, os filtros finos, os tipos de veículo, as fotos e as partes
+  da ficha agora rolam **arrastando com o mouse** (clicar, segurar e puxar), com a **roda do mouse** e com **setas ‹ ›** nas pontas,
+  que só aparecem quando há mais itens daquele lado. O esmaecido aparece só na borda que tem mais conteúdo. No toque, segue o dedo.
+- **Nova ordem dos menus**, do que o jogador mais procura ao que é consulta: Locais principais (novo), Carros e veículos,
+  Colecionáveis, Meteoritos, Relógios, Eventos aleatórios, Easter eggs, Atividades, Saltos, Missões, Grana e roubos, Cofres, Armas,
+  Operações ilegais, Animais, Estilo, Serviços e WAiNK; "Prédios e endereços" foi para o "Mais". As abas (Mapa, Veículos, Coleção,
+  Easter eggs, Roubos), a barra do celular e as seções do painel seguem a mesma ordem.
+- **Dados mais completos, tirados do texto das próprias bases** (nada inventado):
+  - veículos: "Onde e como pegar" (garagem, escondido, estacionado, só à noite, código nas fotos), ferramenta (clonador de chave),
+    rastreador e homenagem; filtros **Em garagens** (49), **Carros rosa** (15), **Homenagens** e **Só à noite**. A homenagem ao
+    Paul Walker (Maibatsu Penumbra FF) aparece buscando por "Brian O'Conner" ou "Velozes";
+  - eventos aleatórios: "Quando aparece" (à noite, durante o capítulo N, depois da missão X), recompensa em dinheiro e o que rendem;
+    filtros **À noite**, **Pagam em dinheiro**, **Rendem algo ou liberam missão**, **Ligados à história**;
+  - easter eggs: "Referência a" (filme, série ou jogo) e condição; filtro **Referências a filmes, séries e jogos**.
+- **Auditoria das bases**: `npm run auditar-dados` mostra o que cada tema tem e lista os pontos sem descrição (que dependem da fonte).
+
+## 3.8.0 — 29/11/2026 · Sem spoiler, Novos e app
+
+Inclui tudo da 3.7.0 (e, com ela, das anteriores).
+
+- **QR Code do Pix**: "QR Code do Pix" abre a janela de apoio com o QR (Pix estático, sem valor: quem paga escolhe), a chave
+  aleatória e os botões "Copiar chave" e "Copiar Pix copia e cola". O QR é gerado no próprio site, sem serviço de fora.
+- **Modo sem spoiler**: em Camadas › História, diga em que capítulo você está; os nomes das missões principais (e dos capítulos)
+  que vêm depois ficam escondidos, inclusive na ficha, até você tocar em "ver". Marcar uma missão de um capítulo à frente avança o capítulo.
+- **Novos no mapa**: o botão "Novos" na barra de filtros mostra só os pontos que entraram desde a sua última visita.
+- **Instalar como app**: botão "Instalar o app" (Chrome/Edge no Android e no computador) e o passo a passo para iPhone.
+- **Celular com layout novo**:
+  - barra de baixo com Camadas, Roubos, Coleção, Veículos e Easter eggs a um toque, e as ferramentas no botão "Mais";
+  - topo só com logo, busca e progresso (mais espaço para o mapa);
+  - ficha que desliza: abre baixa, com o nome e os botões, e sobe tocando no nome ou arrastando a alça.
+- **Abre mais rápido**: o arquivo da Open GTA 6 Map ficou 48% menor (2,9 MB → 1,5 MB) sem perder nada: crédito, etiquetas e
+  legenda das fotos, que se repetiam em 6.207 pontos, vão uma vez só no cabeçalho.
+- **Data dos dados**: "Pontos das bases atualizados em DD/MM/AAAA" aparece embaixo da versão, e o zip do GitHub passa a se chamar
+  `o-corre-vX.Y.Z-dados-AAAA-MM-DD-site.zip` (a versão só muda com funções novas; os dados, todo dia).
+
 ## 3.7.0 — 29/11/2026 · Site pronto no GitHub
 
 Inclui tudo da 3.6.0 (e, com ela, das anteriores).

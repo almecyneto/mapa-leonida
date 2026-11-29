@@ -21,3 +21,11 @@ export declare function traduzirPeloDicionario(texto: string, frases: Record<str
 export declare function traduzirDescricao(texto: string): string | null;
 /** Séries das cartas colecionáveis: [subcategoria, palavras que identificam a série]. */
 export declare const SERIES_CARTAS: [string, string[]][];
+/** Maior valor em dinheiro citado no texto da fonte (0 se não há). */
+export declare function maiorValorDe(texto: string): number;
+/** Quando aparece, como a fonte descreve (em português). */
+export declare function quandoDe(texto: string): string[];
+/** A que o easter egg faz referência, quando a fonte diz. */
+export declare function referenciaDe(texto: string): string;
+/** Etiquetas dos filtros finos tiradas do texto da fonte (garagem, rosa, homenagem, noite, historia, referencia). */
+export declare function etiquetasDe(r: unknown, sub: string): string[];

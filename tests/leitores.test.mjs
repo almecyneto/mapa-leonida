@@ -292,7 +292,7 @@ test('tipos de pin: cada camada e cada chip da barra de filtros têm um desenho 
   for (const m of legenda.matchAll(/\['([a-z-]+)', '/g)) assert.ok(tipos.includes(m[1]), `legenda usa ${m[1]}`);
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const grupos = app.slice(app.indexOf('export const GRUPOS_FILTRO'), app.indexOf('];', app.indexOf('export const GRUPOS_MAIS')));
-  for (const id of ['roubos', 'cofres', 'relogios', 'meteoritos', 'colecao', 'easter', 'animais', 'carros', 'armas', 'estilo', 'manobras', 'atividades', 'missoes', 'eventos', 'ilegais', 'servicos', 'waink', 'comida', 'transporte', 'lugares'])
+  for (const id of ['locais', 'roubos', 'cofres', 'relogios', 'meteoritos', 'colecao', 'easter', 'animais', 'carros', 'armas', 'estilo', 'manobras', 'atividades', 'missoes', 'eventos', 'ilegais', 'servicos', 'waink', 'comida', 'transporte', 'lugares'])
     assert.match(grupos, new RegExp(`id: '${id}'`), id);
   for (const m of grupos.matchAll(/tipo: '([a-z-]+)'/g)) assert.ok(tipos.includes(m[1]), `chip usa ${m[1]}`);
 });
@@ -443,4 +443,107 @@ test('zip pronto no GitHub: a ação "Gerar site" escuta o robô pelo nome certo
     assert.ok(site.includes(trecho), `gerar-site.yml tem ${trecho}`);
   assert.ok(!/vercel/i.test(robo), 'o robô não fala mais em Vercel');
   assert.ok(/push:\s*\n\s*branches: \[main\]\s*\n\s*paths:/.test(robo) && robo.includes("'public/data/fontes/**'"), 'envio que mexe nos dados roda o robô (os dados não voltam no tempo)');
+});
+
+test('Pix: BR Code com CRC certo (exemplo do Banco Central) e QR Code bem formado', async () => {
+  const ts = await import('typescript').catch(() => import('/opt/npm-tools/node_modules/typescript/lib/typescript.js')).catch(() => null);
+  if (!ts) return;
+  const js = ts.default.transpileModule(readFileSync(new URL('../src/qr.ts', import.meta.url), 'utf8'), { compilerOptions: { target: 99, module: 99 } }).outputText;
+  const q = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'));
+  const exemplo = '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304';
+  assert.equal(q.crc16(exemplo), '1D3D', 'CRC do exemplo do manual do BR Code');
+  const autor = readFileSync(new URL('../src/dados/autor.ts', import.meta.url), 'utf8');
+  const chave = autor.match(/PIX_APOIO = '([^']+)'/)[1];
+  const pix = q.brCodePix({ chave, nome: 'O Corre', cidade: 'Brasil' });
+  assert.ok(pix.startsWith('000201010211') && pix.includes(`br.gov.bcb.pix01${String(chave.length).padStart(2, '0')}${chave}`), 'chave dentro do campo 26');
+  assert.equal(pix.slice(-4), q.crc16(pix.slice(0, -4)), 'CRC no fim confere');
+  assert.ok(pix.includes('5907O CORRE6006BRASIL') && !pix.includes('@'), 'rótulo neutro no QR: nada de nome pessoal, CPF ou e-mail');
+  const m = q.qrMatriz(pix);
+  const v = (m.length - 17) / 4;
+  assert.ok(Number.isInteger(v) && v >= 1 && v <= 10, `versão ${v}`);
+  for (const [x, y] of [[0, 0], [m.length - 7, 0], [0, m.length - 7]]) {
+    assert.ok(m[y][x] && m[y + 6][x + 6] && m[y + 3][x + 3] && !m[y + 1][x + 1], 'localizadores nos três cantos');
+  }
+  assert.equal(m[m.length - 8][8], true, 'módulo escuro fixo');
+});
+
+test('base compacta: ida e volta sem perder nada (crédito, etiquetas, fotos e campos vazios)', async () => {
+  const { compactarMarcadores, expandirBase } = await import('../src/fontes/compactar.js');
+  const foto = { base: 'https://exemplo.github.io/gta6/', legenda: 'Captura do local no jogo', credito: 'Rockstar Games (captura)' };
+  const padrao = { fonte: 'Base X, CC BY 4.0', tags: ['fonte-externa', 'x'], foto };
+  const pontos = [
+    { id: 'a', title: 'A', region: '', coordinates: [1, 2], howToSteps: [], requirements: { character: 'ambos' }, rewards: [], status: 'nao-verificado', tags: ['fonte-externa', 'x'], fonte: padrao.fonte, midia: [{ src: foto.base + 'screenshots/a.webp', legenda: foto.legenda, credito: foto.credito }] },
+    { id: 'b', title: 'B', region: 'vice-city', coordinates: [3, 4], howToSteps: ['passo'], requirements: { character: 'lucia', notes: 'n' }, rewards: ['$'], status: 'verificado', tags: ['fonte-externa', 'x', 'lugar'], fonte: 'outra fonte' },
+    { id: 'c', title: 'C', region: '', coordinates: [5, 6], howToSteps: [], requirements: { character: 'ambos' }, rewards: [], status: 'nao-verificado', tags: ['fonte-externa', 'x'], fonte: padrao.fonte, midia: [{ src: 'https://outro.site/c.jpg', legenda: 'outra', credito: 'outro' }] },
+  ];
+  const c = compactarMarcadores(pontos, padrao);
+  assert.deepEqual(c.marcadores[0], { id: 'a', title: 'A', coordinates: [1, 2], foto: 'screenshots/a.webp' }, 'só o que é próprio do ponto');
+  assert.deepEqual(expandirBase({ padrao: c.padrao, marcadores: c.marcadores }), pontos, 'expandido = original');
+  assert.deepEqual(expandirBase({ marcadores: pontos }), pontos, 'arquivo antigo (sem padrão) continua valendo');
+  assert.equal(expandirBase({ padrao: { ...padrao, foto: { ...foto, base: 'javascript:' } }, marcadores: [{ id: 'd', coordinates: [0, 0], foto: 'x.jpg' }] })[0].midia, undefined, 'foto só com endereço https');
+});
+
+test('novos no mapa e modo sem spoiler', async () => {
+  const ts = await import('typescript').catch(() => import('/opt/npm-tools/node_modules/typescript/lib/typescript.js')).catch(() => null);
+  if (!ts) return;
+  const src = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const fatia = (a, b) => ts.default.transpileModule(src.slice(src.indexOf(a), src.indexOf(b)).replace(/export /g, ''), { compilerOptions: { target: 99 } }).outputText;
+  const novosJs = fatia('const CHAVE_VISTOS', '/** Raio de "perto daqui"');
+  const { calcularNovos } = new Function(`${novosJs}; return { calcularNovos };`)();
+  const ids = Array.from({ length: 100 }, (_, i) => `p${i}`);
+  const primeira = calcularNovos(ids, null, new Date('2026-11-29T12:00:00Z'));
+  assert.deepEqual(primeira.novos, [], 'primeira visita: nada é novo');
+  const volta = calcularNovos([...ids, 'novo-1', 'novo-2'], primeira.resumo);
+  assert.deepEqual(volta.novos, ['novo-1', 'novo-2']);
+  assert.equal(volta.desde, '2026-11-29T12:00:00.000Z');
+  assert.deepEqual(calcularNovos(ids.map(i => 'x' + i), primeira.resumo).novos, [], 'fonte trocou quase todos os ids: não é "novo"');
+  assert.deepEqual(calcularNovos(ids, '{lixo').novos, [], 'resumo estragado: sem erro');
+  const spJs = fatia('const CHAVE_CAPITULO', '/** Cópia da missão sem nada');
+  const sp = new Function('localStorage', 'CAPITULOS_WIKI', `${spJs}; return { escondido, nomeDoCapitulo };`)({ getItem: () => null }, { 0: 'Prologue', 3: 'Nome do 3' });
+  const m3 = { id: 'ms-x', subcategory: 'principal', chapter: 3 };
+  assert.equal(sp.escondido(m3, null), false, 'desligado: mostra tudo');
+  assert.equal(sp.escondido(m3, 2), true, 'capítulo 3 escondido para quem está no 2');
+  assert.equal(sp.escondido(m3, 3), false);
+  assert.equal(sp.escondido({ ...m3, subcategory: 'secundaria' }, 0), false, 'secundárias não têm capítulo');
+  assert.equal(sp.escondido(m3, 2, new Set(['ms-x'])), false, 'pediu para ver');
+  assert.equal(sp.nomeDoCapitulo(3, 2), '', 'nome do capítulo à frente também some');
+  assert.equal(sp.nomeDoCapitulo(3, null), 'Nome do 3');
+});
+
+test('dados tirados do texto da fonte: garagem, rosa, homenagem, quando aparece, recompensa e referência', async () => {
+  const og = await import('../src/fontes/opengta6.js');
+  assert.equal(og.maiorValorDe('get about $1.5K from the back of the van'), 1500);
+  assert.equal(og.maiorValorDe('roughly $1.8k in drugs and $250 cash'), 1800);
+  assert.equal(og.maiorValorDe('around $1,500'), 1500);
+  assert.equal(og.maiorValorDe('sem dinheiro'), 0);
+  assert.deepEqual(og.quandoDe('robbing the liquor store late at night'), ['à noite']);
+  assert.deepEqual(og.quandoDe('After completing the chapter 2 mission "Slam Dunk" you can'), ['depois da missão “Slam Dunk”']);
+  assert.deepEqual(og.quandoDe('During Chapter 2, a dumpster diver'), ['durante o capítulo 2']);
+  assert.equal(og.referenciaDe('a nod to Dexter: plastic wrap'), 'Dexter');
+  assert.equal(og.referenciaDe('The apartment from the Dexter series, with items'), 'Dexter (série)');
+  assert.equal(og.referenciaDe('A nod to Grove Street from GTA San Andreas.'), 'Grove Street (GTA San Andreas)');
+  assert.equal(og.referenciaDe('Just a car parked here.'), '');
+  const { marcadores } = og.converterOpenGta6([
+    { id: 'standout-vehicle-128', kind: 'vehicle', type: 'Standout vehicle', name: 'Benefactor Gilded Dubsta', x: 500, y: 650, description: 'Solid gold, in the garage next to two gold jet skis. Needs the key cloner and has a standard tracker.' },
+    { id: 'standout-vehicle-086', kind: 'vehicle', type: 'Standout vehicle', name: 'Maibatsu Penumbra FF (Paul Walker tribute)', x: 505, y: 650, description: 'Paul Walker Maibatsu Penumbra FF' },
+    { id: 'standout-vehicle-119', kind: 'vehicle', type: 'Standout vehicle', name: 'Pink Gallivanter Baller II', x: 510, y: 650, description: 'In the garage.' },
+    { id: 'random-event-900', kind: 'event', type: 'Random event', name: 'Gang Trade', x: 515, y: 650, description: 'Only at night: two gangs meet to trade goods. Ambush them and take the loot (around $1,500).' },
+    { id: 'random-event-901', kind: 'event', type: 'Random event', name: 'Helping Hunters', x: 520, y: 650, description: 'A hunter got shot. Reward: the Laird 350.' },
+    { id: 'easter-egg-900', kind: 'other', type: 'Easter egg', name: "Dexter's Garage", x: 525, y: 650, description: "A serial killer's kill room in a garage, a nod to Dexter." },
+  ]);
+  const por = id => marcadores.find(m => m.id === `og-${id}`);
+  const dub = por('standout-vehicle-128');
+  assert.ok(dub.tags.includes('garagem'));
+  assert.deepEqual([dub.ficha.aparece, dub.ficha.ferramenta, dub.ficha.rastreador], ['Dentro de uma garagem', ['Clonador de chave'], 'Padrão']);
+  const pw = por('standout-vehicle-086');
+  assert.ok(pw.tags.includes('homenagem') && /Brian O'Conner/.test(pw.ficha.referencia), 'homenagem ao Paul Walker acha por "Brian O\'Conner"');
+  assert.ok(por('standout-vehicle-119').tags.includes('rosa') && por('standout-vehicle-119').tags.includes('garagem'));
+  const gang = por('random-event-900');
+  assert.equal(gang.subcategory, 'evento');
+  assert.deepEqual([gang.ficha.gatilho, gang.ficha.pagamento, gang.tags.includes('noite')], ['À noite', 1500, true]);
+  assert.equal(por('random-event-901').ficha.consequencia, 'Recompensa: Laird 350');
+  const ee = por('easter-egg-900');
+  assert.equal(ee.subcategory, 'easter');
+  assert.equal(ee.ficha.referencia, 'Dexter');
+  assert.ok(ee.tags.includes('referencia'));
 });

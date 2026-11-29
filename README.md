@@ -11,7 +11,7 @@ React 19 + TypeScript + Tailwind CSS v4 + ícones Lucide (via `react-icons/lu`),
 
 ## Versões
 
-O site se chama **O Corre** e tem número de versão (hoje **3.7.0**), que aparece no rodapé do painel Camadas e em "Dúvidas e atalhos". O que mudou em cada uma está
+O site se chama **O Corre** e tem número de versão (hoje **3.9.0**), que aparece no rodapé do painel Camadas e em "Dúvidas e atalhos". O que mudou em cada uma está
 no [CHANGELOG.md](CHANGELOG.md). Cada versão é entregue completa: a mais nova já inclui tudo das anteriores.
 O build transforma o CHANGELOG na página `guia/novidades/` e no `data/novidades.json` da janela "Novidades" do mapa
 (`scripts/novidades.mjs`): o site publicado sempre mostra o histórico de todas as versões.
@@ -20,7 +20,7 @@ O build transforma o CHANGELOG na página `guia/novidades/` e no `data/novidades
 - **`o-corre-vX.Y.Z-site.zip`**: o site pronto para subir (o conteúdo da pasta `dist/`), já com o endereço do site.
 - Ao mudar a versão, troque o número em `package.json`, `src/versao.ts` e `public/sw.js` (o teste confere os três com o topo do CHANGELOG).
   Trocar o número no `sw.js` faz quem já visitou o site receber os arquivos novos.
-- Marque a versão no Git para achar depois: `git tag v3.7.0 && git push --tags`.
+- Marque a versão no Git para achar depois: `git tag v3.9.0 && git push --tags`.
 
 ## O que já vem pronto
 
@@ -50,8 +50,19 @@ O build transforma o CHANGELOG na página `guia/novidades/` e no `data/novidades
 - **Onde fica no mapa** (`VistaDoLocal`): recorte dos blocos do mapa detalhado com o pin no meio, em toda ficha com posição (aba ao lado da foto).
   **Prévia com foto** ao passar o mouse nos pins com captura. **Mapa de calor** do que falta (botão de chama no dock).
   **Card de progresso** para compartilhar (`cardDeProgresso`, PNG feito no navegador).
-- **Créditos e apoio** (`src/dados/autor.ts`): quem faz o site (Instagram) e a chave Pix aleatória do botão "Copiar chave Pix".
-  Para trocar, edite só esse arquivo: o app e o rodapé das páginas do guia leem dele.
+- **Créditos e apoio** (`src/dados/autor.ts`): quem faz o site (Instagram), a chave Pix aleatória e o rótulo do QR Code.
+  Para trocar, edite só esse arquivo: o app (QR Code e Pix copia e cola, gerados em `src/qr.ts`) e o rodapé das páginas do guia leem dele.
+- **Modo sem spoiler** (`escondido`, chave `o-corre:capitulo` no navegador), **Novos no mapa** (`calcularNovos`, chave `o-corre:ids-vistos`)
+  e **Instalar como app** (`useInstalar`).
+- **Celular**: barra de baixo com as abas e a folha "Mais" (`BarraCelular`, `FolhaMais`); ficha que desliza (`data-folha` baixo/alto).
+- **Menus horizontais** (`FaixaRolavel` / `useRolagemHorizontal`): arrastar com o mouse, roda do mouse e setas nas pontas; use em
+  qualquer faixa nova de chips em vez de `overflow-x-auto` puro.
+- **Ordem dos menus**: chips em `GRUPOS_FILTRO` (o comentário acima dele explica a ordem), abas em `TABS`, seções em `SECTIONS`.
+- **Campos tirados do texto da fonte** (`src/fontes/opengta6.js`: `quandoDe`, `maiorValorDe`, `referenciaDe`, `etiquetasDe`):
+  onde e como pegar os veículos, quando os eventos aparecem, recompensa e referência; viram filtros finos em `opcoesRefino`.
+  `npm run auditar-dados` (`--json=arquivo.json` para o relatório completo) mostra a cobertura e o que está vago na fonte.
+- **Base compacta** (`src/fontes/compactar.js`): o `opengta6.json` guarda uma vez só, no cabeçalho `padrao`, o que se repete em
+  todos os pontos; o site e os scripts expandem de volta ao ler (arquivos antigos, sem `padrao`, continuam valendo).
 - **Perto daqui e Próximo** (`faltandoPerto`): na ficha, o que falta em volta do ponto (raio `RAIO_PERTO`) e, depois de marcar,
   o botão Próximo (tecla N) para o que falta da mesma camada mais perto dali.
 - **Ficha do pin**: foto real do lugar quando a base tem (capturas do jogo, com crédito); sem foto, a ficha diz "Ainda sem foto real" e pede uma
@@ -125,8 +136,8 @@ O site é publicado à mão, na pasta `mapa-gta6` do onzeinicial.com.br.
 - **Jeito recomendado (zip pronto no GitHub):** a ação `.github/workflows/gerar-site.yml` monta o site completo, com todas as versões
   e os dados do dia, e deixa o zip na release **site-pronto** do repositório
   (`https://github.com/<usuário>/<repositório>/releases/tag/site-pronto`). Ela roda sozinha depois do robô de dados (todo dia),
-  a cada envio para a `main` e quando você clica em *Actions › Gerar site › Run workflow*. Baixe o `o-corre-vX.Y.Z-site.zip`
-  (ou o `o-corre-site.zip`, mesmo arquivo com endereço fixo), extraia e suba **o conteúdo** para a pasta `mapa-gta6`.
+  a cada envio para a `main` e quando você clica em *Actions › Gerar site › Run workflow*. Baixe o `o-corre-vX.Y.Z-dados-AAAA-MM-DD-site.zip`
+  (ou o `o-corre-site.zip`, mesmo arquivo com endereço fixo; a versão só muda com funções novas, a data dos dados muda todo dia), extraia e suba **o conteúdo** para a pasta `mapa-gta6`.
   O endereço do site vem da variável `SITE_URL` (*Settings › Secrets and variables › Actions › Variables*); sem ela, usa
   `https://www.onzeinicial.com.br/mapa-gta6`. Se já configurou o login, não apague o `data/nuvem.json` do servidor.
 - **Zip da entrega:** o `o-corre-vX.Y.Z-site.zip` que vem junto de cada versão também serve (extraia e suba o conteúdo),

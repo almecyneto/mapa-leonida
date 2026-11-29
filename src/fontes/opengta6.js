@@ -222,6 +222,66 @@ function produtosDe(d) {
 }
 
 /** Lê o que a descrição diz de útil para a ficha (valores, segurança, gangue, o que a loja vende, bichos da área de caça…). */
+/* ------------------------------------------------------------------------------------------
+ * Campos tirados do texto da própria fonte (nada inventado): onde e como pegar os veículos,
+ * quando os eventos e easter eggs aparecem, quanto rendem e a que fazem referência.
+ * ------------------------------------------------------------------------------------------ */
+const SUBS_VEICULO_OG = new Set(['especial', 'spawn', 'encomenda']);
+/** O veículo fica dentro de uma garagem ("in the garage", "found in a garage", "the garage it is in"), não só perto de uma. */
+const RE_GARAGEM = /\b(?:in|inside|found in|parked in|parked inside)\b[^.;]{0,30}\bgarages?\b|\bgarage (?:it|they) (?:is|are) in\b|\bgarage downstairs\b/i;
+/** Maior valor em dinheiro citado no texto ("$1.5K", "$1,500", "roughly $1.8k" → 1500, 1500, 1800). */
+export function maiorValorDe(texto) {
+  let maior = 0;
+  for (const m of String(texto || '').matchAll(/\$\s?(\d[\d.,]*)\s?(k|mil)?\b/gi)) {
+    const bruto = m[1].replace(/[.,]$/, '');
+    const n = m[2] ? Number(bruto.replace(',', '.')) * 1000 : Number(bruto.replace(/[.,](\d{3})(?!\d)/g, '$1').replace(/[.,](\d{3})(?!\d)/g, '$1'));
+    if (Number.isFinite(n) && n > maior && n < 1e9) maior = Math.round(n);
+  }
+  return maior;
+}
+/** Quando aparece, como a fonte descreve ("à noite", "durante o capítulo 2", "depois da missão “Slam Dunk”"). */
+export function quandoDe(texto) {
+  const d = String(texto || ''), out = [];
+  if (/\b(late at night|at night|only at night|nighttime|night time|after dark|seen at night)\b/i.test(d)) out.push('à noite');
+  else if (/\b(during the day|daytime|day time|in daylight)\b/i.test(d)) out.push('de dia');
+  if (/\bmorning\b/i.test(d)) out.push('de manhã');
+  if (/\b(raining|rain|thunderstorm|storm)\b/i.test(d)) out.push('com chuva');
+  const cap = d.match(/\b(?:during|in) chapter (\d)\b/i) || d.match(/\bunlocked:\s*chapter (\d)/i);
+  if (cap) out.push(/unlocked/i.test(cap[0]) ? `a partir do capítulo ${cap[1]}` : `durante o capítulo ${cap[1]}`);
+  const missao = d.match(/\bafter (?:completing |finishing )?(?:the )?(?:chapter \d )?missions? ["“]([^"”]{2,60})["”]/i);
+  if (missao) out.push(`depois da missão “${missao[1].trim()}”`);
+  return out;
+}
+/** A que o easter egg faz referência ("a nod to Dexter" → "Dexter"). */
+export function referenciaDe(texto) {
+  const d = String(texto || '');
+  const serie = d.match(/\bfrom the ([A-Z][\w'&-]*(?: [A-Z][\w'&-]*)*) (series|show|movies?|films?)\b/) || d.match(/\btake on the ([A-Z][\w'&-]*(?: [A-Z][\w'&-]*)*) (series|show|movies?|films?)\b/);
+  if (serie) return `${serie[1]} (${/series|show/i.test(serie[2]) ? 'série' : 'filme'})`;
+  const visto = d.match(/\bas seen (?:at the end of|in) ([A-Z][^.,;:]{1,60})/);
+  if (visto) return visto[1].trim();
+  const m = d.match(/\b(?:a )?(?:nod|reference|homage|tribute|throwback) to (?:the )?([^.;:(\n]{2,80})/i);
+  if (!m) return '';
+  let r = m[1].replace(/\s+(and|with|where|which|that|in the)\b.*$/i, '').trim();
+  const de = r.match(/^(.+?) from (GTA [IVX]+[^,]*|Grand Theft Auto[^,]*|[A-Z][\w' ]+)$/);
+  if (de) r = `${de[1].trim()} (${de[2].trim()})`;
+  return r.replace(/[,\s]+$/, '');
+}
+/** Etiquetas para os filtros finos (só quando o texto da fonte diz). */
+export function etiquetasDe(r, sub) {
+  const nome = String(r?.name || ''), d = String(r?.description || ''), t = `${nome} ${d}`, out = [];
+  if (SUBS_VEICULO_OG.has(sub)) {
+    if (RE_GARAGEM.test(d)) out.push('garagem');
+    if (/\bpink\b/i.test(t)) out.push('rosa');
+    if (/\b(tribute|homage|nod to|reference to|inspired by)\b/i.test(t)) out.push('homenagem');
+    if (/\b(at night|nighttime|only at night)\b/i.test(d)) out.push('noite');
+  }
+  if (sub === 'evento' || sub === 'easter') {
+    if (quandoDe(d).includes('à noite')) out.push('noite');
+    if (/\b(chapter \d|mission ["“])/i.test(d)) out.push('historia');
+  }
+  if ((sub === 'easter' || sub === 'evento') && referenciaDe(d)) out.push('referencia');
+  return out;
+}
 function fichaDe(r, sub) {
   const d = String(r.description || ''), ficha = {};
   const take = d.match(/take value:\s*\$?([\d.,]+)\s*(?:-|–|to)\s*\$?([\d.,]+)/i);
@@ -261,6 +321,41 @@ function fichaDe(r, sub) {
     if (vale) ficha.valor = Number(vale[1].replace(/[^\d]/g, ''));
     if (/unique|legendary|albino|mutant/i.test(String(r.name || ''))) ficha.raridade = 'Único';
     if (/bret vogel/i.test(d)) ficha.comprador = 'Bret Vogel';
+  }
+  if (SUBS_VEICULO_OG.has(sub)) {
+    const onde = [];
+    if (RE_GARAGEM.test(d)) onde.push('Dentro de uma garagem');
+    else if (/\bhidden\b/i.test(d)) onde.push('Escondido');
+    else if (/\bparked\b/i.test(d)) onde.push('Estacionado');
+    if (/random encounter/i.test(d)) onde.push('aparece num evento aleatório');
+    if (/\b(at night|nighttime|only at night)\b/i.test(d)) onde.push('só à noite');
+    if (/\bcode\b/i.test(d) && /\bphotos?\b/i.test(d)) onde.push('o código da porta está nas fotos do lugar');
+    if (onde.length) ficha.aparece = onde.join(' · ');
+    if (/key cloner/i.test(d)) ficha.ferramenta = ['Clonador de chave'];
+    else if (/slim jim/i.test(d)) ficha.ferramenta = ['Slim Jim'];
+    const rast = d.match(/\b(no|standard|advanced) tracker\b/i);
+    if (rast) ficha.rastreador = { no: 'Sem rastreador', standard: 'Padrão', advanced: 'Avançado' }[rast[1].toLowerCase()];
+    const cap = d.match(/\bchapter (\d)\b/i);
+    if (cap && !ficha.desbloqueio) ficha.desbloqueio = `Capítulo ${cap[1]}`;
+  }
+  if (sub === 'evento' || sub === 'easter') {
+    const quando = quandoDe(d);
+    if (quando.length) ficha.gatilho = quando.join(' · ').replace(/^./, c => c.toUpperCase());
+    const valor = maiorValorDe(d);
+    if (valor) { if (sub === 'evento') ficha.pagamento = valor; else ficha.recompensa = dinheiroBR(valor); }
+  }
+  if (sub === 'easter') { const ref = referenciaDe(d); if (ref) ficha.referencia = ref; }
+  if (sub === 'evento') {
+    const premio = d.match(/\breward:\s*(?:the )?([^.)]{2,60})/i);
+    if (premio) ficha.consequencia = `Recompensa: ${premio[1].trim().replace(/^adrenaline$/i, 'adrenalina')}`;
+    else if (/\bunlocks? (?:the |a )?side mission/i.test(d)) ficha.consequencia = 'Libera uma missão secundária';
+    else if (/\bunlocks? more races/i.test(d)) ficha.consequencia = 'Libera mais corridas';
+    const ref = referenciaDe(d); if (ref) ficha.referencia = ref;
+  }
+  if (SUBS_VEICULO_OG.has(sub)) {
+    // homenagem dita no nome da fonte: "(Paul Walker tribute)"
+    const hom = String(r.name || '').match(/\(([^)]+?) (?:tribute|homage)\)/i);
+    if (hom) ficha.referencia = hom[1].trim() + (/^paul walker$/i.test(hom[1].trim()) ? " (o ator do Brian O'Conner, de Velozes e Furiosos)" : '');
   }
   if (r.area && typeof r.area === 'string') ficha.endereco = r.area;
   return ficha;
@@ -413,7 +508,7 @@ export function converterOpenGta6(lista, { traducoes, lugares } = {}) {
       description: desc ? (ptDic ?? (ptAuto ? `${ptAuto} (tradução automática)` : `${desc} (texto da fonte, em inglês)`)) : '',
       howToSteps: [], requirements: { character: 'ambos', ...(ue ? { notes: 'Só com a Ultimate Edition' } : {}) }, rewards: [],
       status: r.confidence === 'verified' ? 'verificado' : 'nao-verificado',
-      tags: ['fonte-externa', 'opengta6'], ficha: fichaDe(r, sub), fonte: FONTE_OPENGTA6.credito,
+      tags: ['fonte-externa', 'opengta6', ...etiquetasDe(r, sub)], ficha: fichaDe(r, sub), fonte: FONTE_OPENGTA6.credito,
       ...(fotoDe(r) ? { midia: [fotoDe(r)] } : {}),
     });
     if (fotoDe(r)) rel.comFoto = (rel.comFoto || 0) + 1;

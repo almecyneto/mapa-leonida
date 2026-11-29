@@ -1,0 +1,46 @@
+#!/usr/bin/env node
+/*
+ * Auditoria das bases abertas publicadas com o site (public/data/fontes/*.json).
+ * Mostra, por tema, quantos pontos há, quantos já têm os campos estruturados (onde e como pegar,
+ * quando aparece, recompensa, referência) e lista o que está vago (sem descrição ou curto demais),
+ * para saber o que ainda depende da fonte. Não muda nenhum arquivo.
+ *
+ *   npm run auditar-dados                 resumo no terminal
+ *   npm run auditar-dados -- --json=x.json   também grava o relatório completo em JSON
+ */
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expandirBase } from '../src/fontes/compactar.js';
+
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
+const arg = n => (process.argv.find(a => a.startsWith(`--${n}=`)) ?? '').split('=').slice(1).join('=');
+const pasta = join(RAIZ, 'public', 'data', 'fontes');
+const idx = existsSync(join(pasta, 'index.json')) ? JSON.parse(readFileSync(join(pasta, 'index.json'), 'utf8')) : { fontes: [] };
+const pontos = [];
+for (const f of idx.fontes ?? []) {
+  const p = join(pasta, f.arquivo);
+  if (existsSync(p)) for (const m of expandirBase(JSON.parse(readFileSync(p, 'utf8')))) pontos.push({ ...m, _fonte: f.id });
+}
+
+const TEMAS = {
+  veiculos: { nome: 'Veículos (especiais, spawns, encomendas)', subs: ['especial', 'spawn', 'encomenda'], campos: ['aparece', 'referencia', 'ferramenta', 'rastreador'], etiquetas: ['garagem', 'rosa', 'homenagem', 'noite'] },
+  eventos: { nome: 'Eventos aleatórios', subs: ['evento'], campos: ['gatilho', 'pagamento', 'consequencia', 'referencia'], etiquetas: ['noite', 'historia', 'referencia'] },
+  easter: { nome: 'Easter eggs', subs: ['easter'], campos: ['gatilho', 'referencia', 'recompensa'], etiquetas: ['noite', 'historia', 'referencia'] },
+};
+const vago = m => !m.description || m.description.replace(/\(.*?\)/g, '').trim().length < 25;
+const rel = { geradoEm: new Date().toISOString(), atualizadoEm: idx.atualizadoEm ?? null, totalPontos: pontos.length, temas: {} };
+for (const [id, t] of Object.entries(TEMAS)) {
+  const ms = pontos.filter(m => t.subs.includes(m.subcategory));
+  const campos = Object.fromEntries(t.campos.map(c => [c, ms.filter(m => m.ficha?.[c] !== undefined && m.ficha[c] !== '').length]));
+  const etiquetas = Object.fromEntries(t.etiquetas.map(e => [e, ms.filter(m => m.tags?.includes(e)).length]));
+  const vagos = ms.filter(vago).map(m => ({ id: m.id, titulo: m.title, descricao: m.description || '' }));
+  const comFoto = ms.filter(m => m.midia?.length).length;
+  rel.temas[id] = { nome: t.nome, total: ms.length, comFoto, campos, etiquetas, vagos };
+  console.log(`\n${t.nome}: ${ms.length} pontos (${comFoto} com foto do jogo)`);
+  console.log(`  campos estruturados: ${Object.entries(campos).map(([c, n]) => `${c} ${n}`).join(' · ')}`);
+  console.log(`  filtros: ${Object.entries(etiquetas).map(([e, n]) => `${e} ${n}`).join(' · ')}`);
+  console.log(`  sem descrição ou vagos (dependem da fonte): ${vagos.length}${vagos.length ? ` — ex.: ${vagos.slice(0, 5).map(v => v.titulo).join('; ')}` : ''}`);
+}
+const saida = arg('json');
+if (saida) { writeFileSync(saida, JSON.stringify(rel, null, 2) + '\n'); console.log(`\nRelatório completo: ${saida}`); }

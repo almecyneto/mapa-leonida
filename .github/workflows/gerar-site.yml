@@ -8,7 +8,8 @@
 # O zip fica sempre no mesmo lugar, na release "site-pronto":
 #   página:   https://github.com/<usuário>/<repositório>/releases/tag/site-pronto
 #   download: https://github.com/<usuário>/<repositório>/releases/download/site-pronto/o-corre-site.zip
-# Vão dois arquivos iguais: o-corre-site.zip (endereço fixo) e o-corre-vX.Y.Z-site.zip (com o número da versão).
+# Vão dois arquivos iguais: o-corre-site.zip (endereço fixo) e o-corre-vX.Y.Z-dados-AAAA-MM-DD-site.zip
+# (com o número da versão e o dia dos dados: a versão só muda com funções novas; os dados, todo dia).
 #
 # A publicação continua manual: baixe, extraia e suba o conteúdo para a pasta do site (mapa-gta6).
 # Endereço público usado nos links do Google e no sitemap: variável SITE_URL
@@ -90,10 +91,13 @@ jobs:
         run: |
           VERSAO=$(node -p "require('./package.json').version")
           DADOS=$(node -p "const d = JSON.parse(require('fs').readFileSync('public/data/fontes/index.json', 'utf8')).atualizadoEm; d ? new Date(d).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' }) : 'sem data'")
+          DIA=$(node -p "const d = JSON.parse(require('fs').readFileSync('public/data/fontes/index.json', 'utf8')).atualizadoEm; d ? new Date(d).toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }) : new Date().toISOString().slice(0, 10)")
+          ARQUIVO="o-corre-v${VERSAO}-dados-${DIA}-site.zip"
           (cd dist && zip -qr -X ../o-corre-site.zip .)
-          cp o-corre-site.zip "o-corre-v${VERSAO}-site.zip"
+          cp o-corre-site.zip "$ARQUIVO"
           {
             echo "VERSAO=$VERSAO"
+            echo "ARQUIVO=$ARQUIVO"
             echo "DADOS=$DADOS"
             echo "COMMIT=$(git rev-parse --short HEAD)"
           } >> "$GITHUB_ENV"
@@ -111,7 +115,7 @@ jobs:
           Inclui tudo das versões anteriores. Gerado automaticamente a partir do commit ${COMMIT}.
 
           **Como publicar**
-          1. Baixe **o-corre-v${VERSAO}-site.zip** (o **o-corre-site.zip** é o mesmo arquivo, com endereço fixo).
+          1. Baixe **${ARQUIVO}** (o **o-corre-site.zip** é o mesmo arquivo, com endereço fixo).
           2. Extraia e envie **o conteúdo** para a pasta \`mapa-gta6\` do site, substituindo o que estiver lá.
              Se já configurou o login, não apague o \`data/nuvem.json\` que está no servidor.
           3. Confira a versão no rodapé do painel Camadas.
@@ -125,10 +129,10 @@ jobs:
           # tira os zips de versões antigas e sobe os novos
           for nome in $(gh release view site-pronto --json assets --jq '.assets[].name'); do
             case "$nome" in
-              o-corre-site.zip | "o-corre-v${VERSAO}-site.zip") ;;
+              o-corre-site.zip | "$ARQUIVO") ;;
               *) gh release delete-asset site-pronto "$nome" -y ;;
             esac
           done
-          gh release upload site-pronto o-corre-site.zip "o-corre-v${VERSAO}-site.zip" --clobber
+          gh release upload site-pronto o-corre-site.zip "$ARQUIVO" --clobber
           echo "Pronto: versão ${VERSAO}, dados de ${DADOS}." >> "$GITHUB_STEP_SUMMARY"
           echo "Baixe em: ${{ github.server_url }}/${{ github.repository }}/releases/tag/site-pronto" >> "$GITHUB_STEP_SUMMARY"

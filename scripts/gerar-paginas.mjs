@@ -18,6 +18,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { lerChangelog, mdParaHtml } from './novidades.mjs';
+import { expandirBase } from '../src/fontes/compactar.js';
 // quem faz o site (o mesmo de src/dados/autor.ts, lido como texto para não precisar do TypeScript aqui)
 const AUTOR_TS = readFileSync(new URL('../src/dados/autor.ts', import.meta.url), 'utf8');
 const AUTOR_NOME = (AUTOR_TS.match(/nome: '(@[\w.]+)'/) ?? [])[1] ?? '';
@@ -126,7 +127,7 @@ async function main() {
   const fontes = [];
   for (const f of idx?.fontes ?? []) {
     const j = typeof f.arquivo === 'string' && /^[a-z0-9-]+\.json$/.test(f.arquivo) ? lerJson(join(DIST, 'data', 'fontes', f.arquivo)) : null;
-    if (j) fontes.push({ ...f, marcadores: j.marcadores });
+    if (j) fontes.push({ ...f, marcadores: expandirBase(j) });
   }
   const { marcadores, pendentes } = app.montarConjunto(proprios?.marcadores ?? proprios ?? [], fontes);
   const regiao = Object.fromEntries(app.REGIONS.map(r => [r.id, r.label]));
