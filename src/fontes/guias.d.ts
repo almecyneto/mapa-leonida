@@ -21,6 +21,18 @@ export interface GuiaInteracao {
   variante?: string;
   /** veículos: "secreto" (garagem fechada, galpão, contêiner, etapas, recompensa) ou "raro" (variante especial) */
   raridade?: { nivel: 'secreto' | 'raro'; motivos: string[] };
+  /** easter eggs (3.13): temas (o 1º é o principal), ids de TEMAS_EASTER */
+  temas?: string[];
+  /** easter eggs: o que aparece na foto da própria base, descrito por nós */
+  naFoto?: string;
+  /** easter eggs: o mundo real por trás do segredo (filme, lenda, lugar que inspirou), escrito por nós */
+  contexto?: string[];
+  /** como chegar ao lugar, quando não é óbvio (no mar, pelo telhado, pântano…) */
+  acesso?: string;
+  /** conteúdo adulto (+18): o painel avisa antes */
+  adulto?: boolean;
+  /** onde fica, a partir dos lugares com nome da mesma base: área, lugar colado (com a inspiração real) ou perto */
+  local?: { area?: string; lugar?: { nome: string; id?: string; inspirado?: string; junto: boolean } };
 }
 export declare const TIPOS_ATIVACAO: Record<TipoAtivacao, { label: string; curto: string; dica: string }>;
 export declare const ORDEM_TIPOS: TipoAtivacao[];

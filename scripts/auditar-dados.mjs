@@ -44,12 +44,19 @@ for (const [id, t] of Object.entries(TEMAS)) {
     comRecompensaOuReferencia: comGuia.filter(m => m.guia.recompensaOuReferencia).length,
     series: [...new Set(comGuia.map(m => m.guia.cadeia?.nome).filter(Boolean))],
     faltaSaber: comGuia.reduce((a, m) => { (m.guia.faltaSaber ?? []).forEach(x => { a[x] = (a[x] ?? 0) + 1; }); return a; }, {}),
+    // easter eggs (3.13): tema principal, onde fica, foto descrita, contexto, pontos ligados
+    temas: comGuia.reduce((a, m) => { const t = m.guia.temas?.[0]; if (t) a[t] = (a[t] ?? 0) + 1; return a; }, {}),
+    comLocal: comGuia.filter(m => m.guia.local?.area).length, comLugar: comGuia.filter(m => m.guia.local?.lugar).length,
+    comFotoDescrita: comGuia.filter(m => m.guia.naFoto).length, comContexto: comGuia.filter(m => m.guia.contexto?.length).length,
+    comLigados: comGuia.filter(m => m.guia.ligados?.length).length,
   } : null;
   rel.temas[id] = { nome: t.nome, total: ms.length, comFoto, campos, etiquetas, vagos, ...(guia ? { guia } : {}) };
   console.log(`\n${t.nome}: ${ms.length} pontos (${comFoto} com foto do jogo)`);
   console.log(`  campos estruturados: ${Object.entries(campos).map(([c, n]) => `${c} ${n}`).join(' · ')}`);
   console.log(`  filtros: ${Object.entries(etiquetas).map(([e, n]) => `${e} ${n}`).join(' · ')}`);
   if (guia) console.log(`  guia: ${guia.comGuia} com passo a passo (${guia.revisados} revisados à mão) · ${Object.entries(guia.tipos).map(([k, n]) => `${k} ${n}`).join(' · ')}\n  falta saber: ${Object.entries(guia.faltaSaber).map(([k, n]) => `${k} ${n}`).join(' · ') || 'nada'}`);
+  if (guia && Object.keys(guia.temas).length) console.log(`  temas: ${Object.entries(guia.temas).map(([k, n]) => `${k} ${n}`).join(' · ')} · foto descrita ${guia.comFotoDescrita} · contexto ${guia.comContexto}`);
+  if (guia) console.log(`  onde fica: ${guia.comLocal} com área, ${guia.comLugar} com lugar com nome · pontos ligados ${guia.comLigados}`);
   console.log(`  sem descrição ou vagos (dependem da fonte): ${vagos.length}${vagos.length ? ` — ex.: ${vagos.slice(0, 5).map(v => v.titulo).join('; ')}` : ''}`);
 }
 const saida = arg('json');

@@ -319,7 +319,7 @@ test('guias revisados à mão: cada um aponta para um pin que existe e só usa c
   const { GUIAS_CURADAS } = await import('../src/dados/guias-curadas.js');
   const ids = Object.keys(GUIAS_CURADAS);
   assert.ok(ids.length >= 50);
-  const CAMPOS = new Set(['tipoAtivacao', 'prerequisitos', 'etapas', 'recompensaOuReferencia', 'alertas', 'dicas', 'cadeia', 'ligados', 'faltaSaber', 'repete']);
+  const CAMPOS = new Set(['tipoAtivacao', 'prerequisitos', 'etapas', 'recompensaOuReferencia', 'alertas', 'dicas', 'cadeia', 'ligados', 'faltaSaber', 'repete', 'temas', 'naFoto', 'contexto', 'acesso', 'adulto']);
   for (const [id, g] of Object.entries(GUIAS_CURADAS)) {
     assert.match(id, /^og-(easter-egg|random-event|hidden-package|vehicle-spawn|standout-vehicle|vehicle-request|wyman-car)-\d+$/, id);
     for (const k of Object.keys(g)) assert.ok(CAMPOS.has(k), `${id}: campo ${k}`);
@@ -517,7 +517,8 @@ test('créditos e apoio: chave Pix aleatória (nunca CPF, e-mail ou telefone) e 
   assert.ok(!/\[seu /.test(priv), 'nenhum [seu nome]/[seu e-mail] esquecido');
   assert.ok(!/@gmail\.|@hotmail\.|@outlook\./i.test(priv), 'sem e-mail pessoal na página');
   assert.match(priv, /instagram\.com\/eunetomachado/);
-  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  // A ajuda mora em src/telas/janelas.tsx desde a 3.16 (carrega só quando abre).
+  const app = ['../src/App.tsx', '../src/telas/janelas.tsx'].map(f => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
   assert.ok((app.match(/<Apoio /g) ?? []).length >= 3, 'crédito na abertura, no rodapé do painel e na ajuda');
 });
 
@@ -725,4 +726,247 @@ test('contador de acessos: conta 1 vez por sessão, não conta F5 nem robô, e o
     await Promise.all(Array.from({ length: 20 }, (_, i) => pedir('somar', 'POST', `nav ${i}`)));
     assert.equal(await pedir('ler'), 222, 'acessos juntos: nenhuma soma se perde');
   } finally { srv.kill(); }
+});
+
+test('conferido no jogo: ficha do jogo por modelo e correção de pin (o Zorrusso que é um Furia)', async () => {
+  const { FICHAS_DO_JOGO, CORRECOES_DE_PINS } = await import('../src/dados/conferido-no-jogo.js');
+  const base = readFileSync(new URL('../src/veiculos-base.ts', import.meta.url), 'utf8');
+  for (const [id, f] of Object.entries(FICHAS_DO_JOGO)) {
+    assert.ok(base.includes(`"${id}"`), `${id} existe no catálogo`);
+    for (const x of f.ferramenta ?? []) assert.ok(['Nenhuma', 'Slim Jim', 'Clonador de chave'].includes(x), `${id}: acesso ${x}`);
+    for (const x of f.seguranca ?? []) assert.ok(['Trancado', 'Alarme', 'Sem chave (keyless)'].includes(x), `${id}: segurança ${x}`);
+    if (f.rastreador) assert.ok(['Sem rastreador', 'Padrão', 'Avançado'].includes(f.rastreador), `${id}: rastreador`);
+    for (const k of ['venda', 'registro']) if (f[k] !== undefined) assert.ok(Number.isInteger(f[k]) && f[k] > 0, `${id}: ${k}`);
+    assert.match(f.conferido.em, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(f.conferido.por.startsWith('@'));
+  }
+  assert.deepEqual([FICHAS_DO_JOGO['v-furia'].venda, FICHAS_DO_JOGO['v-furia'].registro, FICHAS_DO_JOGO['v-furia'].rastreador], [20950, 66250, 'Avançado']);
+  const { marcadores, relatorio } = converterOpenGta6([
+    { id: 'vehicle-spawn-055', kind: 'vehicle', type: 'Standout vehicle', name: 'Granforma Zorrusso', x: 500, y: 650, description: 'A very valuable supercar, in the garage.' },
+    { id: 'standout-vehicle-953', kind: 'vehicle', type: 'Standout vehicle', name: 'Gold Dubsta', x: 505, y: 650, description: 'Locked, alarmed, standard tracker. Needs the key cloner.' },
+  ]);
+  const furia = marcadores.find(m => m.id === 'og-vehicle-spawn-055');
+  assert.ok(CORRECOES_DE_PINS['og-vehicle-spawn-055']);
+  assert.deepEqual([furia.title, furia.tituloOriginal, furia.ficha.nomeNaFonte, relatorio.corrigidosNoJogo], ['Piccia Furia', 'Piccia Furia', 'Granforma Zorrusso', 1]);
+  assert.match(furia.ficha.correcao, /GranForma Zorrusso.*Piccia Furia.*@eunetomachado em 29\/11\/2026/);
+  const dub = marcadores.find(m => m.id === 'og-standout-vehicle-953');
+  assert.deepEqual([dub.ficha.seguranca, dub.ficha.rastreador, dub.ficha.ferramenta], [['Trancado', 'Alarme'], 'Padrão', ['Clonador de chave']]);
+});
+
+
+test('easter eggs (3.13): os 71 revisados, com tema, foto descrita, contexto, onde fica e o que mais tem no lugar', async () => {
+  const { GUIAS_EASTER, TEMAS_EASTER } = await import('../src/dados/easter-eggs.js');
+  const temas = new Set(TEMAS_EASTER.map(t => t.id));
+  assert.equal(temas.size, TEMAS_EASTER.length);
+  assert.equal(Object.keys(GUIAS_EASTER).length, 71, 'os 71 easter eggs da base');
+  for (const [id, g] of Object.entries(GUIAS_EASTER)) {
+    assert.ok(g.temas?.length >= 1 && g.temas.every(t => temas.has(t)), `${id}: tema`);
+    assert.equal(!!g.adulto, g.temas.includes('adulto'), `${id}: +18 e tema adulto andam juntos`);
+    assert.ok(g.etapas?.length >= 1, `${id}: passo a passo`);
+    for (const e of g.etapas) assert.doesNotMatch(e, /^Procure a cena:/, `${id}: passo copiado da descrição`);
+    for (const c of g.contexto ?? []) assert.ok(typeof c === 'string' && c.length > 20 && c.length <= 700, `${id}: contexto`);
+    if (g.naFoto) assert.ok(g.naFoto.length > 20 && g.naFoto.length <= 400, `${id}: naFoto`);
+    for (const l of g.ligados ?? []) assert.match(l.id, /^og-[a-z0-9-]+$/, `${id}: ligado`);
+  }
+  // localDe: o lugar colado (com a inspiração real) e o nome genérico que não serve
+  const { localDe, converterOpenGta6 } = await import('../src/fontes/opengta6.js');
+  const lugares = [
+    { id: 'L1', name: "Bobby Hurricane's", kind: 'food', x: 100.3, y: 100, area: 'Shore Dr, Ocean Beach, Vice Beach', real_life: 'Johnny Rockets, 728 Ocean Dr, Miami Beach' },
+    { id: 'L2', name: 'Bus Stop', kind: 'transport', x: 100.1, y: 100, area: 'Vice Beach' },
+  ];
+  const lc = localDe({ x: 100, y: 100, name: 'Scarface', description: 'The Scarface movie scene starts here' }, lugares);
+  assert.deepEqual(lc, { area: 'Vice Beach', lugar: { nome: "Bobby Hurricane's", inspirado: 'Johnny Rockets, 728 Ocean Dr, Miami Beach', junto: true } }, 'a área do mais perto; o lugar com nome; o ponto de ônibus não conta');
+  const longe = localDe({ x: 104, y: 100, name: 'x', description: '' }, lugares);
+  assert.equal(longe.lugar.junto, false); assert.equal(longe.lugar.inspirado, undefined, 'a inspiração só vale para o lugar colado');
+  // conversor: título sem "Easter egg:", série contada de novo e pontos ligados com título
+  const { marcadores } = converterOpenGta6([
+    { id: 'easter-egg-037', kind: 'other', type: 'Easter Egg', name: '#NoFlushers QR Code Flyer', x: 500, y: 640, description: 'In the Ajax Gym bathroom: scan the flyer with WAiNK to start the secret quest line.' },
+    { id: 'easter-egg-013', kind: 'other', type: 'Easter Egg', name: 'Easter Egg: QR Code (real website)', x: 480, y: 600, description: 'A QR code that opens a real website.' },
+    { id: 'hidden-package-022', kind: 'hidden_package', type: 'Hidden package', name: 'Easter Egg: QR Code (NoFlushers)', x: 300, y: 700, description: 'A QR code on a "Stop! Don\'t flush" poster.' },
+    { id: 'waink-curiosity-044', kind: 'waink', type: 'WAiNK curiosity', name: '#NoFlushers QR Code', x: 470, y: 620, description: "In the women's bathroom: a QR code to scan with WAiNK." },
+    { id: 'gym-001', kind: 'shop', type: 'Gym', name: 'Ajax Gym', x: 500.5, y: 640, description: 'A gym.' },
+  ], { lugares: [{ id: 'L9', name: 'Ajax Gym', kind: 'shop', x: 500.6, y: 640, area: 'SW 4th St, Vice Beach', real_life: '768 W 41st St, Miami Beach' }] });
+  const q = marcadores.find(m => m.id === 'og-easter-egg-013'), f = marcadores.find(m => m.id === 'og-easter-egg-037');
+  assert.equal(q.title, 'QR Code (real website)', 'sem o "Easter egg:" na frente (sem o dicionário, o nome fica como na fonte)');
+  assert.deepEqual([q.guia.cadeia.id, q.guia.cadeia.total], ['noflushers', 3], 'o guia revisado põe o 013 na série e a contagem acompanha');
+  assert.ok(f.guia.ligados.some(l => l.id === 'og-waink-curiosity-044' && l.titulo), 'cartazes do WAiNK entram como pontos ligados, com título');
+  assert.equal(f.guia.local.lugar.id, 'og-gym-001', 'o lugar aponta para o pin da academia');
+  assert.equal(f.ficha.endereco, 'SW 4th St, Vice Beach');
+  assert.ok(f.tags.includes('tema-enigma'));
+  // no app: o que mais tem no mesmo lugar e os outros segredos perto
+  const ts = await import('typescript').catch(() => import('/opt/npm-tools/node_modules/typescript/lib/typescript.js')).catch(() => null);
+  if (ts) {
+    const src = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+    const js = ts.default.transpileModule(src.slice(src.indexOf('/* o que só enche a lista'), src.indexOf('/** O ponto mais perto que passa')).replace(/export /g, ''), { compilerOptions: { target: 99 } }).outputText;
+    const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const { noMesmoLugar, segredosPerto } = new Function('dist', `${js}; return { noMesmoLugar, segredosPerto };`)(dist);
+    const ee = { id: 'e', subcategory: 'easter', coordinates: [10, 10] };
+    const base = [ee, { id: 'carta', subcategory: 'carta-ratface', coordinates: [11, 10] }, { id: 'atm', subcategory: 'atm', coordinates: [10, 11] },
+      { id: 'longe', subcategory: 'cofre', coordinates: [20, 10] }, { id: 'e2', subcategory: 'easter', coordinates: [30, 10] }, { id: 'e3', subcategory: 'easter', coordinates: [90, 10] }];
+    assert.deepEqual(noMesmoLugar(ee, base).map(x => x.id), ['carta'], 'caixa eletrônico não conta; longe também não');
+    assert.deepEqual(segredosPerto(ee, base).map(x => x.m.id), ['e2'], 'só easter eggs até 45 unidades');
+  }
+  // dados gerados: os 71 com guia revisado, tema e quase todos com área
+  let pins = null;
+  try { pins = JSON.parse(readFileSync(new URL('../public/data/fontes/opengta6.json', import.meta.url), 'utf8')).marcadores; } catch { /* sem o arquivo gerado */ }
+  if (pins) {
+    const ees = pins.filter(m => m.subcategory === 'easter');
+    assert.equal(ees.length, 71);
+    for (const m of ees) {
+      assert.ok(m.guia?.curado && m.guia.temas?.length, `${m.id}: revisado e com tema`);
+      assert.doesNotMatch(m.title, /^easter egg:/i);
+      if (m.foto) assert.ok(m.guia.naFoto, `${m.id}: tem foto e falta dizer o que aparece nela`);
+      for (const l of m.guia.ligados ?? []) assert.ok(pins.some(x => x.id === l.id) && l.titulo, `${m.id}: ligado ${l.id}`);
+    }
+    assert.ok(ees.filter(m => m.guia.local?.area).length >= 60, 'onde fica');
+    const serie = id => pins.filter(m => m.guia?.cadeia?.id === id);
+    for (const id of ['noflushers', 'lab-caranguejos', 'bases-submarinas']) assert.ok(serie(id).every(m => m.guia.cadeia.total === serie(id).length), `série ${id} contada certo`);
+  }
+});
+
+test('onde fica em tudo (3.14): eventos e veículos com área e lugar, páginas dos easter eggs e rota por tema', async () => {
+  let pins = null;
+  try { pins = JSON.parse(readFileSync(new URL('../public/data/fontes/opengta6.json', import.meta.url), 'utf8')).marcadores; } catch { /* sem o arquivo gerado */ }
+  if (pins) {
+    const ev = pins.filter(m => m.subcategory === 'evento'), ve = pins.filter(m => m.subcategory === 'especial');
+    assert.ok(ev.filter(m => m.guia?.local?.area && m.ficha?.endereco).length >= 400, 'eventos com área');
+    assert.ok(ve.filter(m => m.guia?.local?.area).length >= 400, 'veículos com área');
+    for (const m of [...ev, ...ve]) if (m.guia?.local?.lugar?.inspirado) assert.equal(m.guia.local.lugar.junto, true, `${m.id}: inspiração só no lugar colado`);
+    const cheetah = pins.find(m => m.guia?.local?.lugar?.nome === 'Vercetti Estate');
+    assert.ok(cheetah, 'algum ponto colado à Vercetti Estate');
+  }
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /m\.subcategory !== 'easter' && <SobreOPonto/, 'Onde fica e No mesmo lugar também nos outros pontos com guia');
+  assert.match(app, /onRotaDe=\{rotaDe\}/, 'rota por tema ligada na lista');
+  const pg = readFileSync(new URL('../scripts/gerar-paginas.mjs', import.meta.url), 'utf8');
+  const slugify = new Function(`${pg.match(/const slugify = [^\n]+/)[0]}; return slugify;`)();
+  assert.equal(slugify('Encontro alienígena (prédio abandonado)'), 'encontro-alienigena-predio-abandonado');
+  assert.equal(slugify('"He Must Be Found"'), 'he-must-be-found');
+  assert.ok(pg.includes("guia/easter-eggs/${sl}/") && pg.includes("gravar('guia/easter-eggs/'"), 'página de cada easter egg e o índice');
+});
+
+test('site mais leve e carros raros (3.15): conversor só sob demanda, .htaccess seguro e página de cada carro raro', async () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  // o app não puxa o conversor (nem os guias revisados) na carga: só por import()
+  for (const l of app.split('\n').filter(l => /^import /.test(l))) {
+    if (/from '\.\/fontes\/opengta6\.js'/.test(l)) assert.match(l, /^import type /, 'só o tipo vem de opengta6.js');
+    assert.doesNotMatch(l, /dados\/(easter-eggs|guias-curadas)\.js|fontes\/guias\.js'/, `o painel não importa os guias inteiros: ${l}`);
+  }
+  assert.match(app, /import\('\.\/fontes\/opengta6\.js'\)/);
+  const { FONTE_OPENGTA6 } = await import('../src/fontes/opengta6.js');
+  const { FONTE_OPENGTA6: F2 } = await import('../src/fontes/opengta6-fonte.js');
+  assert.equal(FONTE_OPENGTA6, F2, 'o conversor reexporta o mesmo crédito');
+  const { TEMAS_EASTER } = await import('../src/dados/easter-eggs.js');
+  const { TEMAS_EASTER: T2 } = await import('../src/dados/temas-easter.js');
+  assert.equal(TEMAS_EASTER, T2);
+  // .htaccess: cada bloco só liga com o módulo do servidor; o service worker e os dados nunca ficam presos no cache
+  const ht = readFileSync(new URL('../public/.htaccess', import.meta.url), 'utf8');
+  const semComentario = ht.split('\n').filter(l => !/^\s*#/.test(l) && l.trim());
+  let nivel = 0;
+  for (const l of semComentario) {
+    if (/^\s*<IfModule /.test(l)) nivel++; else if (/^\s*<\/IfModule>/.test(l)) nivel--;
+    else assert.ok(nivel > 0, `fora de <IfModule>: ${l.trim()}`);
+  }
+  assert.equal(nivel, 0);
+  assert.match(ht, /sw\\\.js/); assert.match(ht, /no-cache/); assert.match(ht, /contador\\\.php[\s\S]*no-store/);
+  // páginas dos carros raros
+  const pg = readFileSync(new URL('../scripts/gerar-paginas.mjs', import.meta.url), 'utf8');
+  assert.ok(pg.includes('guia/carros-raros/${sl}/') && pg.includes("gravar('guia/carros-raros/'"), 'página de cada carro raro e o índice');
+  for (const x of ['GRUPOS_RAROS', 'fichaDoJogoDe', 'CAMPOS_DO_JOGO', 'textoCampoJogo', 'setVeiculos']) assert.match(app, new RegExp(`export (const|function) ${x}\\b`), `${x} exportado para as páginas`);
+});
+
+test('mais leve (3.16): janelas pouco usadas num pedaço à parte, com aviso se não carregar', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const jan = readFileSync(new URL('../src/telas/janelas.tsx', import.meta.url), 'utf8');
+  const JANELAS = ['HelpModal', 'CloudModal', 'DatasetModal', 'MarkerEditorModal', 'CustomMarkerModal', 'SaveModal', 'ProgressModal', 'ReportModal', 'NovidadesModal', 'PixModal', 'InstalarIphoneModal', 'ContribuirModal', 'ModerarModal'];
+  for (const n of JANELAS) {
+    assert.match(jan, new RegExp(`export function ${n}\\(`), `${n} mora em telas/janelas.tsx`);
+    assert.doesNotMatch(app, new RegExp(`function ${n}\\(`), `${n} saiu do App.tsx`);
+    assert.match(app, new RegExp(`const ${n} = janela\\('${n}'\\)`), `${n} entra por React.lazy`);
+  }
+  assert.ok(!app.split('\n').some(l => /^import .*telas\/janelas/.test(l) && !/^import type /.test(l)), 'o App não importa as janelas direto (só por import())');
+  assert.match(app, /import\('\.\/telas\/janelas'\)/);
+  assert.match(app, /<Suspense fallback=\{null\}>/);
+  assert.match(app, /function SemJanela[\s\S]{0,900}Recarregar a página/, 'sem internet: aviso com Recarregar, a tela não quebra');
+  assert.match(app, /requestIdleCallback/, 'o pedaço vem em segundo plano depois que o mapa abre (fica guardado para usar offline)');
+});
+
+test('"Eu sei como faz" (3.16): dica dos jogadores só aparece depois de moderada; a chave secreta nunca vai para o site', () => {
+  const sql = readFileSync(new URL('../supabase/schema.sql', import.meta.url), 'utf8');
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const jan = readFileSync(new URL('../src/telas/janelas.tsx', import.meta.url), 'utf8');
+  assert.match(sql, /create table if not exists public\.contribuicoes/);
+  assert.match(sql, /alter table public\.contribuicoes enable row level security/);
+  assert.doesNotMatch(sql, /create policy[^;]*on public\.contribuicoes/, 'sem regra de leitura/gravação direta: só pelas funções');
+  assert.doesNotMatch(sql, /create policy[^;]*on public\.moderadores/);
+  assert.match(sql, /status\s+text not null default 'pendente'/, 'toda dica entra pendente');
+  for (const fn of ['enviar_contribuicao', 'contribuicoes_aprovadas', 'sou_moderador', 'listar_contribuicoes', 'moderar_contribuicao', 'acessos_por_dia']) {
+    const corpo = sql.slice(sql.indexOf(`function public.${fn}(`));
+    assert.ok(sql.includes(`function public.${fn}(`), `${fn} existe`);
+    assert.match(corpo.slice(0, 2500), /security definer\s+set search_path = ''/, `${fn}: security definer com search_path vazio`);
+    assert.match(sql, new RegExp(`revoke all on function public\\.${fn}\\(`), `${fn}: revoke`);
+  }
+  for (const fn of ['sou_moderador', 'listar_contribuicoes', 'moderar_contribuicao'])
+    assert.match(sql, new RegExp(`revoke all on function public\\.${fn}\\([^)]*\\) from public, anon;`), `${fn}: visitante sem login não chama`);
+  assert.match(sql, /status = 'aprovado'[\s\S]{0,120}limit 30/, 'o site só lê as aprovadas');
+  assert.match(sql, /md5\([\s\S]{0,80}current_date/, 'anti-spam com código do dia, sem guardar IP');
+  assert.doesNotMatch(sql, /ip\s+text\s+(not null|check|default)|inet/, 'nenhuma coluna de IP');
+  // limites iguais no site e no banco
+  const lim = app.match(/LIMITE_DICA = \{ min: (\d+), max: (\d+), apelido: (\d+) \}/);
+  assert.ok(lim, 'LIMITE_DICA no App');
+  assert.match(sql, new RegExp(`char_length\\(texto\\) between ${lim[1]} and ${lim[2]}`));
+  assert.match(sql, new RegExp(`char_length\\(apelido\\) <= ${lim[3]}`));
+  // o botão, a janela e o caminho sem nuvem
+  assert.match(app, /export const ContribuirCtx = createContext/);
+  assert.match(app, /<ComunidadeConta m=\{m\} perguntas=\{g\.faltaSaber \?\? \[\]\} \/>/);
+  assert.match(app, /data-eu-sei/); assert.match(app, /data-falta-saber/);
+  assert.match(jan, /if \(!CLOUD_ENABLED\)[\s\S]{0,200}copiarTexto\(textoDaDica[\s\S]{0,120}AUTOR\.instagram/, 'sem nuvem: copia e abre o Instagram');
+  assert.match(jan, /Não copiei de outro site, guia ou vídeo/, 'quem manda confirma que a dica é dele');
+  for (const f of [app, jan]) assert.doesNotMatch(f, /sb_secret_[A-Za-z0-9]|service_role"?\s*[:=]/, 'nenhuma chave secreta no código do site');
+  const priv = readFileSync(new URL('../public/privacidade.html', import.meta.url), 'utf8');
+  assert.match(priv, /Eu sei como faz/); assert.match(priv, /acessos houve em cada dia/);
+});
+
+test('acessos por dia (3.16): contador.php guarda os dias e a página estatisticas.html mostra o gráfico', async () => {
+  const php = readFileSync(new URL('../public/contador.php', import.meta.url), 'utf8');
+  assert.match(php, /\$acao !== 'dias'/); assert.match(php, /America\/Sao_Paulo/); assert.match(php, /\$MAX_DIAS = 400/);
+  assert.match(php, /if \(!isset\(\$dados\['vistos'\]\[\$chave\]\)\) \{[\s\S]{0,400}\$dados\['dias'\]\[\$d\]/, 'o dia só soma quando o total soma (mesma regra de 30 min)');
+  const html = readFileSync(new URL('../public/estatisticas.html', import.meta.url), 'utf8');
+  assert.match(html, /<meta name="robots" content="noindex,nofollow">/);
+  assert.match(html, /<script type="module" src="estatisticas\.js">/);
+  const E = await import('../public/estatisticas.js');
+  assert.equal(E.hojeEm(new Date('2026-11-30T02:30:00Z')), '2026-11-29', 'dia em Brasília (UTC-3)');
+  assert.equal(E.somarDias('2026-03-01', -1), '2026-02-28');
+  const serie = E.serieDeDias({ '2026-11-29': 12, '2026-11-28': 5, '2026-11-20': 30, '2026-10-01': 99 }, 10, '2026-11-29');
+  assert.equal(serie.length, 10); assert.equal(serie[0].dia, '2026-11-20'); assert.equal(serie[3].visitas, 0, 'dia sem registro vale 0');
+  const r = E.resumo(serie);
+  assert.deepEqual([r.soma, r.hoje, r.ontem, r.melhor.dia, r.media7, r.comAcesso], [47, 12, 5, '2026-11-20', 2.4, 3]);
+  assert.deepEqual(E.deLinhas([{ dia: '2026-11-29', visitas: 3 }, { dia: 'x', visitas: 1 }]), { '2026-11-29': 3 });
+  assert.ok(E.chaveSecreta('sb_secret_abc') && !E.chaveSecreta('sb_publishable_abc'), 'a página recusa chave secreta no nuvem.json');
+  assert.match(E.graficoSvg(serie, '2026-11-29'), /class="barra hoje"/);
+  // com PHP instalado, roda o contador de verdade num arquivo temporário (sem PHP, só a leitura acima)
+  const { execFileSync } = await import('node:child_process');
+  const { mkdtempSync, copyFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os'); const { join } = await import('node:path');
+  let temPhp = true;
+  try { execFileSync('php', ['-v'], { stdio: 'ignore' }); } catch { temPhp = false; }
+  if (!temPhp) return;
+  const dir = mkdtempSync(join(tmpdir(), 'contador-'));
+  try {
+    copyFileSync(new URL('../public/contador.php', import.meta.url), join(dir, 'contador.php'));
+    const rodar = (acao, metodo, ua) => JSON.parse(execFileSync('php', ['-r', `$_GET=['acao'=>'${acao}','n'=>'30'];$_SERVER['REQUEST_METHOD']='${metodo}';$_SERVER['REMOTE_ADDR']='10.0.0.1';$_SERVER['HTTP_USER_AGENT']='${ua}';include '${join(dir, 'contador.php').replace(/'/g, "\\'")}';`], { encoding: 'utf8' }));
+    rodar('somar', 'POST', 'a'); rodar('somar', 'POST', 'b'); rodar('somar', 'POST', 'a');
+    const d = rodar('dias', 'GET', 'a');
+    assert.equal(d.total, 202, 'dois aparelhos, o mesmo de novo não soma');
+    assert.deepEqual(Object.values(d.dias), [2]);
+    assert.match(Object.keys(d.dias)[0], /^\d{4}-\d{2}-\d{2}$/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('páginas dos eventos mais procurados (3.16): série numa página só, mesmo nome numa página só', () => {
+  const pg = readFileSync(new URL('../scripts/gerar-paginas.mjs', import.meta.url), 'utf8');
+  assert.ok(pg.includes('guia/eventos/${gr.slug}/') && pg.includes("gravar('guia/eventos/'"), 'página de cada evento/série e o índice');
+  assert.match(pg, /m\.guia\.cadeia \? `cadeia:\$\{m\.guia\.cadeia\.id\}` : `nome:\$\{slugify\(m\.title\)\}`/, 'agrupa por série ou pelo nome');
+  assert.match(pg, /eventoProcurado = m => m\.subcategory === 'evento'/);
+  assert.match(pg, /slugEv\.get\(m\.id\) \? ` · <a href="\.\.\/eventos\//, 'a lista de eventos aponta para o guia completo');
 });

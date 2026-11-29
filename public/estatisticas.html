@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acessos por dia — O Corre</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#070913">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #070913; color: #F4F2FF; font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font: 400 38px/1.05 Anton, Impact, "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 6px;
+       background: linear-gradient(90deg,#FFB84D,#FF2A85 55%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  p, li, td { color: #C4C2E0; } b, strong { color: #F4F2FF; }
+  a { color: #FF7AB8; } .muted { color: #9A98BE; font-size: 14px; }
+  .periodo { display: flex; gap: 8px; margin: 18px 0 14px; }
+  .periodo button { font: 600 14px Inter, system-ui, sans-serif; color: #C4C2E0; background: transparent; border: 1px solid #272B4D; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+  .periodo button[aria-pressed=true] { color: #F4F2FF; border-color: #00F0FF; background: rgba(0,240,255,.12); }
+  .periodo button:focus-visible { outline: 2px solid #FF2A85; outline-offset: 2px; }
+  .cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+  .cartao { border: 1px solid #272B4D; background: #12142B; border-radius: 16px; padding: 12px 14px; display: grid; gap: 2px; }
+  .cartao span { font-size: 13px; color: #9A98BE; } .cartao b { font: 400 30px/1.1 Anton, Impact, sans-serif; letter-spacing: .02em; }
+  .cartao small { font-size: 12.5px; color: #9A98BE; }
+  .grafico { margin: 18px 0 8px; border: 1px solid #272B4D; background: #0D0F20; border-radius: 16px; padding: 12px 8px 4px; overflow-x: auto; }
+  .grafico svg { display: block; min-width: 100%; height: auto; }
+  .barra { fill: #00F0FF; opacity: .85; } .barra:hover { opacity: 1; } .barra.hoje { fill: #FF2A85; opacity: 1; }
+  .grade { stroke: #272B4D; stroke-width: 1; } .eixo { fill: #9A98BE; font: 11px Inter, system-ui, sans-serif; }
+  .aviso { border: 1px solid rgba(255,184,77,.45); background: rgba(255,184,77,.08); border-radius: 12px; padding: 12px 14px; }
+  details { margin-top: 12px; } summary { cursor: pointer; font-weight: 600; color: #C4C2E0; }
+  table { width: 100%; max-width: 420px; border-collapse: collapse; font-size: 15px; margin-top: 8px; }
+  td, th { text-align: left; border-bottom: 1px solid #272B4D; padding: 7px 8px; } th { color: #C4C2E0; font-weight: 600; } td + td, th + th { text-align: right; }
+  [aria-busy=true]::after { content: "Carregando…"; color: #9A98BE; }
+</style>
+</head>
+<body>
+<main>
+  <p class="muted"><a href="./">← Voltar ao mapa</a></p>
+  <h1>Acessos por dia</h1>
+  <p class="muted">Esta página não tem link no mapa e não aparece no Google. Mostra só contagens: cada aparelho conta uma vez a cada 30 minutos, sem nada sobre quem acessou.</p>
+  <div class="periodo" role="group" aria-label="Período">
+    <button type="button" data-periodo="7">7 dias</button>
+    <button type="button" data-periodo="30">30 dias</button>
+    <button type="button" data-periodo="90">90 dias</button>
+  </div>
+  <section id="painel" aria-live="polite"></section>
+</main>
+<script type="module" src="estatisticas.js"></script>
+</body>
+</html>

@@ -15,21 +15,10 @@
 
 import { guiaDe, guiaVeiculoDe, ligarGuias, mesclarGuia, dinheiroDe, SUBS_VEICULO } from './guias.js';
 import { GUIAS_CURADAS } from '../dados/guias-curadas.js';
+import { CORRECOES_DE_PINS } from '../dados/conferido-no-jogo.js';
 
-export const FONTE_OPENGTA6 = {
-  id: 'opengta6',
-  nome: 'Open GTA 6 Map',
-  autor: 'fbritoferreira e colaboradores',
-  licenca: 'CC BY 4.0',
-  url: 'https://github.com/fbritoferreira/gta6',
-  dados: 'https://fbritoferreira.github.io/gta6/data/locations.json',
-  lugares: 'https://fbritoferreira.github.io/gta6/data/places.json', // lugares com nome (prédios, lojas, hotéis, natureza…)
-  credito: 'Open GTA 6 Map (fbritoferreira), CC BY 4.0',
-  /* As capturas de tela ficam no site do projeto (o README convida a usar por lá). São imagens do jogo, da Rockstar:
-     não entram na licença CC BY dos dados, por isso cada foto leva o crédito da Rockstar e o caminho do projeto. */
-  base: 'https://fbritoferreira.github.io/gta6/',
-  creditoFoto: 'Rockstar Games (captura via Open GTA 6 Map)',
-};
+export { FONTE_OPENGTA6 } from './opengta6-fonte.js';
+import { FONTE_OPENGTA6 } from './opengta6-fonte.js';
 
 /** Foto real do lugar (captura do jogo), quando a base tem. Só aceita um arquivo de imagem dentro de screenshots/. */
 export function fotoDe(r) {
@@ -335,6 +324,10 @@ function fichaDe(r, sub) {
     if (onde.length) ficha.aparece = onde.join(' · ');
     if (/key cloner/i.test(d)) ficha.ferramenta = ['Clonador de chave'];
     else if (/slim jim/i.test(d)) ficha.ferramenta = ['Slim Jim'];
+    const seg = [];
+    if (/\blocked\b/i.test(d) && !/\bunlocked\b/i.test(d)) seg.push('Trancado');
+    if (/\balarm(ed)?\b/i.test(d) && !/\bno alarm\b/i.test(d)) seg.push('Alarme');
+    if (seg.length) ficha.seguranca = seg;
     const rast = d.match(/\b(no|standard|advanced) tracker\b/i);
     if (rast) ficha.rastreador = { no: 'Sem rastreador', standard: 'Padrão', advanced: 'Avançado' }[rast[1].toLowerCase()];
     const cap = d.match(/\bchapter (\d)\b/i);
@@ -502,7 +495,9 @@ export function converterOpenGta6(lista, { traducoes, lugares } = {}) {
     const ue = /ultimate edition/i.test(desc);
     const ptDic = desc ? traduzirPeloDicionario(desc, dicFrases) : null, ptAuto = desc && !ptDic ? traduzirDescricao(desc) : null;
     if (ptDic) rel.traduzidos.descricoes++; else if (desc && !ptAuto) rel.traduzidos.descricoesEmIngles++;
-    const tituloPt = dicNomes[nomeLimpo] ?? titulo(nomeLimpo, tipo);
+    let tituloPt = dicNomes[nomeLimpo] ?? titulo(nomeLimpo, tipo);
+    // a camada já diz que é easter egg (3.13): "Easter egg: casa de Halloween" vira "Casa de Halloween"
+    if (sub === 'easter') tituloPt = tituloPt.replace(/^easter egg:\s*/i, '').replace(/^\S/, c => c.toUpperCase());
     if (dicNomes[nomeLimpo]) rel.traduzidos.nomes++;
     out.push({
       id, title: tituloPt || tipo || 'Sem nome', region: '', subcategory: sub, coordinates: [wx, wy],
@@ -514,9 +509,17 @@ export function converterOpenGta6(lista, { traducoes, lugares } = {}) {
       ...(fotoDe(r) ? { midia: [fotoDe(r)] } : {}),
       ...(sub === 'easter' || sub === 'evento' ? { guia: guiaDe(r, sub, { frases: dicFrases }) } : SUBS_VEICULO.has(sub) ? { guia: guiaVeiculoDe(r, sub, { frases: dicFrases }) } : {}),
     });
+    // conferido no jogo: o lugar tem outro carro do que a base marca (troca o nome e avisa no painel)
+    const cor = CORRECOES_DE_PINS[id];
+    if (cor) {
+      const m = out[out.length - 1], [ano, mes, dia] = cor.em.split("-");
+      m.title = cor.title; m.tituloOriginal = cor.title;
+      m.ficha = { ...m.ficha, nomeNaFonte: cor.nomeNaFonte, correcao: `${cor.nota} Conferido no jogo por ${cor.por} em ${dia}/${mes}/${ano}.` };
+      rel.corrigidosNoJogo = (rel.corrigidosNoJogo || 0) + 1;
+    }
     const pers = sub === 'evento' || sub === 'easter' ? desc.match(/\bonly as (jason|lucia)\b/i) : null;
     if (pers) out[out.length - 1].requirements.character = pers[1].toLowerCase();
-    originais.set(id, { name: nomeLimpo, description: desc });
+    originais.set(id, { name: nomeLimpo, description: desc, x, y });
     if (fotoDe(r)) rel.comFoto = (rel.comFoto || 0) + 1;
     rel.convertidos++;
     rel.porSub[sub] = (rel.porSub[sub] || 0) + 1;
@@ -534,7 +537,91 @@ export function converterOpenGta6(lista, { traducoes, lugares } = {}) {
   }
   for (const m of out) if (m.guia) { m.guia = mesclarGuia(m.guia, GUIAS_CURADAS[m.id]); rel.guias = (rel.guias || 0) + 1; if (m.guia.curado) rel.guiasRevisados = (rel.guiasRevisados || 0) + 1; }
   if (Array.isArray(lugares)) converterLugares(lugares, Array.isArray(lista) ? lista : [], { out, rel, vistos, dicNomes });
+  // candidatos a "onde fica": os lugares com nome e os marcos (Landmark / WAiNK landmark) da própria base
+  const marcos = (Array.isArray(lista) ? lista : []).filter(r => r && /landmark/i.test(String(r.type || '')));
+  const comArea = (Array.isArray(lista) ? lista : []).filter(r => r && typeof r.area === 'string' && r.area.trim());
+  arrematarGuias(out, originais, { lugares: [...(Array.isArray(lugares) ? lugares : []), ...marcos], areas: [...(Array.isArray(lugares) ? lugares : []), ...comArea] }, dicNomes, rel);
   return { marcadores: out, relatorio: rel };
+}
+
+/*
+ * Arremate dos guias (3.13), depois dos revisados à mão e dos lugares com nome:
+ *  - "ligados" que vêm só com o id ganham o título do pin (e somem se o pin não existe);
+ *  - cada série é contada de novo (um guia revisado pode pôr um ponto numa série);
+ *  - o movimento #NoFlushers liga os cartazes e QR codes do WAiNK que não têm guia;
+ *  - onde fica (área, o lugar com nome colado ou perto, e a inspiração real desse lugar), tirado dos lugares
+ *    com nome da mesma base: easter eggs, eventos e veículos; nos easter eggs, as etiquetas "adulto" e de tema.
+ */
+const RE_NOFLUSHERS = /no[- ]?flushers?|non-flusher|don'?t flush/i;
+function arrematarGuias(out, originais, { lugares, areas }, dicNomes, rel) {
+  const porId = new Map(out.map(m => [m.id, m]));
+  // NoFlushers: cartazes, QR codes e marcações sem guia entram como pontos ligados dos easter eggs da série
+  const semGuia = out.filter(m => !m.guia && RE_NOFLUSHERS.test(`${originais.get(m.id)?.name ?? ''} ${originais.get(m.id)?.description ?? ''}`)).slice(0, 24);
+  for (const m of out) {
+    const g = m.guia; if (!g) continue;
+    if (g.cadeia?.id === 'noflushers' && m.subcategory === 'easter') g.ligados = [...(g.ligados ?? []), ...semGuia.map(x => ({ id: x.id }))];
+    if (g.ligados) {
+      const vistos = new Set([m.id]);
+      g.ligados = g.ligados.filter(l => l && porId.has(l.id) && !vistos.has(l.id) && vistos.add(l.id)).map(l => ({ id: l.id, titulo: l.titulo || porId.get(l.id).title }));
+      if (!g.ligados.length) delete g.ligados;
+    }
+  }
+  const series = new Map();
+  for (const m of out) { const c = m.guia?.cadeia; if (c) series.set(c.id, (series.get(c.id) ?? 0) + 1); }
+  for (const m of out) {
+    const c = m.guia?.cadeia; if (!c) continue;
+    const n = series.get(c.id);
+    if (n < 2) delete m.guia.cadeia; else m.guia.cadeia = { ...c, total: n };
+  }
+  // onde fica cada ponto com guia: easter eggs (3.13), eventos e veículos (3.14)
+  const valido = p => p && Number.isFinite(Number(p.x)) && Number.isFinite(Number(p.y));
+  const ls = lugares.filter(valido), as = areas.filter(valido);
+  const comLocal = {};
+  for (const m of out) {
+    if (!m.guia) continue;
+    const o = originais.get(m.id); if (!o || !Number.isFinite(o.x)) continue;
+    const local = localDe(o, ls, out, dicNomes, as.filter(p => 'og-' + slug(p.id || '') !== m.id));
+    if (local) { m.guia.local = local; comLocal[m.subcategory] = (comLocal[m.subcategory] || 0) + 1; if (local.area && !m.ficha.endereco) m.ficha.endereco = local.area; }
+    if (m.subcategory !== 'easter') continue;
+    if (m.guia.adulto && !m.tags.includes('adulto')) m.tags.push('adulto');
+    for (const t of m.guia.temas ?? []) if (!m.tags.includes(`tema-${t}`)) m.tags.push(`tema-${t}`);
+  }
+  if (comLocal.easter) rel.easterComLocal = comLocal.easter;
+  if (Object.keys(comLocal).length) rel.guiasComLocal = comLocal;
+}
+
+/** Nome de lugar que não diz qual é ("Bridge", "Bus Stop", "P", "Intersection") não serve para "fica no/perto de". */
+const LUGAR_VAGO = new Set('intersection electronics shop station tower antenna mast'.split(' '));
+const lugarComNome = nome => { const n = String(nome || '').trim(); if (n.replace(/[^a-z]/gi, '').length < 3 || /\?|\.\.\.|…/.test(n) || soGenerico(n)) return false; const ws = semNumero(n).match(/[a-z']+/g) ?? []; return !ws.every(w => GENERICAS.has(w.replace(/'s$/, '')) || LUGAR_VAGO.has(w)); };
+/**
+ * Onde fica um ponto, pelos lugares com nome da Open GTA 6 Map (places.json): a área do lugar mais perto
+ * ("Catalan Key", "Key Lento"), o lugar com nome colado a ele (até 2,5 unidades da base; "junto" até 1,2, quando
+ * a inspiração real desse lugar também vale) ou, se não, o lugar com nome mais perto (até 6 unidades).
+ * Lugar = lugar com nome (places.json) ou marco (Landmark / WAiNK landmark); a área pode vir de qualquer ponto da base.
+ * Entre lugares quase à mesma distância, ganha o que o próprio texto do ponto cita ("Ajax Gym").
+ */
+export function localDe(o, lugares, pins = [], dicNomes = {}, areas = lugares) {
+  const d = p => Math.hypot(Number(p.x) - o.x, Number(p.y) - o.y);
+  const perto = lugares.map(p => ({ p, d: d(p) })).filter(x => x.d <= 25).sort((a, b) => a.d - b.d);
+  // área: a do lugar com nome mais perto (até 6 unidades, costuma dizer até a rua); se não, a de qualquer ponto até 25
+  const comArea = l => l.map(p => ({ p, d: d(p) })).filter(x => x.d <= 25 && typeof x.p.area === 'string' && x.p.area.trim()).sort((a, b) => a.d - b.d);
+  const daLugar = comArea(lugares).find(x => x.d <= 6), area = (daLugar ?? comArea(areas)[0])?.p.area.trim() ?? '';
+  if (!perto.length && !area) return null;
+  const texto = `${o.name ?? ''} ${o.description ?? ''}`.toLowerCase();
+  const comNome = perto.filter(x => x.d <= 6 && lugarComNome(x.p.name));
+  let alvo = comNome.find(x => x.d <= 2.5 && texto.includes(String(x.p.name).toLowerCase().replace(/^the /, ''))) ?? comNome[0];
+  const local = {};
+  if (area) local.area = area;
+  if (alvo) {
+    const nome = String(alvo.p.name).trim(), junto = alvo.d <= 1.2;
+    // o pin desse lugar: o próprio lugar convertido ou um ponto da base com o mesmo nome a até 1 unidade
+    const idLugar = 'og-' + slug(alvo.p.id || '');
+    const pin = pins.find(x => x.id === idLugar)
+      ?? pins.find(x => (x.tituloOriginal ?? x.title).toLowerCase() === nome.toLowerCase() && Math.hypot((x.coordinates[0] * AX + BX) - Number(alvo.p.x), (x.coordinates[1] * AY + BY) - Number(alvo.p.y)) <= 1.5);
+    const real = typeof alvo.p.real_life === 'string' ? alvo.p.real_life.trim() : '';
+    local.lugar = { nome: pin?.title ?? dicNomes[nome] ?? nome, ...(pin ? { id: pin.id } : {}), ...(junto && real && !/^[0-9A-Z]{4}\+[0-9A-Z]{2,3}\b/.test(real) ? { inspirado: real.replace(/\.$/, '') } : {}), junto };
+  }
+  return Object.keys(local).length ? local : null;
 }
 
 /*

@@ -1,0 +1,41 @@
+# O Corre · deixa o site mais leve no celular (3.15).
+# Vale em hospedagem Apache ou LiteSpeed (a maioria das hospedagens com PHP). Cada bloco só liga se o servidor
+# tiver o módulo: sem ele, a linha é ignorada e o site continua igual. Se aparecer "Erro 500" depois de subir,
+# apague este arquivo (.htaccess, na pasta mapa-gta6) e me avise.
+
+# 1) Compressão: os dados (JSON) e o código (JS/CSS) vão compactados, de ~3 MB para menos de 1 MB na primeira visita.
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/json application/manifest+json text/javascript application/javascript image/svg+xml
+  </IfModule>
+</IfModule>
+
+# 2) Cache no aparelho: o que tem o número da versão no nome (assets/) não muda nunca; o resto confere se mudou.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType application/json "access plus 0 seconds"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+  # página, dados e o service worker: sempre confere com o servidor (atualização chega na hora)
+  <FilesMatch "\.(html|json|webmanifest)$|^sw\.js$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # contador de acessos: nunca do cache
+  <FilesMatch "^contador\.php$">
+    Header set Cache-Control "no-store"
+  </FilesMatch>
+</IfModule>
+
+# 3) Tipos certos para os arquivos do mapa
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType image/webp .webp
+</IfModule>

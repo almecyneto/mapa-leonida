@@ -7,6 +7,9 @@
  *   dist/guia/trofeus/index.html         os troféus do jogo, em português
  *   dist/guia/catalogo-de-veiculos/     o catálogo de veículos com a ficha
  *   dist/guia/novidades/index.html     todas as versões (do CHANGELOG.md) · dist/data/novidades.json para a janela "Novidades"
+ *   dist/guia/easter-eggs/             os easter eggs por tema e uma página por segredo (passo a passo, onde fica, contexto)
+ *   dist/guia/carros-raros/            os carros raros e escondidos por grupo e uma página por carro (3.15)
+ *   dist/guia/eventos/                 os eventos mais procurados (séries, com recompensa, referências) e uma página por evento ou série (3.16)
  *   dist/sitemap.xml                     o mapa do site com todas essas páginas
  *
  * HTML puro, leve, sem JavaScript: o Google lê tudo, e cada item tem link que abre o mapa
@@ -19,7 +22,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { lerChangelog, mdParaHtml } from './novidades.mjs';
 import { expandirBase } from '../src/fontes/compactar.js';
-import { subtituloDe } from '../src/fontes/guias-rotulos.js';
+import { subtituloDe, nomeCompletoDe, rotuloTipo } from '../src/fontes/guias-rotulos.js';
 // quem faz o site (o mesmo de src/dados/autor.ts, lido como texto para não precisar do TypeScript aqui)
 const AUTOR_TS = readFileSync(new URL('../src/dados/autor.ts', import.meta.url), 'utf8');
 const AUTOR_NOME = (AUTOR_TS.match(/nome: '(@[\w.]+)'/) ?? [])[1] ?? '';
@@ -50,7 +53,7 @@ async function carregarApp() {
   const cache = join(RAIZ, '.cache'); mkdirSync(cache, { recursive: true });
   const saida = join(cache, 'seo-app.mjs');
   await esbuild.build({
-    stdin: { contents: "export { CATEGORIES, CHAPTERS, REGIONS, TOTAL_DO_JOGO, trophiesData, itensDaSub, subTemConteudo, montarConjunto } from './src/App';\nexport { WIKI_FONTE, CAPITULOS_WIKI } from './src/wiki-base';", resolveDir: RAIZ, loader: 'ts' },
+    stdin: { contents: "export { CATEGORIES, CHAPTERS, REGIONS, TOTAL_DO_JOGO, trophiesData, itensDaSub, subTemConteudo, montarConjunto, setVeiculos, sanitizeVeiculos, raridadeDoPin, GRUPOS_RAROS, fichaDoJogoDe, guiaComFichaDoJogo, CAMPOS_DO_JOGO, textoCampoJogo } from './src/App';\nexport { WIKI_FONTE, CAPITULOS_WIKI } from './src/wiki-base';", resolveDir: RAIZ, loader: 'ts' },
     bundle: true, platform: 'node', format: 'esm', outfile: saida, jsx: 'automatic', logLevel: 'error',
     define: { 'process.env.NODE_ENV': '"production"', 'import.meta.env': '{"VITE_FONTES_REMOTAS":"0"}' },
     loader: { '.css': 'empty', '.png': 'empty', '.webp': 'empty', '.svg': 'empty' },
@@ -119,6 +122,10 @@ ${corpo}
 `;
 }
 const linkMapa = (prof, id) => `${'../'.repeat(prof)}#${id}`;
+const slugify = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70);
+const distancia = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+/* o que só enche a lista "no mesmo lugar" (o mesmo critério do painel do mapa) */
+const SO_ENCHE = new Set(['atm', 'recarga', 'onibus', 'basquete', 'ponte', 'posto', 'predio']);
 
 /* ---------- 3. páginas ---------- */
 async function main() {
@@ -133,22 +140,66 @@ async function main() {
   }
   const { marcadores, pendentes } = app.montarConjunto(proprios?.marcadores ?? proprios ?? [], fontes);
   const regiao = Object.fromEntries(app.REGIONS.map(r => [r.id, r.label]));
-  const veiculos = lerJson(join(DIST, 'data', 'veiculos.json'))?.veiculos ?? [];
+  const veiculosJson = lerJson(join(DIST, 'data', 'veiculos.json'));
+  const veiculos = veiculosJson?.veiculos ?? [];
+  if (veiculosJson) app.setVeiculos(app.sanitizeVeiculos(veiculosJson)); // a ficha do jogo de cada carro vem do modelo do catálogo
+  // easter eggs (3.14): cada um ganha uma página própria; o endereço sai do nome ("orca", "scarface")
+  const ees = marcadores.filter(m => m.subcategory === 'easter' && m.guia && idOk(m.id) && !m.pendente);
+  const slugEE = new Map(), usados = new Set();
+  for (const m of ees) {
+    let sl = slugify(m.title) || m.id;
+    if (usados.has(sl) && m.ficha?.endereco) sl = `${sl}-${slugify(m.ficha.endereco)}`; // dois com o mesmo nome: o lugar desempata
+    while (usados.has(sl)) sl += '-2';
+    usados.add(sl); slugEE.set(m.id, sl);
+  }
+  // carros raros e escondidos (3.15): também ganham página própria
+  const raros = marcadores.filter(m => app.raridadeDoPin(m) && m.guia && idOk(m.id) && !m.pendente);
+  const slugRaro = new Map();
+  for (const m of raros) {
+    let sl = slugify(m.title) || m.id;
+    if (usados.has(sl) && m.ficha?.endereco) sl = `${sl}-${slugify(m.ficha.endereco)}`;
+    while (usados.has(sl)) sl += '-2';
+    usados.add(sl); slugRaro.set(m.id, sl);
+  }
+  // eventos mais procurados (3.16): série (uma página com todas as partes) ou evento com recompensa, referência ou revisado à mão.
+  // Eventos com o mesmo nome (o mesmo evento em vários lugares) dividem uma página só.
+  const rrDe = m => m.guia?.recompensaOuReferencia ?? {};
+  const eventoProcurado = m => m.subcategory === 'evento' && m.guia && idOk(m.id) && !m.pendente
+    && !!(m.guia.cadeia || rrDe(m).recompensa?.length || rrDe(m).itens?.length || rrDe(m).dinheiro || rrDe(m).referencia || m.guia.curado);
+  const evGrupos = [], slugEv = new Map();
+  {
+    const porChave = new Map();
+    for (const m of marcadores.filter(eventoProcurado)) {
+      const k = m.guia.cadeia ? `cadeia:${m.guia.cadeia.id}` : `nome:${slugify(m.title)}`;
+      if (!porChave.has(k)) porChave.set(k, { k, nome: m.guia.cadeia?.nome ?? m.title, cadeia: m.guia.cadeia ?? null, ms: [] });
+      porChave.get(k).ms.push(m);
+    }
+    for (const g of porChave.values()) {
+      let sl = slugify(g.nome) || g.ms[0].id;
+      while (usados.has(sl)) sl += '-2';
+      usados.add(sl); g.slug = sl; g.ms.forEach(m => slugEv.set(m.id, sl)); evGrupos.push(g);
+    }
+  }
   // easter eggs e eventos: título com o tipo, passo a passo e o que rende (tudo do guia do pin)
   const itemComGuia = m => {
     const g = m.guia, sub = g ? subtituloDe(g, m.subcategory) : '', rr = g?.recompensaOuReferencia ?? {};
     const meta = [regiao[m.region], sub && `(${sub})`].filter(Boolean).join(' · ');
     if (!g) return `<li class="guia-it"><a href="${linkMapa(2, m.id)}">${esc(m.title)}</a>${meta ? ` <span class="meta">· ${esc(meta)}</span>` : ''}</li>`;
-    const pre = [g.prerequisitos.horario, g.prerequisitos.clima, g.prerequisitos.missao, g.prerequisitos.personagem && `só com ${g.prerequisitos.personagem}`, ...(g.prerequisitos.itens ?? []).map(x => `leve: ${x.toLowerCase()}`), ...(g.prerequisitos.outros ?? [])].filter(Boolean);
+    const pre = [g.acesso, g.prerequisitos.horario, g.prerequisitos.clima, g.prerequisitos.missao, g.prerequisitos.personagem && `só com ${g.prerequisitos.personagem}`, ...(g.prerequisitos.itens ?? []).map(x => `leve: ${x.toLowerCase()}`), ...(g.prerequisitos.outros ?? [])].filter(Boolean);
+    const lugar = g.local?.lugar, onde = [g.local?.area, lugar && `${lugar.junto ? 'fica em' : 'perto de'} ${lugar.nome}${lugar.inspirado ? ` (inspirado em ${lugar.inspirado})` : ''}`].filter(Boolean).join(' · ');
     const notas = [
+      g.adulto && `<b>Conteúdo adulto (+18).</b>`,
+      onde && `<b>Onde fica:</b> ${esc(onde)}`,
       pre.length && `<b>Antes de ir:</b> ${esc(pre.join(' · '))}`,
       rr.desfecho?.length && `<b>O que acontece:</b> ${esc(rr.desfecho.join(' '))}`,
       (rr.recompensa?.length || rr.itens?.length) && `<b>Recompensa:</b> ${esc([...(rr.recompensa ?? []), ...(rr.itens ?? [])].join(' · '))}`,
       rr.referencia && `<b>Referência:</b> ${esc(rr.referencia)}${rr.explicacao ? ` ${esc(rr.explicacao)}` : ''}`,
       g.alertas?.length && `<b>Atenção:</b> ${esc(g.alertas.join(' '))}`,
+      g.contexto?.length && `<b>Por trás do segredo:</b> ${esc(g.contexto.join(' '))}`,
       g.faltaSaber?.length && `<span class="meta">A fonte ainda não diz: ${esc(g.faltaSaber.join(' · '))}.</span>`,
     ].filter(Boolean).map(x => `<p class="nota">${x}</p>`).join('');
-    return `<li class="guia-it"><a href="${linkMapa(2, m.id)}">${esc(m.title)}</a> <span class="meta">· ${esc(meta)}</span>`
+    const pag = slugEE.get(m.id) ? ` · <a href="../easter-eggs/${slugEE.get(m.id)}/">guia completo</a>` : slugRaro.get(m.id) ? ` · <a href="../carros-raros/${slugRaro.get(m.id)}/">guia completo</a>` : slugEv.get(m.id) ? ` · <a href="../eventos/${slugEv.get(m.id)}/">guia completo</a>` : '';
+    return `<li class="guia-it"><a href="${linkMapa(2, m.id)}">${esc(m.title)}</a> <span class="meta">· ${esc(meta)}</span>${pag}`
       + `<details><summary>Passo a passo (${g.etapas.length})</summary><ol>${g.etapas.map(e => `<li>${esc(e)}</li>`).join('')}</ol>${notas}</details></li>`;
   };
 
@@ -194,6 +245,216 @@ async function main() {
       corpo: intro + corpo,
     }));
     resumo.push({ c, totalCat, noMapa });
+  }
+
+
+  // easter eggs (3.14): o índice por tema e uma página por segredo
+  if (ees.length) {
+    const { TEMAS_EASTER } = await import('../src/dados/easter-eggs.js');
+    const TEMA = Object.fromEntries(TEMAS_EASTER.map(t => [t.id, t]));
+    const subLabel = Object.fromEntries(app.CATEGORIES.flatMap(c => c.subs.map(x => [x.id, x.label])));
+    const porId = new Map(marcadores.map(x => [x.id, x]));
+    const linkPin = (prof, id) => (slugEE.get(id) ? `${'../'.repeat(prof - 2)}${slugEE.get(id)}/` : linkMapa(prof, id));
+    const onde = m => [m.ficha?.endereco, regiao[m.region]].filter(Boolean).filter((x, i, a) => !(i > 0 && String(a[0]).includes(x))).join(' · ');
+    for (const m of ees) {
+      const g = m.guia, sl = slugEE.get(m.id), caminho = `guia/easter-eggs/${sl}/`, P = 3, rr = g.recompensaOuReferencia ?? {};
+      const sub = subtituloDe(g, m.subcategory), lugar = g.local?.lugar, temas = (g.temas ?? []).filter(t => TEMA[t]);
+      const pre = [g.prerequisitos.horario, g.prerequisitos.clima, g.prerequisitos.missao, g.prerequisitos.personagem && `só com ${g.prerequisitos.personagem}`, ...(g.prerequisitos.itens ?? []).map(x => `leve: ${x.toLowerCase()}`), ...(g.prerequisitos.outros ?? [])].filter(Boolean);
+      const colados = marcadores.filter(x => x.id !== m.id && !x.pendente && idOk(x.id) && !SO_ENCHE.has(x.subcategory) && distancia(x.coordinates, m.coordinates) <= 3).sort((a, b) => distancia(a.coordinates, m.coordinates) - distancia(b.coordinates, m.coordinates));
+      const ligados = (g.ligados ?? []).filter(l => porId.has(l.id));
+      const serie = g.cadeia ? marcadores.filter(x => x.guia?.cadeia?.id === g.cadeia.id && x.id !== m.id) : [];
+      const jaListados = new Set([...ligados.map(l => l.id), ...serie.map(x => x.id)]);
+      const perto = ees.filter(x => x.id !== m.id && !jaListados.has(x.id)).map(x => ({ x, d: distancia(x.coordinates, m.coordinates) })).filter(o => o.d > 3 && o.d <= 45).sort((a, b) => a.d - b.d).slice(0, 4);
+      const foto = m.midia?.[0]?.src && /^https:\/\//.test(m.midia[0].src) ? m.midia[0] : null;
+      const lista = (itens, f) => `<ul>${itens.map(f).join('')}</ul>`;
+      let corpo = `<p>${[sub && `<span class="selo">${esc(sub)}</span>`, ...temas.map(t => `<span class="selo">${esc(TEMA[t].label)}</span>`), g.adulto && '<span class="selo">Conteúdo adulto (+18)</span>'].filter(Boolean).join(' ')}</p>
+<p><a class="abrir" href="${linkMapa(P, m.id)}">Ver este segredo no mapa interativo</a></p>\n`;
+      if (foto && !g.adulto) corpo += `<figure style="margin:16px 0"><img src="${esc(foto.src)}" alt="${esc(`${m.title} no GTA VI`)}" loading="lazy" width="640" style="max-width:100%;height:auto;border-radius:12px;border:1px solid #272B4D"><figcaption class="meta">${g.naFoto ? `Na foto: ${esc(g.naFoto)} ` : ''}Foto: ${esc(foto.credito || 'Rockstar Games')}.</figcaption></figure>\n`;
+      if (m.description) corpo += `<p>${esc(m.description)}</p>\n`;
+      corpo += `<h2>Onde fica</h2>\n<p>${esc(onde(m) || 'Região ainda sem nome na base')}${lugar ? ` · ${lugar.junto ? 'fica em' : 'perto de'} <b>${esc(lugar.nome)}</b>` : ''}.</p>\n`;
+      if (lugar?.inspirado) corpo += `<p class="meta">Esse lugar é inspirado em ${esc(lugar.inspirado)}, segundo a Open GTA 6 Map.</p>\n`;
+      if (g.acesso) corpo += `<p><b>Como chegar:</b> ${esc(g.acesso)}</p>\n`;
+      if (pre.length) corpo += `<h2>Antes de ir</h2>\n${lista(pre, x => `<li>${esc(x)}</li>`)}\n`;
+      corpo += `<h2>Passo a passo</h2>\n<ol>${g.etapas.map(e => `<li>${esc(e)}</li>`).join('')}</ol>\n`;
+      if (rr.desfecho?.length) corpo += `<p><b>O que acontece:</b> ${esc(rr.desfecho.join(' '))}</p>\n`;
+      if (rr.recompensa?.length || rr.itens?.length) corpo += `<h3>Recompensa</h3>\n${lista([...(rr.recompensa ?? []), ...(rr.itens ?? [])], x => `<li>${esc(x)}</li>`)}\n`;
+      if (rr.relatos?.length) corpo += `<p class="meta"><b>Relatos de jogadores (não confirmados):</b> ${esc(rr.relatos.join(' '))}</p>\n`;
+      if (g.alertas?.length) corpo += `<p><b>Atenção:</b> ${esc(g.alertas.join(' '))}</p>\n`;
+      if (g.dicas?.length) corpo += lista(g.dicas, x => `<li><b>Dica:</b> ${esc(x)}</li>`) + '\n';
+      if (rr.referencia) corpo += `<h2>Referência</h2>\n<p>${esc(rr.referencia)}${rr.confirmada === false ? ' <span class="selo">teoria, não confirmada</span>' : ''}</p>${rr.explicacao ? `\n<p>${esc(rr.explicacao)}</p>` : ''}\n`;
+      if (g.contexto?.length) corpo += `<h2>Por trás do segredo</h2>\n${g.contexto.map(x => `<p>${esc(x)}</p>`).join('\n')}\n<p class="meta">Contexto escrito pelo O Corre: o filme, a lenda ou o lugar real por trás do segredo.</p>\n`;
+      if (ligados.length) corpo += `<h2>Pontos ligados</h2>\n${lista(ligados, l => `<li><a href="${linkPin(P, l.id)}">${esc(l.titulo)}</a> <span class="meta">· ${esc(subLabel[porId.get(l.id).subcategory] ?? '')}</span></li>`)}\n`;
+      if (serie.length) corpo += `<h2>Série: ${esc(g.cadeia.nome)} <span class="meta">(${serie.length + 1} pontos)</span></h2>\n${lista(serie, x => `<li><a href="${linkPin(P, x.id)}">${esc(x.title)}</a> <span class="meta">· ${esc(subLabel[x.subcategory] ?? '')}</span></li>`)}\n`;
+      const soColados = colados.filter(x => !jaListados.has(x.id) && x.id !== lugar?.id);
+      if (soColados.length) corpo += `<h2>No mesmo lugar</h2>\n<p>Outros pontos que a base marca colados a este segredo:</p>\n${lista(soColados.slice(0, 12), x => `<li><a href="${linkMapa(P, x.id)}">${esc(x.title)}</a> <span class="meta">· ${esc(subLabel[x.subcategory] ?? '')}${x.description ? ` · ${esc(x.description)}` : ''}</span></li>`)}\n`;
+      if (perto.length) corpo += `<h2>Outros segredos por perto</h2>\n${lista(perto, ({ x, d }) => `<li><a href="${linkPin(P, x.id)}">${esc(x.title)}</a> <span class="meta">· ${d <= 16 ? 'bem perto' : 'perto'}</span></li>`)}\n`;
+      if (g.faltaSaber?.length) corpo += `<p class="meta">A fonte ainda não diz: ${esc(g.faltaSaber.join(' · '))}. Viu no jogo? Abra o ponto no mapa e toque em “Eu sei como faz”.</p>\n`;
+      corpo += `<p class="meta">Passo a passo revisado à mão pelo O Corre a partir da <a href="https://github.com/fbritoferreira/gta6" rel="noopener">Open GTA 6 Map</a> (CC BY 4.0) e dos pontos que ela marca no mesmo lugar. <a href="../">Todos os easter eggs</a>.</p>`;
+      const resumoTxt = (rr.desfecho?.[0] ?? g.etapas[0] ?? '').replace(/\s+/g, ' ');
+      gravar(caminho, pagina({
+        caminho, profundidade: P, h1: `${m.title}: easter egg do GTA VI`, trilha: [{ nome: 'Easter eggs', caminho: 'guia/easter-eggs/' }, { nome: m.title, caminho }],
+        titulo: `${m.title} no GTA VI: como fazer o easter egg e onde fica`,
+        descricao: `Easter egg "${m.title}" no GTA VI${onde(m) ? ` (${onde(m)})` : ''}: passo a passo em português. ${resumoTxt}`.slice(0, 158),
+        corpo,
+      }));
+    }
+    const porTema = TEMAS_EASTER.map(t => ({ t, ms: ees.filter(m => m.guia.temas?.[0] === t.id).sort((a, b) => a.title.localeCompare(b.title, 'pt-BR')) })).filter(x => x.ms.length);
+    gravar('guia/easter-eggs/', pagina({
+      caminho: 'guia/easter-eggs/', profundidade: 2, h1: `Todos os ${ees.length} easter eggs do GTA VI`, trilha: [{ nome: 'Easter eggs', caminho: 'guia/easter-eggs/' }],
+      titulo: `Easter eggs do GTA VI: os ${ees.length} segredos com passo a passo e onde fica`,
+      descricao: `Lista com os ${ees.length} easter eggs do GTA VI por tema (filmes, homenagens ao GTA, lendas, sobrenatural, alienígenas, enigmas, debaixo d'água...), com passo a passo em português.`,
+      corpo: `<p>Os ${ees.length} easter eggs de Leonida que as bases abertas marcam no mapa, separados pelo tema principal. Cada um tem página própria com o passo a passo, onde fica, o que está por trás do segredo e o que mais tem no mesmo lugar.</p>
+<p>${porTema.map(({ t }) => `<a href="#${esc(t.id)}">${esc(t.label)}</a>`).join(' · ')}</p>
+${porTema.map(({ t, ms }) => `<h2 id="${esc(t.id)}">${esc(t.label)} <span class="meta">(${ms.length})</span></h2>\n<p class="meta">${esc(t.dica)}</p>\n<ul class="itens">${ms.map(m => `<li><a href="${slugEE.get(m.id)}/">${esc(m.title)}</a>${onde(m) ? ` <span class="meta">· ${esc(onde(m))}</span>` : ''}${m.guia.adulto ? ' <span class="meta">(+18)</span>' : ''}</li>`).join('')}</ul>`).join('\n')}
+<p class="meta">Pontos: Open GTA 6 Map (CC BY 4.0). Passo a passo e contexto revisados à mão pelo O Corre.</p>`,
+    }));
+  }
+
+  // carros raros e escondidos (3.15): o índice por grupo e uma página por carro
+  if (raros.length) {
+    const subLabel = Object.fromEntries(app.CATEGORIES.flatMap(c => c.subs.map(x => [x.id, x.label])));
+    const porId = new Map(marcadores.map(x => [x.id, x]));
+    const linkPin = (prof, id) => (slugRaro.get(id) ? `${'../'.repeat(prof - 2)}${slugRaro.get(id)}/` : slugEE.get(id) ? `${'../'.repeat(prof - 2)}../easter-eggs/${slugEE.get(id)}/` : linkMapa(prof, id));
+    const onde = m => [m.ficha?.endereco, regiao[m.region]].filter(Boolean).filter((x, i, a) => !(i > 0 && String(a[0]).includes(x))).join(' · ');
+    const usadosG = new Set();
+    const grupos = app.GRUPOS_RAROS.map(g => { const ms = raros.filter(m => !usadosG.has(m.id) && g.teste(m)); ms.forEach(m => usadosG.add(m.id)); return { g, ms: ms.sort((a, b) => a.title.localeCompare(b.title, 'pt-BR')) }; }).filter(x => x.ms.length);
+    const resto = raros.filter(m => !usadosG.has(m.id));
+    if (resto.length) grupos.push({ g: { id: 'outros', label: 'Outros raros', dica: '' }, ms: resto });
+    const grupoDe = new Map(grupos.flatMap(({ g, ms }) => ms.map(m => [m.id, g.label])));
+    for (const m of raros) {
+      const g0 = m.guia, g = app.guiaComFichaDoJogo(m, g0), sl = slugRaro.get(m.id), caminho = `guia/carros-raros/${sl}/`, P = 3, rr = g.recompensaOuReferencia ?? {};
+      const nivel = app.raridadeDoPin(m), lugar = g.local?.lugar, metodo = rotuloTipo(g.tipoAtivacao, m.subcategory);
+      const { valores, modelo, conferido } = app.fichaDoJogoDe(m);
+      const pre = [g.prerequisitos.horario, g.prerequisitos.clima, g.prerequisitos.missao, g.prerequisitos.personagem && `só com ${g.prerequisitos.personagem}`, ...(g.prerequisitos.itens ?? []).map(x => `leve: ${x.toLowerCase()}`), ...(g.prerequisitos.outros ?? [])].filter(Boolean);
+      const ligados = (g.ligados ?? []).filter(l => porId.has(l.id));
+      const serie = g.cadeia ? marcadores.filter(x => x.guia?.cadeia?.id === g.cadeia.id && x.id !== m.id) : [];
+      const jaListados = new Set([...ligados.map(l => l.id), ...serie.map(x => x.id), lugar?.id]);
+      const colados = marcadores.filter(x => x.id !== m.id && !x.pendente && idOk(x.id) && !SO_ENCHE.has(x.subcategory) && !jaListados.has(x.id) && distancia(x.coordinates, m.coordinates) <= 3).sort((a, b) => distancia(a.coordinates, m.coordinates) - distancia(b.coordinates, m.coordinates));
+      const perto = raros.filter(x => x.id !== m.id && !jaListados.has(x.id)).map(x => ({ x, d: distancia(x.coordinates, m.coordinates) })).filter(o => o.d > 3 && o.d <= 45).sort((a, b) => a.d - b.d).slice(0, 4);
+      const foto = [m.midia?.[0], modelo?.midia?.[0]].find(f => f?.src && /^https:\/\//.test(f.src));
+      const lista = (itens, f) => `<ul>${itens.map(f).join('')}</ul>`;
+      const classe = typeof modelo?.ficha?.classe === 'string' ? modelo.ficha.classe : '';
+      let corpo = `<p>${[`<span class="selo">${nivel === 'secreto' ? 'Raro · escondido ou por etapas' : 'Raro · variante especial'}</span>`, `<span class="selo">${esc(metodo)}</span>`, g.variante && `<span class="selo">${esc(g.variante)}</span>`, classe && `<span class="selo">${esc(classe)}</span>`, grupoDe.get(m.id) && `<span class="selo">${esc(grupoDe.get(m.id))}</span>`].filter(Boolean).join(' ')}</p>
+<p><a class="abrir" href="${linkMapa(P, m.id)}">Ver este carro no mapa interativo</a></p>\n`;
+      if (g.raridade?.motivos?.length) corpo += `<p><b>Por que é raro:</b> ${esc(g.raridade.motivos.join(' · '))}.</p>\n`;
+      if (foto) corpo += `<figure style="margin:16px 0"><img src="${esc(foto.src)}" alt="${esc(`${m.title} no GTA VI`)}" loading="lazy" width="640" style="max-width:100%;height:auto;border-radius:12px;border:1px solid #272B4D"><figcaption class="meta">Foto: ${esc(foto.credito || 'Rockstar Games')}.</figcaption></figure>\n`;
+      if (m.description) corpo += `<p>${esc(m.description)}</p>\n`;
+      corpo += `<h2>Onde fica</h2>\n<p>${esc(onde(m) || 'Região ainda sem nome na base')}${lugar ? ` · ${lugar.junto ? 'fica em' : 'perto de'} <b>${esc(lugar.nome)}</b>` : ''}.</p>\n`;
+      if (lugar?.inspirado) corpo += `<p class="meta">Esse lugar é inspirado em ${esc(lugar.inspirado)}, segundo a Open GTA 6 Map.</p>\n`;
+      const linhas = app.CAMPOS_DO_JOGO.map(([k, label]) => `<tr><th>${esc(label)}</th><td>${valores[k] !== undefined ? esc(app.textoCampoJogo(k, valores[k])) : '<span class="meta">a conferir</span>'}</td></tr>`).join('');
+      corpo += `<h2>Ficha do jogo</h2>\n<table><tbody>${linhas}</tbody></table>\n<p class="meta">${conferido ? `Conferido no jogo: ${esc(conferido)}.` : `O que está "a conferir" ainda ninguém mandou. Viu este carro no jogo? Mande a foto da ficha (a tela ao mirar o carro) para o ${esc(AUTOR_NOME)}.`}${modelo ? ` Modelo no catálogo: <a href="${linkMapa(P, modelo.id)}">${esc(modelo.title)}</a>.` : ''}</p>\n`;
+      if (pre.length) corpo += `<h2>Antes de ir</h2>\n${lista(pre, x => `<li>${esc(x)}</li>`)}\n`;
+      corpo += `<h2>Como conseguir · passo a passo</h2>\n<ol>${g.etapas.map(e => `<li>${esc(e)}</li>`).join('')}</ol>\n`;
+      if (rr.desfecho?.length) corpo += `<p><b>O que acontece:</b> ${esc(rr.desfecho.join(' '))}</p>\n`;
+      if (rr.recompensa?.length) corpo += lista(rr.recompensa, x => `<li>${esc(x)}</li>`) + '\n';
+      if (g.alertas?.length) corpo += `<p><b>Atenção:</b> ${esc(g.alertas.join(' '))}</p>\n`;
+      if (g.dicas?.length) corpo += lista(g.dicas, x => `<li><b>Dica:</b> ${esc(x)}</li>`) + '\n';
+      if (rr.referencia) corpo += `<h2>Homenagem ou referência</h2>\n<p>${esc(rr.referencia)}</p>${rr.explicacao ? `\n<p>${esc(rr.explicacao)}</p>` : ''}\n`;
+      if (ligados.length) corpo += `<h2>Pontos ligados</h2>\n${lista(ligados, l => `<li><a href="${linkPin(P, l.id)}">${esc(l.titulo)}</a> <span class="meta">· ${esc(subLabel[porId.get(l.id).subcategory] ?? '')}</span></li>`)}\n`;
+      if (serie.length) corpo += `<h2>Série: ${esc(g.cadeia.nome)} <span class="meta">(${serie.length + 1} pontos)</span></h2>\n${lista(serie, x => `<li><a href="${linkPin(P, x.id)}">${esc(x.title)}</a> <span class="meta">· ${esc(subLabel[x.subcategory] ?? '')}</span></li>`)}\n`;
+      if (colados.length) corpo += `<h2>No mesmo lugar</h2>\n${lista(colados.slice(0, 12), x => `<li><a href="${linkPin(P, x.id)}">${esc(x.title)}</a> <span class="meta">· ${esc(subLabel[x.subcategory] ?? '')}${x.description ? ` · ${esc(x.description)}` : ''}</span></li>`)}\n`;
+      if (perto.length) corpo += `<h2>Outros carros raros por perto</h2>\n${lista(perto, ({ x, d }) => `<li><a href="${linkPin(P, x.id)}">${esc(x.title)}</a> <span class="meta">· ${d <= 16 ? 'bem perto' : 'perto'}</span></li>`)}\n`;
+      if (g.faltaSaber?.length) corpo += `<p class="meta">A fonte ainda não diz: ${esc(g.faltaSaber.join(' · '))}.</p>\n`;
+      corpo += `<p class="meta">Passo a passo montado a partir da <a href="https://github.com/fbritoferreira/gta6" rel="noopener">Open GTA 6 Map</a> (CC BY 4.0), com a ficha do jogo do catálogo. <a href="../">Todos os carros raros</a>.</p>`;
+      gravar(caminho, pagina({
+        caminho, profundidade: P, h1: `${nomeCompletoDe(m.title, g0, m.subcategory)}`, trilha: [{ nome: 'Carros raros', caminho: 'guia/carros-raros/' }, { nome: m.title, caminho }],
+        titulo: `${m.title} no GTA VI: onde achar e como pegar`,
+        descricao: `Onde achar o ${m.title} no GTA VI${onde(m) ? ` (${onde(m)})` : ''}: ${metodo.toLowerCase()}, passo a passo em português e a ficha do jogo.`.slice(0, 158),
+        corpo,
+      }));
+    }
+    gravar('guia/carros-raros/', pagina({
+      caminho: 'guia/carros-raros/', profundidade: 2, h1: `Carros raros e escondidos do GTA VI (${raros.length})`, trilha: [{ nome: 'Carros raros', caminho: 'guia/carros-raros/' }],
+      titulo: `Carros raros e escondidos do GTA VI: os ${raros.length} com onde achar e passo a passo`,
+      descricao: `Os ${raros.length} carros raros e escondidos do GTA VI: em garagens, galpões e contêineres, por etapas e as variantes rosa, douradas e roxas. Onde achar, em português.`,
+      corpo: `<p>Os ${raros.length} veículos que as bases abertas marcam como escondidos (garagem fechada, galpão, contêiner, etapas ou prêmio) ou como variante especial (rosa, dourada, roxa, homenagem). Cada um tem página com onde fica, o passo a passo e a ficha do jogo.</p>
+<p>${grupos.map(({ g }) => `<a href="#${esc(g.id)}">${esc(g.label)}</a>`).join(' · ')}</p>
+${grupos.map(({ g, ms }) => `<h2 id="${esc(g.id)}">${esc(g.label)} <span class="meta">(${ms.length})</span></h2>\n${g.dica ? `<p class="meta">${esc(g.dica)}</p>\n` : ''}<ul class="itens">${ms.map(m => `<li><a href="${slugRaro.get(m.id)}/">${esc(m.title)}</a>${onde(m) ? ` <span class="meta">· ${esc(onde(m))}</span>` : ''}</li>`).join('')}</ul>`).join('\n')}
+<p class="meta">Pontos: Open GTA 6 Map (CC BY 4.0). Fichas do jogo: catálogo do O Corre e o que os jogadores conferiram.</p>`,
+    }));
+  }
+
+  // eventos mais procurados (3.16): uma página por série ou por evento, e o índice
+  if (evGrupos.length) {
+    const subLabel = Object.fromEntries(app.CATEGORIES.flatMap(c => c.subs.map(x => [x.id, x.label])));
+    const onde = m => [m.ficha?.endereco, regiao[m.region]].filter(Boolean).filter((x, i, a) => !(i > 0 && String(a[0]).includes(x))).join(' · ');
+    const lista = (itens, f) => `<ul>${itens.map(f).join('')}</ul>`;
+    const unicos = arr => [...new Set(arr.filter(Boolean))];
+    const ordemId = (a, b) => a.id.localeCompare(b.id, 'en', { numeric: true });
+    const linkPin = (prof, id) => (slugEv.get(id) ? `${'../'.repeat(prof - 2)}${slugEv.get(id)}/` : slugEE.get(id) ? `${'../'.repeat(prof - 2)}../easter-eggs/${slugEE.get(id)}/` : slugRaro.get(id) ? `${'../'.repeat(prof - 2)}../carros-raros/${slugRaro.get(id)}/` : linkMapa(prof, id));
+    const preDe = g => [g.prerequisitos.horario, g.prerequisitos.clima, g.prerequisitos.missao, g.prerequisitos.personagem && `só com ${g.prerequisitos.personagem}`, ...(g.prerequisitos.itens ?? []).map(x => `leve: ${x.toLowerCase()}`), ...(g.prerequisitos.outros ?? [])].filter(Boolean);
+    const tipoDe = gr => (gr.cadeia ? 'serie' : gr.ms.some(m => rrDe(m).recompensa?.length || rrDe(m).itens?.length || rrDe(m).dinheiro) ? 'recompensa' : gr.ms.some(m => rrDe(m).referencia) ? 'referencia' : 'revisado');
+    const TIPOS_EV = [
+      { id: 'serie', label: 'Séries e mistérios em partes', dica: 'Eventos que continuam em outros lugares ou em outros dias. A página junta todas as partes.' },
+      { id: 'recompensa', label: 'Eventos que dão recompensa', dica: 'Dinheiro, itens ou veículo no final.' },
+      { id: 'referencia', label: 'Referências e homenagens', dica: 'Eventos que lembram filmes, lendas ou outros jogos.' },
+      { id: 'revisado', label: 'Outros eventos revisados', dica: 'Passo a passo revisado à mão.' },
+    ];
+    for (const gr of evGrupos) {
+      const ms = gr.ms.slice().sort(ordemId), P = 3, caminho = `guia/eventos/${gr.slug}/`, um = ms.length === 1, m0 = ms[0];
+      const etapasIguais = ms.every(m => JSON.stringify(m.guia.etapas) === JSON.stringify(m0.guia.etapas));
+      const pre = um || etapasIguais ? unicos(ms.flatMap(m => preDe(m.guia))) : []; // partes diferentes: o "antes de ir" vai em cada parte
+      const recompensas = unicos(ms.flatMap(m => [...(rrDe(m).recompensa ?? []), ...(rrDe(m).itens ?? []), rrDe(m).dinheiro ? `Dinheiro: ${rrDe(m).dinheiro}` : ''].map(x => x && x.replace(/^Recompensa:\s*/i, '').replace(/^./, c => c.toUpperCase()))));
+      const refs = unicos(ms.map(m => rrDe(m).referencia)), explic = unicos(ms.map(m => rrDe(m).explicacao));
+      const desfechos = unicos(ms.flatMap(m => rrDe(m).desfecho ?? []));
+      const alertas = unicos(ms.flatMap(m => m.guia.alertas ?? [])), dicas = unicos(ms.flatMap(m => m.guia.dicas ?? []));
+      const falta = unicos(ms.flatMap(m => m.guia.faltaSaber ?? [])).filter(x => !(x === 'recompensa' && recompensas.length));
+      const ligados = unicos(ms.flatMap(m => (m.guia.ligados ?? []).map(l => l.id))).filter(id => !ms.some(x => x.id === id)).map(id => marcadores.find(x => x.id === id)).filter(Boolean);
+      const ids = new Set([...ms.map(x => x.id), ...ligados.map(x => x.id)]);
+      const colados = um ? marcadores.filter(x => !ids.has(x.id) && !x.pendente && idOk(x.id) && !SO_ENCHE.has(x.subcategory) && x.id !== m0.guia.local?.lugar?.id && distancia(x.coordinates, m0.coordinates) <= 3).sort((a, b) => distancia(a.coordinates, m0.coordinates) - distancia(b.coordinates, m0.coordinates)) : [];
+      const perto = um ? evGrupos.filter(o => o !== gr).map(o => ({ o, d: Math.min(...o.ms.map(x => distancia(x.coordinates, m0.coordinates))) })).filter(x => x.d > 3 && x.d <= 45).sort((a, b) => a.d - b.d).slice(0, 4) : [];
+      const tipo = tipoDe(gr), rotulo = TIPOS_EV.find(t => t.id === tipo).label;
+      const areas = unicos(ms.map(m => regiao[m.region]));
+      let corpo = `<p>${[`<span class="selo">${esc(rotulo.replace(/^Eventos que dão /, 'Com '))}</span>`, gr.cadeia && `<span class="selo">${ms.length} ${ms.length === 1 ? 'parte no mapa' : 'partes no mapa'}${gr.cadeia.total && gr.cadeia.total !== ms.length ? ` de ${gr.cadeia.total}` : ''}</span>`, !gr.cadeia && !um && `<span class="selo">${ms.length} lugares</span>`, ...areas.map(a => `<span class="selo">${esc(a)}</span>`)].filter(Boolean).join(' ')}</p>
+<p><a class="abrir" href="${linkMapa(P, m0.id)}">Ver ${um ? 'este evento' : gr.cadeia ? 'a primeira parte' : 'o primeiro lugar'} no mapa interativo</a></p>\n`;
+      if (um && m0.description) corpo += `<p>${esc(m0.description)}</p>\n`;
+      if (gr.cadeia) corpo += `<p>${esc(gr.nome)} é uma série de eventos do GTA VI: cada parte acontece num lugar, às vezes só depois da anterior. Abaixo, todas as partes que as bases abertas marcam, na ordem da fonte.</p>\n`;
+      if (pre.length) corpo += `<h2>Antes de ir</h2>\n${lista(pre, x => `<li>${esc(x)}</li>`)}\n`;
+      if (um || etapasIguais) {
+        corpo += `<h2>${um ? 'Onde acontece' : `Onde acontece (${ms.length} lugares)`}</h2>\n`;
+        corpo += um ? `<p>${esc(onde(m0) || 'Região ainda sem nome na base')}${m0.guia.local?.lugar ? ` · ${m0.guia.local.lugar.junto ? 'fica em' : 'perto de'} <b>${esc(m0.guia.local.lugar.nome)}</b>` : ''}.</p>\n`
+          : lista(ms, m => `<li><a href="${linkMapa(P, m.id)}">${esc(onde(m) || m.title)}</a>${m.guia.local?.lugar ? ` <span class="meta">· perto de ${esc(m.guia.local.lugar.nome)}</span>` : ''}</li>`) + '\n';
+        if (um && m0.guia.acesso) corpo += `<p><b>Como chegar:</b> ${esc(m0.guia.acesso)}</p>\n`;
+        corpo += `<h2>Como acontece · passo a passo</h2>\n<ol>${m0.guia.etapas.map(e => `<li>${esc(e)}</li>`).join('')}</ol>\n`;
+      } else {
+        corpo += `<h2>${gr.cadeia ? 'As partes, uma a uma' : 'Onde acontece e como'}</h2>\n`;
+        ms.forEach((m, i) => {
+          corpo += `<h3>${gr.cadeia ? `${i + 1}. ` : ''}${esc(m.title)}${onde(m) ? ` <span class="meta">· ${esc(onde(m))}</span>` : ''}</h3>\n`;
+          if (m.description && m.description !== m.title) corpo += `<p>${esc(m.description)}</p>\n`;
+          const preM = preDe(m.guia);
+          if (preM.length) corpo += `<p class="nota"><b>Antes de ir:</b> ${esc(preM.join(' · '))}</p>\n`;
+          corpo += `<ol>${m.guia.etapas.map(e => `<li>${esc(e)}</li>`).join('')}</ol>\n<p class="meta"><a href="${linkMapa(P, m.id)}">Ver esta parte no mapa</a></p>\n`;
+        });
+      }
+      if (desfechos.length) corpo += `<p><b>O que acontece:</b> ${esc(desfechos.join(' '))}</p>\n`;
+      if (recompensas.length) corpo += `<h2>Recompensa</h2>\n${lista(recompensas, x => `<li>${esc(x)}</li>`)}\n`;
+      if (alertas.length) corpo += `<p><b>Atenção:</b> ${esc(alertas.join(' '))}</p>\n`;
+      if (dicas.length) corpo += lista(dicas, x => `<li><b>Dica:</b> ${esc(x)}</li>`) + '\n';
+      if (refs.length) corpo += `<h2>Referência</h2>\n${refs.map(x => `<p>${esc(x)}</p>`).join('\n')}${explic.length ? `\n${explic.map(x => `<p>${esc(x)}</p>`).join('\n')}` : ''}\n`;
+      if (ligados.length) corpo += `<h2>Pontos ligados</h2>\n${lista(ligados, x => `<li><a href="${linkPin(P, x.id)}">${esc(x.title)}</a> <span class="meta">· ${esc(subLabel[x.subcategory] ?? '')}</span></li>`)}\n`;
+      if (colados.length) corpo += `<h2>No mesmo lugar</h2>\n${lista(colados.slice(0, 12), x => `<li><a href="${linkPin(P, x.id)}">${esc(x.title)}</a> <span class="meta">· ${esc(subLabel[x.subcategory] ?? '')}${x.description ? ` · ${esc(x.description)}` : ''}</span></li>`)}\n`;
+      if (perto.length) corpo += `<h2>Outros eventos por perto</h2>\n${lista(perto, ({ o, d }) => `<li><a href="${'../'.repeat(P - 2)}${o.slug}/">${esc(o.nome)}</a> <span class="meta">· ${d <= 16 ? 'bem perto' : 'perto'}</span></li>`)}\n`;
+      if (falta.length) corpo += `<p class="meta">A fonte ainda não diz: ${esc(falta.join(' · '))}. Viu no jogo? Abra o ponto no mapa e toque em “Eu sei como faz”.</p>\n`;
+      corpo += `<p class="meta">${ms.some(m => m.guia.curado) ? 'Passo a passo revisado à mão pelo O Corre' : 'Passo a passo montado frase a frase'} a partir da <a href="https://github.com/fbritoferreira/gta6" rel="noopener">Open GTA 6 Map</a> (CC BY 4.0). <a href="../">Todos os eventos</a>.</p>`;
+      const resumoTxt = (desfechos[0] ?? m0.guia.etapas.at(-1) ?? '').replace(/\s+/g, ' ');
+      gravar(caminho, pagina({
+        caminho, profundidade: P, h1: gr.cadeia ? `${gr.nome}: série de eventos do GTA VI` : `${gr.nome}: evento do GTA VI`, trilha: [{ nome: 'Eventos', caminho: 'guia/eventos/' }, { nome: gr.nome, caminho }],
+        titulo: gr.cadeia ? `${gr.nome} no GTA VI: todas as partes e onde ficam` : `${gr.nome} no GTA VI: como ativar o evento${recompensas.length ? ' e a recompensa' : ''}`,
+        descricao: `${gr.cadeia ? `Série "${gr.nome}" do GTA VI: as ${ms.length} partes` : `Evento "${gr.nome}" do GTA VI${um && onde(m0) ? ` (${onde(m0)})` : ''}`}, passo a passo em português. ${resumoTxt}`.slice(0, 158),
+        corpo,
+      }));
+    }
+    const porTipo = TIPOS_EV.map(t => ({ t, gs: evGrupos.filter(g => tipoDe(g) === t.id).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')) })).filter(x => x.gs.length);
+    const totalEv = evGrupos.reduce((a, g) => a + g.ms.length, 0);
+    gravar('guia/eventos/', pagina({
+      caminho: 'guia/eventos/', profundidade: 2, h1: `Eventos do GTA VI: os ${evGrupos.length} mais procurados`, trilha: [{ nome: 'Eventos', caminho: 'guia/eventos/' }],
+      titulo: `Eventos aleatórios do GTA VI: séries, recompensas e referências (${evGrupos.length} guias)`,
+      descricao: `Os eventos do GTA VI que mais rendem: mistérios em partes (OVNIs, Skunk Ape), eventos com recompensa e referências, com passo a passo em português.`,
+      corpo: `<p>Dos eventos aleatórios de Leonida, estes são os que têm mais o que fazer: séries em várias partes, os que dão recompensa e os que fazem referência a filmes e lendas. São ${evGrupos.length} guias cobrindo ${totalEv} pontos do mapa. A lista completa de eventos fica em <a href="../acontecimentos/#evento">Acontecimentos</a>.</p>
+<p>${porTipo.map(({ t }) => `<a href="#${t.id}">${esc(t.label)}</a>`).join(' · ')}</p>
+${porTipo.map(({ t, gs }) => `<h2 id="${t.id}">${esc(t.label)} <span class="meta">(${gs.length})</span></h2>\n<p class="meta">${esc(t.dica)}</p>\n<ul class="itens">${gs.map(g => `<li><a href="${g.slug}/">${esc(g.nome)}</a> <span class="meta">· ${g.cadeia ? `${g.ms.length} partes` : g.ms.length > 1 ? `${g.ms.length} lugares` : esc(onde(g.ms[0]) || '')}</span></li>`).join('')}</ul>`).join('\n')}
+<p class="meta">Pontos: Open GTA 6 Map (CC BY 4.0). Passo a passo em português pelo O Corre.</p>`,
+    }));
   }
 
   // troféus
@@ -255,6 +516,9 @@ ${versoes.map(v => `<h2 id="v${v.versao.replace(/\./g, '-')}">${esc(v.versao)}${
 <ul class="grade">
 ${resumo.map(({ c, totalCat, noMapa }) => `<li><a href="${esc(c.id)}/"><b>${esc(c.label)}</b></a><span>${totalCat ? `${num(totalCat)} no jogo · ` : ''}${num(noMapa)} no mapa</span></li>`).join('\n')}
 <li><a href="trofeus/"><b>Troféus</b></a><span>${tr.length} troféus · ${gs} G</span></li>
+${ees.length ? `<li><a href="easter-eggs/"><b>Easter eggs</b></a><span>${ees.length} segredos, cada um com página própria</span></li>` : ''}
+${raros.length ? `<li><a href="carros-raros/"><b>Carros raros e escondidos</b></a><span>${raros.length} carros, cada um com página própria</span></li>` : ''}
+${evGrupos.length ? `<li><a href="eventos/"><b>Eventos mais procurados</b></a><span>${evGrupos.length} guias: séries, recompensas e referências</span></li>` : ''}
 ${veiculos.length ? `<li><a href="catalogo-de-veiculos/"><b>Catálogo de veículos</b></a><span>${num(veiculos.length)} veículos com ficha</span></li>` : ''}
 ${versoes.length ? `<li><a href="novidades/"><b>Novidades</b></a><span>${versoes.length} versões · atual ${esc(versoes[0].versao)}</span></li>` : ''}
 </ul>`,

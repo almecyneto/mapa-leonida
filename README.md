@@ -65,6 +65,12 @@ O build transforma o CHANGELOG na página `guia/novidades/` e no `data/novidades
   `tipoAtivacao` (rua, garagem, escondido, container, recompensa, spawn, encomenda, etapas…), `variante` e `raridade`
   (`secreto` ou `raro`, com os motivos). O conversor põe as etiquetas `raro` + `secreto`/`variante-rara`; o app desenha o anel roxo/dourado
   (`raridadeDoPin`, `.mp-secreto`/`.mp-raro`), o chip "Carros raros e escondidos" (`verRaros`) e a lista `ListaCarrosRaros` (Veículos › Raros).
+- **Ficha do jogo e "conferido no jogo" (3.12)**: `src/dados/conferido-no-jogo.js` guarda o que foi visto no próprio jogo.
+  `FICHAS_DO_JOGO` (por modelo do catálogo: acesso/ferramenta, segurança, rastreador, valor de venda, registro, quem conferiu e quando)
+  aparece no cartão "Ficha do jogo" de todos os pins daquele carro e no catálogo (`FichaDoJogoCard`, `fichaDoJogoDe`); campo que o
+  catálogo já tem não é trocado. `CORRECOES_DE_PINS` (por id do pin) troca o nome de um pin que a base marcou errado e o painel avisa
+  "Corrigido no jogo" — fica fora dos dados gerados, então o robô não desfaz. Para acrescentar: mande a foto da tela do jogo e copie uma
+  entrada.
 - **Contador de acessos (3.11)**: `public/contador.php` (vai no zip do site) guarda o total em `contador-dados/visitas.json`, criado na
   primeira visita (não vem no zip, então subir uma versão nova não zera; não apague essa pasta). Começa em 200. O app (`useVisitas`,
   regra em `src/visitas.js`) pede "somar" uma vez por sessão e não antes de 30 min; robôs não contam. Para conferir depois de subir:
@@ -85,6 +91,29 @@ O build transforma o CHANGELOG na página `guia/novidades/` e no `data/novidades
   `recompensaOuReferencia`, `alertas`, `dicas`, `faltaSaber`, `cadeia` (série) e `ligados` (itens que são recompensa).
   `npm run exportar-guias` grava as listas completas (`exportacao/easter-eggs.json` e `exportacao/eventos-aleatorios.json`) com os
   nomes de campo do portal: `tipo_ativacao`, `prerequisitos`, `etapas`, `recompensa_ou_referencia`, `alertas`.
+- **Easter eggs completos (3.13)**: os 71 revisados à mão em `src/dados/easter-eggs.js`, com `temas` (11 temas, o 1º é o principal),
+  `naFoto` (o que aparece na captura da base), `contexto` (o filme, a lenda ou o lugar real por trás), `acesso` (como chegar) e `adulto`
+  (+18: aviso e foto borrada). O conversor completa `local` (área e lugar com nome colado ou perto, com a inspiração real do lugar, pelos
+  lugares e marcos da Open GTA 6 Map) e os títulos dos `ligados`. Na ficha: Onde fica, Na foto, Por trás do segredo, No mesmo lugar e
+  Outros segredos por perto; na aba Easter eggs, a lista **Por tema**.
+- **Onde fica em tudo (3.14)**: eventos e veículos também ganham `local` e, na ficha, "Onde fica" e "No mesmo lugar" (`SobreOPonto`).
+  Cada easter egg tem página própria em `guia/easter-eggs/<nome>/` (gerada por `scripts/gerar-paginas.mjs`, com o índice por tema), e
+  cada tema da lista tem o botão de rota de coleta.
+- **Site mais leve e carros raros (3.15)**: o conversor (`src/fontes/opengta6.js`, com os guias revisados) entra por `import()` só quando
+  o site não tem `public/data/fontes/opengta6.json`; o crédito da base fica em `src/fontes/opengta6-fonte.js` e os temas dos easter eggs em
+  `src/dados/temas-easter.js`. `public/.htaccess` liga compressão e cache (Apache/LiteSpeed; apague se a hospedagem der erro 500). Cada
+  carro raro tem página em `guia/carros-raros/<nome>/`, com a ficha do jogo.
+- **Eu sei como faz, eventos e acessos por dia (3.16)**:
+  - as janelas pouco usadas (ajuda, conta, dados, editor de pontos, progresso, salvar, Pix, novidades, reportar e as do "Eu sei como faz")
+    moram em `src/telas/janelas.tsx` e entram por `React.lazy` (o pedaço vem em segundo plano depois que o mapa abre; sem internet, a
+    janela mostra "Recarregar" em vez de quebrar a tela);
+  - **"Eu sei como faz"**: onde a ficha diz "a fonte ainda não diz", o botão abre a janela de dica (`ContribuirModal`). Com o Supabase, a
+    dica vai pela função `enviar_contribuicao` e entra como pendente; só aparece em "A comunidade conta" (`ComunidadeConta`) depois que um
+    moderador aprova (`ModerarModal`, em Sua conta › Moderar dicas). Sem o Supabase, a janela copia o texto e abre o Instagram;
+  - **páginas dos eventos** em `guia/eventos/<nome>/`: séries numa página só (Mistério dos OVNIs, Skunk Ape…) e eventos com recompensa,
+    referência ou revisados à mão (o mesmo evento em vários lugares divide uma página);
+  - **acessos por dia**: o `contador.php` também soma por dia (horário de Brasília, até 400 dias; `?acao=dias`) e a página
+    `estatisticas.html` (sem link no mapa, fora do Google) mostra o gráfico. Sem PHP, a função `acessos_por_dia` do Supabase.
 - **Ferramentas no dock** (com o mapa limpo, a rota e o "Estou aqui" usam os itens importantes):
   - **Rota de coleta**: o caminho mais curto entre o que falta (vizinho mais próximo + 2-opt, 10, 20 ou 30 paradas), desenhado no mapa e
     listado em ordem. Em linha reta, não segue as ruas.
@@ -127,7 +156,7 @@ Cada tipo de informação mora num lugar só, para dar para atualizar sem mexer 
 |---|---|---|
 | Pinos (`pinsDatabase`) | `public/data/` (markers.json, fontes/*.json) e os conversores em `src/fontes/` e `scripts/` | cada ponto: id, tipo (subcategoria), posição, ficha, fotos, fonte. O Action atualiza as bases abertas todo dia. |
 | Tipos de pin (`pinTypesConfig`) | `src/dados/tipos-de-pin.tsx` | o desenho de cada tipo, qual camada usa qual desenho e a legenda |
-| Guias de interação (`easterEggsGuides` + eventos) | `src/fontes/guias.js` (automático) e `src/dados/guias-curadas.js` (revisados à mão) | tipo de ativação, pré-requisitos, passo a passo, desfecho/recompensa/referência e alertas de cada easter egg e evento, pelo id do pin |
+| Guias de interação (`easterEggsGuides` + eventos) | `src/fontes/guias.js` (automático), `src/dados/guias-curadas.js` e `src/dados/easter-eggs.js` (revisados à mão) | tipo de ativação, pré-requisitos, passo a passo, desfecho/recompensa/referência e alertas de cada easter egg e evento, pelo id do pin |
 | Regiões (`regionsDatabase`) | `src/dados/regioes.ts` | os condados: nome, contorno, onde fica o rótulo e o cenário |
 
 Todo easter egg e evento novo das bases já ganha um guia automático no robô de dados. Para revisar um à mão, acrescente uma entrada em
@@ -474,7 +503,7 @@ inclusive quando a pessoa volta para a aba. Sem conta configurada, o botão nem 
 
 **1. Banco e login (Supabase, plano Free)**
 1. Crie um projeto em supabase.com.
-2. Em **SQL Editor**, rode `supabase/schema.sql` (tabelas `progresso` e `relatorios` com RLS e a função `apagar_minha_conta`). Pode rodar de novo quando o arquivo mudar.
+2. Em **SQL Editor**, rode `supabase/schema.sql` (tabelas `progresso` e `relatorios` com RLS, a função `apagar_minha_conta`, o contador e as dicas do "Eu sei como faz"). Pode rodar de novo quando o arquivo mudar.
 3. Em **Authentication › Sign In / Providers**, deixe **Email** ligado.
 4. Em **Authentication › URL Configuration**: *Site URL* = `https://www.onzeinicial.com.br/mapa-gta6/` e, em *Redirect URLs*, o mesmo endereço
    (e `http://localhost:5173/` para testar no computador).
@@ -503,11 +532,26 @@ A chave pública é feita para ficar no site; quem protege os dados são as regr
 **Google (opcional)**: em **Authentication › Providers › Google**, ative com o Client ID e o Secret do Google Cloud Console (URI de
 redirecionamento `https://SEU-PROJETO.supabase.co/auth/v1/callback`) e ponha `"google": true` no `nuvem.json` (ou `VITE_LOGIN_GOOGLE=sim`).
 
+**Moderar as dicas do "Eu sei como faz" (3.16)**: entre no site com o seu e-mail uma vez (para a conta existir). Depois, no **SQL Editor**,
+rode uma vez a linha abaixo trocando `SEU_EMAIL_AQUI` pelo e-mail com que você entrou (é no painel do Supabase, não no site):
+
+```sql
+insert into public.moderadores (user_id) select id from auth.users where email = 'SEU_EMAIL_AQUI';
+```
+
+No site, em **Sua conta**, aparece **Moderar dicas**: a fila do que chegou (dá para corrigir o texto antes de aprovar), o que está no ar
+(para tirar) e o link para **Acessos por dia**. Uma dica só aparece para todo mundo depois de aprovada. A mesma pessoa manda no máximo 6
+dicas por hora e 20 por dia, sem links; o banco não guarda o IP (só um código embaralhado que muda todo dia).
+
 **Apagar conta (LGPD)**: o jogador apaga a conta pelo próprio site (Sua conta › Apagar minha conta). Os relatórios enviados pelos jogadores
 aparecem na tabela `relatorios` (Table Editor) para moderação. Antes de divulgar o login, preencha o nome e o contato do responsável em
 `public/privacidade.html`.
 
 ## Estatísticas de acesso (opcional)
+
+**Acessos por dia (3.16)**: abra `https://SEU-SITE/mapa-gta6/estatisticas.html`. A página não tem link no mapa (só em Moderar dicas) e não
+aparece no Google; mostra hoje, ontem, a média dos últimos 7 dias, o melhor dia e o gráfico de 7, 30 ou 90 dias. Os dias começam a contar
+a partir da 3.16 (o total de antes continua). Quem souber o endereço vê os números: são só contagens do dia, sem nada sobre quem acessou.
 
 Defina `VITE_PLAUSIBLE_DOMAIN` com o seu domínio para contar visitas sem cookies (plausible.io). Deixe vazio para não usar.
 
@@ -527,7 +571,8 @@ index.html                SEO, Open Graph, fontes
 src/main.tsx              carrega dados e login, registra o service worker
 src/App.tsx               o app inteiro (tipos, catálogo, mapa, HUD, painéis, editor, nuvem) + nota técnica no fim
 src/dados/tipos-de-pin.tsx  desenho de cada tipo de pin e a legenda (pinTypesConfig)
-src/dados/guias-curadas.js  guias revisados à mão dos easter eggs e eventos (easterEggsGuides)
+src/dados/guias-curadas.js  guias revisados à mão dos eventos e veículos (easterEggsGuides), mais os easter eggs abaixo
+src/dados/easter-eggs.js  os 71 easter eggs revisados à mão: tema, passos, foto descrita, contexto, como chegar, +18
 src/fontes/guias.js       gerador do guia de interação (tipo de ativação, passos, recompensa…) · guias-rotulos.js: rótulos e subtítulo
 src/dados/regioes.ts      os condados de Leonida (regionsDatabase)
 src/gtadb-base.ts         pontos do gtadb (gerado por scripts/gerar_gtadb.py)
@@ -538,7 +583,10 @@ public/data/veiculos.json catálogo de veículos com as fotos
 public/imagens/veiculos/  fotos dos veículos (WebP) + creditos.json
 public/sw.js              modo offline
 public/privacidade.html   privacidade (LGPD) e aviso de fã
-supabase/schema.sql       banco opcional (progresso + relatórios + apagar conta + contador de acessos sem PHP)
+supabase/schema.sql       banco opcional (progresso + relatórios + apagar conta + contador sem PHP + dicas "Eu sei como faz" e moderação)
+src/telas/janelas.tsx     janelas pouco usadas (carregam só quando abrem): ajuda, conta, editor, salvar, Pix, novidades, dicas, moderação
+public/estatisticas.html  acessos por dia (gráfico) · public/estatisticas.js: lê o contador.php ou o Supabase
+src/dados/conferido-no-jogo.js  fichas tiradas do jogo (por modelo) e correções de pins
 public/contador.php       contador de acessos (PHP, sem serviço de fora) · src/visitas.js: a regra de quando contar
 supabase/email-codigo.html  modelo do e-mail com o código de entrada
 src/conta.ts              login com e-mail: configuração (data/nuvem.json), chave secreta recusada, mensagens de erro

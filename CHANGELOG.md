@@ -7,6 +7,117 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.16.0 — 29/11/2026 · Eu sei como faz, páginas dos eventos e acessos por dia
+
+Inclui tudo da 3.15.0 (e, com ela, das anteriores).
+
+- **"Eu sei como faz"**: onde a ficha diz "a fonte ainda não diz" (629 pontos), o botão abre uma janela para o jogador contar o que sabe:
+  sobre o quê (horário, recompensa…), como faz, como quer aparecer (opcional) e a confirmação de que escreveu com as próprias palavras.
+  - com o login ligado (Supabase), a dica vai para uma fila e **só aparece depois que um moderador aprova**, no bloco
+    **"A comunidade conta"** do ponto, com o apelido e a data. Sem links, no máximo 6 dicas por hora e 20 por dia por pessoa; o banco não
+    guarda o IP (só um código embaralhado que muda todo dia);
+  - **Moderar dicas** (em Sua conta, só para quem você cadastrar como moderador): a fila com o ponto, o assunto e o texto (dá para corrigir
+    antes de aprovar), aprovar, recusar e tirar do ar o que já foi aprovado;
+  - sem o login ligado, a janela copia a dica pronta e abre o Instagram do @eunetomachado para mandar por mensagem;
+  - **rode de novo o `supabase/schema.sql`** para ligar (veja "Moderar as dicas" no README). A política de privacidade explica o que é guardado.
+- **Páginas dos eventos mais procurados** (`/guia/eventos/misterio-dos-ovnis/`, `/guia/eventos/pe-grande/`…): 47 guias cobrindo 82 eventos.
+  As **séries ficam numa página só**, com todas as partes em ordem (Mistério dos OVNIs com 14, Mistério do Skunk Ape com 13, Desaparecidos de
+  Port Gellhorn, Avião caído e o iate da cocaína…); os eventos com recompensa, referência ou revisados à mão têm página própria (o mesmo
+  evento em vários lugares divide uma). Cada página tem onde acontece, antes de ir, o passo a passo, a recompensa, a referência, pontos
+  ligados, o que tem no mesmo lugar e outros eventos por perto. Mais o índice **Eventos** em quatro grupos. O sitemap passa a ter 303
+  endereços, e a lista de acontecimentos ganha o link "guia completo".
+- **Acessos por dia**: o contador passa a somar também por dia (horário de Brasília, guarda até 400 dias) e a página
+  **`estatisticas.html`** mostra hoje, ontem, a média dos últimos 7 dias, o melhor dia, os totais e o gráfico de 7, 30 ou 90 dias. A página
+  não tem link no mapa (só em Moderar dicas) e não aparece no Google. Os dias começam a contar a partir desta versão; o total continua.
+  Funciona com o `contador.php` ou, sem PHP, com o Supabase.
+- **Mais leve ainda**: o editor de pontos e as janelas pouco usadas (ajuda, conta, dados, progresso, salvar, Pix, novidades, reportar e as
+  novas do "Eu sei como faz") saíram do código que abre o mapa: 821 KB → 771 KB (241 KB → 233 KB comprimido). Elas chegam em segundo plano
+  depois que o mapa abre, então abrem na hora e funcionam sem internet; se mesmo assim não carregarem, aparece um aviso com "Recarregar"
+  em vez de a tela quebrar.
+
+## 3.15.0 — 29/11/2026 · Site mais leve e páginas dos carros raros
+
+Inclui tudo da 3.14.0 (e, com ela, das anteriores).
+
+- **Site mais leve no celular**:
+  - o código que abre o mapa caiu de 949 KB para 821 KB: o conversor da Open GTA 6 Map e os guias revisados à mão (123 KB) só
+    carregam se o site não tiver o arquivo já convertido — o que, no site publicado, não acontece;
+  - **`.htaccess` novo** (pasta do site): liga a compressão e o cache no servidor (Apache/LiteSpeed). Com ele, a primeira visita baixa
+    uns 600 KB em vez de uns 3 MB (dados 1,9 MB → 331 KB; código 821 KB → 241 KB), e quem volta só baixa o que mudou. Os arquivos com o
+    número da versão no nome ficam guardados no aparelho; página, dados e o service worker sempre conferem se há versão nova. Se a
+    hospedagem não aceitar alguma linha, aparece "Erro 500": é só apagar o `.htaccess`.
+- **Uma página por carro raro** (`/guia/carros-raros/piccia-furia/`, `/guia/carros-raros/spiderweb-coquette/`…): os 153 carros raros e
+  escondidos, com por que é raro, onde fica, a **ficha do jogo** (acesso, segurança, rastreador, venda, registro — ou "a conferir" com o
+  convite para mandar a foto), o passo a passo, pontos ligados, a série (projetos do Wyman), o que mais tem no mesmo lugar, outros raros
+  por perto e o modelo no catálogo. Mais o índice **Carros raros e escondidos**, nos mesmos grupos da aba Veículos › Raros. O site passa
+  a ter 253 páginas no sitemap, e a lista de veículos ganha o link "guia completo" em cada raro.
+
+## 3.14.0 — 29/11/2026 · Onde fica em tudo e páginas dos easter eggs
+
+Inclui tudo da 3.13.0 (e, com ela, das anteriores).
+
+- **"Onde fica" e "No mesmo lugar" nos eventos e nos veículos** (antes, só nos easter eggs): a ficha dos 450 eventos aleatórios e dos 473
+  veículos mostra a área (442 eventos e 470 veículos), o lugar com nome colado ou perto (com a inspiração real quando a base diz — o Cheetah
+  da placa POUNCE fica na Vercetti Estate, inspirada em Star Island) e a lista do que mais a base marca colado ao ponto: cartas, cofres,
+  armas, meteoritos, revistas, veículos. A área também passa a aparecer nas listas e na busca.
+- **Uma página por easter egg** (`/guia/easter-eggs/orca/`, `/guia/easter-eggs/scarface/`…): os 71, com o passo a passo, onde fica, a foto
+  com crédito (menos nos +18), referência, "por trás do segredo", pontos ligados, a série, o que mais tem no mesmo lugar e os outros
+  segredos por perto, com o botão para abrir o ponto no mapa. Mais o índice **Todos os easter eggs** por tema. Entram no sitemap (agora são
+  99 páginas) e a lista de mistérios ganha o link "guia completo" em cada um.
+- **Rota por tema**: na aba Easter eggs › Por tema, o botão de rota em cada tema traça a rota de coleta só com os que faltam daquele tema
+  (de onde você está, se marcou "Estou aqui", ou do centro do mapa).
+- Exportação (`npm run exportar-guias`): todos os itens (easter eggs, eventos e veículos) trazem `local` e `no_mesmo_lugar`.
+
+## 3.13.0 — 29/11/2026 · Easter eggs completos
+
+Inclui tudo da 3.12.0 (e, com ela, das anteriores).
+
+- **Os 71 easter eggs revisados à mão** (antes eram 49): passo a passo reescrito, sem frases copiadas da descrição, e com o que a própria
+  Open GTA 6 Map marca **no mesmo lugar** cruzado com cada segredo. Exemplos:
+  - **Encontro alienígena**: o enigma inteiro (subir pela torre e entrar pela escotilha, código da porta — 2341, 1243 ou 4312 —, botões
+    azuis, "não entre pela porta do meio, só tem radiação") e o desfecho: o alienígena é resgatado por um OVNI que destrói os carros do FIB;
+  - **Laboratório dos caranguejos** (Giant Grab, enigma e caranguejo mutante) virou uma série de 3, com a senha do computador (CLEAVES),
+    os cofres 0072 e 0212 e a submetralhadora única do lugar;
+  - **Movimento #NoFlushers**: como a série funciona (escaneie, responda, reunião no Frank's Waffles com o código 00-00-02) e os 12
+    cartazes, QR codes e marcações do WAiNK ligados;
+  - **Scarface**: a cena, a submetralhadora "Little Friend" no quarto manchado de sangue do Sunlite Motel e a Ocean Drive, 728, onde a cena
+    da motosserra foi filmada;
+  - **Cama que apita**: o WAiNK no colchão libera a revista de tatuagem "carta de tarô"; **baleia encalhada**: solta um meteorito;
+    **vídeo de SOS**: o SOS escrito no chão, com um meteorito no "O"; **Hyde Island**: a arma única tirada do caçador.
+- **Tema de cada segredo**: Filmes, séries e jogos · Homenagens à série GTA · Lendas da Flórida e da internet · Sobrenatural e terror ·
+  Alienígenas · Enigmas e códigos · Debaixo d'água · Bichos e natureza · Cenas de crime · Curiosidades · Conteúdo adulto (+18).
+  Aparece como selo na ficha e vira filtro na barra de filtros.
+- **Aba Easter eggs › Por tema**: os 71 agrupados por tema, com onde fica, quantos passos tem e o selo +18; cada grupo abre no mapa.
+- **Ficha de cada easter egg** ganha:
+  - **Onde fica**: a área (66 dos 71) e o lugar com nome colado ou perto ("Fica em: Oceanário de Vice City"), com a inspiração real
+    desse lugar quando a base diz (o oceanário é inspirado no Miami Seaquarium);
+  - **Na foto**: o que aparece na captura da base (43 com foto);
+  - **Por trás do segredo**: o filme, a série, a lenda da Flórida ou o lugar real por trás (Skunk Ape, Fonte da Juventude, píton-birmanesa,
+    narcossubmarinos, "Birds Aren't Real", a orca Lolita), escrito com palavras nossas — o que é só teoria vem marcado como teoria;
+  - **No mesmo lugar**: cartas, cofres, armas, meteoritos, revistas e veículos colados ao segredo;
+  - **Outros segredos por perto**, com "Fazer os N de uma vez";
+  - **Como chegar** no "Antes de ir" (no mar, pelo telhado, pelo pântano) e, nos submersos, o equipamento de mergulho e a marina
+    mais perto; na árvore do J+L, a Ammu-Nation ao lado.
+- **Conteúdo adulto**: os 5 easter eggs +18 avisam no topo da ficha e a foto fica borrada até a pessoa pedir.
+- Nomes mais limpos: sai o "Easter egg:" da frente ("Casa de Halloween" em vez de "Easter egg: casa de Halloween").
+- Séries contadas de novo depois dos guias revisados (o QR code do site de verdade entrou no #NoFlushers: agora são 6).
+- Exportação (`npm run exportar-guias`): o `easter-eggs.json` traz tema, foto descrita, contexto, como chegar, +18 e onde fica.
+
+## 3.12.0 — 29/11/2026 · Ficha do jogo em todos os carros
+
+Inclui tudo da 3.11.0 (e, com ela, das anteriores).
+
+- **Ficha do jogo em todos os veículos**: o painel de cada carro (no mapa e no catálogo) mostra a mesma tela do jogo ao mirar o carro:
+  **Acesso, Segurança, Rastreador, Valor de venda e Registro**, com marca e modelo no topo. O que já se sabe aparece preenchido; o que
+  falta aparece como "a conferir", com o convite para mandar a foto da ficha para o @eunetomachado.
+- **Conferido no jogo** (`src/dados/conferido-no-jogo.js`): fichas tiradas do próprio jogo, por modelo, valendo para todos os pins e para o
+  catálogo. Primeira: **Piccia Furia** — clonador de chaves, alarme, rastreador avançado, venda $20.950, registro $66.250.
+- **Correção**: a garagem em Mariana County que a Open GTA 6 Map marca como "Granforma Zorrusso" tem um **Piccia Furia** no jogo. O pin
+  agora se chama Piccia Furia, liga à ficha certa do catálogo e avisa "Corrigido no jogo". A correção fica guardada à parte, então o robô
+  de dados não desfaz.
+- O passo a passo do carro ganha o que a ficha do jogo diz (usar o clonador de chave, alarme, rastreador), quando a fonte não disse.
+- Segurança tirada do texto da fonte também ("trancado", "com alarme").
+
 ## 3.11.0 — 29/11/2026 · Carros raros, guia de cada veículo e contador
 
 Inclui tudo da 3.10.0 (e, com ela, das anteriores).

@@ -16,10 +16,12 @@
  * Gratuito e sem bloqueios. Projeto de fã, sem afiliação com a Rockstar Games.
  * Mapa-base: blocos do gtadb.org (CC BY 4.0) ou o pôster oficial; pontos das bases abertas, com crédito.
  */
-import { createContext, memo, useCallback, useContext, useDeferredValue, useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createContext, lazy, memo, Suspense, useCallback, useContext, useDeferredValue, useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AUTOR, PIX_APOIO, PIX_CIDADE, PIX_NOME } from './dados/autor';
 import { brCodePix, qrCaminhoSvg, qrMatriz } from './qr';
 import { BASE_VISITAS, deveContarVisita, totalValido } from './visitas.js';
+import { FICHAS_DO_JOGO } from './dados/conferido-no-jogo.js';
+import { TEMAS_EASTER } from './dados/temas-easter.js';
 import { expandirBase } from './fontes/compactar.js';
 export { AUTOR, PIX_APOIO };
 /** Pix copia e cola (BR Code) da chave do apoio: o mesmo texto vira o QR Code. */
@@ -29,55 +31,22 @@ import { REGIOES } from './dados/regioes';
 import { ICONE_DA_CAMADA, CAMADAS_DE_CARRO, IconeTipo, LEGENDA, type TipoIcone } from './dados/tipos-de-pin';
 import { ORDEM_TIPOS, TIPOS_ATIVACAO, ehVeiculo, rotuloTipo, subtituloDe } from './fontes/guias-rotulos.js';
 import type { GuiaInteracao, TipoAtivacao } from './fontes/guias';
-import { chaveSecreta, codigoLimpo, emailValido, lerConfigNuvem, mensagemDeErroConta, type ErroConta } from './conta';
+import { chaveSecreta, codigoLimpo, lerConfigNuvem, type ErroConta } from './conta';
 import { createPortal } from 'react-dom';
-import type { CSSProperties, HTMLAttributes, MouseEvent as RMouseEvent, PointerEvent as RPointerEvent, ReactNode, Ref, RefObject } from 'react';
+import type { ComponentType, CSSProperties, HTMLAttributes, MouseEvent as RMouseEvent, PointerEvent as RPointerEvent, ReactNode, Ref, RefObject } from 'react';
 // Ícones Lucide. No seu projeto use o pacote oficial:
 //   import { Search, Eye, EyeOff, ... } from 'lucide-react'   (type Icon = LucideIcon)
 import {
-  LuSearch as Search, LuEye as Eye, LuEyeOff as EyeOff, LuTrophy as Trophy, LuFileJson as FileJson,
-  LuDownload as Download, LuUpload as Upload, LuCopy as Copy, LuX as X, LuCheck as Check, LuPlus as Plus,
-  LuMinus as Minus, LuRotateCcw as RotateCcw, LuPanelLeftClose as PanelLeftClose, LuPanelLeftOpen as PanelLeftOpen,
-  LuChevronDown as ChevronDown, LuMapPin as MapPin, LuClock as Clock, LuCloudSun as CloudSun, LuUser as User,
-  LuGift as Gift, LuFlag as Flag, LuShuffle as Shuffle, LuBanknote as Banknote, LuGem as Gem, LuPlane as Plane,
-  LuSprayCan as SprayCan, LuPackage as Package, LuBird as Bird, LuCar as Car,
-  LuSailboat as Sailboat, LuRadar as Radar, LuCassetteTape as CassetteTape,
-  LuFootprints as Footprints, LuHouse as House, LuCrosshair as Crosshair, LuWrench as Wrench,
-  LuSparkles as Sparkles, LuDrama as Drama, LuWalletCards as WalletCards, LuBriefcase as Briefcase, LuMic as Mic, LuSpline as Spline,
-  LuWind as Wind, LuGauge as Gauge, LuTimer as Timer, LuBike as Bike, LuContainer as Container, LuFlagTriangleRight as FlagTriangleRight,
-  LuWaves as Waves, LuSwords as Swords, LuTarget as Target, LuVolleyball as Volleyball, LuStore as Store, LuPawPrint as PawPrint,
-  LuCat as Cat, LuFish as Fish, LuGhost as Ghost, LuAnchor as Anchor, LuBuilding2 as Building2, LuShirt as Shirt, LuBoxes as Boxes,
-  LuActivity as Activity, LuFilterX as FilterX, LuZap as Zap, LuGamepad2 as Gamepad2,
-  LuSiren as Siren, LuHandshake as Handshake, LuUserX as UserX, LuSandwich as Sandwich, LuWine as Wine, LuScale as Scale,
-  LuLandmark as Landmark, LuHandCoins as HandCoins, LuTruck as Truck, LuVault as Vault, LuMonitor as Monitor, LuDoorClosed as DoorClosed,
-  LuFlaskConical as FlaskConical, LuCoins as Coins, LuSword as Sword, LuShield as Shield, LuTv as Tv, LuWatch as Watch, LuOrbit as Orbit,
-  LuNewspaper as Newspaper, LuBookOpen as BookOpen, LuMusic as Music, LuCompass as Compass, LuShip as Ship, LuShovel as Shovel,
-  LuCamera as Camera, LuShapes as Shapes, LuSignpost as Signpost, LuSparkle as Sparkle, LuRabbit as Rabbit, LuDog as Dog, LuTurtle as Turtle,
-  LuBug as Bug, LuCarFront as CarFront, LuClipboardList as ClipboardList, LuPaintBucket as PaintBucket, LuFuel as Fuel, LuDroplets as Droplets,
-  LuPlugZap as PlugZap, LuWarehouse as Warehouse, LuKeyRound as KeyRound, LuBus as Bus, LuTrainFront as TrainFront, LuCreditCard as CreditCard,
-  LuDumbbell as Dumbbell, LuPartyPopper as PartyPopper, LuTreePalm as TreePalm, LuRecycle as Recycle, LuScissors as Scissors,
-  LuPenTool as PenTool, LuSmartphone as Smartphone, LuUtensilsCrossed as UtensilsCrossed, LuCoffee as Coffee, LuBeer as Beer, LuPizza as Pizza,
-  LuCircleDot as CircleDot, LuGoal as Goal, LuDices as Dices, LuFlower2 as Flower2, LuUmbrella as Umbrella, LuMountain as Mountain, LuFan as Fan,
-  LuHourglass as Hourglass, LuRocket as Rocket, LuFocus as Focus, LuMove as Move, LuDatabase as Database, LuImageUp as ImageUp, LuImage as ImageIcon,
-  LuLogIn as LogIn, LuLogOut as LogOut, LuCloud as Cloud, LuCloudOff as CloudOff, LuRefreshCw as RefreshCw, LuPencilLine as PencilLine, LuTrendingUp as TrendingUp, LuLocateFixed as LocateFixed,
-  LuMap as MapIcon, LuTrash2 as Trash2, LuLock as Lock, LuListChecks as ListChecks,
-  LuMousePointer2 as MousePointer2, LuInfo as Info, LuShare2 as Share2, LuArrowRight as ArrowRight, LuMegaphone as Megaphone, LuHeart as Heart, LuQrCode as QrCode, LuLayoutGrid as LayoutGrid, LuEgg as Egg, LuZoomIn as ZoomIn, LuZoomOut as ZoomOut, LuLayers as Layers, LuChevronUp as ChevronUp, LuImageOff as ImageOff, LuListOrdered as ListOrdered, LuEraser as Eraser, LuNotebookPen as NotebookPen, LuMapPinPlus as MapPinPlus,
-  LuRoute as Route, LuUsers as Users, LuMonitorSmartphone as MonitorSmartphone,
-  LuStar as Star, LuLightbulb as Lightbulb, LuCircleHelp as CircleHelp, LuLink as LinkIcon, LuTriangleAlert as TriangleAlert,
-  LuMedal as Medal, LuAward as Award, LuCircle as CircleIcon, LuCircleCheck as CircleCheck, LuPencil as Pencil,
-  LuKeyboard as Keyboard, LuChevronRight as ChevronRight, LuCrown as Crown,
-  LuChevronLeft as ChevronLeft, LuMaximize2 as Maximize2, LuArrowUp as ArrowUp, LuArrowDown as ArrowDown, LuScanLine as ScanLine,
-  LuCalendar as Calendar, LuBookMarked as BookMarked, LuImagePlus as ImagePlus, LuMapPinned as MapPinned, LuCircleX as CircleX,
-  LuClipboardPen as ClipboardPen, LuListTree as ListTree,
-  LuBuilding as Building, LuSkull as Skull, LuHospital as Hospital, LuShieldAlert as ShieldAlert, LuChefHat as ChefHat,
-  LuShieldEllipsis as ShieldEllipsis, LuBriefcaseBusiness as BriefcaseBusiness, LuMailOpen as MailOpen, LuFlame as Flame,
-  LuExternalLink as ExternalLink, LuLanguages as Languages,
+  LuSearch as Search, LuEye as Eye, LuEyeOff as EyeOff, LuTrophy as Trophy, LuFileJson as FileJson, LuDownload as Download, LuX as X, LuCheck as Check, LuPlus as Plus, LuMinus as Minus, LuRotateCcw as RotateCcw, LuChevronDown as ChevronDown, LuMapPin as MapPin, LuClock as Clock, LuCloudSun as CloudSun, LuUser as User, LuGift as Gift, LuFlag as Flag, LuShuffle as Shuffle, LuBanknote as Banknote, LuGem as Gem, LuPlane as Plane, LuSprayCan as SprayCan, LuPackage as Package, LuBird as Bird, LuCar as Car, LuSailboat as Sailboat, LuRadar as Radar, LuCassetteTape as CassetteTape, LuFootprints as Footprints, LuHouse as House, LuCrosshair as Crosshair, LuWrench as Wrench, LuSparkles as Sparkles, LuDrama as Drama, LuWalletCards as WalletCards, LuBriefcase as Briefcase, LuMic as Mic, LuSpline as Spline, LuWind as Wind, LuGauge as Gauge, LuTimer as Timer, LuBike as Bike, LuContainer as Container, LuFlagTriangleRight as FlagTriangleRight, LuWaves as Waves, LuSwords as Swords, LuTarget as Target, LuVolleyball as Volleyball, LuStore as Store, LuPawPrint as PawPrint, LuClapperboard as Clapperboard, LuPuzzle as Puzzle, LuFish as Fish, LuGhost as Ghost, LuAnchor as Anchor, LuBuilding2 as Building2, LuShirt as Shirt, LuBoxes as Boxes, LuActivity as Activity, LuFilterX as FilterX, LuZap as Zap, LuGamepad2 as Gamepad2, LuSiren as Siren, LuHandshake as Handshake, LuUserX as UserX, LuSandwich as Sandwich, LuWine as Wine, LuScale as Scale, LuLandmark as Landmark, LuHandCoins as HandCoins, LuTruck as Truck, LuVault as Vault, LuMonitor as Monitor, LuDoorClosed as DoorClosed, LuFlaskConical as FlaskConical, LuCoins as Coins, LuSword as Sword, LuShield as Shield, LuWatch as Watch, LuOrbit as Orbit, LuNewspaper as Newspaper, LuBookOpen as BookOpen, LuMusic as Music, LuCompass as Compass, LuShip as Ship, LuShovel as Shovel, LuCamera as Camera, LuShapes as Shapes, LuSignpost as Signpost, LuSparkle as Sparkle, LuRabbit as Rabbit, LuDog as Dog, LuTurtle as Turtle, LuBug as Bug, LuCarFront as CarFront, LuClipboardList as ClipboardList, LuPaintBucket as PaintBucket, LuFuel as Fuel, LuDroplets as Droplets, LuPlugZap as PlugZap, LuWarehouse as Warehouse, LuKeyRound as KeyRound, LuBus as Bus, LuTrainFront as TrainFront, LuCreditCard as CreditCard, LuDumbbell as Dumbbell, LuPartyPopper as PartyPopper, LuTreePalm as TreePalm, LuRecycle as Recycle, LuScissors as Scissors, LuPenTool as PenTool, LuSmartphone as Smartphone, LuUtensilsCrossed as UtensilsCrossed, LuCoffee as Coffee, LuBeer as Beer, LuPizza as Pizza, LuCircleDot as CircleDot, LuGoal as Goal, LuDices as Dices, LuFlower2 as Flower2, LuUmbrella as Umbrella, LuFan as Fan, LuHourglass as Hourglass, LuRocket as Rocket, LuFocus as Focus, LuMove as Move, LuDatabase as Database, LuImage as ImageIcon, LuLogIn as LogIn, LuCloud as Cloud, LuRefreshCw as RefreshCw, LuPencilLine as PencilLine, LuTrendingUp as TrendingUp, LuLocateFixed as LocateFixed, LuMap as MapIcon, LuTrash2 as Trash2, LuLock as Lock, LuListChecks as ListChecks, LuMousePointer2 as MousePointer2, LuInfo as Info, LuArrowRight as ArrowRight, LuMegaphone as Megaphone, LuHeart as Heart, LuQrCode as QrCode, LuLayoutGrid as LayoutGrid, LuEgg as Egg, LuZoomIn as ZoomIn, LuZoomOut as ZoomOut, LuLayers as Layers, LuChevronUp as ChevronUp, LuImageOff as ImageOff, LuListOrdered as ListOrdered, LuEraser as Eraser, LuNotebookPen as NotebookPen, LuMapPinPlus as MapPinPlus, LuRoute as Route, LuUsers as Users, LuMonitorSmartphone as MonitorSmartphone, LuStar as Star, LuLightbulb as Lightbulb, LuCircleHelp as CircleHelp, LuLink as LinkIcon, LuTriangleAlert as TriangleAlert, LuMedal as Medal, LuAward as Award, LuCircle as CircleIcon, LuCircleCheck as CircleCheck, LuPencil as Pencil, LuChevronRight as ChevronRight, LuCrown as Crown, LuChevronLeft as ChevronLeft, LuMaximize2 as Maximize2, LuArrowUp as ArrowUp, LuArrowDown as ArrowDown, LuScanLine as ScanLine, LuCalendar as Calendar, LuBookMarked as BookMarked, LuMapPinned as MapPinned, LuCircleX as CircleX, LuClipboardPen as ClipboardPen, LuListTree as ListTree, LuBuilding as Building, LuSkull as Skull, LuHospital as Hospital, LuShieldAlert as ShieldAlert, LuChefHat as ChefHat, LuShieldEllipsis as ShieldEllipsis, LuBriefcaseBusiness as BriefcaseBusiness, LuMailOpen as MailOpen, LuFlame as Flame, LuExternalLink as ExternalLink, LuLanguages as Languages,
 } from 'react-icons/lu';
 import type { IconType } from 'react-icons';
 import { CLASSES_VEICULO, VEICULOS_BASE, VEICULOS_FONTE } from './veiculos-base';
 import { GTADB_BASE, GTADB_FONTE, GTADB_INSPIRA, GTADB_TIPOS } from './gtadb-base';
 import type { GtadbLinha } from './gtadb-base';
-import { FONTE_OPENGTA6, converterOpenGta6, traduzirDescricao, type TraducoesOpenGta6 } from './fontes/opengta6.js';
+import { FONTE_OPENGTA6 } from './fontes/opengta6-fonte.js';
+import type { TraducoesOpenGta6 } from './fontes/opengta6.js';
+// o conversor da Open GTA 6 Map (com os guias revisados) só carrega quando o site não tem o arquivo já convertido (3.15)
+const carregarConversor = () => import('./fontes/opengta6.js');
 import { CAPITULOS_WIKI, MISSOES, TOTAIS_WIKI, TROFEUS_WIKI, WIKI_FONTE } from './wiki-base';
 import type { WikiMissao } from './wiki-base';
 
@@ -219,7 +188,7 @@ export const IMPORTANTES: SubcategoryId[] = [
 ];
 
 type SubDef = [id: string, label: string, icon: Icon, total?: number, item?: string];
-const cat = (id: string, section: string, label: string, color: string, icon: Icon, guide: Category['guide'], subs: SubDef[]): Category =>
+export const cat = (id: string, section: string, label: string, color: string, icon: Icon, guide: Category['guide'], subs: SubDef[]): Category =>
   ({ id, section, label, color, icon, guide, subs: subs.map(([sid, slabel, sicon, total, item]) => ({ id: sid, label: slabel, icon: sicon, ...(total ? { total, item: item ?? slabel } : {}) })) });
 /* Cartas colecionáveis: uma subcategoria por série, com o total de cartas de cada uma. */
 const CARTAS: [id: string, nome: string, icon: Icon, total: number][] = [
@@ -562,7 +531,7 @@ export const FICHAS: Record<CategoryId, FichaGrupo[]> = {
     fg('wainK', 'Roubo, venda e registro (WAiNK)', ScanLine, [
       fc('rastreador', 'Rastreador', 'opcao', { opcoes: ['Sem rastreador', 'Padrão', 'Avançado'], tons: ['ok', 'alerta', 'perigo'], destaque: true }),
       fc('seguranca', 'Segurança', 'multi', { opcoes: ['Trancado', 'Alarme', 'Sem chave (keyless)'] }),
-      fc('ferramenta', 'Ferramenta para entrar', 'multi', { opcoes: ['Nenhuma', 'Slim Jim', 'Clonador de chave'] }),
+      fc('ferramenta', 'Acesso (ferramenta para entrar)', 'multi', { opcoes: ['Nenhuma', 'Slim Jim', 'Clonador de chave'] }),
       fc('venda', 'Valor de venda', 'dinheiro', { destaque: true, dica: 'Com o veículo em bom estado' }),
       fc('registro', 'Custo de registro', 'dinheiro', { destaque: true }),
       fc('comprador', 'Quem compra', 'multi', { opcoes: ['Moses Watkins', "Pay 'n' Spray", 'Randy'] }),
@@ -668,7 +637,7 @@ export const FICHAS: Record<CategoryId, FichaGrupo[]> = {
   ],
 };
 /** Campos da ficha de uma categoria, na ordem em que aparecem. */
-const fichaCampos = (cat: CategoryId) => (FICHAS[cat] ?? []).flatMap(g => g.campos);
+export const fichaCampos = (cat: CategoryId) => (FICHAS[cat] ?? []).flatMap(g => g.campos);
 const temValor = (v: FichaValor | undefined) => v !== undefined && v !== '' && !(Array.isArray(v) && v.length === 0);
 const BRL = new Intl.NumberFormat('pt-BR');
 const DEC1 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -722,8 +691,8 @@ export const HIGHLIGHTS: Highlight[] = [
   { id: 'colecao', label: 'Colecionador', icon: WalletCards, color: '#B15CFF', subs: [...CARTAS.map(c => c[0]), 'meteorito', 'flamingo', 'container', 'relogio', 'pacote', 'garrafa', 'maleta'] },
 ];
 
-const CHARACTER_LABEL: Record<Character, string> = { lucia: 'Lucia', jason: 'Jason', ambos: 'Ambos (Lucia ou Jason)' };
-const WEATHER_LABEL: Record<Weather, string> = { limpo: 'Céu limpo', chuva: 'Chuva', tempestade: 'Tempestade', neblina: 'Neblina' };
+export const CHARACTER_LABEL: Record<Character, string> = { lucia: 'Lucia', jason: 'Jason', ambos: 'Ambos (Lucia ou Jason)' };
+export const WEATHER_LABEL: Record<Weather, string> = { limpo: 'Céu limpo', chuva: 'Chuva', tempestade: 'Tempestade', neblina: 'Neblina' };
 
 /* =========================================================================
    3. DADOS DE EXEMPLO
@@ -739,7 +708,7 @@ const PLACE_TEXT: Record<string, string> = {
 const GTADB_CREDITO = `Nome e posição: ${GTADB_FONTE.nome} (${GTADB_FONTE.licenca})`;
 const INSPIRA_LC: Record<string, string> = Object.fromEntries(Object.entries(GTADB_INSPIRA).map(([k, v]) => [k.toLowerCase(), v]));
 /** Lugar nomeado no mapa oficial. A região é calculada pela posição (pointInPoly é declarada mais abaixo). */
-function pl(sub: SubcategoryId, title: string, coordinates: Coords): MapMarker {
+export function pl(sub: SubcategoryId, title: string, coordinates: Coords): MapMarker {
   const rg = REGIONS.find(r => pointInPoly(coordinates, r.poly)) ?? REGIONS[1];
   const id = 'lg-' + title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   const insp = INSPIRA_LC[title.toLowerCase()];
@@ -799,7 +768,7 @@ const ROUBO_INFO: Record<string, RouboInfo> = {
 };
 const AGENCIA_TOP = '$15.000 a $45.000';
 const CAVEAT_ROUBO = 'O valor é a faixa típica deste tipo de assalto nos guias de jogadores; no jogo, o mapa mostra quanto cada assalto pode render.';
-function onde(endereco: string, rg: Region) { return endereco || rg.label; }
+export function onde(endereco: string, rg: Region) { return endereco || rg.label; }
 function gd([chave, sub, title, x, y, endereco, inspirado, flags, tipo, extra]: GtadbLinha): MapMarker {
   const coordinates: Coords = [x, y];
   const rg = REGIONS.find(r => pointInPoly(coordinates, r.poly)) ?? REGIONS[1];
@@ -1068,13 +1037,13 @@ const TIPS = [
 /* =========================================================================
    4. UTILIDADES E ÍNDICES
    ========================================================================= */
-const REGION = Object.fromEntries(REGIONS.map(r => [r.id, r])) as Record<RegionId, Region>;
-const CATEGORY = Object.fromEntries(CATEGORIES.map(c => [c.id, c])) as Record<CategoryId, Category>;
-const SUB = {} as Record<SubcategoryId, Subcategory & { category: CategoryId }>;
+export const REGION = Object.fromEntries(REGIONS.map(r => [r.id, r])) as Record<RegionId, Region>;
+export const CATEGORY = Object.fromEntries(CATEGORIES.map(c => [c.id, c])) as Record<CategoryId, Category>;
+export const SUB = {} as Record<SubcategoryId, Subcategory & { category: CategoryId }>;
 CATEGORIES.forEach(c => c.subs.forEach(s => { SUB[s.id] = { ...s, category: c.id }; }));
-const ALL_SUBS = Object.keys(SUB) as SubcategoryId[];
+export const ALL_SUBS = Object.keys(SUB) as SubcategoryId[];
 
-const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+export const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 /*
  * Dataset dinâmico: as marcações podem vir dos exemplos, do arquivo
@@ -1082,7 +1051,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
  * troca a lista e reconstrói os índices de busca.
  */
 export let markersData: MapMarker[] = [];
-let MARKER: Record<string, MapMarker> = {};
+export let MARKER: Record<string, MapMarker> = {};
 let SEARCH_INDEX = new Map<string, string>();
 /*
  * Itens sem local: cada subcategoria com total no jogo (Subcategory.total)
@@ -1169,14 +1138,14 @@ const FONTE_GTADB: FonteInfo = { id: 'gtadb', nome: 'gtadb.org', licenca: 'CC BY
 export let FONTES: FonteInfo[] = [{ ...FONTE_GTADB, total: GTADB_MARKERS.length }];
 let EXTRAS: { info: FonteInfo; marcadores: MapMarker[] }[] = [{ info: FONTES[0], marcadores: GTADB_MARKERS }];
 /** Pontos de fonte que o editor apagou (ficam fora da mescla). */
-let OCULTOS = new Set<string>();
+export let OCULTOS = new Set<string>();
 export let MESCLA = { adicionados: 0, juntados: 0 };
 const tokens = (s: string) => new Set(norm(s).split(/[^a-z0-9]+/).filter(t => t.length >= 4 && !['station', 'store', 'shop', 'posto', 'loja', 'gas'].includes(t)));
 const nomesParecidos = (a: string, b: string) => { const ta = tokens(a); for (const t of tokens(b)) if (ta.has(t)) return true; const na = norm(a), nb = norm(b); return na.includes(nb) || nb.includes(na); };
 /** Subcategorias que podem ser o mesmo lugar visto por bases diferentes (ex.: a agência que outra base sabe que tem cofre-forte). */
 const GRUPO_DEDUPE: Record<string, string> = { agencia: 'banco', 'banco-grande': 'banco', cafe: 'comer', restaurante: 'comer' };
 const grupoDe = (sub: string) => GRUPO_DEDUPE[sub] ?? sub;
-function juntar(a: MapMarker, e: MapMarker, nomeFonte: string): MapMarker {
+export function juntar(a: MapMarker, e: MapMarker, nomeFonte: string): MapMarker {
   if (a.subcategory === 'agencia' && e.subcategory === 'banco-grande') {
     // a outra base sabe que é banco com caixa-forte: o ponto sobe de subcategoria
     a = { ...a, subcategory: 'banco-grande', category: SUB_CATEGORY['banco-grande'], description: 'Banco com caixa-forte.' };
@@ -1402,8 +1371,8 @@ setDataset(DEFAULT_MARKERS);
  * veiculos-base.ts); preços, desempenho e fotos entram pelo editor e são
  * publicados em data/veiculos.json.
  */
-const CLASSE_SUB = (ci: number): SubcategoryId => (ci === 11 || ci === 12 ? 'moto' : ci === 13 ? 'barco' : ci === 14 || ci === 15 ? 'aereo' : 'unico');
-const classeIndex = (c: unknown) => { const i = (CLASSES_VEICULO as readonly string[]).indexOf(String(c ?? '')); return i < 0 ? 0 : i; };
+export const CLASSE_SUB = (ci: number): SubcategoryId => (ci === 11 || ci === 12 ? 'moto' : ci === 13 ? 'barco' : ci === 14 || ci === 15 ? 'aereo' : 'unico');
+export const classeIndex = (c: unknown) => { const i = (CLASSES_VEICULO as readonly string[]).indexOf(String(c ?? '')); return i < 0 ? 0 : i; };
 export const VEIC_CREDITO = `Nome e classe: GTA Wiki (${VEICULOS_FONTE.licenca})`;
 export const DEFAULT_VEICULOS: MapMarker[] = VEICULOS_BASE.map(([id, title, ci, novo]) => ({
   id, title, region: 'vice-city', category: 'veiculos', subcategory: CLASSE_SUB(ci), coordinates: [0, 0], description: '', howToSteps: [],
@@ -1411,10 +1380,26 @@ export const DEFAULT_VEICULOS: MapMarker[] = VEICULOS_BASE.map(([id, title, ci, 
   semLocal: true, estreia: novo ? 'novo' : 'retorno',
 }));
 export let veiculosData: MapMarker[] = [];
-let VEICULO: Record<string, MapMarker> = {};
+export let VEICULO: Record<string, MapMarker> = {};
 let VEIC_INDEX = new Map<string, string>();
 export let VEIC_SOURCE: 'editor' | 'arquivo' | 'base' = 'base';
-export function setVeiculos(list: MapMarker[]) {
+/** Junta ao catálogo a ficha que o jogo mostra (src/dados/conferido-no-jogo.js); campo já preenchido não é trocado. */
+function comFichaDoJogo(list: MapMarker[]): MapMarker[] {
+  return list.map(v => {
+    const f = FICHAS_DO_JOGO[v.id];
+    if (!f) return v;
+    const ficha: Record<string, FichaValor> = { ...(v.ficha ?? {}) };
+    for (const k of ['ferramenta', 'seguranca', 'rastreador', 'venda', 'registro'] as const) {
+      const val = f[k];
+      if (val !== undefined && (ficha[k] === undefined || ficha[k] === '' || (Array.isArray(ficha[k]) && !(ficha[k] as string[]).length))) ficha[k] = val as FichaValor;
+    }
+    const [a, me, d] = f.conferido.em.split('-');
+    ficha.conferidoNoJogo = `${d}/${me}/${a} · ${f.conferido.por}`;
+    return { ...v, ficha };
+  });
+}
+export function setVeiculos(list0: MapMarker[]) {
+  const list = comFichaDoJogo(list0);
   veiculosData = list;
   VEICULO = Object.fromEntries(list.map(m => [m.id, m]));
   VEIC_INDEX = new Map(list.map(m => [m.id, norm([m.title, 'veiculo', ...Object.values(m.ficha ?? {}).flatMap(v => (typeof v === 'string' ? [v] : Array.isArray(v) ? v : []))].join(' '))]));
@@ -1492,9 +1477,9 @@ export function ondeProcurar(v: MapMarker): { texto: string; pins: MapMarker[] }
   return pins.length ? { texto: regra[2], pins } : null;
 }
 export const veiculoDoPin = (id: string): MapMarker | undefined => { ligacao(); const v = VEICULO_DO_PIN.get(id); return v ? VEICULO[v] : undefined; };
-const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+export const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const r1 = (v: number) => Math.round(v * 10) / 10;
-const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
+export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
 function rng(seed: number) {
   let s = seed % 2147483647; if (s <= 0) s += 2147483646;
   return () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -1508,7 +1493,7 @@ function pointInPoly([x, y]: Coords, pts: Coords[]) {
   }
   return inside;
 }
-const regionAt = (x: number, y: number) => REGIONS.find(r => pointInPoly([x, y], r.poly));
+export const regionAt = (x: number, y: number) => REGIONS.find(r => pointInPoly([x, y], r.poly));
 function trophyProgress(t: Trophy, completed: Set<string>, manual: Set<string>): { done: number; total: number } {
   const rule = t.rule;
   const ate = (p: { done: number; total: number }, meta?: number) => (meta ? { done: Math.min(meta, p.done), total: meta } : p);
@@ -1597,7 +1582,7 @@ function curve(pts: Pt[], closed = true) {
   }
   return closed ? d + 'Z' : d;
 }
-function blob(x: number, y: number, rx: number, ry: number, rot: number, seed: number, n = 10) {
+export function blob(x: number, y: number, rx: number, ry: number, rot: number, seed: number, n = 10) {
   const r = rng(seed), pts: Pt[] = [];
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2, k = 0.82 + r() * 0.36, px = Math.cos(a) * rx * k, py = Math.sin(a) * ry * k;
@@ -1610,7 +1595,7 @@ const polyD = (pts: Coords[]) => 'M' + pts.map(p => p.join(' ')).join('L') + 'Z'
 const MAINLAND: Pt[] = [[-80, -80], [648, -80], [638, 40], [652, 140], [676, 240], [702, 330], [728, 420], [756, 510], [782, 600], [802, 680], [812, 760], [806, 838], [778, 898], [726, 916], [664, 894], [604, 866], [562, 806], [538, 726], [522, 646], [502, 566], [480, 486], [452, 404], [422, 334], [372, 294], [302, 274], [222, 286], [150, 276], [80, 292], [-80, 300]];
 const BARRIER: Pt[] = [[836, 672], [846, 666], [856, 700], [861, 760], [859, 820], [851, 853], [842, 850], [840, 800], [838, 740], [834, 700]];
 const BAY = [[826, 690, 6, 4], [823, 772, 5, 4], [828, 820, 6, 4]];
-const KEYS = [[765, 936, 12, 6], [740, 946, 11, 5], [714, 955, 13, 6], [688, 962, 10, 5], [661, 968, 12, 5.5], [634, 973, 9, 4], [607, 977, 11, 5], [580, 980, 13, 6], [553, 982, 8, 4], [526, 983, 10, 5], [499, 984, 12, 6], [472, 984, 9, 5]];
+export const KEYS = [[765, 936, 12, 6], [740, 946, 11, 5], [714, 955, 13, 6], [688, 962, 10, 5], [661, 968, 12, 5.5], [634, 973, 9, 4], [607, 977, 11, 5], [580, 980, 13, 6], [553, 982, 8, 4], [526, 983, 10, 5], [499, 984, 12, 6], [472, 984, 9, 5]];
 const GULF = [[80, 309, 30, 4], [170, 307, 36, 4.5], [262, 301, 24, 4]];
 const WORLD_BOUNDS: [number, number, number, number] = [-10, 20, 930, 1032];
 
@@ -1804,8 +1789,8 @@ button:not(:disabled),label[for],[role=switch]{cursor:pointer}
    7. COMPONENTES
    ========================================================================= */
 const PANEL = 'vidro';
-const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF]';
-const ICON_BTN = `grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#272B4D] bg-white/[.04] text-[#F4F2FF] transition hover:border-[#3A3F6A] hover:bg-white/10 ${FOCUS}`;
+export const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00F0FF]';
+export const ICON_BTN = `grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#272B4D] bg-white/[.04] text-[#F4F2FF] transition hover:border-[#3A3F6A] hover:bg-white/10 ${FOCUS}`;
 
 /* ---------- 7.1 Camada-base SVG (memo: renderiza uma vez) ---------- */
 function useNoiseTexture() {
@@ -2849,7 +2834,7 @@ export function LogoCorre({ size = 40 }: { size?: number }) {
   );
 }
 
-function ProgressBar({ value, color, height = 'h-2.5' }: { value: number; color?: string; height?: string }) {
+export function ProgressBar({ value, color, height = 'h-2.5' }: { value: number; color?: string; height?: string }) {
   return (
     <div className={cx('w-full overflow-hidden rounded-full bg-white/[.08]', height)}>
       <div className={cx('h-full rounded-full transition-[width] duration-500', !color && 'sunset-bg')}
@@ -2868,7 +2853,7 @@ const TABS: { id: SidebarTab; label: string; curto?: string }[] = [
 /** O que liga no mapa ao entrar em cada aba (só aquilo: o resto sai do mapa). */
 const SUBS_DA_ABA = (t: SidebarTab): SubcategoryId[] => t === 'roubos' ? GRUPOS_ROUBO.flatMap(g => g.subs) : (TAB_SCOPE[t] ?? []).flatMap(c => CATEGORY[c].subs.map(x => x.id));
 const SECTION_H = 'ff-display m-0 text-[15px] uppercase tracking-[.06em] text-[#FFB84D]';
-const SMALL_BTN = `inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#272B4D] bg-white/[.04] px-2.5 text-[13px] font-semibold text-[#F4F2FF] transition hover:bg-white/10 ${FOCUS}`;
+export const SMALL_BTN = `inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#272B4D] bg-white/[.04] px-2.5 text-[13px] font-semibold text-[#F4F2FF] transition hover:bg-white/10 ${FOCUS}`;
 
 function TipBubble() {
   const [i, setI] = useState(() => Math.floor(Math.random() * TIPS.length));
@@ -2970,6 +2955,8 @@ interface SidebarProps {
   onIrNoMapaVarios?: (ids: string[]) => void;
   /** Carros raros e escondidos no mapa (o mesmo do chip da barra de filtros). */
   onRaros?: (qual?: string) => void;
+  /** Rota de coleta só com estes pontos (lista de easter eggs por tema). */
+  onRotaDe?: (ids: string[], nome: string) => void;
   /** Painel flutuante do HUD: onde abre (topo; no celular, também a distância do rodapé) e como fecha. */
   isMobile: boolean; topo: number; baixo: number; onClose(): void; onSave(): void; conta?: ContaResumo;
 }
@@ -3209,7 +3196,7 @@ function ListaRoubos({ completed, hiddenSubs, onToggleDone, onIr, onSolo }: { co
 }
 
 /* ---------- Aba Veículos › Raros (3.11): carros escondidos, por etapas e variantes raras, com o passo a passo ---------- */
-const GRUPOS_RAROS: { id: string; label: string; dica: string; teste(m: MapMarker): boolean }[] = [
+export const GRUPOS_RAROS: { id: string; label: string; dica: string; teste(m: MapMarker): boolean }[] = [
   { id: 'etapas', label: 'Por etapas e recompensas', dica: 'Saem completando algo: murais, trilhas, desafios, missões, códigos.', teste: m => ['recompensa', 'etapas', 'encontro', 'horario-clima', 'pistas'].includes(m.guia?.tipoAtivacao ?? '') && !m.guia?.cadeia?.id.startsWith('wyman-') },
   { id: 'wyman', label: 'Projetos do Wyman (peças e encomendas)', dica: 'As peças de cada clássico ficam espalhadas; a encomenda pede para escanear com o WAiNK.', teste: m => !!m.guia?.cadeia?.id.startsWith('wyman-') },
   { id: 'garagem', label: 'Em garagens fechadas', dica: 'Dentro de garagens de casas, mansões e lojas.', teste: m => m.guia?.tipoAtivacao === 'garagem' },
@@ -3268,6 +3255,62 @@ function ListaCarrosRaros({ completed, onToggleDone, onOpen, onVer, onRaros }: {
         );
       })}
       <p className="m-0 mt-3 text-[12px] leading-snug text-[#7E7CA3]">Raro = o que a fonte diz: garagem fechada, galpão, contêiner, etapas, recompensa, horário, variante rosa, dourada ou roxa e homenagem. Nada inventado.</p>
+    </section>
+  );
+}
+
+/* ---------- Aba Easter eggs › Por tema (3.13): os 71 segredos agrupados, com onde fica e o tipo de cada um ---------- */
+function ListaEasterEggs({ completed, onToggleDone, onOpen, onVer, onRota }: { completed: Set<string>; onToggleDone(id: string): void; onOpen(id: string): void; onVer?: (ids: string[]) => void; onRota?: (ids: string[], nome: string) => void }) {
+  const [aberto, setAberto] = useState<string | null>(TEMAS_EASTER[0].id);
+  const todos = markersData.filter(m => m.subcategory === 'easter' && !m.pendente);
+  const grupos = TEMAS_EASTER.map(t => ({ ...t, ms: todos.filter(m => temaDoPin(m) === t.id) })).filter(g => g.ms.length);
+  const semTema = todos.filter(m => !TEMAS_EASTER.some(t => t.id === temaDoPin(m)));
+  if (semTema.length) grupos.push({ id: 'outros', label: 'Outros segredos', dica: 'Ainda sem tema.', ms: semTema });
+  const feitos = todos.filter(m => completed.has(m.id)).length;
+  return (
+    <section data-lista-easter>
+      <div className="rounded-2xl border border-[#E040FB]/35 bg-gradient-to-br from-[#E040FB]/[.10] to-[#00F0FF]/[.08] p-3">
+        <div className="flex items-center justify-between gap-3">
+          <p className="m-0 min-w-0 flex-1 text-sm leading-snug text-[#C4C2E0]"><Egg size={16} className="mr-1.5 inline align-[-3px] text-[#E040FB]" /><b className="text-[#F4F2FF]">{feitos} de {todos.length}</b> easter eggs encontrados</p>
+          {onVer && <button onClick={() => onVer(todos.map(m => m.id))} className={cx(SMALL_BTN, 'h-8 shrink-0 whitespace-nowrap')} data-ver-easter><MapPin size={13} />Ver no mapa</button>}
+        </div>
+        <p className="m-0 mt-2 text-[12px] leading-snug text-[#9A98BE]">Cada um tem passo a passo, onde fica, o que aparece na foto e o que está por trás dele. Toque num segredo para abrir; em cada tema, <Route size={12} className="inline align-[-2px] text-[#FFB84D]" /> traça a rota dos que faltam.</p>
+      </div>
+      {grupos.map(g => {
+        const open = aberto === g.id, ok = g.ms.filter(m => completed.has(m.id)).length, I = ICONE_TEMA[g.id] ?? Egg, c = COR_TEMA[g.id] ?? '#E040FB';
+        return (
+          <div key={g.id} className="mt-3 rounded-xl border border-white/10 bg-white/[.03]" data-grupo-tema={g.id}>
+            <div className="flex items-center gap-1">
+              <button aria-expanded={open} onClick={() => setAberto(open ? null : g.id)} className={cx('flex min-w-0 flex-1 items-center gap-2 rounded-xl px-2.5 py-2 text-left', FOCUS)}>
+                <ChevronRight size={16} className={cx('shrink-0 text-[#9A98BE] transition-transform', open && 'rotate-90')} />
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full" style={{ background: `${c}26`, color: c }}><I size={14} /></span>
+                <span className="min-w-0 flex-1"><b className="block truncate text-[14px]">{g.label}</b><span className="block truncate text-[11.5px] text-[#9A98BE]">{g.dica}</span></span>
+                <span className="shrink-0 text-[12px] tabular-nums text-[#C4C2E0]">{ok}/{g.ms.length}</span>
+              </button>
+              {onRota && <button onClick={() => onRota(g.ms.map(m => m.id), g.label)} aria-label={`Rota de coleta: ${g.label}`} title="Rota de coleta com os que faltam" className={cx('grid h-10 w-9 shrink-0 place-items-center rounded-lg text-[#9A98BE] hover:bg-white/10 hover:text-[#FFB84D]', FOCUS)} data-rota-tema={g.id}><Route size={16} /></button>}
+              {onVer && <button onClick={() => onVer(g.ms.map(m => m.id))} aria-label={`Ver no mapa: ${g.label}`} className={cx('grid h-10 w-9 shrink-0 place-items-center rounded-lg text-[#9A98BE] hover:bg-white/10 hover:text-[#F4F2FF]', FOCUS)}><MapPin size={16} /></button>}
+            </div>
+            {open && (
+              <ul className="m-0 mb-2 ml-3 mr-2 list-none border-l border-white/10 p-0 pl-1.5">
+                {g.ms.map(m => { const d = completed.has(m.id); return (
+                  <li key={m.id} className="flex items-center gap-0.5" data-easter-item={m.id}>
+                    <button role="checkbox" aria-checked={d} aria-label={`Achei: ${m.title}`} onClick={() => onToggleDone(m.id)} className={cx('grid h-8 w-8 shrink-0 place-items-center rounded-full hover:bg-white/10', FOCUS)} style={{ color: d ? '#00F0FF' : '#9A98BE' }}>
+                      {d ? <CircleCheck size={17} /> : <CircleIcon size={17} />}
+                    </button>
+                    <button onClick={() => onOpen(m.id)} className={cx('flex min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1 text-left hover:bg-white/5', FOCUS)}>
+                      <span className="min-w-0 flex-1">
+                        <span className={cx('flex items-center gap-1.5 text-sm', d && 'text-[#9A98BE] line-through')}><span className="truncate">{m.title}</span>
+                          {m.guia?.adulto && <span className="shrink-0 rounded-full border border-[#FF2A85]/50 px-1.5 text-[10.5px] font-bold leading-4 text-[#FF7AB8]">+18</span>}</span>
+                        <span className="block truncate text-[12px] text-[#9A98BE]">{ondeFica(m)}{m.guia ? ` · ${m.guia.etapas.length} passos` : ''}</span>
+                      </span>
+                    </button>
+                  </li>); })}
+              </ul>
+            )}
+          </div>
+        );
+      })}
+      <p className="m-0 mt-3 text-[12px] leading-snug text-[#7E7CA3]">Tema = o principal de cada segredo (um mesmo segredo pode ter mais de um; aparecem todos na ficha). Pontos: Open GTA 6 Map (CC BY 4.0).</p>
     </section>
   );
 }
@@ -3601,7 +3644,11 @@ export function opcoesRefino(g: GrupoFiltro): OpcaoRefino[] {
     CLASSES_REFINO.forEach(([id, label, cs]) => out.push(contar(pins, { id: `classe-${id}`, label, tipo: 'atributo', teste: m => cs.includes(classeDoPin(m)) })));
     porGuia();
   }
-  if (g.id === 'easter') { etiqueta('referencia-ee', 'Referências (filmes, séries, jogos e lendas)', 'referencia'); etiqueta('noite-ee', 'À noite', 'noite'); porGuia(); }
+  if (g.id === 'easter') {
+    // temas dos easter eggs (3.13): "Debaixo d'água", "Sobrenatural e terror", "Conteúdo adulto (+18)"…
+    TEMAS_EASTER.forEach(t => { const o = contar(pins, { id: `tema-${t.id}`, label: t.label, tipo: 'atributo', teste: m => !!m.guia?.temas?.includes(t.id) }); if (o.n) out.push(o); });
+    etiqueta('referencia-ee', 'Referências (filmes, séries, jogos e lendas)', 'referencia'); etiqueta('noite-ee', 'À noite', 'noite'); porGuia();
+  }
   if (g.id === 'roubos') {
     (['Baixa', 'Média', 'Alta'] as const).forEach(nv => out.push(contar(pins, { id: `nivel-${nv}`, label: `Segurança ${nv.toLowerCase()}`, tipo: 'atributo', teste: m => m.ficha?.nivel === nv })));
     out.push(contar(pins, { id: 'bloqueador', label: 'Precisa do bloqueador de tinta', tipo: 'atributo', teste: m => /bloqueador/i.test(String(m.ficha?.precisa ?? '')) }));
@@ -3898,7 +3945,7 @@ function AnelProgresso({ pct, compacto }: { pct: number; compacto?: boolean }) {
 }
 
 /** Legenda: o que cada desenho de pin quer dizer (pinTypesConfig). */
-function Legenda({ noPainel }: { noPainel?: boolean }) {
+export function Legenda({ noPainel }: { noPainel?: boolean }) {
   return (
     <details className={cx('group text-[13px]', noPainel ? 'rounded-2xl border border-white/10 bg-white/[.03] px-3 py-2.5' : 'vidro max-w-[290px] rounded-[14px] px-3 py-2.5')} data-legenda>
       <summary className={cx('flex cursor-pointer list-none items-center gap-2 rounded-lg font-extrabold [&::-webkit-details-marker]:hidden', FOCUS)}>
@@ -4140,6 +4187,8 @@ function Sidebar(p: SidebarProps) {
   const [expandedSubs, setExpandedSubs] = useState<Set<SubcategoryId>>(() => new Set());
   const [armed, setArmed] = useState(false);
   const [vistaVeic, setVistaVeic] = useState<'catalogo' | 'raros' | 'mapa'>('catalogo');
+  const [vistaEaster, setVistaEaster] = useState<'temas' | 'camadas'>('temas');
+  const nEaster = useMemo(() => markersData.filter(m => m.subcategory === 'easter' && !m.pendente).length, [open]); // eslint-disable-line react-hooks/exhaustive-deps
   const nRaros = useMemo(() => markersData.filter(m => raridadeDoPin(m)).length, [open]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!armed) return; const t = setTimeout(() => setArmed(false), 4000); return () => clearTimeout(t); }, [armed]);
   useEffect(() => { const s = TAB_SCOPE[tab]; if (s) setExpanded(new Set(s)); setArmed(false); }, [tab]);
@@ -4200,12 +4249,22 @@ function Sidebar(p: SidebarProps) {
             ))}
           </div>
         )}
+        {tab === 'easter' && (
+          <div role="group" aria-label="Como ver os easter eggs" className="mb-3 grid grid-cols-2 overflow-hidden rounded-xl border border-[#272B4D]" data-vista-easter>
+            {([['temas', `Por tema · ${nEaster}`], ['camadas', 'Camadas e filtros']] as const).map(([v, label], k) => (
+              <button key={v} aria-pressed={vistaEaster === v} onClick={() => setVistaEaster(v)}
+                className={cx('h-10 text-[13px] font-semibold', FOCUS, k > 0 && 'border-l border-[#272B4D]', vistaEaster === v ? 'sunset-bg text-white' : 'text-[#C4C2E0] hover:bg-white/5')}>{label}</button>
+            ))}
+          </div>
+        )}
         {tab === 'platina' ? (
           <PlatinaPanel completed={completed} manual={p.manualTrophies} onToggle={p.onToggleTrophy} onShow={p.onShowTrophy} />
         ) : tab === 'roubos' ? (
           <ListaRoubos completed={completed} hiddenSubs={hiddenSubs} onToggleDone={p.onToggleDone} onIr={p.onIrNoMapa} onSolo={p.onSolo} />
         ) : tab === 'colecionaveis' ? (
           <ListaColecionaveis completed={completed} hiddenSubs={hiddenSubs} onToggleDone={p.onToggleDone} onIr={p.onIrNoMapa} onSolo={p.onSolo} />
+        ) : tab === 'easter' && vistaEaster === 'temas' ? (
+          <ListaEasterEggs completed={completed} onToggleDone={p.onToggleDone} onOpen={p.onOpenMarker} onVer={p.onIrNoMapaVarios} onRota={p.onRotaDe} />
         ) : tab === 'veiculos' && vistaVeic === 'raros' ? (
           <ListaCarrosRaros completed={completed} onToggleDone={p.onToggleDone} onOpen={p.onOpenMarker} onVer={p.onIrNoMapaVarios} onRaros={p.onRaros} />
         ) : tab === 'veiculos' && vistaVeic === 'catalogo' ? (
@@ -4504,7 +4563,7 @@ function Sidebar(p: SidebarProps) {
 const TOM_COR: Record<FichaTom, string> = { ok: '#00F0FF', alerta: '#FFB84D', perigo: '#FF4D6D', raro: '#B15CFF', info: '#4CC9F0' };
 const tomDe = (c: FichaCampo, v: string) => { const i = c.opcoes?.indexOf(v) ?? -1; return i >= 0 && c.tons?.[i] ? TOM_COR[c.tons[i]] : undefined; };
 
-function Foto({ m, alt, className }: { m: Midia; alt: string; className?: string }) {
+export function Foto({ m, alt, className }: { m: Midia; alt: string; className?: string }) {
   const [erro, setErro] = useState(false);
   useEffect(() => setErro(false), [m.src]);
   if (erro) return <span className={cx('grid place-items-center bg-[#070913] text-sm text-[#9A98BE]', className)}><ImageIcon size={22} className="mb-1" />Imagem indisponível</span>;
@@ -4609,8 +4668,19 @@ function VistaDoLocal({ m, tiles, cor }: { m: MapMarker; tiles: TileSet; cor: st
 function MidiaDoPin({ m, cor, tiles, onAmpliar, onReport }: { m: MapMarker; cor: string; tiles: TileSet | null; onAmpliar(i: number): void; onReport(): void }) {
   const tem = !!m.midia?.length, mapa = !!tiles && !m.pendente && !m.semLocal;
   const [aba, setAba] = useState<'foto' | 'mapa'>(tem || !mapa ? 'foto' : 'mapa');
-  useEffect(() => setAba(tem || !mapa ? 'foto' : 'mapa'), [m.id]); // eslint-disable-line react-hooks/exhaustive-deps
-  const foto = tem ? <Galeria midia={m.midia!} titulo={m.title} cor={cor} onAmpliar={onAmpliar} /> : <SemFoto m={m} cor={cor} onReport={onReport} />;
+  const [verAdulto, setVerAdulto] = useState(false);
+  useEffect(() => { setAba(tem || !mapa ? 'foto' : 'mapa'); setVerAdulto(false); }, [m.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const real = tem ? <Galeria midia={m.midia!} titulo={m.title} cor={cor} onAmpliar={onAmpliar} /> : <SemFoto m={m} cor={cor} onReport={onReport} />;
+  // conteúdo adulto (3.13): a foto fica borrada até a pessoa pedir
+  const foto = tem && m.guia?.adulto && !verAdulto ? (
+    <div className="relative overflow-hidden rounded-xl" data-foto-adulto>
+      <div aria-hidden inert className="pointer-events-none select-none blur-2xl">{real}</div>
+      <div className="absolute inset-0 grid place-items-center bg-[#070913]/55 p-3 text-center">
+        <div><p className="m-0 mb-2 flex items-center justify-center gap-1.5 text-sm font-semibold"><EyeOff size={16} className="text-[#FF7AB8]" />Foto com conteúdo adulto (+18)</p>
+          <button onClick={() => setVerAdulto(true)} className={SMALL_BTN} data-mostrar-foto>Mostrar a foto</button></div>
+      </div>
+    </div>
+  ) : real;
   if (!mapa) return foto;
   const ABA = (on: boolean) => cx('inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-[13px] font-bold transition', FOCUS, on ? 'bg-[#F4F2FF] text-[#0B0B18]' : 'text-[#C4C2E0] hover:text-[#F4F2FF]');
   return (
@@ -4677,10 +4747,11 @@ function GuiaInteracaoView({ m, g, H4, onOpen, onIrVarios }: { m: MapMarker; g: 
         {g.cadeia && serie.length > 1 && <Selo icon={Route} cor="#D49BFF" data-selo="cadeia">Série: {g.cadeia.nome}</Selo>}
       </div>
       {g.raridade && <p className="m-0 -mt-1.5 mb-3 text-[13px] leading-snug text-[#C4C2E0]" data-motivos><b style={{ color: COR_RARIDADE[g.raridade.nivel] }}>Por que é raro: </b>{g.raridade.motivos.join(' · ')}.</p>}
-      {(p.itens?.length || p.outros?.length) ? (
+      {(p.itens?.length || p.outros?.length || g.acesso) ? (
         <div className="mb-3 rounded-xl border border-[#FFB84D]/35 bg-[#FFB84D]/[.07] px-3 py-2.5" data-antes>
           <p className="m-0 mb-1 text-[12px] font-bold uppercase tracking-[.08em] text-[#FFB84D]">Antes de ir</p>
           <ul className="m-0 grid gap-1 pl-4 text-[15px] leading-snug">
+            {g.acesso ? <li data-acesso><b>Como chegar:</b> {g.acesso}</li> : null}
             {p.itens?.length ? <li><b>Leve:</b> {p.itens.map(x => x.replace(/^\S/, c => c.toLowerCase())).join(' · ')}</li> : null}
             {p.outros?.map(x => <li key={x}>{x}</li>)}
           </ul>
@@ -4764,8 +4835,133 @@ function GuiaInteracaoView({ m, g, H4, onOpen, onIrVarios }: { m: MapMarker; g: 
           </div>
         );
       })()}
-      {g.faltaSaber?.length ? <p className="m-0 mt-3 flex items-start gap-1.5 text-[13px] leading-snug text-[#9A98BE]" data-falta-saber><CircleHelp size={14} className="mt-0.5 shrink-0" />A fonte ainda não diz: {g.faltaSaber.join(' · ')}.</p> : null}
+      <ComunidadeConta m={m} perguntas={g.faltaSaber ?? []} />
       <p className="m-0 mt-2 text-[12px] leading-snug text-[#7E7CA3]">{g.curado ? 'Passo a passo revisado à mão a partir das fontes abertas.' : 'Passo a passo montado frase a frase a partir do texto da fonte, sem inventar o que ela não diz.'}</p>
+    </div>
+  );
+}
+
+/* ---------- Easter eggs (3.13): tema, onde fica, o que aparece na foto, contexto e o que mais tem no lugar ---------- */
+export const ICONE_TEMA: Record<string, Icon> = { filmes: Clapperboard, gta: Gamepad2, lendas: Footprints, sobrenatural: Ghost, alien: Orbit, enigma: Puzzle,
+  submerso: Waves, bichos: PawPrint, crime: Siren, curiosidade: Sparkles, adulto: EyeOff };
+export const COR_TEMA: Record<string, string> = { filmes: '#FF7AB8', gta: '#FFB84D', lendas: '#A3E635', sobrenatural: '#B15CFF', alien: '#34D399', enigma: '#00F0FF',
+  submerso: '#4CC9F0', bichos: '#F4A261', crime: '#FF7B00', curiosidade: '#E040FB', adulto: '#FF2A85' };
+const TEMA: Record<string, { id: string; label: string; dica: string }> = Object.fromEntries(TEMAS_EASTER.map(t => [t.id, t]));
+/** Tema principal do easter egg (o 1º da lista), ou vazio. */
+export const temaDoPin = (m: MapMarker) => m.guia?.temas?.[0] ?? '';
+/* o que só enche a lista "no mesmo lugar": caixa eletrônico, carregador, ponto de ônibus, cesta, ponte, posto, prédio com nome */
+const SO_ENCHE = new Set(['atm', 'recarga', 'onibus', 'basquete', 'ponte', 'posto', 'predio']);
+/** Pontos da base colados a este (até 3 unidades do mapa): cartas, cofres, armas, meteoritos, veículos, revistas… */
+export function noMesmoLugar(m: MapMarker, base: MapMarker[] = markersData, raio = 3): MapMarker[] {
+  if (m.pendente || m.semLocal) return [];
+  return base.filter(x => x.id !== m.id && !x.pendente && !x.semLocal && !SO_ENCHE.has(x.subcategory) && dist(m.coordinates, x.coordinates) <= raio)
+    .sort((a, b) => dist(m.coordinates, a.coordinates) - dist(m.coordinates, b.coordinates));
+}
+/** Outros easter eggs perto (fora do mesmo lugar), do mais perto ao mais longe. */
+export function segredosPerto(m: MapMarker, base: MapMarker[] = markersData, raio = 45): { m: MapMarker; d: number }[] {
+  if (m.pendente || m.semLocal) return [];
+  return base.filter(x => x.id !== m.id && x.subcategory === 'easter' && !x.pendente && !x.semLocal)
+    .map(x => ({ m: x, d: dist(m.coordinates, x.coordinates) })).filter(x => x.d > 3 && x.d <= raio).sort((a, b) => a.d - b.d);
+}
+/** O ponto mais perto que passa no teste (marina, loja de armas, loja de equipamento de mergulho). */
+function maisPerto(m: MapMarker, teste: (x: MapMarker) => boolean): MapMarker | null {
+  let best: MapMarker | null = null, bd = Infinity;
+  for (const x of markersData) { if (x.pendente || x.semLocal || !teste(x)) continue; const d = dist(m.coordinates, x.coordinates); if (d < bd) { bd = d; best = x; } }
+  return best;
+}
+/**
+ * Onde fica e o que mais tem no lugar (3.13 nos easter eggs; 3.14 em todo ponto com guia: eventos e veículos também).
+ * Nos easter eggs vêm ainda o tema, o que aparece na foto, o contexto, os serviços perto e os outros segredos.
+ */
+function SobreOPonto({ m, H4, onOpen, onIrVarios }: { m: MapMarker; H4: string; onOpen?(id: string): void; onIrVarios?(ids: string[]): void }) {
+  const g = m.guia;
+  if (!g || m.pendente || m.semLocal) return null;
+  const ee = m.subcategory === 'easter';
+  const temas = g.temas ?? [], lugar = g.local?.lugar, lugarNoMapa = !!lugar?.id && markersData.some(x => x.id === lugar.id);
+  // o que já aparece no passo a passo (pontos ligados e a série) não se repete aqui
+  const jaNoGuia = new Set([...(g.ligados ?? []).map(l => l.id), ...(g.cadeia ? membrosDaCadeia(g.cadeia.id).map(x => x.id) : []), lugar?.id ?? '']);
+  const junto = noMesmoLugar(m).filter(x => !jaNoGuia.has(x.id));
+  const vizinhos = ee ? segredosPerto(m).filter(x => !jaNoGuia.has(x.m.id)).slice(0, 4) : [];
+  const submerso = temas.includes('submerso'), arma = (g.prerequisitos.itens ?? []).some(x => /faca|arma/i.test(x));
+  const servicos = ([
+    submerso ? ['mergulho', 'Equipamento de mergulho mais perto', Waves, maisPerto(m, x => x.subcategory === 'peca' && /mergulho/i.test(x.title))] : null,
+    submerso ? ['marina', 'Marina mais perto', Anchor, maisPerto(m, x => x.subcategory === 'marina')] : null,
+    arma ? ['armas', 'Loja de armas mais perto', Target, maisPerto(m, x => x.subcategory === 'loja-armas')] : null,
+  ] as ([string, string, Icon, MapMarker | null] | null)[]).filter((x): x is [string, string, Icon, MapMarker] => !!x?.[3]);
+  const LINHA = cx('flex w-full items-center gap-3 rounded-xl px-2 py-1.5 text-left transition hover:bg-white/5', FOCUS);
+  const onde = ondeFica(m);
+  if (!ee && !lugar && !junto.length && !onde) return null;
+  return (
+    <div data-sobre-ponto {...(ee ? { 'data-sobre-ee': '' } : {})}>
+      {temas.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-1.5" data-temas>
+          {temas.map(t => TEMA[t] && <Selo key={t} icon={ICONE_TEMA[t] ?? Sparkles} cor={COR_TEMA[t] ?? '#E040FB'} title={TEMA[t].dica} data-tema={t}>{TEMA[t].label}</Selo>)}
+        </div>
+      )}
+      <div className="mt-3 rounded-xl border border-[#4CC9F0]/30 bg-[#4CC9F0]/[.06] px-3 py-2.5" data-onde-fica>
+        <p className="m-0 mb-1 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[.08em] text-[#4CC9F0]"><MapPinned size={14} />Onde fica</p>
+        <p className="m-0 text-[15px] leading-snug">{onde || 'Região ainda sem nome na base'}</p>
+        {lugar && (
+          <p className="m-0 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14.5px] leading-snug" data-lugar>
+            <span>{lugar.junto ? 'Fica em: ' : 'Perto de: '}<b>{lugar.nome}</b></span>
+            {lugarNoMapa && onOpen && <button onClick={() => onOpen(lugar.id!)} className={cx(SMALL_BTN, 'h-7')}>Ver o lugar<ChevronRight size={13} /></button>}
+          </p>
+        )}
+        {lugar?.inspirado && <p className="m-0 mt-1 text-[13px] leading-snug text-[#9A98BE]" data-inspirado>Esse lugar é inspirado em <b className="font-semibold text-[#C4C2E0]">{lugar.inspirado}</b>, segundo a Open GTA 6 Map.</p>}
+        {servicos.length > 0 && onOpen && (
+          <div className="mt-2 flex flex-wrap gap-1.5" data-servicos>
+            {servicos.map(([k, label, I, x]) => (
+              <button key={k} onClick={() => onOpen(x.id)} className={cx(SMALL_BTN, 'h-auto min-h-8 py-1 text-left')} data-servico={k}><I size={13} />{label}: {k === 'mergulho' ? (x.ficha?.endereco ? String(x.ficha.endereco) : ondeFica(x)) : x.title}<ChevronRight size={13} /></button>
+            ))}
+          </div>
+        )}
+      </div>
+      {g.naFoto && m.midia?.length ? (
+        <p className="m-0 mt-3 flex gap-2 text-[14.5px] leading-snug text-[#C4C2E0]" data-na-foto><Camera size={16} className="mt-0.5 shrink-0 text-[#7FE3F7]" /><span><b className="text-[#F4F2FF]">Na foto: </b>{g.naFoto}</span></p>
+      ) : null}
+      {g.contexto?.length ? (
+        <div className="mt-3 rounded-xl border border-[#A3E635]/30 bg-[#A3E635]/[.06] px-3 py-2.5" data-contexto>
+          <p className="m-0 mb-1 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[.08em] text-[#A3E635]"><Lightbulb size={14} />Por trás do segredo</p>
+          {g.contexto.map(x => <p key={x} className="m-0 mt-1.5 text-[14.5px] leading-snug first-of-type:mt-0">{x}</p>)}
+          <p className="m-0 mt-2 text-[12px] leading-snug text-[#9A98BE]">Contexto escrito pelo O Corre: o filme, a lenda ou o lugar real por trás do segredo, e o que os pontos ligados da base contam.</p>
+        </div>
+      ) : null}
+      {junto.length > 0 && onOpen && (
+        <div data-mesmo-lugar>
+          <h4 className={H4}><Boxes size={16} />No mesmo lugar · {junto.length}</h4>
+          <ul className="m-0 grid min-w-0 list-none grid-cols-[minmax(0,1fr)] gap-0.5 p-0">
+            {junto.slice(0, 8).map(x => (
+              <li key={x.id}>
+                <button onClick={() => onOpen(x.id)} className={LINHA}>
+                  <IconeDoPin m={x} cor={CATEGORY[x.category].color} size={26} />
+                  <span className="min-w-0 flex-1"><b className="block truncate text-[15px] font-semibold">{x.title}</b><small className="block truncate text-[13px] text-[#9A98BE]">{SUB[x.subcategory].label}{x.description ? ` · ${x.description}` : ''}</small></span>
+                  <ChevronRight size={16} className="shrink-0 text-[#9A98BE]" />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p className="m-0 mt-1.5 flex flex-wrap items-center gap-2 text-[13px] text-[#9A98BE]">
+            {junto.length > 8 ? `Os 8 mais perto de ${junto.length} pontos colados a este.` : `Pontos da base colados a ${ee ? 'este segredo' : 'este ponto'}.`}
+            {onIrVarios && <button onClick={() => onIrVarios([m.id, ...junto.map(x => x.id)])} className={cx(SMALL_BTN, 'h-7')}><MapPin size={13} />Ver no mapa</button>}
+          </p>
+        </div>
+      )}
+      {vizinhos.length > 0 && onOpen && (
+        <div data-segredos-perto>
+          <h4 className={H4}><Egg size={16} />Outros segredos por perto</h4>
+          <ul className="m-0 grid min-w-0 list-none grid-cols-[minmax(0,1fr)] gap-0.5 p-0">
+            {vizinhos.map(({ m: x, d }) => { const t = temaDoPin(x), I = ICONE_TEMA[t] ?? Egg, c = COR_TEMA[t] ?? '#E040FB'; return (
+              <li key={x.id}>
+                <button onClick={() => onOpen(x.id)} className={LINHA}>
+                  <span className="grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full" style={{ background: `${c}26`, color: c }}><I size={14} /></span>
+                  <span className="min-w-0 flex-1"><b className="block truncate text-[15px] font-semibold">{x.title}</b><small className="block truncate text-[13px] text-[#9A98BE]">{d <= 16 ? 'Bem perto' : 'Perto'} · {TEMA[t]?.label ?? 'Easter egg'}</small></span>
+                  <ChevronRight size={16} className="shrink-0 text-[#9A98BE]" />
+                </button>
+              </li>); })}
+          </ul>
+          {onIrVarios && <p className="m-0 mt-1.5"><button onClick={() => onIrVarios([m.id, ...vizinhos.map(x => x.m.id)])} className={cx(SMALL_BTN, 'h-7')}><MapPin size={13} />Fazer os {vizinhos.length + 1} de uma vez</button></p>}
+        </div>
+      )}
     </div>
   );
 }
@@ -4977,6 +5173,76 @@ function VeiculoNoMapa({ m, H4, onOpen, onIr, onIrVarios }: { m: MapMarker; H4: 
   );
 }
 
+/* ---------- Ficha do jogo (3.12): a mesma tela do WAiNK ao mirar o carro, em todos os veículos ---------- */
+type CampoJogo = 'ferramenta' | 'seguranca' | 'rastreador' | 'venda' | 'registro';
+export const CAMPOS_DO_JOGO: [CampoJogo, string, Icon][] = [['ferramenta', 'Acesso', KeyRound], ['seguranca', 'Segurança', ShieldAlert], ['rastreador', 'Rastreador', Radar], ['venda', 'Valor de venda', Coins], ['registro', 'Registro', ClipboardList]];
+const temValorJogo = (v: FichaValor | undefined) => v !== undefined && v !== '' && !(Array.isArray(v) && !v.length);
+/** Valores da ficha do jogo: o que a fonte diz deste pin vale primeiro (acesso, segurança, rastreador); o resto vem do modelo no catálogo. */
+export function fichaDoJogoDe(m: MapMarker): { valores: Partial<Record<CampoJogo, FichaValor>>; modelo?: MapMarker; conferido?: string } {
+  const modelo = m.semLocal ? m : veiculoDoPin(m.id);
+  const valores: Partial<Record<CampoJogo, FichaValor>> = {};
+  for (const [k] of CAMPOS_DO_JOGO) {
+    const doPin = m.ficha?.[k], doModelo = modelo?.ficha?.[k];
+    if (temValorJogo(doPin)) valores[k] = doPin; else if (temValorJogo(doModelo)) valores[k] = doModelo;
+  }
+  const conferido = typeof modelo?.ficha?.conferidoNoJogo === 'string' ? modelo.ficha.conferidoNoJogo : undefined;
+  return { valores, modelo, conferido };
+}
+export const textoCampoJogo = (k: CampoJogo, v: FichaValor) => {
+  if (k === 'venda' || k === 'registro') return typeof v === 'number' ? fmtMoney(v) : String(v);
+  const t = Array.isArray(v) ? v.join(' · ') : String(v);
+  return k === 'ferramenta' ? t.replace(/^Clonador de chave$/, 'Clonador de chaves') : t;
+};
+/** O passo a passo do carro ganha o que a ficha do jogo diz (ferramenta, alarme, rastreador), se a fonte não disse. */
+export function guiaComFichaDoJogo(m: MapMarker, g: GuiaInteracao): GuiaInteracao {
+  if (!ehVeiculo(m.subcategory)) return g;
+  const { valores } = fichaDoJogoDe(m);
+  const ferr = Array.isArray(valores.ferramenta) ? valores.ferramenta : [], seg = Array.isArray(valores.seguranca) ? valores.seguranca : [];
+  const etapas = [...g.etapas], itens = [...(g.prerequisitos.itens ?? [])], alertas = [...(g.alertas ?? [])];
+  const antesDoFim = (t: string) => { if (!etapas.some(e => e.toLowerCase().includes(t.toLowerCase().slice(4, 20)))) etapas.splice(Math.max(1, etapas.length - 1), 0, t); };
+  if (ferr.includes('Clonador de chave') && !itens.includes('Clonador de chave')) { itens.push('Clonador de chave'); antesDoFim('Use o clonador de chave para destravar e ligar o veículo.'); }
+  if (ferr.includes('Slim Jim') && !itens.includes('Slim Jim')) { itens.push('Slim Jim'); antesDoFim('Use o Slim Jim para abrir a porta.'); }
+  if (seg.includes('Alarme') && !alertas.some(a => /alarme/i.test(a))) alertas.push('Tem alarme (ficha do jogo).');
+  if (typeof valores.rastreador === 'string' && valores.rastreador !== 'Sem rastreador' && !alertas.some(a => /rastreador/i.test(a))) alertas.push(`Tem rastreador ${valores.rastreador.toLowerCase()} (ficha do jogo).`);
+  if (etapas.length === g.etapas.length && itens.length === (g.prerequisitos.itens ?? []).length && alertas.length === (g.alertas ?? []).length) return g;
+  return { ...g, etapas, prerequisitos: { ...g.prerequisitos, ...(itens.length ? { itens } : {}) }, ...(alertas.length ? { alertas } : {}) };
+}
+function FichaDoJogoCard({ m }: { m: MapMarker }) {
+  if (m.category !== 'veiculos' || m.subcategory === 'wyman' || /bicicleta|bicycle|bmx|mobilidade/i.test(String(m.ficha?.classe ?? ''))) return null;
+  const { valores, modelo, conferido } = fichaDoJogoDe(m);
+  const marca = String(modelo?.ficha?.fabricante ?? m.ficha?.fabricante ?? '');
+  const nome = modelo ? modelo.title : m.title;
+  const faltam = CAMPOS_DO_JOGO.filter(([k]) => !temValorJogo(valores[k])).length;
+  return (
+    <div className="mt-3 overflow-hidden rounded-xl border border-white/15 bg-[#E9E6DA]/[.06]" data-ficha-jogo data-faltam={faltam}>
+      <div className="flex items-center justify-between gap-2 bg-gradient-to-r from-[#4C4F9A] to-[#3A3D7E] px-3 py-2">
+        <p className="ff-display m-0 min-w-0 text-[19px] uppercase leading-[1.05] text-[#F4F2FF]">{marca && <span className="block text-[13px] tracking-wide text-[#C9CBF4]">{marca}</span>}<span className="block truncate">{nome}</span></p>
+        <span className="shrink-0 rounded-full bg-black/25 px-2 py-0.5 text-[11px] font-bold uppercase tracking-[.08em] text-[#C9CBF4]">Ficha do jogo</span>
+      </div>
+      <dl className="m-0 divide-y divide-white/10 px-3">
+        {CAMPOS_DO_JOGO.map(([k, label, I]) => {
+          const v = valores[k], ok = temValorJogo(v);
+          const perigo = k === 'rastreador' && v === 'Avançado', alerta = (k === 'rastreador' && v === 'Padrão') || (k === 'seguranca' && ok);
+          return (
+            <div key={k} className="flex items-center justify-between gap-3 py-2" data-campo-jogo={k}>
+              <dt className="ff-display text-[15px] uppercase tracking-wide text-[#C4C2E0]">{label}</dt>
+              <dd className={cx('m-0 flex min-w-0 items-center gap-1.5 text-right text-[15px] font-semibold', ok ? 'text-[#F4F2FF]' : 'italic font-normal text-[#7E7CA3]')}>
+                <span className="min-w-0">{ok ? textoCampoJogo(k, v!) : 'a conferir'}</span>
+                {ok && <I size={15} className={cx('shrink-0', perigo ? 'text-[#FF4D6D]' : alerta ? 'text-[#FF7B00]' : 'text-[#9A98BE]')} />}
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+      <p className="m-0 border-t border-white/10 px-3 py-2 text-[12.5px] leading-snug text-[#9A98BE]">
+        {conferido && !faltam ? <>Conferido no jogo em {conferido}.</>
+          : <>{faltam === 5 ? 'Ainda ninguém mandou a ficha deste carro.' : `Faltam ${faltam} de 5 campos.`} Viu ele no jogo? Mande a foto da ficha (a tela ao mirar o carro) para o{' '}
+            <a href={AUTOR.instagram} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#FF6FB5] underline-offset-2 hover:underline">{AUTOR.nome}</a>.</>}
+      </p>
+    </div>
+  );
+}
+
 /* ---------- 7.6 Drawer de detalhes do pin ---------- */
 interface DrawerProps {
   marker: MapMarker | null; done: boolean; note: string; isMobile: boolean;
@@ -5117,7 +5383,16 @@ function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, on
                 {(() => { const I = ICONE_TIPO[guia.tipoAtivacao]; return <I size={13} className="shrink-0" style={{ color: COR_TIPO[guia.tipoAtivacao] }} />; })()}<span className="min-w-0">({subtitulo})</span>
               </p>
             )}
-            {m.tituloOriginal && <p className="m-0 mt-1 text-[13px] text-[#9A98BE]" lang="en">Na fonte: {m.tituloOriginal}</p>}
+            {m.guia?.adulto && (
+              <p className="m-0 mt-2 flex gap-2 rounded-xl border border-[#FF2A85]/45 bg-[#FF2A85]/[.08] px-3 py-2 text-[13.5px] leading-snug" data-aviso-adulto>
+                <EyeOff size={16} className="mt-0.5 shrink-0 text-[#FF7AB8]" /><span><b className="text-[#FF7AB8]">Conteúdo adulto (+18): </b>sexo ou nudez neste lugar. A foto fica escondida até você pedir.</span>
+              </p>
+            )}
+            {typeof m.ficha?.correcao === 'string' ? (
+              <p className="m-0 mt-2 flex gap-2 rounded-xl border border-[#34D399]/40 bg-[#34D399]/[.08] px-3 py-2 text-[13.5px] leading-snug" data-correcao>
+                <CircleCheck size={16} className="mt-0.5 shrink-0 text-[#34D399]" /><span><b className="text-[#34D399]">Corrigido no jogo: </b>{m.ficha.correcao}</span>
+              </p>
+            ) : m.tituloOriginal && <p className="m-0 mt-1 text-[13px] text-[#9A98BE]" lang="en">Na fonte: {m.tituloOriginal}</p>}
             <p className="m-0 mt-2 flex items-center gap-2 text-sm text-[#C4C2E0]">
               <IconeDoPin m={m} cor={cat.color} size={26} />
               <span className="min-w-0">{m.semLocal ? 'Catálogo de veículos · sem local fixo no mapa' : m.pendente ? `${SUB[m.subcategory].label} · posição ainda desconhecida` : <>{SUB[m.subcategory].label} · <span className="whitespace-nowrap tabular-nums">[{m.coordinates[0]}, {m.coordinates[1]}]</span></>}</span>
@@ -5139,7 +5414,10 @@ function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, on
               <FichaDestaques m={m} />
               {m.description && <p className="m-0 mt-3 text-base leading-relaxed">{m.description}</p>}
               {m.description.includes(MARCA_INGLES) && <TraduzirTexto key={m.id} texto={m.description} />}
+              {m.subcategory === 'easter' && <SobreOPonto m={m} H4={H4} onOpen={onOpen} onIrVarios={onIrNoMapaVarios} />}
+              <FichaDoJogoCard m={m} />
               <VeiculoNoMapa m={m} H4={H4} onOpen={onOpen} onIr={onIrNoMapa} onIrVarios={onIrNoMapaVarios} />
+              {m.subcategory !== 'easter' && <SobreOPonto m={m} H4={H4} onOpen={onOpen} onIrVarios={onIrNoMapaVarios} />}
               {perto && perto.perto.length > 0 && onOpen && (
                 <div data-perto-daqui>
                   <h4 className={H4}><Radar size={16} />Aproveite: falta perto daqui</h4>
@@ -5164,7 +5442,7 @@ function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, on
 
             {temPassos && (
               <div data-secao="passos" className="scroll-mt-14">
-                {guia ? <GuiaInteracaoView m={m} g={guia} H4={H4} onOpen={onOpen} onIrVarios={onIrNoMapaVarios} /> : (
+                {guia ? <GuiaInteracaoView m={m} g={guiaComFichaDoJogo(m, guia)} H4={H4} onOpen={onOpen} onIrVarios={onIrNoMapaVarios} /> : (
                   <>
                     <h4 className={H4}><ListOrdered size={16} />Guia passo a passo · {cat.guide}</h4>
                     <ol className="m-0 grid list-none gap-3 p-0" data-passos>
@@ -5259,7 +5537,7 @@ function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, on
 }
 
 /* ---------- 7.7 Modais ---------- */
-function Modal({ title, onClose, children, wide }: { title: string; onClose(): void; children: ReactNode; wide?: boolean }) {
+export function Modal({ title, onClose, children, wide }: { title: string; onClose(): void; children: ReactNode; wide?: boolean }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(() => { closeRef.current?.focus(); }, []);
   return (
@@ -5278,7 +5556,7 @@ function Modal({ title, onClose, children, wide }: { title: string; onClose(): v
 
 /** Convite para entrar (só aparece com a nuvem configurada e sem login). */
 export interface ContaResumo { ligada: boolean; email: string | null; abrir(): void }
-function ConviteConta({ conta, className }: { conta?: ContaResumo; className?: string }) {
+export function ConviteConta({ conta, className }: { conta?: ContaResumo; className?: string }) {
   if (!conta?.ligada) return null;
   if (conta.email) return (
     <p className={cx('m-0 flex items-center gap-2 rounded-xl border border-[#00F0FF]/35 bg-[#00F0FF]/[.07] px-3 py-2.5 text-sm', className)} data-conta-logada>
@@ -5338,7 +5616,7 @@ export async function cardDeProgresso(completed: Set<string>, endereco: string):
   g.fillStyle = '#00F0FF'; g.font = `700 28px ${T}`; const e = endereco.replace(/^https?:\/\//, '').replace(/\/$/, ''); g.fillText(e, W - 74 - g.measureText(e).width, H - 66);
   return new Promise((ok, falha) => cv.toBlob(b => (b ? ok(b) : falha(new Error('png'))), 'image/png'));
 }
-async function compartilharProgresso(completed: Set<string>, toast: (m: string) => void) {
+export async function compartilharProgresso(completed: Set<string>, toast: (m: string) => void) {
   try {
     const endereco = location.origin + location.pathname, blob = await cardDeProgresso(completed, endereco);
     const arq = new File([blob], 'meu-progresso-o-corre.png', { type: 'image/png' });
@@ -5351,77 +5629,48 @@ async function compartilharProgresso(completed: Set<string>, toast: (m: string) 
   } catch (e) { if ((e as Error)?.name !== 'AbortError') toast('Não deu para gerar a imagem agora'); }
 }
 
-function ProgressModal({ completed, onClose, onOpen, conta, toast }: { completed: Set<string>; onClose(): void; onOpen(id: string): void; conta?: ContaResumo; toast(m: string): void }) {
-  const { done, total, pct } = progressoDe(ALL_SUBS, completed);
-  const pending = markersData.filter(m => contaNoProgresso(m) && !completed.has(m.id)); // só os que têm local (os sem local ficam na lista de cada subcategoria)
-  const [mostra, setMostra] = useState(150); // milhares de linhas de uma vez travam o celular: vai abrindo aos poucos
+/* Janelas pouco usadas (3.16): só carregam quando abrem (src/telas/janelas.tsx).
+ * O pedaço é buscado uma vez só (e de novo se falhar); o App também o pede em segundo plano,
+ * depois que o mapa abre, para a janela abrir na hora e funcionar sem internet.
+ * Se mesmo assim não vier (sem internet na primeira vez, ou o site foi atualizado no meio do caminho),
+ * aparece um aviso com "Recarregar" em vez de a tela quebrar. */
+let pedacoJanelas: Promise<typeof import('./telas/janelas')> | undefined;
+export const janelas = () => (pedacoJanelas ??= import('./telas/janelas').catch(e => { pedacoJanelas = undefined; throw e; }));
+function SemJanela({ onClose }: { onClose(): void }) {
   return (
-    <Modal title="Progresso 100%" onClose={onClose} wide>
-      <div className="px-5 pb-5">
-        <div className="mt-2 flex items-end gap-4">
-          <p className="ff-display sunset-text m-0 text-[64px] leading-none">{pct}%</p>
-          <p className="m-0 pb-2 text-[#C4C2E0]"><b className="text-[#F4F2FF]">{done} de {total}</b> marcações concluídas em Leonida</p>
+    <Modal title="Sem conexão" onClose={onClose}>
+      <div className="px-5 pb-5 pt-2 text-[15px] text-[#C4C2E0]" data-sem-janela>
+        <p className="m-0">Esta janela não carregou. Pode ser falta de internet ou o site acabou de ser atualizado.</p>
+        <p className="m-0 mt-2 text-[13.5px] text-[#9A98BE]">Seu progresso está salvo neste aparelho. Recarregar não apaga nada.</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button className={SMALL_BTN} onClick={() => location.reload()}>Recarregar a página</button>
+          <button className={SMALL_BTN} onClick={onClose}>Fechar</button>
         </div>
-        <div className="mt-3"><ProgressBar value={pct} height="h-3" /></div>
-        <button onClick={() => void compartilharProgresso(completed, toast)} data-compartilhar className={cx(PRIMARY, 'mt-4 h-11')}><Share2 size={17} />Compartilhar meu progresso (imagem)</button>
-        <ConviteConta conta={conta} className="mt-4" />
-        <div className="mt-6 grid gap-6 sm:grid-cols-2">
-          <div>
-            <h4 className="ff-display m-0 mb-3 text-[15px] uppercase tracking-[.06em] text-[#00F0FF]">Por categoria</h4>
-            <div className="grid gap-3">
-              {CATEGORIES.map(c => {
-                const pc = progressoDe(c.subs.map(s => s.id), completed);
-                return (
-                  <div key={c.id}>
-                    <div className="mb-1 flex justify-between text-sm"><span>{c.label}</span><span className="tabular-nums text-[#C4C2E0]">{pc.done}/{pc.total}</span></div>
-                    <ProgressBar value={pc.pct} color={c.color} height="h-2" />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-          <div>
-            <h4 className="ff-display m-0 mb-3 text-[15px] uppercase tracking-[.06em] text-[#00F0FF]">Por região</h4>
-            <p className="m-0 -mt-1.5 mb-3 text-[13px] text-[#9A98BE]">Só os pontos que já têm local no mapa. Os {pendentesData.length} itens sem local contam no total, mas ainda não têm região.</p>
-            <div className="grid gap-3">
-              {REGIONS.map(r => {
-                const ms = markersData.filter(m => m.region === r.id && contaNoProgresso(m)), d = ms.filter(m => completed.has(m.id)).length;
-                return (
-                  <div key={r.id}>
-                    <div className="mb-1 flex justify-between text-sm"><span>{r.label}</span><span className="tabular-nums text-[#C4C2E0]">{d}/{ms.length}</span></div>
-                    <ProgressBar value={ms.length ? (d / ms.length) * 100 : 0} color="#4CC9F0" height="h-2" />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-        <h4 className="ff-display m-0 mb-2 mt-6 flex items-center gap-2 text-[15px] uppercase tracking-[.06em] text-[#00F0FF]"><ListChecks size={16} />Faltam no mapa ({pending.length})</h4>
-        {pending.length === 0
-          ? <p className="m-0 rounded-xl border border-[#00F0FF]/40 bg-[#00F0FF]/10 p-3 font-semibold text-[#00F0FF]">Leonida 100% concluída. Lenda!</p>
-          : <div className="thin-scroll grid max-h-56 gap-1 overflow-auto pr-1">
-              {pending.slice(0, mostra).map(m => (
-                <button key={m.id} onClick={() => onOpen(m.id)} className={cx('flex items-center gap-3 rounded-lg px-2 py-2 text-left text-sm hover:bg-white/5', FOCUS)}>
-                  <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: CATEGORY[m.category].color }} />
-                  <span className="min-w-0 flex-1 truncate">{m.title}</span>
-                  <span className="shrink-0 text-[13px] text-[#9A98BE]">{REGION[m.region].label}</span>
-                </button>
-              ))}
-              {pending.length > mostra && (
-                <button onClick={() => setMostra(n => n + 300)} className={cx(SMALL_BTN, 'mt-1 justify-self-start')} data-mostrar-mais>Mostrar mais ({pending.length - mostra} restantes)</button>
-              )}
-            </div>}
       </div>
     </Modal>
   );
 }
+const janela = <K extends keyof typeof import('./telas/janelas')>(nome: K) =>
+  lazy(() => janelas().then(m => ({ default: m[nome] as never as ComponentType<any> })).catch(() => ({ default: SemJanela as ComponentType<any> })));
+const HelpModal = janela('HelpModal') as unknown as typeof import('./telas/janelas').HelpModal;
+const CloudModal = janela('CloudModal') as unknown as typeof import('./telas/janelas').CloudModal;
+const DatasetModal = janela('DatasetModal') as unknown as typeof import('./telas/janelas').DatasetModal;
+const MarkerEditorModal = janela('MarkerEditorModal') as unknown as typeof import('./telas/janelas').MarkerEditorModal;
+const CustomMarkerModal = janela('CustomMarkerModal') as unknown as typeof import('./telas/janelas').CustomMarkerModal;
+const SaveModal = janela('SaveModal') as unknown as typeof import('./telas/janelas').SaveModal;
+const ProgressModal = janela('ProgressModal') as unknown as typeof import('./telas/janelas').ProgressModal;
+const ReportModal = janela('ReportModal') as unknown as typeof import('./telas/janelas').ReportModal;
+const NovidadesModal = janela('NovidadesModal') as unknown as typeof import('./telas/janelas').NovidadesModal;
+const PixModal = janela('PixModal') as unknown as typeof import('./telas/janelas').PixModal;
+const InstalarIphoneModal = janela('InstalarIphoneModal') as unknown as typeof import('./telas/janelas').InstalarIphoneModal;
+const ContribuirModal = janela('ContribuirModal') as unknown as typeof import('./telas/janelas').ContribuirModal;
+const ModerarModal = janela('ModerarModal') as unknown as typeof import('./telas/janelas').ModerarModal;
 
-declare global { interface Window { claude?: { use(name: string): Promise<unknown> } } }
-type DownloadsApi = { save(req: { filename: string; data: string }): Promise<{ status: string }> };
+export type DownloadsApi = { save(req: { filename: string; data: string }): Promise<{ status: string }> };
 
 const isStandalone = () => { try { return window.top === window.self; } catch { return false; } };
 /** Baixa um texto como arquivo: capacidade de download do Claude ou download nativo do navegador. */
-function downloadText(downloads: DownloadsApi | null, filename: string, text: string, toast: (m: string) => void) {
+export function downloadText(downloads: DownloadsApi | null, filename: string, text: string, toast: (m: string) => void) {
   if (downloads) {
     downloads.save({ filename, data: text }).then(() => toast('Arquivo salvo'), (err: { code?: string }) => {
       if (err?.code !== 'declined') toast(err?.code === 'rate_limited' ? 'Aguarde um instante e tente de novo' : 'Não deu para baixar aqui: use Copiar');
@@ -5441,7 +5690,7 @@ function downloadBlob(filename: string, blob: Blob, toast: (m: string) => void) 
   toast('Pacote de fotos baixado');
 }
 /** Fotos enviadas no editor: quantas, quais estão em uso, baixar o .zip e limpar as sem uso. */
-function FotosLocaisSection({ toast }: { toast(m: string): void }) {
+export function FotosLocaisSection({ toast }: { toast(m: string): void }) {
   const [lista, setLista] = useState<{ path: string; blob: Blob }[] | null>(null);
   const carregar = useCallback(() => { listLocalImages().then(setLista, () => setLista([])); }, []);
   useEffect(carregar, [carregar]);
@@ -5469,167 +5718,23 @@ function FotosLocaisSection({ toast }: { toast(m: string): void }) {
     </section>
   );
 }
-const MODAL_H4 = 'ff-display m-0 mb-1.5 text-[15px] uppercase tracking-[.06em] text-[#00F0FF]';
-const MODAL_TA = 'thin-scroll h-28 w-full resize-y rounded-xl border border-[#272B4D] bg-[#070913]/70 px-3 py-2.5 font-mono text-[13px] leading-relaxed focus:border-[#FF2A85] focus:outline-none';
-const MODAL_BTN = `inline-flex h-11 items-center gap-2 rounded-xl border border-[#272B4D] bg-white/[.06] px-4 font-semibold hover:bg-white/10 ${FOCUS}`;
-const FIELD = 'mt-1.5 block w-full rounded-xl border border-[#272B4D] bg-[#070913]/70 px-3 text-base font-normal text-[#F4F2FF] placeholder:text-[#9A98BE] focus:border-[#FF2A85] focus:outline-none';
-const PRIMARY = `sunset-bg inline-flex h-11 items-center justify-center gap-2 rounded-xl px-4 font-bold text-white hover:brightness-110 disabled:opacity-60 ${FOCUS}`;
+export const MODAL_H4 = 'ff-display m-0 mb-1.5 text-[15px] uppercase tracking-[.06em] text-[#00F0FF]';
+export const MODAL_TA = 'thin-scroll h-28 w-full resize-y rounded-xl border border-[#272B4D] bg-[#070913]/70 px-3 py-2.5 font-mono text-[13px] leading-relaxed focus:border-[#FF2A85] focus:outline-none';
+export const MODAL_BTN = `inline-flex h-11 items-center gap-2 rounded-xl border border-[#272B4D] bg-white/[.06] px-4 font-semibold hover:bg-white/10 ${FOCUS}`;
+export const FIELD = 'mt-1.5 block w-full rounded-xl border border-[#272B4D] bg-[#070913]/70 px-3 text-base font-normal text-[#F4F2FF] placeholder:text-[#9A98BE] focus:border-[#FF2A85] focus:outline-none';
+export const PRIMARY = `sunset-bg inline-flex h-11 items-center justify-center gap-2 rounded-xl px-4 font-bold text-white hover:brightness-110 disabled:opacity-60 ${FOCUS}`;
 
-function SaveModal({ exportText, completedCount, onImport, onReset, onClose, toast, downloads, conta }: {
-  exportText: string; completedCount: number; onImport(text: string): void; onReset(): void; onClose(): void; toast(msg: string): void; downloads: DownloadsApi | null; conta?: ContaResumo;
-}) {
-  const [importText, setImportText] = useState('');
-  const [armed, setArmed] = useState(false);
-  const exportRef = useRef<HTMLTextAreaElement>(null);
-  const standalone = (() => { try { return window.top === window.self; } catch { return false; } })();
-  useEffect(() => { if (!armed) return; const t = setTimeout(() => setArmed(false), 4000); return () => clearTimeout(t); }, [armed]);
-
-  const copy = () => {
-    const fallback = () => { exportRef.current?.focus(); exportRef.current?.select(); toast('Texto selecionado: use Ctrl+C ou ⌘C'); };
-    try { navigator.clipboard.writeText(exportText).then(() => toast('Progresso copiado'), fallback); } catch { fallback(); }
-  };
-  const download = () => downloadText(downloads, `gta6-leonida-save-${new Date().toISOString().slice(0, 10)}.json`, exportText, toast);
-  return (
-    <Modal title="Progresso salvo (JSON)" onClose={onClose}>
-      <section className="px-5 pb-4 pt-3">
-        <ConviteConta conta={conta} className="mb-4" />
-        <h4 className={MODAL_H4}>Exportar</h4>
-        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]">Inclui achados, notas, marcadores pessoais e troféus. Use para levar tudo a outro navegador ou aparelho.</p>
-        <textarea ref={exportRef} readOnly value={exportText} className={MODAL_TA} aria-label="Progresso em JSON" />
-        <div className="mt-2.5 flex flex-wrap gap-2">
-          <button className={MODAL_BTN} onClick={copy}><Copy size={17} />Copiar</button>
-          {(downloads || standalone) && <button className={MODAL_BTN} onClick={download}><Download size={17} />Baixar .json</button>}
-        </div>
-      </section>
-      <section className="border-t border-[#272B4D] px-5 py-4">
-        <h4 className={MODAL_H4}>Importar</h4>
-        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]">Cole o progresso exportado ou escolha o arquivo. Os achados atuais são substituídos; arquivos antigos (só achados) também funcionam.</p>
-        <textarea value={importText} onChange={e => setImportText(e.target.value)} placeholder='{ "completed": ["vc-mis-001", "gr-vei-003"] }' className={MODAL_TA} aria-label="Progresso para importar" />
-        <div className="mt-2.5 flex flex-wrap gap-2">
-          <label className={cx(MODAL_BTN, 'relative cursor-pointer')}>
-            <Upload size={17} />Escolher arquivo
-            <input type="file" accept=".json,application/json" className="absolute inset-0 cursor-pointer opacity-0"
-              onChange={e => { const f = e.target.files?.[0]; if (f) f.text().then(t => { setImportText(t); onImport(t); }, () => toast('Não foi possível ler o arquivo')); e.target.value = ''; }} />
-          </label>
-          <button className={MODAL_BTN} onClick={() => onImport(importText)}><FileJson size={17} />Importar</button>
-        </div>
-      </section>
-      <section className="border-t border-[#272B4D] px-5 pb-5 pt-4">
-        <h4 className={MODAL_H4}>Zerar progresso</h4>
-        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]">Apaga achados e troféus marcados à mão. Notas e marcadores pessoais são mantidos.</p>
-        <button onClick={() => { if (!armed) { setArmed(true); return; } setArmed(false); onReset(); }}
-          className={cx('inline-flex h-11 items-center gap-2 rounded-xl px-4 font-semibold transition', FOCUS, armed ? 'bg-[#FF2A85] text-white' : 'border border-[#FF2A85]/45 bg-[#FF2A85]/10 text-[#FF7AB8]')}>
-          <Trash2 size={17} />{armed ? `Confirmar: apagar ${completedCount} achados` : 'Zerar progresso'}
-        </button>
-      </section>
-    </Modal>
-  );
-}
-
-/* Relatórios de erro: sem servidor, o relatório é copiado. Para enviar direto,
-   defina REPORT_ENDPOINT (POST com JSON) — ex.: uma Edge Function do Supabase. */
-const REPORT_ENDPOINT = '';
-const REPORT_TYPES = ['Posição errada no mapa', 'Passo a passo incorreto', 'Requisito ou recompensa errados', 'Não existe no jogo', 'Outro'];
-function ReportModal({ marker, onClose, toast }: { marker: MapMarker; onClose(): void; toast(msg: string): void }) {
-  const [type, setType] = useState(REPORT_TYPES[0]);
-  const [text, setText] = useState('');
-  const [sending, setSending] = useState(false);
-  const submit = () => {
-    const body = JSON.stringify({ markerId: marker.id, titulo: marker.title, regiao: marker.region, coordenadas: marker.coordinates,
-      tipo: type, descricao: text.trim(), criadoEm: new Date().toISOString() }, null, 2);
-    if (CLOUD_ENABLED) {
-      setSending(true);
-      sendCloudReport({ marker_id: marker.id, tipo: type, descricao: text.trim().slice(0, 1500), dados: JSON.parse(body) })
-        .then(() => { toast('Relatório enviado. Obrigado!'); onClose(); }, () => toast('Não foi possível enviar agora. Tente de novo.'))
-        .finally(() => setSending(false));
-      return;
-    }
-    if (REPORT_ENDPOINT) {
-      setSending(true);
-      fetch(REPORT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body })
-        .then(r => { if (!r.ok) throw new Error(String(r.status)); toast('Relatório enviado. Obrigado!'); onClose(); })
-        .catch(() => toast('Não foi possível enviar agora. Tente de novo.'))
-        .finally(() => setSending(false));
-      return;
-    }
-    try { navigator.clipboard.writeText(body).then(() => { toast('Relatório copiado: cole e envie para a equipe'); onClose(); }, () => toast('Não foi possível copiar')); }
-    catch { toast('Não foi possível copiar'); }
-  };
-  return (
-    <Modal title="Reportar problema" onClose={onClose}>
-      <form className="px-5 pb-5 pt-2" onSubmit={e => { e.preventDefault(); submit(); }}>
-        <p className="m-0 text-sm text-[#C4C2E0]"><b className="text-[#F4F2FF]">{marker.title}</b> · {REGION[marker.region].label} · <span className="tabular-nums">[{marker.coordinates[0]}, {marker.coordinates[1]}]</span></p>
-        <fieldset className="m-0 mt-4 border-0 p-0">
-          <legend className="text-sm font-semibold">O que está errado?</legend>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {REPORT_TYPES.map(t => (
-              <button type="button" key={t} aria-pressed={type === t} onClick={() => setType(t)}
-                className={cx('h-9 rounded-full border px-3 text-sm font-medium transition', FOCUS, type === t ? 'border-[#FF7B00]/70 bg-[#FF7B00]/15 text-[#F4F2FF]' : 'border-[#272B4D] text-[#C4C2E0] hover:text-[#F4F2FF]')}>{t}</button>
-            ))}
-          </div>
-        </fieldset>
-        <label className="mt-4 block text-sm font-semibold">Detalhes
-          <textarea value={text} onChange={e => setText(e.target.value)} rows={4} maxLength={1500} placeholder="Ex.: o pacote fica no telhado do prédio ao lado, não no silo."
-            className={cx(FIELD, 'resize-y py-2.5')} />
-        </label>
-        {!REPORT_ENDPOINT && !CLOUD_ENABLED && <p className="m-0 mt-2 text-[13px] text-[#9A98BE]">Ainda não há servidor de relatórios: o texto é copiado para você enviar à equipe.</p>}
-        <button type="submit" disabled={sending} className={cx(PRIMARY, 'mt-4 w-full')}><TriangleAlert size={18} />{REPORT_ENDPOINT || CLOUD_ENABLED ? (sending ? 'Enviando…' : 'Enviar relatório') : 'Copiar relatório'}</button>
-      </form>
-    </Modal>
-  );
-}
-
-const CUSTOM_COLORS: [string, string][] = [['#FF2A85', 'Rosa'], ['#00F0FF', 'Verde'], ['#FF7B00', 'Laranja'], ['#B15CFF', 'Violeta'], ['#FFB84D', 'Amarelo'], ['#4CC9F0', 'Azul']];
-function CustomMarkerModal({ marker, coordinates, onSave, onDelete, onClose }: {
-  marker?: CustomMarker; coordinates: Coords; onSave(d: { title: string; note: string; color: string }): void; onDelete?(): void; onClose(): void;
-}) {
-  const [title, setTitle] = useState(marker?.title ?? '');
-  const [note, setNote] = useState(marker?.note ?? '');
-  const [color, setColor] = useState(marker?.color ?? CUSTOM_COLORS[0][0]);
-  const [armed, setArmed] = useState(false);
-  const titleRef = useRef<HTMLInputElement>(null);
-  useEffect(() => { const t = setTimeout(() => titleRef.current?.focus(), 40); return () => clearTimeout(t); }, []);
-  return (
-    <Modal title={marker ? 'Meu marcador' : 'Novo marcador'} onClose={onClose}>
-      <form className="px-5 pb-5 pt-2" onSubmit={e => { e.preventDefault(); onSave({ title: title.trim() || 'Sem nome', note: note.trim(), color }); }}>
-        <p className="m-0 text-sm text-[#C4C2E0]">Visível só para você · posição <span className="tabular-nums">[{coordinates[0]}, {coordinates[1]}]</span></p>
-        <label className="mt-4 block text-sm font-semibold">Nome
-          <input ref={titleRef} value={title} maxLength={80} onChange={e => setTitle(e.target.value)} placeholder="Ex.: Esconderijo de armas" className={cx(FIELD, 'h-11')} />
-        </label>
-        <label className="mt-3 block text-sm font-semibold">Nota
-          <textarea value={note} maxLength={2000} rows={3} onChange={e => setNote(e.target.value)} placeholder="O que tem aqui?" className={cx(FIELD, 'resize-y py-2.5')} />
-        </label>
-        <fieldset className="m-0 mt-3 border-0 p-0">
-          <legend className="text-sm font-semibold">Cor</legend>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {CUSTOM_COLORS.map(([c, name]) => (
-              <button type="button" key={c} aria-label={name} aria-pressed={color === c} onClick={() => setColor(c)}
-                className={cx('h-10 w-10 rounded-full border-2 transition', FOCUS, color === c ? 'scale-110 border-[#F4F2FF]' : 'border-transparent')} style={{ background: c }} />
-            ))}
-          </div>
-        </fieldset>
-        <div className="mt-5 flex flex-wrap gap-2">
-          <button type="submit" className={cx(PRIMARY, 'flex-1')}><Check size={18} />{marker ? 'Salvar' : 'Criar marcador'}</button>
-          {marker && onDelete && (
-            <button type="button" onClick={() => { if (!armed) { setArmed(true); return; } onDelete(); }}
-              className={cx('inline-flex h-11 items-center gap-2 rounded-xl px-4 font-semibold transition', FOCUS, armed ? 'bg-[#FF2A85] text-white' : 'border border-[#FF2A85]/45 bg-[#FF2A85]/10 text-[#FF7AB8]')}>
-              <Trash2 size={17} />{armed ? 'Confirmar exclusão' : 'Excluir'}
-            </button>
-          )}
-        </div>
-      </form>
-    </Modal>
-  );
-}
-
+export const REPORT_ENDPOINT = '';
+export const REPORT_TYPES = ['Posição errada no mapa', 'Passo a passo incorreto', 'Requisito ou recompensa errados', 'Não existe no jogo', 'Outro'];
+export const CUSTOM_COLORS: [string, string][] = [['#FF2A85', 'Rosa'], ['#00F0FF', 'Verde'], ['#FF7B00', 'Laranja'], ['#B15CFF', 'Violeta'], ['#FFB84D', 'Amarelo'], ['#4CC9F0', 'Azul']];
 /* ---------- 7.7b Modo editor: formulário da marcação ---------- */
-const slugify = (t: string) => norm(t).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
-const REWARD_LABEL: Record<Reward['type'], string> = { dinheiro: 'dinheiro', veiculo: 'veiculo', item: 'item', desbloqueio: 'desbloqueio', conquista: 'conquista' };
-const SELECT = `${FIELD} h-11 appearance-auto`;
-const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-type FichaRascunho = Record<string, string | string[]>;
+export const slugify = (t: string) => norm(t).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
+export const REWARD_LABEL: Record<Reward['type'], string> = { dinheiro: 'dinheiro', veiculo: 'veiculo', item: 'item', desbloqueio: 'desbloqueio', conquista: 'conquista' };
+export const SELECT = `${FIELD} h-11 appearance-auto`;
+export const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+export type FichaRascunho = Record<string, string | string[]>;
 /** Valor salvo → texto editável. */
-function fichaParaRascunho(cat: CategoryId, ficha: Record<string, FichaValor> = {}): FichaRascunho {
+export function fichaParaRascunho(cat: CategoryId, ficha: Record<string, FichaValor> = {}): FichaRascunho {
   const out: FichaRascunho = {};
   for (const c of fichaCampos(cat)) {
     const v = ficha[c.id];
@@ -5642,9 +5747,9 @@ function fichaParaRascunho(cat: CategoryId, ficha: Record<string, FichaValor> = 
   }
   return out;
 }
-const numBR = (t: string) => Number(t.replace(/\s/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'));
+export const numBR = (t: string) => Number(t.replace(/\s/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'));
 /** Texto editável → valor salvo (só o que estiver preenchido e válido). */
-function rascunhoParaFicha(cat: CategoryId, r: FichaRascunho): Record<string, FichaValor> {
+export function rascunhoParaFicha(cat: CategoryId, r: FichaRascunho): Record<string, FichaValor> {
   const out: Record<string, FichaValor> = {};
   for (const c of fichaCampos(cat)) {
     const raw = r[c.id];
@@ -5661,508 +5766,6 @@ function rascunhoParaFicha(cat: CategoryId, r: FichaRascunho): Record<string, Fi
     else out[c.id] = t.slice(0, 400);
   }
   return out;
-}
-
-/** Campos da ficha no editor, agrupados como no painel. */
-function FichaEditor({ cat, valor, onChange }: { cat: CategoryId; valor: FichaRascunho; onChange(r: FichaRascunho): void }) {
-  const grupos = FICHAS[cat] ?? [];
-  const uid = useId();
-  if (!grupos.length) return null;
-  const set = (id: string, v: string | string[]) => onChange({ ...valor, [id]: v });
-  const preenchidos = fichaCampos(cat).filter(c => { const v = valor[c.id]; return Array.isArray(v) ? v.length > 0 : !!v?.trim(); }).length;
-  return (
-    <fieldset className="m-0 mt-5 rounded-2xl border border-[#272B4D] p-0">
-      <legend className="ml-3 px-1.5 text-sm font-semibold"><ListTree size={15} className="mr-1.5 inline align-[-2px] text-[#00F0FF]" />Ficha · {CATEGORY[cat].label} <span className="font-normal text-[#9A98BE]">({preenchidos} de {fichaCampos(cat).length})</span></legend>
-      <p className="m-0 px-4 pt-1 text-[13px] text-[#9A98BE]">Preencha só o que você conferiu. Campo vazio não aparece para quem joga; vira “o que falta”.</p>
-      {grupos.map(g => (
-        <details key={g.id} open className="group border-t border-[#272B4D] first-of-type:border-t-0 [&:not(:first-of-type)]:mt-0">
-          <summary className={cx('flex cursor-pointer list-none items-center gap-2 px-4 py-2.5 text-[14px] font-semibold text-[#00F0FF]', FOCUS)}>
-            <g.icon size={15} />{g.label}<ChevronDown size={15} className="ml-auto text-[#9A98BE] transition group-open:rotate-180" />
-          </summary>
-          <div className="grid gap-x-3 px-4 pb-4 sm:grid-cols-2">
-            {g.campos.map(c => {
-              const id = `${uid}-${c.id}`, v = valor[c.id], txt = typeof v === 'string' ? v : '';
-              const label = <span className="flex items-center justify-between gap-2">{c.label}{c.destaque && <span aria-hidden="true" className="text-[11px] font-normal text-[#FFB84D]" title="Aparece na faixa de destaques do painel">destaque</span>}</span>;
-              if (c.tipo === 'multi') return (
-                <div key={c.id} className="mt-3 sm:col-span-2">
-                  <span className="block text-sm font-semibold">{label}</span>
-                  <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    {c.opcoes!.map(o => {
-                      const arr = Array.isArray(v) ? v : [], on = arr.includes(o);
-                      return <button type="button" key={o} aria-pressed={on} onClick={() => set(c.id, on ? arr.filter(x => x !== o) : [...arr, o])}
-                        className={cx('h-9 rounded-full border px-3 text-sm font-medium', FOCUS, on ? 'border-[#4CC9F0]/70 bg-[#4CC9F0]/15 text-[#F4F2FF]' : 'border-[#272B4D] text-[#C4C2E0]')}>{o}</button>;
-                    })}
-                  </div>
-                </div>
-              );
-              if (c.tipo === 'lista') return (
-                <label key={c.id} htmlFor={id} className="mt-3 block text-sm font-semibold sm:col-span-2">{label}
-                  <textarea id={id} rows={2} value={txt} onChange={e => set(c.id, e.target.value)} placeholder={c.dica ?? 'Um item por linha'} className={cx(FIELD, 'resize-y py-2')} />
-                </label>
-              );
-              if (c.tipo === 'sim-nao' || c.tipo === 'opcao') return (
-                <label key={c.id} htmlFor={id} className="mt-3 block text-sm font-semibold">{label}
-                  <select id={id} value={txt} onChange={e => set(c.id, e.target.value)} className={SELECT} title={c.dica}>
-                    <option value="">— não informado —</option>
-                    {c.tipo === 'sim-nao' ? <><option value="sim">Sim</option><option value="nao">Não</option></> : c.opcoes!.map(o => <option key={o} value={o}>{o}</option>)}
-                  </select>
-                </label>
-              );
-              if (c.tipo === 'barra') {
-                const n = numBR(txt), w = Number.isFinite(n) && txt ? clamp(n / (c.max ?? 10), 0, 1) * 100 : 0;
-                return (
-                  <label key={c.id} htmlFor={id} className="mt-3 block text-sm font-semibold">{label}
-                    <span className="mt-1.5 flex items-center gap-2">
-                      <input id={id} inputMode="decimal" value={txt} onChange={e => set(c.id, e.target.value)} placeholder={`0 a ${c.max ?? 10}`} className={cx(FIELD, 'mt-0 h-11 w-24 shrink-0 tabular-nums')} />
-                      <span className="h-2 flex-1 overflow-hidden rounded-full bg-white/10"><span className="block h-full rounded-full sunset-bg" style={{ width: `${w}%` }} /></span>
-                    </span>
-                  </label>
-                );
-              }
-              return (
-                <label key={c.id} htmlFor={id} className="mt-3 block text-sm font-semibold">{label}
-                  <span className="relative block">
-                    {c.tipo === 'dinheiro' && <span aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 mt-[3px] -translate-y-1/2 text-[#9A98BE]">$</span>}
-                    <input id={id} value={txt} onChange={e => set(c.id, e.target.value)} list={c.sugestoes ? `${id}-sug` : undefined}
-                      inputMode={c.tipo === 'dinheiro' ? 'numeric' : c.tipo === 'numero' ? 'decimal' : undefined} maxLength={400}
-                      placeholder={c.dica ?? (c.tipo === 'dinheiro' ? 'Ex.: 12500' : '')}
-                      className={cx(FIELD, 'h-11', c.tipo === 'dinheiro' && 'pl-7 tabular-nums', c.unidade && 'pr-20')} />
-                    {c.unidade && <span aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 mt-[3px] -translate-y-1/2 text-sm font-normal text-[#9A98BE]">{c.unidade}</span>}
-                  </span>
-                  {c.sugestoes && <datalist id={`${id}-sug`}>{c.sugestoes.map(o => <option key={o} value={o} />)}</datalist>}
-                </label>
-              );
-            })}
-          </div>
-        </details>
-      ))}
-    </fieldset>
-  );
-}
-
-/** Fotos do pin no editor: enviar (vira WebP e fica no navegador), por caminho/URL, legenda, crédito e ordem. */
-function FotosEditor({ midia, onChange, nomeBase, toast }: { midia: Midia[]; onChange(m: Midia[]): void; nomeBase: string; toast(m: string): void }) {
-  const [url, setUrl] = useState('');
-  const [busy, setBusy] = useState(false);
-  const set = (i: number, patch: Partial<Midia>) => onChange(midia.map((m, k) => (k === i ? { ...m, ...patch } : m)));
-  const move = (i: number, d: number) => { const a = [...midia], j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; onChange(a); };
-  const enviar = async (files: FileList | null) => {
-    if (!files?.length) return;
-    setBusy(true);
-    const novos: Midia[] = [];
-    for (const file of [...files].slice(0, 12 - midia.length)) {
-      try {
-        const { blob, ext } = await prepararFoto(file);
-        const path = `imagens/${slugify(nomeBase) || 'foto'}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
-        await saveLocalImage(path, blob);
-        novos.push({ src: path });
-      } catch { toast(`Não deu para usar ${file.name}`); }
-    }
-    setBusy(false);
-    if (novos.length) onChange([...midia, ...novos]);
-  };
-  const addUrl = () => {
-    const src = safeImageSrc(url);
-    if (!src) { toast('Use um caminho como imagens/foto.webp ou um link https'); return; }
-    onChange([...midia, { src }]); setUrl('');
-  };
-  return (
-    <fieldset className="m-0 mt-5 rounded-2xl border border-[#272B4D] px-4 pb-4 pt-1">
-      <legend className="px-1.5 text-sm font-semibold"><ImageIcon size={15} className="mr-1.5 inline align-[-2px] text-[#00F0FF]" />Fotos <span className="font-normal text-[#9A98BE]">({midia.length}/12 · a primeira é a capa)</span></legend>
-      {midia.length > 0 && (
-        <ul className="m-0 mt-1 grid list-none gap-2 p-0">
-          {midia.map((f, i) => (
-            <li key={f.src + i} className="grid grid-cols-[88px_minmax(0,1fr)_auto] items-start gap-2.5 rounded-xl border border-[#272B4D] bg-white/[.03] p-2">
-              <span className="relative block h-[56px] w-[88px] overflow-hidden rounded-lg bg-[#070913]">
-                <Foto m={f} alt="" className="h-full w-full object-cover" />
-                {i === 0 && <span className="absolute left-1 top-1 rounded bg-black/70 px-1.5 text-[10px] font-bold uppercase text-white">capa</span>}
-              </span>
-              <span className="grid min-w-0 gap-1.5">
-                <input value={f.legenda ?? ''} maxLength={160} onChange={e => set(i, { legenda: e.target.value })} placeholder="Legenda (ex.: vista de frente)" aria-label={`Legenda da foto ${i + 1}`} className={cx(FIELD, 'mt-0 h-9 text-sm')} />
-                <input value={f.credito ?? ''} maxLength={120} onChange={e => set(i, { credito: e.target.value })} placeholder="Crédito (quem tirou a foto)" aria-label={`Crédito da foto ${i + 1}`} className={cx(FIELD, 'mt-0 h-9 text-sm')} />
-                <small className="truncate text-[11px] text-[#9A98BE]" title={f.src}>{f.src}{LOCAL_IMG.has(f.src) ? ' · enviada neste navegador' : ''}</small>
-              </span>
-              <span className="flex flex-col gap-1">
-                <button type="button" className={cx(ICON_BTN, 'h-8 w-8')} onClick={() => move(i, -1)} disabled={i === 0} aria-label="Subir foto"><ArrowUp size={15} /></button>
-                <button type="button" className={cx(ICON_BTN, 'h-8 w-8')} onClick={() => move(i, 1)} disabled={i === midia.length - 1} aria-label="Descer foto"><ArrowDown size={15} /></button>
-                <button type="button" className={cx(ICON_BTN, 'h-8 w-8 hover:text-[#FF7AB8]')} onClick={() => onChange(midia.filter((_, k) => k !== i))} aria-label="Remover foto"><Trash2 size={15} /></button>
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className="mt-3 flex flex-wrap gap-2">
-        <label className={cx(MODAL_BTN, 'relative cursor-pointer', (busy || midia.length >= 12) && 'pointer-events-none opacity-50')}>
-          <ImagePlus size={17} />{busy ? 'Preparando…' : 'Enviar fotos'}
-          <input type="file" accept="image/png,image/jpeg,image/webp" multiple className="absolute inset-0 cursor-pointer opacity-0" disabled={busy || midia.length >= 12}
-            onChange={e => { enviar(e.target.files); e.target.value = ''; }} />
-        </label>
-        <span className="flex min-w-[220px] flex-1 gap-2">
-          <input value={url} onChange={e => setUrl(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addUrl(); } }}
-            placeholder="ou caminho/link: imagens/carro.webp" aria-label="Caminho ou link da foto" className={cx(FIELD, 'mt-0 h-11 text-sm')} />
-          <button type="button" className={MODAL_BTN} onClick={addUrl} disabled={!url.trim() || midia.length >= 12}>Adicionar</button>
-        </span>
-      </div>
-      <p className="m-0 mt-2 text-[12px] leading-relaxed text-[#9A98BE]">Use capturas suas do jogo ou fotos com permissão, e dê o crédito. As fotos enviadas são reduzidas (até 1600 px, WebP) e ficam neste navegador até você baixar o pacote em <b>Dados e mapa-base › Fotos</b>.</p>
-    </fieldset>
-  );
-}
-
-function MarkerEditorModal({ marker, coordinates, defaultSub, onSave, onClose, toast, catalogo }: {
-  marker?: MapMarker; coordinates: Coords; defaultSub: SubcategoryId; onSave(m: MapMarker): void; onClose(): void; toast(m: string): void; catalogo?: boolean;
-}) {
-  const r0 = marker?.requirements;
-  const doCatalogo = !!catalogo || !!marker?.semLocal; // veículo do catálogo: sem posição, subcategoria nem região
-  const [f, setF] = useState(() => ({
-    id: marker?.id ?? '', title: marker?.title ?? '', sub: doCatalogo ? 'unico' : marker?.subcategory ?? defaultSub, estreia: marker?.estreia ?? 'novo',
-    region: (marker?.region ?? regionAt(coordinates[0], coordinates[1])?.id ?? 'vice-city') as RegionId,
-    x: String(marker?.coordinates[0] ?? coordinates[0]), y: String(marker?.coordinates[1] ?? coordinates[1]),
-    description: marker?.description ?? '', steps: (marker?.howToSteps ?? []).join('\n'),
-    character: (r0?.character ?? 'ambos') as Character, from: r0?.timeWindow?.from ?? '', to: r0?.timeWindow?.to ?? '',
-    weather: new Set<Weather>(r0?.weather ?? []), prerequisite: r0?.prerequisite ?? '', notes: r0?.notes ?? '',
-    rewards: (marker?.rewards ?? []).map(w => (w.type === 'item' ? w.label : `${REWARD_LABEL[w.type]}: ${w.label}`)).join('\n'),
-    status: (marker?.status ?? 'nao-verificado') as MapMarker['status'], chapter: marker?.chapter === undefined ? '' : String(marker.chapter),
-    collection: marker?.collection ?? '',
-    ficha: fichaParaRascunho(doCatalogo ? 'veiculos' : marker?.category ?? SUB[defaultSub]?.category ?? '', marker?.ficha), midia: marker?.midia ?? [] as Midia[],
-    fonte: marker?.fonte ?? '',
-  }));
-  const [error, setError] = useState('');
-  const titleRef = useRef<HTMLInputElement>(null);
-  useEffect(() => { const t = setTimeout(() => titleRef.current?.focus(), 40); return () => clearTimeout(t); }, []);
-  const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => setF(prev => ({ ...prev, [k]: v }));
-  const catId = SUB[f.sub]?.category;
-  const submit = () => {
-    const title = f.title.trim(), x = Number(f.x), y = Number(f.y);
-    if (!title) { setError('Dê um título à marcação.'); return; }
-    if (!doCatalogo && (!Number.isFinite(x) || !Number.isFinite(y))) { setError('Coordenadas inválidas.'); return; }
-    let id = marker?.id ?? (doCatalogo ? 'v-' + (slugify(f.id.replace(/^v-/, '')) || slugify(title) || 'veiculo') : slugify(f.id) || slugify(title) || 'ponto');
-    if (!marker) { const base = id; let n = 2; while (MARKER[id] || VEICULO[id]) id = `${base}-${n++}`; }
-    if (doCatalogo && !(typeof f.ficha.classe === 'string' && f.ficha.classe.trim())) { setError('Escolha a classe do veículo (na ficha).'); return; }
-    const rewards = f.rewards.split('\n').map(l => l.trim()).filter(Boolean).map((l): Reward => {
-      const m = /^(dinheiro|veiculo|veículo|item|desbloqueio|conquista)\s*:\s*(.+)$/i.exec(l);
-      return m ? { type: norm(m[1]) as Reward['type'], label: m[2].trim() } : { type: 'item', label: l };
-    });
-    const requirements: Requirements = {
-      character: f.character,
-      ...(f.from && f.to ? { timeWindow: { from: f.from, to: f.to } } : {}),
-      ...(f.weather.size ? { weather: [...f.weather] } : {}),
-      ...(f.prerequisite.trim() ? { prerequisite: f.prerequisite.trim() } : {}),
-      ...(f.notes.trim() ? { notes: f.notes.trim() } : {}),
-    };
-    const cat = doCatalogo ? 'veiculos' : SUB[f.sub].category, ficha = rascunhoParaFicha(cat, f.ficha);
-    // campos fora do modelo (vindos de um JSON importado) ficam, se a categoria não mudou
-    if (marker?.ficha && marker.category === cat) for (const [k, v] of Object.entries(marker.ficha)) if (!fichaCampos(cat).some(c => c.id === k)) ficha[k] = v;
-    const midia = f.midia.map(m => ({ src: m.src, ...(m.legenda?.trim() ? { legenda: m.legenda.trim() } : {}), ...(m.credito?.trim() ? { credito: m.credito.trim() } : {}) }));
-    if (doCatalogo) {
-      onSave({
-        id, title, region: 'vice-city', category: 'veiculos', subcategory: CLASSE_SUB(classeIndex(ficha.classe)), coordinates: [0, 0],
-        description: f.description.trim(), howToSteps: f.steps.split('\n').map(s => s.trim()).filter(Boolean), requirements, rewards, status: f.status,
-        ...(midia.length ? { midia } : {}), ficha, ...(f.fonte.trim() ? { fonte: f.fonte.trim().slice(0, 300) } : {}),
-        atualizadoEm: hoje(), semLocal: true, estreia: f.estreia === 'retorno' ? 'retorno' : 'novo',
-      });
-      return;
-    }
-    onSave({
-      id, title, region: f.region, category: cat, subcategory: f.sub, coordinates: [Math.round(x), Math.round(y)],
-      description: f.description.trim(), howToSteps: f.steps.split('\n').map(s => s.trim()).filter(Boolean), requirements, rewards, status: f.status,
-      ...(catId === 'historia' && f.chapter !== '' ? { chapter: Number(f.chapter) } : {}),
-      ...(f.collection.trim() ? { collection: f.collection.trim() } : {}),
-      ...(marker?.tags ? { tags: marker.tags } : {}),
-      ...(midia.length ? { midia } : {}),
-      ...(Object.keys(ficha).length ? { ficha } : {}),
-      ...(f.fonte.trim() ? { fonte: f.fonte.trim().slice(0, 300) } : {}),
-      atualizadoEm: hoje(),
-    });
-  };
-  const L = 'mt-3 block text-sm font-semibold';
-  return (
-    <Modal title={doCatalogo ? (marker ? 'Editar veículo' : 'Novo veículo') : marker ? 'Editar marcação' : 'Nova marcação'} onClose={onClose} wide>
-      <form className="px-5 pb-5 pt-2" onSubmit={e => { e.preventDefault(); submit(); }}>
-        <p className="m-0 text-sm text-[#C4C2E0]">{marker ? <>ID <code className="text-[#F4F2FF]">{marker.id}</code> (fixo: é a chave do progresso dos jogadores)</> : 'Fica na sua cópia de trabalho até você exportar o JSON.'}{doCatalogo && ' Veículo do catálogo: sem local fixo no mapa.'}</p>
-        <div className="grid gap-x-3 sm:grid-cols-2">
-          <label className={L}>Título
-            <input ref={titleRef} value={f.title} maxLength={120} onChange={e => set('title', e.target.value)} placeholder="Ex.: Joalheria da Ocean Drive" className={cx(FIELD, 'h-11')} />
-          </label>
-          {!marker && (
-            <label className={L}>ID (opcional)
-              <input value={f.id} maxLength={60} onChange={e => set('id', e.target.value)} placeholder={slugify(f.title) || 'gerado a partir do título'} className={cx(FIELD, 'h-11')} />
-            </label>
-          )}
-          {doCatalogo ? (
-            <label className={L}>Estreia
-              <select value={f.estreia} onChange={e => set('estreia', e.target.value as 'novo' | 'retorno')} className={SELECT}>
-                <option value="novo">Novo no GTA VI</option><option value="retorno">Volta da série</option>
-              </select>
-            </label>
-          ) : <>
-            <label className={L}>Subcategoria
-              <select value={f.sub} onChange={e => set('sub', e.target.value)} className={SELECT}>
-                {CATEGORIES.map(c => <optgroup key={c.id} label={c.label}>{c.subs.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}</optgroup>)}
-              </select>
-            </label>
-            <label className={L}>Região
-              <select value={f.region} onChange={e => set('region', e.target.value as RegionId)} className={SELECT}>
-                {REGIONS.map(r => <option key={r.id} value={r.id}>{r.label}</option>)}
-              </select>
-            </label>
-            <div className="grid grid-cols-2 gap-3">
-              <label className={L}>X<input inputMode="numeric" value={f.x} onChange={e => set('x', e.target.value)} className={cx(FIELD, 'h-11 tabular-nums')} /></label>
-              <label className={L}>Y<input inputMode="numeric" value={f.y} onChange={e => set('y', e.target.value)} className={cx(FIELD, 'h-11 tabular-nums')} /></label>
-            </div>
-          </>}
-          <label className={L}>Situação
-            <select value={f.status} onChange={e => set('status', e.target.value as MapMarker['status'])} className={SELECT}>
-              <option value="nao-verificado">Não verificado</option><option value="verificado">Verificado</option><option value="exemplo">Exemplo</option>
-            </select>
-          </label>
-          {catId === 'historia' && (
-            <label className={L}>Capítulo
-              <select value={f.chapter} onChange={e => set('chapter', e.target.value)} className={SELECT}>
-                <option value="">Sem capítulo</option>{CHAPTERS.map(c => <option key={c.n} value={c.n}>{c.label}</option>)}
-              </select>
-            </label>
-          )}
-          {!doCatalogo && (
-            <label className={L}>Coleção / série (opcional)
-              <input value={f.collection} maxLength={80} onChange={e => set('collection', e.target.value)} placeholder="Ex.: Tubarões da Baía" className={cx(FIELD, 'h-11')} />
-            </label>
-          )}
-        </div>
-        <label className={L}>Descrição
-          <textarea value={f.description} rows={3} maxLength={2000} onChange={e => set('description', e.target.value)} className={cx(FIELD, 'resize-y py-2.5')} />
-        </label>
-        <label className={L}>Passo a passo <span className="font-normal text-[#9A98BE]">(um passo por linha)</span>
-          <textarea value={f.steps} rows={4} onChange={e => set('steps', e.target.value)} className={cx(FIELD, 'resize-y py-2.5')} />
-        </label>
-        <FotosEditor midia={f.midia} onChange={v => set('midia', v)} nomeBase={f.id || f.title} toast={toast} />
-        {(doCatalogo || catId) && <FichaEditor cat={doCatalogo ? 'veiculos' : catId!} valor={f.ficha} onChange={v => set('ficha', v)} />}
-        <div className="grid gap-x-3 sm:grid-cols-3">
-          <label className={L}>Personagem
-            <select value={f.character} onChange={e => set('character', e.target.value as Character)} className={SELECT}>
-              {(Object.keys(CHARACTER_LABEL) as Character[]).map(c => <option key={c} value={c}>{CHARACTER_LABEL[c]}</option>)}
-            </select>
-          </label>
-          <label className={L}>Horário de<input type="time" value={f.from} onChange={e => set('from', e.target.value)} className={cx(FIELD, 'h-11')} /></label>
-          <label className={L}>até<input type="time" value={f.to} onChange={e => set('to', e.target.value)} className={cx(FIELD, 'h-11')} /></label>
-        </div>
-        <fieldset className="m-0 mt-3 border-0 p-0">
-          <legend className="text-sm font-semibold">Clima <span className="font-normal text-[#9A98BE]">(nenhum = qualquer clima)</span></legend>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {(Object.keys(WEATHER_LABEL) as Weather[]).map(w => {
-              const on = f.weather.has(w);
-              return (
-                <button type="button" key={w} aria-pressed={on} onClick={() => { const n = new Set(f.weather); if (on) n.delete(w); else n.add(w); set('weather', n); }}
-                  className={cx('h-9 rounded-full border px-3 text-sm font-medium', FOCUS, on ? 'border-[#4CC9F0]/70 bg-[#4CC9F0]/15 text-[#F4F2FF]' : 'border-[#272B4D] text-[#C4C2E0]')}>{WEATHER_LABEL[w]}</button>
-              );
-            })}
-          </div>
-        </fieldset>
-        <div className="grid gap-x-3 sm:grid-cols-2">
-          <label className={L}>Pré-requisito<input value={f.prerequisite} maxLength={200} onChange={e => set('prerequisite', e.target.value)} className={cx(FIELD, 'h-11')} /></label>
-          <label className={L}>Observação<input value={f.notes} maxLength={300} onChange={e => set('notes', e.target.value)} className={cx(FIELD, 'h-11')} /></label>
-        </div>
-        <label className={L}>Recompensas <span className="font-normal text-[#9A98BE]">(uma por linha; prefixos opcionais: dinheiro:, veiculo:, desbloqueio:, conquista:)</span>
-          <textarea value={f.rewards} rows={2} onChange={e => set('rewards', e.target.value)} placeholder={'dinheiro: $ 5.000\nColete leve'} className={cx(FIELD, 'resize-y py-2.5')} />
-        </label>
-        <label className={L}>Fonte da informação <span className="font-normal text-[#9A98BE]">(aparece no painel)</span>
-          <input value={f.fonte} maxLength={300} onChange={e => set('fonte', e.target.value)} placeholder="Ex.: conferido no jogo (PS5)" className={cx(FIELD, 'h-11')} />
-        </label>
-        {error && <p role="alert" className="m-0 mt-3 text-sm font-semibold text-[#FF7AB8]">{error}</p>}
-        <div className="sticky bottom-0 -mx-5 mt-5 flex gap-2 border-t border-[#272B4D] bg-[#12142B] px-5 pb-1 pt-3">
-          <button type="submit" className={cx(PRIMARY, 'flex-1')}><Check size={18} />{marker ? 'Salvar alterações' : doCatalogo ? 'Adicionar veículo' : 'Criar marcação'}</button>
-          <button type="button" onClick={onClose} className={MODAL_BTN}>Cancelar</button>
-        </div>
-      </form>
-    </Modal>
-  );
-}
-
-/* ---------- 7.7c Modo editor: dados (JSON) e imagem do mapa-base ---------- */
-function DatasetModal({ count, baseImage, downloads, toast, getExport, onImport, onRestore, onImage, onRemoveImage, onClose, veiculos }: {
-  veiculos: { count: number; getExport(): string; onImport(t: string): void; onRestore(): void };
-  count: number; baseImage: BaseImage | null; downloads: DownloadsApi | null; toast(m: string): void; getExport(): string;
-  onImport(text: string): void; onRestore(): void; onImage(f: File): void; onRemoveImage(): void; onClose(): void;
-}) {
-  const [text, setText] = useState('');
-  const [armed, setArmed] = useState(false);
-  useEffect(() => { if (!armed) return; const t = setTimeout(() => setArmed(false), 4000); return () => clearTimeout(t); }, [armed]);
-  const source = { editor: 'cópia de trabalho do editor (neste navegador)', arquivo: 'arquivo publicado data/markers.json', exemplos: 'exemplos embutidos' }[DATASET_SOURCE];
-  const copy = () => { try { navigator.clipboard.writeText(getExport()).then(() => toast('JSON copiado'), () => toast('Não foi possível copiar')); } catch { toast('Não foi possível copiar'); } };
-  return (
-    <Modal title="Dados e mapa-base" onClose={onClose}>
-      <section className="px-5 pb-4 pt-3">
-        <h4 className={MODAL_H4}>Marcações</h4>
-        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]"><b className="text-[#F4F2FF]">{count}</b> marcações próprias · fonte: {source}. Exporte e publique como <code>data/markers.json</code> para todos verem. Os pontos das bases abertas não entram no arquivo: eles se atualizam sozinhos.</p>
-        <div className="flex flex-wrap gap-2">
-          <button className={MODAL_BTN} onClick={() => downloadText(downloads, 'markers.json', getExport(), toast)}><Download size={17} />Baixar markers.json</button>
-          <button className={MODAL_BTN} onClick={copy}><Copy size={17} />Copiar JSON</button>
-        </div>
-      </section>
-      <section className="border-t border-[#272B4D] px-5 py-4">
-        <h4 className={MODAL_H4}>Importar marcações</h4>
-        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]">Substitui a cópia de trabalho. Aceita o arquivo completo ou só a lista de marcações; itens inválidos são ignorados.</p>
-        <textarea value={text} onChange={e => setText(e.target.value)} placeholder='{ "marcadores": [ ... ] }' className={MODAL_TA} aria-label="JSON de marcações para importar" />
-        <div className="mt-2.5 flex flex-wrap gap-2">
-          <label className={cx(MODAL_BTN, 'relative cursor-pointer')}>
-            <Upload size={17} />Escolher arquivo
-            <input type="file" accept=".json,application/json" className="absolute inset-0 cursor-pointer opacity-0"
-              onChange={e => { const fl = e.target.files?.[0]; if (fl) fl.text().then(onImport, () => toast('Não foi possível ler o arquivo')); e.target.value = ''; }} />
-          </label>
-          <button className={MODAL_BTN} disabled={!text.trim()} onClick={() => onImport(text)}><FileJson size={17} />Importar</button>
-        </div>
-      </section>
-      <section className="border-t border-[#272B4D] px-5 py-4">
-        <h4 className={MODAL_H4}>Bases abertas</h4>
-        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]">Os pontos chegam sozinhos destas bases (licenças abertas, com crédito). Pontos repetidos entre elas viram um só. Ponto que você editar vira seu; ponto que você excluir fica escondido.</p>
-        <ul className="m-0 grid list-none gap-1.5 p-0 text-sm">
-          {FONTES.map(f => (
-            <li key={f.id} className="flex flex-wrap items-baseline justify-between gap-x-3 rounded-lg border border-[#272B4D] px-3 py-2">
-              <span><a className="font-semibold underline underline-offset-2 hover:text-[#00F0FF]" href={f.url} target="_blank" rel="noopener">{f.nome}</a> <span className="text-[#9A98BE]">· {f.licenca}</span></span>
-              <span className="tabular-nums text-[#C4C2E0]">{f.total} pontos · {f.origem === 'embutida' ? 'embutida no site' : f.origem === 'arquivo' ? `arquivo do site${f.geradoEm ? ` (${f.geradoEm.slice(0, 10)})` : ''}` : 'baixada agora da fonte'}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="m-0 mt-2 text-[13px] text-[#9A98BE]">Na última montagem: {MESCLA.adicionados} pontos novos e {MESCLA.juntados} juntados com outros iguais.{OCULTOS.size ? ` ${OCULTOS.size} escondidos pelo editor.` : ''}</p>
-      </section>
-      <section className="border-t border-[#272B4D] px-5 py-4">
-        <h4 className={MODAL_H4}>Catálogo de veículos</h4>
-        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]">
-          <b className="text-[#F4F2FF]">{veiculos.count}</b> veículos · fonte: {{ editor: 'cópia de trabalho do editor', arquivo: 'arquivo publicado data/veiculos.json', base: 'lista base (GTA Wiki)' }[VEIC_SOURCE]}.
-          {' '}Publique como <code>data/veiculos.json</code>. A lista de nomes e classes vem do GTA Wiki sob CC BY-NC-SA 3.0; o arquivo segue a mesma licença.
-        </p>
-        <div className="flex flex-wrap gap-2">
-          <button className={MODAL_BTN} onClick={() => downloadText(downloads, 'veiculos.json', veiculos.getExport(), toast)}><Download size={17} />Baixar veiculos.json</button>
-          <label className={cx(MODAL_BTN, 'relative cursor-pointer')}>
-            <Upload size={17} />Importar veiculos.json
-            <input type="file" accept=".json,application/json" className="absolute inset-0 cursor-pointer opacity-0"
-              onChange={e => { const fl = e.target.files?.[0]; if (fl) fl.text().then(veiculos.onImport, () => toast('Não foi possível ler o arquivo')); e.target.value = ''; }} />
-          </label>
-          {VEIC_SOURCE === 'editor' && <button className={MODAL_BTN} onClick={veiculos.onRestore}><RotateCcw size={17} />Descartar edições do catálogo</button>}
-        </div>
-      </section>
-      <FotosLocaisSection toast={toast} />
-      <section className="border-t border-[#272B4D] px-5 py-4">
-        <h4 className={MODAL_H4}>Imagem do mapa-base</h4>
-        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]">
-          {!baseImage || baseImage.origem === 'oficial' ? 'Usando o mapa oficial de Leonida (Rockstar Games).' : <>Usando uma imagem {baseImage.origem === 'navegador' ? 'enviada neste navegador' : 'definida no arquivo publicado'} · coordenadas {baseImage.w} × {baseImage.h}.</>}
-          {' '}Use só imagens que você tem direito de usar. Até ~8000 px de largura fica fluido.
-        </p>
-        <div className="flex flex-wrap gap-2">
-          <label className={cx(MODAL_BTN, 'relative cursor-pointer')}>
-            <ImageUp size={17} />Enviar imagem
-            <input type="file" accept="image/png,image/jpeg,image/webp" className="absolute inset-0 cursor-pointer opacity-0"
-              onChange={e => { const fl = e.target.files?.[0]; if (fl) onImage(fl); e.target.value = ''; }} />
-          </label>
-          {baseImage && baseImage.origem !== 'oficial' && <button className={MODAL_BTN} onClick={onRemoveImage}><MapIcon size={17} />Voltar ao mapa oficial</button>}
-        </div>
-        <p className="m-0 mt-2 text-[13px] leading-relaxed text-[#9A98BE]">A largura vira 1000 unidades e a altura segue a proporção. Para publicar, coloque o arquivo em <code>public/mapa/</code>; o caminho já vai no campo “mapa” do JSON exportado.</p>
-      </section>
-      <section className="border-t border-[#272B4D] px-5 pb-5 pt-4">
-        <h4 className={MODAL_H4}>Restaurar originais</h4>
-        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]">Descarta a cópia de trabalho e volta aos dados publicados (ou aos exemplos). Exporte antes se quiser guardar.</p>
-        <button onClick={() => { if (!armed) { setArmed(true); return; } setArmed(false); onRestore(); }}
-          className={cx('inline-flex h-11 items-center gap-2 rounded-xl px-4 font-semibold transition', FOCUS, armed ? 'bg-[#FF2A85] text-white' : 'border border-[#FF2A85]/45 bg-[#FF2A85]/10 text-[#FF7AB8]')}>
-          <RotateCcw size={17} />{armed ? 'Confirmar: descartar edições' : 'Restaurar originais'}
-        </button>
-      </section>
-    </Modal>
-  );
-}
-
-/* ---------- 7.7d Conta (login Google + sincronização) ---------- */
-function CloudModal({ cloud, onClose, toast }: { cloud: ReturnType<typeof useCloudSync>; onClose(): void; toast(msg: string): void }) {
-  const st = { desligado: 'Desligada', sincronizando: 'Sincronizando…', sincronizado: 'Tudo salvo na nuvem', erro: 'Falha ao sincronizar (tentamos de novo na próxima mudança)' }[cloud.status];
-  const [etapa, setEtapa] = useState<'email' | 'codigo'>('email');
-  const [email, setEmail] = useState('');
-  const [codigo, setCodigo] = useState('');
-  const [erro, setErro] = useState('');
-  const [enviando, setEnviando] = useState(false);
-  const [espera, setEspera] = useState(0);
-  const [armado, setArmado] = useState(false);
-  const codigoRef = useRef<HTMLInputElement>(null);
-  useEffect(() => { if (espera <= 0) return; const t = setTimeout(() => setEspera(x => x - 1), 1000); return () => clearTimeout(t); }, [espera]);
-  useEffect(() => { if (etapa === 'codigo') codigoRef.current?.focus(); }, [etapa]);
-  const pedir = async () => {
-    if (!emailValido(email)) { setErro('Digite um e-mail válido, como nome@exemplo.com.'); return; }
-    setErro(''); setEnviando(true);
-    try { await cloud.pedirCodigo(email); setEtapa('codigo'); setCodigo(''); setEspera(60); }
-    catch (e) { setErro(mensagemDeErroConta(e)); }
-    finally { setEnviando(false); }
-  };
-  const entrar = async () => {
-    if (codigoLimpo(codigo).length < 6) { setErro('O código tem 6 números (ou mais). Confira no e-mail.'); return; }
-    setErro(''); setEnviando(true);
-    try { await cloud.entrarComCodigo(email, codigo); toast(`Pronto! Seu progresso agora fica salvo na conta ${email.trim().toLowerCase()}`); onClose(); }
-    catch (e) { setErro(mensagemDeErroConta(e)); }
-    finally { setEnviando(false); }
-  };
-  const apagar = async () => {
-    if (!armado) { setArmado(true); return; }
-    setEnviando(true); setErro('');
-    try { await cloud.apagarConta(); toast('Conta apagada. O progresso deste navegador continua aqui.'); onClose(); }
-    catch (e) { setErro((e as Partial<ErroConta>).status === 404 ? 'O servidor ainda não tem a função de apagar conta (falta rodar o supabase/schema.sql atualizado). Peça ao responsável pelo site.' : mensagemDeErroConta(e)); }
-    finally { setEnviando(false); setArmado(false); }
-  };
-  const ERRO = erro && <p role="alert" className="m-0 mt-3 rounded-xl border border-[#FF4D6D]/45 bg-[#FF4D6D]/10 px-3 py-2.5 text-sm" data-erro-conta>{erro}</p>;
-  return (
-    <Modal title={cloud.session ? 'Sua conta' : 'Entrar com e-mail'} onClose={onClose}>
-      <div className="px-5 pb-5 pt-2">
-        {cloud.session ? (
-          <>
-            <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[.03] px-3 py-3" data-conta-logada>
-              <span className="ff-display grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#FF5E62] to-[#FF2A85] text-[20px] text-white">{(cloud.session.user.email[0] ?? '?').toUpperCase()}</span>
-              <span className="min-w-0 flex-1"><b className="block truncate">{cloud.session.user.email}</b>
-                <small className={cx('flex items-center gap-1.5 text-[13px]', cloud.status === 'erro' ? 'text-[#FF7B00]' : 'text-[#C4C2E0]')}>
-                  {cloud.status === 'sincronizando' ? <RefreshCw size={13} className="animate-spin" /> : cloud.status === 'erro' ? <CloudOff size={13} /> : <Cloud size={13} />}{st}</small></span>
-            </div>
-            <p className="m-0 mt-3 text-sm leading-relaxed text-[#C4C2E0]">Achados, notas, marcadores pessoais e atalhos ficam guardados na sua conta. Entre com o mesmo e-mail no celular, no PC ou na segunda tela: o progresso junta sozinho.</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <button onClick={() => void cloud.sincronizar()} className={MODAL_BTN} disabled={cloud.status === 'sincronizando'}><RefreshCw size={17} />Sincronizar agora</button>
-              <button onClick={() => { cloud.logout(); toast('Você saiu. O progresso continua neste navegador.'); onClose(); }} className={MODAL_BTN}><LogOut size={17} />Sair</button>
-            </div>
-            {ERRO}
-            <details className="mt-5 rounded-xl border border-white/10 px-3.5 py-2.5">
-              <summary className="cursor-pointer text-sm font-semibold text-[#C4C2E0]">Apagar minha conta</summary>
-              <p className="m-0 mt-2 text-sm leading-relaxed text-[#C4C2E0]">Apaga o seu e-mail e o progresso guardado na nuvem, de vez. O progresso deste navegador continua aqui.</p>
-              <button onClick={() => void apagar()} disabled={enviando} data-apagar-conta
-                className={cx(MODAL_BTN, 'mt-2.5', armado && 'border-[#FF4D6D] bg-[#FF4D6D] text-white hover:bg-[#FF4D6D]')}><Trash2 size={17} />{armado ? 'Confirmar: apagar a conta' : 'Apagar conta'}</button>
-            </details>
-          </>
-        ) : etapa === 'email' ? (
-          <form onSubmit={e => { e.preventDefault(); void pedir(); }} data-etapa="email">
-            <p className="m-0 text-sm leading-relaxed text-[#C4C2E0]">O mapa funciona sem conta: seu progresso já fica salvo neste navegador. Entrando, ele fica guardado na nuvem e aparece em qualquer aparelho. <b className="text-[#F4F2FF]">Sem senha:</b> mandamos um código para o seu e-mail.</p>
-            <label className="mt-4 block text-sm font-semibold">Seu e-mail
-              <input type="email" inputMode="email" autoComplete="email" required maxLength={254} value={email} onChange={e => setEmail(e.target.value)} placeholder="nome@exemplo.com" className={cx(FIELD, 'h-12')} autoFocus />
-            </label>
-            {ERRO}
-            <button type="submit" disabled={enviando} className={cx(PRIMARY, 'mt-4 h-12 w-full text-[15px]')}>{enviando ? <RefreshCw size={18} className="animate-spin" /> : <LogIn size={18} />}Receber código de entrada</button>
-            {cloud.google && (
-              <>
-                <p className="my-3 flex items-center gap-3 text-[13px] text-[#9A98BE]"><span className="h-px flex-1 bg-white/10" />ou<span className="h-px flex-1 bg-white/10" /></p>
-                <button type="button" onClick={cloud.loginGoogle} className={cx(MODAL_BTN, 'w-full justify-center')}>Entrar com Google</button>
-              </>
-            )}
-          </form>
-        ) : (
-          <form onSubmit={e => { e.preventDefault(); void entrar(); }} data-etapa="codigo">
-            <p className="m-0 text-sm leading-relaxed text-[#C4C2E0]">Mandamos um código para <b className="break-all text-[#F4F2FF]">{email.trim().toLowerCase()}</b>. Digite aqui, ou toque no link do e-mail neste aparelho.</p>
-            <label className="mt-4 block text-sm font-semibold">Código do e-mail
-              <input ref={codigoRef} type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]*" maxLength={10} value={codigo} onChange={e => setCodigo(codigoLimpo(e.target.value))}
-                placeholder="000000" className={cx(FIELD, 'h-14 text-center font-mono text-[26px] tracking-[.35em]')} aria-describedby="dica-codigo" />
-            </label>
-            {ERRO}
-            <button type="submit" disabled={enviando} className={cx(PRIMARY, 'mt-4 h-12 w-full text-[15px]')}>{enviando ? <RefreshCw size={18} className="animate-spin" /> : <Check size={18} />}Entrar</button>
-            <div className="mt-3 flex flex-wrap justify-between gap-2">
-              <button type="button" onClick={() => void pedir()} disabled={espera > 0 || enviando} className={cx(SMALL_BTN, 'disabled:opacity-50')}>{espera > 0 ? `Reenviar em ${espera} s` : 'Reenviar código'}</button>
-              <button type="button" onClick={() => { setEtapa('email'); setErro(''); }} className={SMALL_BTN}>Usar outro e-mail</button>
-            </div>
-            <p id="dica-codigo" className="m-0 mt-3 text-[13px] text-[#9A98BE]">Não chegou em 1 minuto? Olhe o spam ou a aba Promoções.</p>
-          </form>
-        )}
-        <p className="m-0 mt-5 text-[13px] text-[#9A98BE]">Guardamos só o seu e-mail e o seu progresso no mapa. Veja a <a className="underline underline-offset-4 hover:text-[#F4F2FF]" href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</p>
-      </div>
-    </Modal>
-  );
 }
 
 /*
@@ -6191,21 +5794,6 @@ function useInstalar(): { modo: 'aviso' | 'iphone' | null; instalar(): Promise<'
     return ehIphone() ? 'iphone' as const : null;
   };
   return { modo, instalar };
-}
-function InstalarIphoneModal({ onClose }: { onClose(): void }) {
-  return (
-    <Modal title="Instalar no iPhone" onClose={onClose}>
-      <div className="px-5 pb-5 pt-2 text-[15px] text-[#C4C2E0]" data-instalar-iphone>
-        <p className="m-0">No iPhone e no iPad, o app entra pela tela de início, no Safari:</p>
-        <ol className="m-0 mt-3 grid list-decimal gap-2 pl-5">
-          <li>Toque em <b className="text-[#F4F2FF]">Compartilhar</b> (o quadrado com a seta para cima, na barra do Safari).</li>
-          <li>Role e toque em <b className="text-[#F4F2FF]">Adicionar à Tela de Início</b>.</li>
-          <li>Toque em <b className="text-[#F4F2FF]">Adicionar</b>. O ícone do O Corre aparece junto dos seus apps e abre em tela cheia.</li>
-        </ol>
-        <p className="m-0 mt-3 text-[13.5px] text-[#9A98BE]">Depois da primeira visita, o mapa também abre sem internet, com o que já foi carregado.</p>
-      </div>
-    </Modal>
-  );
 }
 /** 2026-11-30T09:17:00Z → "30/11/2026" (no horário de Brasília). */
 export const dataCurta = (iso: string) => { try { return new Date(iso).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }); } catch { return iso.slice(0, 10); } };
@@ -6279,7 +5867,7 @@ function ContadorAcessos({ variante = 'rodape' }: { variante?: 'rodape' | 'carta
   );
 }
 
-function Apoio({ onPix, onQr, variante = 'cartao' }: { onPix(): void; onQr(): void; variante?: 'cartao' | 'rodape' }) {
+export function Apoio({ onPix, onQr, variante = 'cartao' }: { onPix(): void; onQr(): void; variante?: 'cartao' | 'rodape' }) {
   const autor = <a href={AUTOR.instagram} target="_blank" rel="noopener noreferrer" className={cx('rounded font-semibold text-[#FFB84D] underline-offset-2 hover:underline', FOCUS)} data-autor>{AUTOR.nome}</a>;
   if (variante === 'rodape') return (
     <p className="m-0 mt-2 text-[12.5px] leading-snug text-[#9A98BE]" data-apoio="rodape">
@@ -6299,33 +5887,7 @@ function Apoio({ onPix, onQr, variante = 'cartao' }: { onPix(): void; onQr(): vo
   );
 }
 /** Janela do Pix: QR Code (BR Code estático, sem valor), chave aleatória e Pix copia e cola. */
-const PIX_QR = (() => { try { return qrCaminhoSvg(qrMatriz(PIX_COPIA_E_COLA)); } catch { return null; } })();
-function PixModal({ onClose, toast }: { onClose(): void; toast(m: string): void }) {
-  const copiar = (t: string, ok: string) => { void copiarTexto(t).then(r => toast(r ? ok : 'Não deu para copiar: selecione o texto e copie')); };
-  return (
-    <Modal title="Apoie com um Pix" onClose={onClose}>
-      <div className="grid justify-items-center gap-3 px-5 pb-5 pt-2 text-center" data-pix>
-        <p className="m-0 text-[15px] text-[#C4C2E0]">O Corre é grátis e feito por {AUTOR.nome}. Se quiser ajudar este e outros projetos, qualquer valor faz diferença.</p>
-        {PIX_QR && (
-          <svg viewBox={`0 0 ${PIX_QR.lado} ${PIX_QR.lado}`} role="img" aria-label="QR Code do Pix" data-pix-qr shapeRendering="crispEdges"
-            className="h-[min(264px,64vw)] w-[min(264px,64vw)] rounded-2xl bg-white">
-            <rect width={PIX_QR.lado} height={PIX_QR.lado} fill="#fff" /><path d={PIX_QR.caminho} fill="#0B0D1C" />
-          </svg>
-        )}
-        <p className="m-0 text-[13.5px] text-[#9A98BE]">No app do banco: <b className="text-[#C4C2E0]">Pix › Ler QR Code</b>. Você escolhe o valor, e o app mostra o nome de quem recebe antes de confirmar.</p>
-        <div className="w-full rounded-xl border border-[#272B4D] bg-white/[.03] px-3 py-2 text-left">
-          <small className="block text-[12px] font-bold uppercase tracking-[.08em] text-[#9A98BE]">Chave Pix aleatória</small>
-          <code className="block select-all break-all text-[14px] text-[#F4F2FF]" data-pix-chave>{PIX_APOIO}</code>
-        </div>
-        <div className="flex flex-wrap justify-center gap-2">
-          <button onClick={() => copiar(PIX_APOIO, 'Chave Pix copiada: cole no app do banco, em Pagar com Pix. Valeu!')} className={SMALL_BTN} data-copiar-chave><Copy size={13} />Copiar chave</button>
-          <button onClick={() => copiar(PIX_COPIA_E_COLA, 'Pix copia e cola copiado: cole no app do banco, em Pix Copia e Cola. Valeu!')} className={SMALL_BTN} data-copiar-brcode><Copy size={13} />Copiar Pix copia e cola</button>
-        </div>
-        <p className="m-0 text-[12.5px] text-[#9A98BE]">Doar é opcional e não muda nada no que dá para usar no mapa.</p>
-      </div>
-    </Modal>
-  );
-}
+export const PIX_QR = (() => { try { return qrCaminhoSvg(qrMatriz(PIX_COPIA_E_COLA)); } catch { return null; } })();
 /** Uma versão do CHANGELOG.md (o build gera data/novidades.json com todas). */
 export interface Novidade { versao: string; data: string; titulo?: string; nota?: string; itens: { t: string; sub?: string[] }[] }
 export function novidadesValidas(j: unknown): Novidade[] | null {
@@ -6336,127 +5898,11 @@ export function novidadesValidas(j: unknown): Novidade[] | null {
     && Array.isArray((v as Novidade).itens) && (v as Novidade).itens.every(i => !!i && txt(i.t) && (i.sub === undefined || (Array.isArray(i.sub) && i.sub.every(txt))))).slice(0, 200);
 }
 /** Texto do CHANGELOG com **negrito** e `código`. */
-function TextoMd({ t }: { t: string }) {
+export function TextoMd({ t }: { t: string }) {
   return <>{t.split(/(\*\*[^*]+\*\*|`[^`]+`)/).map((p, i) => p.startsWith('**') && p.endsWith('**') && p.length > 4 ? <b key={i} className="text-[#F4F2FF]">{p.slice(2, -2)}</b>
     : p.startsWith('`') && p.endsWith('`') && p.length > 2 ? <code key={i} className="rounded bg-white/[.07] px-1 text-[13px]">{p.slice(1, -1)}</code> : p)}</>;
 }
 const CHAVE_VERSAO_VISTA = 'o-corre:versao-vista';
-function NovidadesModal({ onClose }: { onClose(): void }) {
-  const [lista, setLista] = useState<Novidade[] | 'erro' | null>(null);
-  useEffect(() => {
-    let vivo = true;
-    fetch('data/novidades.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then(j => { if (vivo) setLista(novidadesValidas(j) ?? 'erro'); }, () => { if (vivo) setLista('erro'); });
-    return () => { vivo = false; };
-  }, []);
-  return (
-    <Modal title="Novidades" onClose={onClose} wide>
-      <div className="px-5 pb-5 pt-2" data-novidades>
-        <p className="m-0 text-[15px] text-[#C4C2E0]">Você está na versão <b className="text-[#FFB84D]">{VERSAO}</b> ({VERSAO_TITULO}). Cada versão inclui tudo o que veio antes.</p>
-        {lista === null ? <p className="m-0 mt-4 text-sm text-[#9A98BE]">Carregando as versões…</p>
-          : lista === 'erro' || !lista.length ? (
-            <p className="m-0 mt-4 rounded-xl border border-white/10 bg-white/[.03] p-3 text-sm text-[#C4C2E0]">Não deu para carregar a lista agora. Ela também fica em <a href="guia/novidades/" className="text-[#7FE3F7] underline">guia/novidades</a>.</p>
-          ) : (
-            <div className="mt-4 grid grid-cols-1 gap-2">
-              {lista.map((v, i) => (
-                <details key={v.versao} open={i === 0} className="group min-w-0 rounded-xl border border-[#272B4D] bg-white/[.03] px-3.5 py-2.5" data-versao-lista={v.versao}>
-                  <summary className="cursor-pointer list-none marker:hidden [&::-webkit-details-marker]:hidden">
-                    <span className="flex items-center gap-3">
-                      <span className={cx('ff-display shrink-0 rounded-lg px-2 py-0.5 text-[17px] leading-tight', v.versao === VERSAO ? 'sunset-bg text-white' : 'bg-white/[.07] text-[#F4F2FF]')}>{v.versao}</span>
-                      <span className="min-w-0 flex-1"><b className="block truncate">{v.titulo || 'Ajustes'}</b><small className="block text-[12.5px] text-[#9A98BE]">{v.data}{v.versao === VERSAO ? ' · a que você está usando' : ''}</small></span>
-                      <ChevronDown size={16} className="shrink-0 text-[#9A98BE] transition-transform group-open:rotate-180" />
-                    </span>
-                  </summary>
-                  {v.nota && <p className="m-0 mt-2 text-[13px] text-[#9A98BE]"><TextoMd t={v.nota} /></p>}
-                  <ul className="m-0 mt-2 grid list-disc gap-1.5 pl-5 text-[14.5px] leading-snug text-[#C4C2E0] marker:text-[#FF2A85]">
-                    {v.itens.map((it, k) => (
-                      <li key={k}><TextoMd t={it.t} />
-                        {it.sub?.length ? <ul className="m-0 mt-1 grid list-[circle] gap-1 pl-4 text-[14px]">{it.sub.map((x, n) => <li key={n}><TextoMd t={x} /></li>)}</ul> : null}
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              ))}
-            </div>
-          )}
-        <a href="guia/novidades/" className={cx(SMALL_BTN, 'mt-4')}><ExternalLink size={13} />Abrir como página</a>
-      </div>
-    </Modal>
-  );
-}
-function HelpModal({ onClose, onNovidades, onPix, onQr, onInstalar }: { onClose(): void; onNovidades(): void; onPix(): void; onQr(): void; onInstalar?: () => void }) {
-  const KEYS: [string, string][] = [
-    ['/', 'Buscar'], ['Esc', 'Fechar painel ou janela, cancelar marcador'], ['?', 'Abrir esta ajuda'], ['N', 'Com uma ficha aberta: ir para o próximo que falta da mesma camada'],
-    ['Duplo clique', 'Aproximar no ponto'], ['Roda do mouse', 'Zoom'], ['Arrastar', 'Mover o mapa'], ['Pinça', 'Zoom no celular'],
-  ];
-  const FAQ: [string, string][] = [
-    ['Onde meu progresso fica salvo?', 'Neste navegador, automaticamente. Para não perder e ter em qualquer aparelho, toque em “Entrar” e use o seu e-mail: o progresso fica na nuvem. Sem conta, dá para levar com “Exportar / Importar progresso”.'],
-    ['Como funciona o login?', 'Só com o e-mail, sem senha: você digita o e-mail, recebe um código de 6 números e digita no mapa (ou toca no link do e-mail no mesmo aparelho). No outro aparelho, entre com o mesmo e-mail e o progresso junta sozinho. Dá para apagar a conta em “Sua conta”.'],
-    ['Como marco um achado?', 'Abra o pin e toque em “Marcar como visitado”, ou toque no círculo ao lado do item na lista da subcategoria (painel Camadas).'],
-    ['O que são marcadores pessoais?', 'Pins que só você vê, com nome, cor e nota. Use a estrela no dock (a barra de ferramentas do lado) ou “Novo” no painel Camadas.'],
-    ['Achei um ponto errado. E agora?', 'Abra o pin e use “Reportar problema neste ponto”.'],
-    ['Por que o mapa abre sem pins?', 'Para você ver só o que interessa agora. Ligue pela barra de cima (Só os importantes, Mostrar tudo, ou um grupo), pela busca ou pelas ferramentas. “Continuar de onde parei” volta as camadas da última visita, e “Só o mapa” fecha o convite.'],
-    ['Como vejo só uma coisa no mapa?', 'Toque no chip dela na barra de cima (Relógios, Cofres, Meteoritos…): o mapa mostra só aquilo e enquadra os pins. Tocar de novo no mesmo chip limpa o mapa. Para juntar dois grupos, segure Shift ou Ctrl e clique. “Limpar mapa” tira todos os pins.'],
-    ['O que é a segunda linha de filtros?', 'Quando só um grupo está no mapa, aparece embaixo da barra uma linha com os filtros dele: em Carros, superesportivos e luxo, off-road, motos, aviões e barcos; em Grana e roubos, a segurança e quem precisa do bloqueador de tinta; em Estilo, o que a loja vende (calçados, acessórios…) e a faixa de preço; em Operações ilegais, a gangue; em Animais, a espécie; em Eventos, o tipo de evento. Tocando numa opção, o mapa mostra só aquilo.'],
-    ['Onde ficam comer e beber, transporte e prédios?', 'No botão “Mais”, no fim da barra de filtros. São pontos para consultar (não contam para os 100%). Em “Filtros”, dá para ver só um condado, só os pins com foto real ou só os da Ultimate Edition.'],
-    ['Por que uma revista ou carta aparece em vários lugares?', 'O mesmo título pode estar em mais de um ponto do mapa, e as cartas têm versões de cor e raridade. Por isso uma coleção pode ter mais pins que itens. A ficha avisa quando o título aparece em vários lugares e mostra todos.'],
-    ['Onde vejo todos os roubos e colecionáveis?', 'Nas abas Roubos e Colecionáveis, no topo. Roubos lista tudo que dá para roubar, com quanto rende e a segurança (o que ainda não se sabe aparece como “a confirmar”). Colecionáveis mostra cada coleção com o seu progresso. Tocando num item, o mapa vai direto ao ponto, com o pin em destaque.'],
-    ['O que quer dizer cada desenho de pin?', 'Cada tipo tem o seu: carro de luxo e carro comum, banco, joalheria, cofre, grana, relógio, meteorito, easter egg, cada animal, as lojas, os eventos… A “Legenda” (canto de baixo, ou no painel Camadas) mostra todos.'],
-    ['Como uso a rota de coleta?', 'No dock (a barra do lado; no celular, embaixo), abra “Rota de coleta”, escolha o que coletar e quantas paradas. A rota começa onde você marcou “Estou aqui” (ou no centro do mapa) e é em linha reta. Com o mapa limpo, ela usa os itens importantes. Na ficha de um pin, “Rota até aqui” traça a linha só até ele.'],
-    ['Como comparo com um amigo?', 'Em “Comparar com amigo”, copie o seu link e mande. Quem abre vê o que só um ou só o outro achou. A lista vai dentro do próprio link, sem servidor.'],
-    ['Por que alguns pins viram um círculo com número?', 'É o agrupamento: pins vizinhos se juntam quando o mapa está afastado. Toque no número para aproximar, ou desligue no painel Camadas, em “Ferramentas › Agrupar pins próximos”.'],
-    ['Por que alguns pins não têm foto?', 'Só entra captura de verdade do jogo, nunca imagem inventada. Onde ainda não há, a ficha abre em “Onde fica no mapa” (um recorte aproximado do mapa com o pin no meio) e tem o botão para mandar uma foto.'],
-    ['O que é o mapa de calor?', 'O botão de chama no dock pinta o mapa onde mais falta coisa para pegar: quanto mais quente, mais itens faltando. Com camadas ligadas, conta só elas; com o mapa limpo, conta tudo o que vale para os 100%.'],
-    ['Como compartilho meu progresso?', 'No anel de progresso (topo), toque em “Compartilhar meu progresso”: o site monta uma imagem com a sua porcentagem e as categorias em que você mais avançou, pronta para postar.'],
-    ['O que são Meus atalhos?', 'As camadas que você marcou com estrela (abra a categoria pela setinha para ver a estrela). O botão de alvo ao lado de cada categoria mostra só ela.'],
-    ['Qual versão do site estou usando?', `A ${VERSAO}, de ${VERSAO_DATA.split('-').reverse().join('/')} (${VERSAO_TITULO})${DADOS_EM ? `, com os pontos das bases atualizados em ${dataCurta(DADOS_EM)}` : ''}. A versão só muda quando o site ganha funções novas; os pontos são atualizados todo dia. O número também aparece no rodapé do painel Camadas; toque nele (ou em “Novidades”, aqui embaixo) para ver o que mudou em cada versão.`],
-    ['A barra de cima não cabe na tela. Como vejo o resto?', 'No computador: clique, segure e arraste a barra para os lados, use a roda do mouse em cima dela ou as setas ‹ › que aparecem nas pontas. No celular, é só deslizar o dedo. Vale para os filtros finos, os tipos de veículo, as fotos e as partes da ficha.'],
-    ['O que são os “Carros raros e escondidos”?', 'São os veículos que a fonte diz que ficam em garagens fechadas, galpões, celeiros, hangares ou contêineres, que saem por etapas ou como prêmio (como o Cheetah dos murais 1010 e o carro das marcações de bueiro), e as variantes rosa, douradas, roxas e a homenagem ao Paul Walker. No mapa eles têm anel e selo roxo (escondido/por etapas) ou dourado (variante rara). Toque no chip “Carros raros e escondidos” na barra de cima, ou em Veículos › Raros para a lista com o passo a passo de cada um.'],
-    ['O que é o número de acessos?', 'Quantas vezes o mapa foi aberto desde que o contador começou (a partir de 200). Cada aparelho conta no máximo uma vez a cada 30 minutos: atualizar a página ou abrir outra aba não soma. Não usa cookie nem guarda dado pessoal.'],
-    ['Como funciona o passo a passo dos easter eggs e eventos?', 'Abra o pin: embaixo do nome aparece o tipo, como “Aparição Noturna - Gatilho de Horário/Clima” ou “Evento Aleatório - Múltiplas Etapas”. Em “Passo a passo” vêm os selos (horário, clima, missão, dinheiro), o que levar, os passos numerados, o que acontece, a recompensa, a referência explicada e os avisos. Tudo sai do texto das bases abertas; o que nenhuma fonte diz aparece como “a fonte ainda não diz”, sem inventar. Em “Easter eggs” e “Eventos aleatórios”, a segunda linha de filtros separa por tipo (Só ver, Interação, Horário, Etapas, Encontro, Pistas) e por série (Skunk Ape, OVNIs…).'],
-    ['Como acho os carros em garagens, os rosa ou a homenagem ao Paul Walker?', 'Toque em “Carros e veículos” na barra de cima: na segunda linha aparecem “Em garagens”, “Carros rosa”, “Homenagens” e “Só à noite”. Na ficha de cada veículo, “Onde e como pegar” diz se ele fica numa garagem, se precisa do clonador de chave e se tem rastreador, sempre como a base aberta descreve.'],
-    ['Como evito spoiler da história?', 'Em Camadas › História › Missões principais, escolha “Sem spoiler” e diga em que capítulo você está. Os nomes das missões (e dos capítulos) que vêm depois ficam escondidos; toque em “ver” se quiser ver um. Ao marcar uma missão de um capítulo à frente como feita, o site entende que você chegou lá. A escolha fica só no seu navegador.'],
-    ['O que é o botão “Novos”?', 'As bases abertas ganham pontos quase todo dia. Quando você volta ao site, o botão “Novos” na barra de filtros mostra só o que entrou desde a sua última visita. O site guarda no seu navegador um resumo do que você já viu, nada sai do aparelho.'],
-    ['Dá para usar como aplicativo?', 'Dá. No Android e no computador (Chrome ou Edge), toque em “Instalar o app” (em Dúvidas e atalhos, no rodapé do painel Camadas ou, no celular, em Mais). No iPhone, abra no Safari, toque em Compartilhar › Adicionar à Tela de Início. Depois da primeira visita, ele abre até sem internet.'],
-    ['Como funciona a ficha no celular?', 'Ela abre baixa, só com o nome e os botões (Visitado, Próximo, rota), para o mapa continuar à vista. Toque no nome ou arraste a alça para cima para ver tudo; arraste para baixo para baixar ou fechar.'],
-    ['O que é “Aproveite: falta perto daqui”?', 'Na ficha de um ponto, a lista do que ainda falta para os 100% em volta dele, do mais perto ao mais longe, de qualquer categoria. Assim você pega tudo de uma vez quando passa pela área.'],
-    ['Para que serve o botão “Próximo”?', 'Depois de marcar um ponto como visitado, ele aparece no rodapé da ficha e leva ao que falta da mesma camada mais perto dali (o próximo meteorito, o próximo relógio…). No computador, a tecla N faz o mesmo.'],
-    ['Preciso pagar ou criar conta?', 'Não. Tudo é gratuito e funciona sem cadastro. A conta (com e-mail, sem senha) é opcional e só serve para guardar o progresso na nuvem e levar para outros aparelhos.'],
-    ['Como cadastro pontos reais?', 'No painel Camadas, ligue “Ferramentas › Modo editor”. Clique no mapa para criar, use Editar/Mover/Excluir no painel do pin e exporte o JSON em “Dados e mapa-base”. Publique o arquivo como data/markers.json.'],
-  ];
-  return (
-    <Modal title="Dúvidas e atalhos" onClose={onClose}>
-      <div className="px-5 pb-5 pt-2">
-        <h4 className={cx(MODAL_H4, 'mt-2 flex items-center gap-2')}><Keyboard size={16} />Atalhos</h4>
-        <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-          {KEYS.map(([k, v]) => (
-            <div key={k} className="contents">
-              <dt><kbd className="ff-body inline-block min-w-8 rounded-md border border-[#272B4D] bg-white/[.05] px-2 py-0.5 text-center text-[13px] font-semibold">{k}</kbd></dt>
-              <dd className="m-0 text-[#C4C2E0]">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-5 flex flex-wrap gap-2">
-          <button onClick={onNovidades} className={SMALL_BTN} data-abrir-novidades><Megaphone size={14} className="text-[#FFB84D]" />Novidades: o que mudou em cada versão</button>
-          {onInstalar && <button onClick={onInstalar} className={SMALL_BTN} data-instalar><Smartphone size={14} className="text-[#00F0FF]" />Instalar o app</button>}
-        </div>
-        <div className="mt-5 text-center"><Apoio onPix={onPix} onQr={onQr} /></div>
-        <h4 className={cx(MODAL_H4, 'mt-6 flex items-center gap-2')}><CircleHelp size={16} />Dúvidas frequentes</h4>
-        <div className="grid gap-2">
-          {FAQ.map(([q, a]) => (
-            <details key={q} className="group rounded-xl border border-[#272B4D] bg-white/[.03] px-3.5 py-2.5">
-              <summary className="cursor-pointer list-none font-semibold marker:hidden [&::-webkit-details-marker]:hidden">
-                <span className="flex items-center justify-between gap-3">{q}<ChevronDown size={16} className="shrink-0 text-[#9A98BE] transition-transform group-open:rotate-180" /></span>
-              </summary>
-              <p className="m-0 mt-2 text-sm leading-relaxed text-[#C4C2E0]">{a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </Modal>
-  );
-}
-
 /* ---------- 7.8 Hooks utilitários ---------- */
 function useMediaQuery(query: string) {
   const [match, setMatch] = useState(() => window.matchMedia(query).matches);
@@ -6651,8 +6097,26 @@ export function sanitizeGuia(raw: unknown): GuiaInteracao | null {
     if (/^[a-z0-9-]+$/.test(id) && nome) g.cadeia = { id, nome, ...(Number(c.total) > 1 ? { total: Math.round(Number(c.total)) } : {}) };
   }
   if (Array.isArray(o.ligados)) {
-    const l = o.ligados.flatMap(x => { const r = (x ?? {}) as Record<string, unknown>, id = txt(r.id, 80), titulo = txt(r.titulo, 120); return id && titulo ? [{ id, titulo }] : []; }).slice(0, 8);
+    const l = o.ligados.flatMap(x => { const r = (x ?? {}) as Record<string, unknown>, id = txt(r.id, 80), titulo = txt(r.titulo, 120); return id && titulo ? [{ id, titulo }] : []; }).slice(0, 30);
     if (l.length) g.ligados = l;
+  }
+  // easter eggs (3.13): tema, o que aparece na foto, contexto, como chegar, +18 e onde fica
+  const temas = lista(o.temas, 4, 20).filter(t => TEMAS_EASTER.some(x => x.id === t));
+  if (temas.length) g.temas = temas;
+  const naFoto = txt(o.naFoto, 400), acesso = txt(o.acesso, 240), contexto = lista(o.contexto, 6, 700);
+  if (naFoto) g.naFoto = naFoto;
+  if (acesso) g.acesso = acesso;
+  if (contexto.length) g.contexto = contexto;
+  if (o.adulto === true) g.adulto = true;
+  if (o.local && typeof o.local === 'object') {
+    const lo = o.local as Record<string, unknown>, local: NonNullable<GuiaInteracao['local']> = {}, area = txt(lo.area, 80);
+    if (area) local.area = area;
+    const lu = (lo.lugar && typeof lo.lugar === 'object' ? lo.lugar : null) as Record<string, unknown> | null, nome = lu ? txt(lu.nome, 80) : '';
+    if (lu && nome) {
+      const id = txt(lu.id, 80), insp = txt(lu.inspirado, 160);
+      local.lugar = { nome, junto: lu.junto === true, ...(/^og-[a-z0-9-]+$/.test(id) ? { id } : {}), ...(insp ? { inspirado: insp } : {}) };
+    }
+    if (local.area || local.lugar) g.local = local;
   }
   if (o.curado === true) g.curado = true;
   const variante = txt(o.variante, 60);
@@ -6806,6 +6270,7 @@ async function carregarFontesRemotas(): Promise<boolean> {
     let traducoes: TraducoesOpenGta6 | undefined, lugares: unknown;
     try { if (rt?.ok) traducoes = await rt.json() as TraducoesOpenGta6; } catch { /* sem dicionário: nomes genéricos traduzidos pelas regras */ }
     try { if (rl?.ok) lugares = await rl.json(); } catch { /* sem os lugares: seguem só os pontos */ }
+    const { converterOpenGta6 } = await carregarConversor();
     const { marcadores } = converterOpenGta6(await r.json(), { traducoes, lugares });
     const ms = comFonte(sanitizeMarkers(marcadores), FONTE_OPENGTA6.id);
     if (!ms.length) return false;
@@ -6873,7 +6338,7 @@ function idb<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<
  * caminho; aqui o caminho vira um blob: URL até a foto ser publicada em
  * public/imagens/ (o editor exporta um .zip com todas).
  */
-const LOCAL_IMG = new Map<string, string>();
+export const LOCAL_IMG = new Map<string, string>();
 export const imgSrc = (src: string) => LOCAL_IMG.get(src) ?? src;
 const IMG_PREFIX = 'img:';
 function listLocalImages(): Promise<{ path: string; blob: Blob }[]> {
@@ -6894,7 +6359,7 @@ export async function loadLocalImages() {
   try { for (const { path, blob } of await listLocalImages()) if (!LOCAL_IMG.has(path)) LOCAL_IMG.set(path, URL.createObjectURL(blob)); }
   catch { /* sem IndexedDB: as fotos enviadas só valem nesta sessão */ }
 }
-async function saveLocalImage(path: string, blob: Blob) {
+export async function saveLocalImage(path: string, blob: Blob) {
   LOCAL_IMG.set(path, URL.createObjectURL(blob));
   try { await idb('readwrite', s => s.put({ blob }, IMG_PREFIX + path)); } catch { /* fica só na memória */ }
 }
@@ -6904,7 +6369,7 @@ async function deleteLocalImage(path: string) {
   try { await idb('readwrite', s => s.delete(IMG_PREFIX + path)); } catch { /* ignore */ }
 }
 /** Reduz a foto (lado maior até 1600 px) e converte para WebP (ou JPEG, se o navegador não gerar WebP). */
-async function prepararFoto(file: File, max = 1600): Promise<{ blob: Blob; ext: string; w: number; h: number }> {
+export async function prepararFoto(file: File, max = 1600): Promise<{ blob: Blob; ext: string; w: number; h: number }> {
   const bmp = await createImageBitmap(file);
   const sc = Math.min(1, max / Math.max(bmp.width, bmp.height)), w = Math.round(bmp.width * sc), h = Math.round(bmp.height * sc);
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
@@ -7083,6 +6548,95 @@ export async function sendCloudReport(report: Record<string, unknown>) {
   const s = loadSession();
   await supa('/rest/v1/relatorios', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ ...report, user_id: s?.user.id ?? null }) }, s?.access_token);
 }
+/* ---------- "Eu sei como faz" (3.16): dicas de jogadores para o que a fonte ainda não diz ----------
+ * Tudo passa por funções do supabase/schema.sql: a dica entra como pendente e só aparece depois que
+ * um moderador aprova. Sem a nuvem ligada, a janela copia o texto e abre o Instagram para mandar por DM. */
+export interface DicaComunidade { id: number; pergunta: string | null; texto: string; apelido: string | null; aprovado_em: string | null }
+export interface DicaPendente { id: number; pin_id: string; pergunta: string | null; texto: string; apelido: string | null; criado_em: string; logado: boolean }
+export const LIMITE_DICA = { min: 20, max: 1500, apelido: 40 } as const;
+const dicasCache = new Map<string, Promise<DicaComunidade[]>>();
+/** Dicas aprovadas de um ponto (uma busca por ponto por visita; falhou, tenta de novo na próxima vez). */
+export function dicasDoPin(id: string): Promise<DicaComunidade[]> {
+  if (!CLOUD_ENABLED) return Promise.resolve([]);
+  let p = dicasCache.get(id);
+  if (!p) {
+    p = supa<DicaComunidade[]>('/rest/v1/rpc/contribuicoes_aprovadas', { method: 'POST', body: JSON.stringify({ p_pin: id }) })
+      .then(r => (Array.isArray(r) ? r.filter(d => d && typeof d.texto === 'string') : []))
+      .catch(() => { dicasCache.delete(id); return []; });
+    dicasCache.set(id, p);
+  }
+  return p;
+}
+/** Manda uma dica (com ou sem login). Volta "ok" ou lança ErroConta com o código do servidor em msg. */
+export async function enviarDica(d: { pin: string; texto: string; pergunta: string | null; apelido: string | null }) {
+  const s = loadSession(), sess = s ? await freshSession(s).catch(() => null) : null;
+  return supa<string>('/rest/v1/rpc/enviar_contribuicao', { method: 'POST', body: JSON.stringify({ p_pin: d.pin, p_texto: d.texto, p_pergunta: d.pergunta, p_apelido: d.apelido }) }, sess?.access_token);
+}
+/** Funções de moderador (sou_moderador, listar_contribuicoes, moderar_contribuicao): precisam de login. */
+export async function rpcModerador<T>(fn: 'sou_moderador' | 'listar_contribuicoes' | 'moderar_contribuicao', args: Record<string, unknown> = {}) {
+  const s = loadSession();
+  if (!s) throw { status: 401, codigo: 'sem-sessao', msg: 'sem-sessao' } satisfies ErroConta;
+  const f = await freshSession(s);
+  if (fn === 'moderar_contribuicao') dicasCache.clear();
+  return supa<T>(`/rest/v1/rpc/${fn}`, { method: 'POST', body: JSON.stringify(args) }, f.access_token);
+}
+const ERRO_DICA: Record<string, string> = {
+  'dica-curta': `Escreva um pouco mais: pelo menos ${LIMITE_DICA.min} letras.`,
+  'dica-longa': 'Ficou longo demais: até 1.500 letras.',
+  'sem-links': 'Sem links, sites ou e-mails: conte o passo com as suas palavras.',
+  'apelido-invalido': `O apelido tem até ${LIMITE_DICA.apelido} letras e não pode ter link.`,
+  'muitas-agora': 'Você mandou várias dicas seguidas. Espere um pouco e tente de novo.',
+  'fila-cheia': 'Tem muita dica esperando conferência agora. Tente mais tarde.',
+  'pin-invalido': 'Não deu para identificar este ponto. Recarregue a página e tente de novo.',
+  'sem-permissao': 'Esta conta não é de moderador.',
+  'sem-sessao': 'Entre na sua conta para moderar.',
+  'nao-achei': 'Essa dica não existe mais (outra pessoa já moderou?).',
+};
+/** Mensagem amigável para um erro do envio ou da moderação. */
+export function mensagemDeErroDica(e: unknown) {
+  const x = (e ?? {}) as Partial<ErroConta>;
+  if (x.msg && ERRO_DICA[x.msg]) return ERRO_DICA[x.msg];
+  if (x.status === 0) return 'Sem internet agora. Tente de novo.';
+  if (x.status === 404 || x.codigo === 'PGRST202') return 'O servidor ainda não recebe dicas (falta rodar o supabase/schema.sql da versão 3.16).';
+  return 'Não deu para enviar agora. Tente de novo daqui a pouco.';
+}
+/** Quem abre a janela "Eu sei como faz" (o App passa; sem ele o botão não aparece). */
+export const ContribuirCtx = createContext<((m: MapMarker, perguntas: string[]) => void) | null>(null);
+/** "A fonte ainda não diz", as dicas aprovadas da comunidade e o botão "Eu sei como faz". */
+export function ComunidadeConta({ m, perguntas }: { m: MapMarker; perguntas: string[] }) {
+  const abrir = useContext(ContribuirCtx);
+  const [dicas, setDicas] = useState<DicaComunidade[]>([]);
+  useEffect(() => {
+    let vivo = true; setDicas([]);
+    void dicasDoPin(m.id).then(d => { if (vivo) setDicas(d); });
+    return () => { vivo = false; };
+  }, [m.id]);
+  if (!perguntas.length && !dicas.length) return null;
+  return (
+    <div className="mt-3" data-comunidade>
+      {perguntas.length > 0 && <p className="m-0 flex items-start gap-1.5 text-[13px] leading-snug text-[#9A98BE]" data-falta-saber><CircleHelp size={14} className="mt-0.5 shrink-0" />A fonte ainda não diz: {perguntas.join(' · ')}.</p>}
+      {dicas.length > 0 && (
+        <div className="mt-2.5 rounded-xl border border-[#A3E635]/30 bg-[#A3E635]/[.06] px-3 py-2.5" data-comunidade-conta>
+          <p className="m-0 flex items-center gap-1.5 text-[14px] font-bold text-[#D9F99D]"><Users size={15} />A comunidade conta · {dicas.length}</p>
+          <ul className="m-0 mt-1.5 grid list-none gap-2 p-0">
+            {dicas.map(d => (
+              <li key={d.id} className="text-[14px] leading-relaxed text-[#E4E2F5]" data-dica-comunidade>
+                {d.pergunta && <b className="text-[#F4F2FF]">{d.pergunta}: </b>}{d.texto}
+                <small className="block text-[12px] text-[#9A98BE]">{d.apelido ? `por ${d.apelido}` : 'por um jogador'}{d.aprovado_em ? ` · conferida em ${dataCurta(`${d.aprovado_em}T12:00:00`)}` : ''}</small>
+              </li>
+            ))}
+          </ul>
+          <p className="m-0 mt-2 text-[12px] leading-snug text-[#9A98BE]">Dica de jogador, lida por um moderador antes de aparecer. Pode ter detalhe errado: confira no jogo e reporte se não bater.</p>
+        </div>
+      )}
+      {abrir && (
+        <button onClick={() => abrir(m, perguntas)} className={cx(SMALL_BTN, 'mt-2.5 border-[#A3E635]/40 text-[#D9F99D] hover:bg-[#A3E635]/10')} data-eu-sei>
+          <Lightbulb size={14} />{perguntas.length ? 'Eu sei como faz' : 'Tenho mais uma dica'}
+        </button>
+      )}
+    </div>
+  );
+}
 /** Junta o progresso local com o da nuvem sem perder nada (união; em conflito, o local vence). */
 function mergeCloud(local: CloudData, remote: Partial<CloudData>): CloudData {
   const custom = new Map<string, CustomMarker>();
@@ -7097,7 +6651,7 @@ function mergeCloud(local: CloudData, remote: Partial<CloudData>): CloudData {
   };
 }
 type CloudStatus = 'desligado' | 'sincronizando' | 'sincronizado' | 'erro';
-function useCloudSync(snapshot: CloudData, apply: (d: CloudData) => void) {
+export function useCloudSync(snapshot: CloudData, apply: (d: CloudData) => void) {
   const [session, setSession] = useState<Session | null>(() => (CLOUD_ENABLED ? loadSession() : null));
   const [status, setStatus] = useState<CloudStatus>('desligado');
   const ready = useRef(false);
@@ -7194,6 +6748,15 @@ export default function App() {
   const [editorTarget, setEditorTarget] = useState<null | { coordinates: Coords; id?: string; catalogo?: boolean }>(null);
   const [moving, setMoving] = useState<string | null>(null);
   const [baseImage, setBaseImage] = useState<BaseImage | null>(datasetBaseImage);
+  /* Janelas (ajuda, conta, editor…): o pedaço vem em segundo plano, quando o aparelho está livre,
+   * para abrir na hora e ficar guardado para usar sem internet (3.16). */
+  useEffect(() => {
+    const w = window as Window & { requestIdleCallback?(f: () => void, o?: { timeout: number }): number; cancelIdleCallback?(id: number): void };
+    const pedir = () => { void janelas().catch(() => undefined); };
+    const t = window.setTimeout(() => { if (w.requestIdleCallback) w.requestIdleCallback(pedir, { timeout: 8000 }); else pedir(); }, 3000);
+    return () => clearTimeout(t);
+  }, []);
+
   /*
    * Mapa detalhado: antes de usar, testa se um bloco carrega (sem rede, ou em
    * ambientes que bloqueiam imagens externas, cai no pôster oficial).
@@ -7235,7 +6798,7 @@ export default function App() {
   const revelar = useCallback((id: string) => { SPOILER.vistos.add(id); setSpoilerTick(t => t + 1); }, []);
   const spoilerValor = useMemo<SpoilerValor>(() => ({ cap: capitulo, tick: spoilerTick, setCap: setCapitulo, revelar }), [capitulo, spoilerTick, setCapitulo, revelar]);
   const [mais, setMais] = useState(false); // celular: folha "Mais" com as ferramentas
-  const [modal, setModal] = useState<null | 'progresso' | 'save' | 'ajuda' | 'dados' | 'conta' | 'novidades' | 'pix' | 'instalar'>(null);
+  const [modal, setModal] = useState<null | 'progresso' | 'save' | 'ajuda' | 'dados' | 'conta' | 'novidades' | 'pix' | 'instalar' | 'moderar'>(null);
   // quem já usava o site e voltou numa versão nova vê o aviso de novidades (quem chega pela primeira vez, não)
   const [novaVersao, setNovaVersao] = useState(() => {
     try {
@@ -7261,6 +6824,9 @@ export default function App() {
   const [segundaTela, setSegundaTela] = useState(false);
   const [customEdit, setCustomEdit] = useState<null | { coordinates: Coords; id?: string }>(null);
   const [reportFor, setReportFor] = useState<string | null>(null);
+  /* "Eu sei como faz" (3.16): qual ponto e quais perguntas a janela de dica vai mostrar */
+  const [dicaPara, setDicaPara] = useState<{ m: MapMarker; perguntas: string[] } | null>(null);
+  const abrirDica = useCallback((m: MapMarker, perguntas: string[]) => setDicaPara({ m, perguntas }), []);
   const isMobile = useMediaQuery('(max-width: 767px)');
   const largo = useMediaQuery('(min-width: 1180px)');
   const [sidebarOpen, setSidebarOpen] = useState(false); // painel de camadas: abre pelo dock
@@ -7434,6 +7000,18 @@ export default function App() {
     const xs = ms.map(m => m.coordinates[0]), ys = ms.map(m => m.coordinates[1]);
     mapRef.current?.fitBounds([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]);
     showToast(`${ms.length} lugares em destaque no mapa`);
+  };
+  /** Rota de coleta com estes pontos (os que faltam), de onde você está ou do centro do mapa (3.14). */
+  const rotaDe = (ids: string[], nome: string) => {
+    const ms = ids.map(id => MARKER[id]).filter((m): m is MapMarker => !!m && !m.pendente && !m.semLocal);
+    const faltam = ms.filter(m => !completed.has(m.id));
+    if (!faltam.length) { showToast(`Você já achou todos de ${nome}`); return; }
+    const inicio = aqui ?? mapRef.current?.center() ?? [500, 698];
+    const r = calcularRota(inicio, faltam, 30);
+    closeDrawer(); if (isMobile) setSidebarOpen(false); setConvite(false); setPinsHidden(false);
+    setRota({ inicio, ids: r.map(m => m.id) }); setFoco(r.map(m => m.id));
+    fitPontos([inicio, ...r.map(m => m.coordinates)]);
+    showToast(`Rota: ${r.length} ${r.length === 1 ? 'parada' : 'paradas'} de ${nome}${aqui ? ', saindo de onde você está' : ' (marque "Estou aqui" para sair de onde você está)'}`);
   };
   const toggleDone = useCallback((id: string) => {
     const had = completed.has(id);
@@ -7774,14 +7352,14 @@ export default function App() {
         if (sidebarOpen) { setSidebarOpen(false); return; }
       }
       const tag = (document.activeElement as HTMLElement | null)?.tagName;
-      if (modal || customEdit || reportFor || editorTarget || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (modal || customEdit || reportFor || editorTarget || dicaPara || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === '/') { e.preventDefault(); searchRef.current?.focus(); }
       else if (e.key === '?') { e.preventDefault(); setModal('ajuda'); }
       else if ((e.key === 'n' || e.key === 'N') && selectedRef.current && proximoRef.current) { e.preventDefault(); openMarker(proximoRef.current.id); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [modal, customEdit, reportFor, editorTarget, moving, closeDrawer, isMobile, sidebarOpen, ferramenta, toque, openMarker]);
+  }, [modal, customEdit, reportFor, editorTarget, dicaPara, moving, closeDrawer, isMobile, sidebarOpen, ferramenta, toque, openMarker]);
 
   const selected = findMarker(selectedId) ?? null;
   // ficha: o que falta perto daqui e o próximo da mesma camada (botão Próximo e atalho N)
@@ -7832,6 +7410,7 @@ export default function App() {
 
   return (
     <SpoilerCtx.Provider value={spoilerValor}>
+    <ContribuirCtx.Provider value={abrirDica}>
     <div className="ff-body no-scroll fixed inset-0 h-[100dvh] w-screen bg-[#070913] text-[#F4F2FF] antialiased" data-segunda={segundaTela || undefined}>
       <style>{GLOBAL_CSS}</style>
 
@@ -7980,7 +7559,7 @@ export default function App() {
           activeFilters={activeFilters} onClearFilters={() => clearFilters()} clustering={clustering} onClustering={setClustering} stress={stress} onStress={toggleStress}
           favSubs={favSubs} onToggleFav={toggleFav} onSolo={solo} chapter={chapter} onChapter={setChapter} editor={editor} onEditor={toggleEditor}
           onAddVeiculo={() => setEditorTarget({ coordinates: [0, 0], catalogo: true })} selectedId={selectedId} onIrNoMapa={irNoMapa}
-          onIrNoMapaVarios={irNoMapaVarios} onRaros={q => verRaros(q)} />
+          onIrNoMapaVarios={irNoMapaVarios} onRaros={q => verRaros(q)} onRotaDe={rotaDe} />
         {!isMobile && !painelAberto && <div data-ui className="absolute bottom-4 z-30" style={{ left: 84 }}><Legenda /></div>}
 
         <PinDrawer marker={selected && escondido(selected, capitulo) ? missaoSemSpoiler(selected) : selected} onRevelar={selected && escondido(selected, capitulo) ? () => revelar(selected.id) : undefined} done={!!selected && completed.has(selected.id)} isMobile={isMobile} topo={hud.topo + 8} tiles={tiles} note={selected ? notes[selected.id] ?? '' : ''}
@@ -8003,6 +7582,8 @@ export default function App() {
           } : undefined} />
       </main>
 
+      {/* janelas pouco usadas: carregam na hora em que abrem (3.16) */}
+      <Suspense fallback={null}>
       {modal === 'progresso' && <ProgressModal completed={completed} conta={conta} toast={showToast} onClose={() => setModal(null)} onOpen={id => { setModal(null); openMarker(id); }} />}
       {modal === 'save' && (
         <SaveModal exportText={exportText} completedCount={done} downloads={downloads} toast={showToast} onClose={() => setModal(null)}
@@ -8018,7 +7599,9 @@ export default function App() {
           onImport={t => { importDataset(t); setModal(null); }} onRestore={() => { void restoreDataset(); setModal(null); }}
           onImage={f => { void uploadBaseImage(f); }} onRemoveImage={removeBaseImage} onClose={() => setModal(null)} />
       )}
-      {modal === 'conta' && <CloudModal cloud={cloud} toast={showToast} onClose={() => setModal(null)} />}
+      {modal === 'conta' && <CloudModal cloud={cloud} toast={showToast} onClose={() => setModal(null)} onModerar={() => setModal('moderar')} />}
+      {modal === 'moderar' && <ModerarModal toast={showToast} onClose={() => setModal(null)} onOpen={id => openMarker(id)} />}
+      {dicaPara && <ContribuirModal key={dicaPara.m.id} marker={dicaPara.m} perguntas={dicaPara.perguntas} toast={showToast} onClose={() => setDicaPara(null)} />}
       {editorTarget && (
         <MarkerEditorModal key={editorTarget.id ?? `novo-${editorTarget.catalogo ? 'veiculo' : editorTarget.coordinates.join(',')}`} marker={editingMarker} coordinates={editorTarget.coordinates}
           catalogo={editorTarget.catalogo} defaultSub={lastSub.current} onSave={saveMarker} onClose={() => setEditorTarget(null)} toast={showToast} />
@@ -8028,14 +7611,16 @@ export default function App() {
           onDelete={editing ? () => deleteCustom(editing.id) : undefined} onClose={() => setCustomEdit(null)} />
       )}
       {reportFor && findMarker(reportFor) && <ReportModal marker={findMarker(reportFor)!} toast={showToast} onClose={() => setReportFor(null)} />}
+      </Suspense>
 
       <div role="status" aria-live="polite"
         className={cx('pointer-events-none fixed left-1/2 z-[70] w-max max-w-[min(560px,calc(100%_-_32px))] -translate-x-1/2 rounded-xl border border-[#FF2A85]/50 bg-[#12142B] px-4 py-3 font-semibold shadow-[0_12px_30px_rgba(0,0,0,.5)] transition-all duration-200',
-          modal || customEdit || reportFor || editorTarget || (isMobile && (selected || sidebarOpen || ferramenta)) ? 'top-6' : isMobile ? 'bottom-[96px]' : 'bottom-6',
+          modal || customEdit || reportFor || editorTarget || dicaPara || (isMobile && (selected || sidebarOpen || ferramenta)) ? 'top-6' : isMobile ? 'bottom-[96px]' : 'bottom-6',
           toast ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0')}>
         {toast?.msg}
       </div>
     </div>
+    </ContribuirCtx.Provider>
     </SpoilerCtx.Provider>
   );
 }

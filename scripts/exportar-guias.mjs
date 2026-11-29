@@ -14,6 +14,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expandirBase } from '../src/fontes/compactar.js';
 import { TIPOS_ATIVACAO, subtituloDe, nomeCompletoDe, rotuloTipo, ehVeiculo } from '../src/fontes/guias-rotulos.js';
+import { TEMAS_EASTER } from '../src/dados/easter-eggs.js';
+const TEMA = Object.fromEntries(TEMAS_EASTER.map(t => [t.id, t.label]));
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = n => (process.argv.find(a => a.startsWith(`--${n}=`)) ?? '').split('=').slice(1).join('=');
@@ -42,7 +44,15 @@ const ESQUEMA = {
   recompensa_ou_referencia: 'desfecho [], recompensa [], dinheiro (ganho, em $ do jogo), custo (o que a cena pede), itens [] (pontos ligados), referencia + explicacao (referência cultural), relatos [] (relatos de jogadores, não confirmados)',
   alertas: 'avisos que a fonte dá (evento que continua dias depois, item que some, posição aproximada…)',
   falta_saber: 'o que nenhuma fonte aberta diz ainda (não é inventado)',
+  easter_eggs: 'temas (o 1º é o principal), na_foto (o que aparece na captura da própria base), contexto [] (o filme, a lenda ou o lugar real por trás, escrito pelo O Corre), acesso (como chegar), adulto (+18)',
+  local: 'onde fica: area, lugar (o lugar com nome colado ou perto), colado, lugar_inspirado_em (a inspiração real desse lugar, segundo a Open GTA 6 Map)',
+  no_mesmo_lugar: 'outros pontos da base colados a este (cartas, cofres, armas, meteoritos, revistas, veículos), com link para o mapa',
 };
+/* o que mais a base marca colado ao ponto (até 3 unidades do mapa), sem o que só enche (o mesmo critério do painel) */
+const SO_ENCHE = new Set(['atm', 'recarga', 'onibus', 'basquete', 'ponte', 'posto', 'predio']);
+const noMesmoLugar = m => (Array.isArray(m.coordinates) ? pontos.filter(x => x.id !== m.id && Array.isArray(x.coordinates) && !SO_ENCHE.has(x.subcategory)
+  && Math.hypot(x.coordinates[0] - m.coordinates[0], x.coordinates[1] - m.coordinates[1]) <= 3)
+  .sort((a, b) => Math.hypot(a.coordinates[0] - m.coordinates[0], a.coordinates[1] - m.coordinates[1]) - Math.hypot(b.coordinates[0] - m.coordinates[0], b.coordinates[1] - m.coordinates[1])).slice(0, 20) : []);
 const nulo = v => (v === undefined || v === '' || (Array.isArray(v) && !v.length) ? null : v);
 function item(m) {
   const g = m.guia, rr = g?.recompensaOuReferencia ?? {}, p = g?.prerequisitos ?? {};
@@ -53,6 +63,16 @@ function item(m) {
     subtitulo: subtituloDe(g, m.subcategory) || null,
     categoria: ehVeiculo(m.subcategory) ? (m.subcategory === 'wyman' ? 'Peça de carro do Wyman' : m.subcategory === 'encomenda' ? 'Encomenda de veículo' : 'Veículo') : m.subcategory === 'easter' ? 'Easter Egg' : 'Evento Aleatório',
     tipo_ativacao: g ? rotuloTipo(g.tipoAtivacao, m.subcategory) : null,
+    ...(m.subcategory === 'easter' ? {
+      temas: (g?.temas ?? []).map(t => TEMA[t] ?? t),
+      tema_principal: g?.temas?.[0] ? (TEMA[g.temas[0]] ?? g.temas[0]) : null,
+      adulto: !!g?.adulto,
+      na_foto: g?.naFoto ?? null,
+      contexto: g?.contexto ?? [],
+      acesso: g?.acesso ?? null,
+    } : {}),
+    local: g?.local ? { area: g.local.area ?? null, lugar: g.local.lugar?.nome ?? null, colado: g.local.lugar?.junto ?? null, lugar_inspirado_em: g.local.lugar?.inspirado ?? null, link_lugar: g.local.lugar?.id ? `${SITE}/#${g.local.lugar.id}` : null } : null,
+    no_mesmo_lugar: noMesmoLugar(m).map(x => ({ id: x.id, nome: x.title, camada: x.subcategory, link: `${SITE}/#${x.id}` })),
     ...(ehVeiculo(m.subcategory) ? {
       metodo_obtencao: g ? rotuloTipo(g.tipoAtivacao, m.subcategory) : null,
       variante: g?.variante ?? null,
