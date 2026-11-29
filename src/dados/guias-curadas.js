@@ -282,4 +282,50 @@ export const GUIAS_CURADAS = {
     etapas: ["Vá até o ponto marcado no mapa.", "O Kyle aparece aqui depois de matar todo mundo."],
     recompensaOuReferencia: { recompensa: ["Saque fácil deixado no local."] },
   },
+  /* ---------------- Veículos revisados na 3.11 (obtenção por etapas e recompensas) ---------------- */
+  "og-vehicle-spawn-030": {
+    tipoAtivacao: "recompensa",
+    prerequisitos: { outros: ["Achar os 5 murais 1010 pelo mapa (camada “Murais 1010”)."] },
+    etapas: [
+      "Ache os 5 murais 1010 (estão nos pontos ligados abaixo).",
+      "Depois do 5º mural, a garagem Southside Storage passa a ser sua: o prêmio vem com o Cheetah 1010 único dentro.",
+      "Vá até a garagem (o ponto marcado aqui).",
+      "Entre no Cheetah e saia com ele.",
+    ],
+    dicas: ["A Southside Storage tem 1 vaga."],
+  },
+  "og-vehicle-spawn-080": {
+    tipoAtivacao: "etapas",
+    prerequisitos: { itens: ["O celular com o WAiNK, para escanear"], outros: null },
+    etapas: [
+      "Escaneie com o WAiNK as 10 marcações de bueiro (Marca no bueiro 1/10 a 10/10, nos pontos ligados abaixo).",
+      "No fim da trilha (Marcas nos bueiros: QG), digite o PIN 85584013, fotografe o endereço no computador e examine tudo.",
+      "Vá até a garagem do fim da trilha (o ponto marcado aqui).",
+      "Entre no carro e saia com ele.",
+    ],
+    recompensaOuReferencia: { relatos: ["Um membro informa o código 8554013 (em vez de 85584013)."] },
+  },
+  "og-standout-vehicle-107": {
+    etapas: [
+      "Vá até o ponto marcado no mapa.",
+      "Suba ao andar de cima e veja as fotos: nelas está o código da porta dos fundos da garagem.",
+      "Desça e abra a porta dos fundos da garagem com o código.",
+      "O Spiderweb Coquette está na garagem do andar de baixo: entre e saia com ele.",
+    ],
+  },
+  "og-standout-vehicle-112": {
+    tipoAtivacao: "recompensa",
+    prerequisitos: { outros: null },
+    etapas: ["Vá até o ponto marcado no mapa.", "Libere aqui o Pfister Growler rosa da Vanessa."],
+    recompensaOuReferencia: { desfecho: ["A garagem onde ele fica passa a ser sua."] },
+    faltaSaber: ["o que é preciso para liberar"],
+  },
+  "og-vehicle-request-018": {
+    etapas: ["Vá até o ponto marcado no mapa.", "Ache o Transgressor ’67 dentro da garagem.", "Escaneie o carro com o WAiNK para o Wyman."],
+    dicas: ["As 3 peças do Transgressor ’67 também estão no mapa (veja a série)."],
+  },
+  "og-vehicle-request-019": {
+    etapas: ["Vá até o ponto marcado no mapa.", "Ache a carroceria do Mamba GT.", "Escaneie com o WAiNK para o Wyman."],
+    dicas: ["As 4 peças do Mamba GT ’64 também estão no mapa (veja a série)."],
+  },
 };

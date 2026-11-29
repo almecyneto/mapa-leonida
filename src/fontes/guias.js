@@ -17,8 +17,8 @@
  * scripts/exportar-guias.mjs.
  */
 
-import { TIPOS_ATIVACAO, ORDEM_TIPOS, naturezaDe, subtituloDe, nomeCompletoDe } from './guias-rotulos.js';
-export { TIPOS_ATIVACAO, ORDEM_TIPOS, naturezaDe, subtituloDe, nomeCompletoDe };
+import { TIPOS_ATIVACAO, ORDEM_TIPOS, naturezaDe, subtituloDe, nomeCompletoDe, rotuloTipo } from './guias-rotulos.js';
+export { TIPOS_ATIVACAO, ORDEM_TIPOS, naturezaDe, subtituloDe, nomeCompletoDe, rotuloTipo };
 
 /** Séries (cadeias): pontos que a fonte liga pelo mesmo mistério. Só valem com 2 pontos ou mais. */
 export const CADEIAS = [
@@ -71,7 +71,7 @@ const IMPERATIVOS = new Set(('va vai ajude ajude-o ajude-a ajude-os ajude-as de 
   'destrave ligue desligue solte carregue guarde atraia alimente mande reboque conserte colete recolha reuna aguarde observe veja repare confira ' +
   'verifique venca saia atravesse escale segure arraste aproxime-se termine complete conclua visite ative aceite escolha responda atenda acelere ' +
   'sobreviva deite durma pare bloqueie ataque cuide prepare dance fume receba consiga junte chute retorne avise denuncie prenda amarre leve-o leve-a ' +
-  'leve-os leve-as tome cante grite ignore pare-o siga-o siga-a impeca evite ganhe-o pegue-o').split(/\s+/));
+  'leve-os leve-as tome cante grite ignore pare-o siga-o siga-a impeca evite ganhe-o pegue-o libere desbloqueie escaneie-o').split(/\s+/));
 /* Começo de frase que pode ir para minúscula depois de "Procure a cena:". */
 const MINUSCULA = new Set(('um uma uns umas o a os as dois duas tres quatro cinco seis varios varias tem ha outro outra outros outras alguem ele ela eles elas voce ' +
   'num numa no na nos nas este esta neste nesta mais muitos muitas manifestantes ativistas policiais ladroes criminosos bandidos vizinhos membros bebado ' +
@@ -347,6 +347,174 @@ export function guiaDe(r, sub, { frases } = {}) {
   };
 }
 
+/* ==========================================================================================
+ * Veículos (3.11): o mesmo guia, com o MÉTODO de obtenção no lugar do tipo de ativação
+ *   rua · garagem · escondido · container · recompensa · spawn · encomenda · etapas · horario-clima · encontro
+ * e a RARIDADE: "secreto" (garagem fechada, galpão, contêiner, etapas, recompensa, condição) ou
+ * "raro" (variante rosa, dourada ou roxa, homenagem). Tudo do texto da fonte.
+ * ========================================================================================== */
+export const SUBS_VEICULO = new Set(['especial', 'spawn', 'encomenda', 'wyman', 'unico', 'abandonado', 'gratis']);
+const RE_GARAGEM_V = /\b(?:in|inside|found in|parked in|parked inside|kept in|stashed in)\b[^.;]{0,30}\bgarages?\b(?!\s*(?:in|at)?\s*the\s+(?:alley|driveway))|\bgarage (?:it|they) (?:is|are) in\b|\bgarage downstairs\b|\binto the garage\b|\b(?:open|break into|enter) the (?:\w+ )?garage\b|\bin the (?:first|second|last|grey|green) garage\b/i;
+const RE_ESTACIONAMENTO = /\bparking garage\b|\bcar park\b/i;
+const RE_ESCONDIDO_V = /\b(hidden|barn|warehouse|hangar|shed|bunker|basement|lockup|hideout|under the house|behind a locked gate|abandoned building|indoors|stashed)\b/i;
+const RE_CONTAINER_V = /\b(scoop container|shipping container|yellow container|container)\b/i;
+const RE_RECOMPENSA_V = /\b(rewards?|awarded|gifted|given to you|unlocks? (?:it|here)|can be unlocked|after all \d|at the end of the [\w\s]+ trail|for completing|in return for|stolen to order|GTA\+)\b/i;
+const RE_ENCONTRO_V = /\b(random encounter|NPC you meet|linked to an NPC|after (?:a|the) strange experience|after the mission)\b/i;
+const RE_SPAWN_V = /\b(save and reload|doesn'?t always spawn|not always|\d out of \d visits|may not be a fixed spawn|most of the time|every time for one member|spawns? here consistently|always parked here|always here)\b/i;
+const RE_DOURADO = /\b(gold|golden|gilded|rose gold)\b(?!\s+mine)/i;
+/* A frase descreve o carro (cor, pintura, placa, modelo), e não o lugar ou a história. */
+const RE_APARENCIA = /\b(pintura|placa|preto|preta|branco|branca|vermelho|vermelha|azul|verde|amarelo|amarela|laranja|rosa|roxo|roxa|dourad[oa]|prata|ouro|listras|adesivos?|grafite|acabamento|rodas|pneus|réplica|estilo|modificad[oa]|personalizad[oa]|versão|clássico|retrô|lowrider|capô|cílios|kit)\b/i;
+export const TIPOS_VEICULO = ['rua', 'garagem', 'escondido', 'container', 'recompensa', 'spawn', 'encomenda'];
+
+/** Raridade de um veículo, com os motivos (do texto da fonte). */
+export function raridadeVeiculoDe(nome, desc, sub, tipo) {
+  const t = `${nome}. ${desc}`, motivos = [];
+  if (sub === 'wyman') motivos.push('Peça de um carro clássico do Wyman');
+  if (tipo === 'garagem') motivos.push('Dentro de garagem fechada');
+  if (tipo === 'escondido') motivos.push('Escondido em lugar fechado');
+  if (tipo === 'container') motivos.push('Trancado num contêiner');
+  if (tipo === 'recompensa') motivos.push('Recompensa de desafio ou missão');
+  if (tipo === 'etapas') motivos.push('Só sai com várias etapas');
+  if (tipo === 'encontro') motivos.push('Aparece num evento ou depois de missão');
+  if (tipo === 'horario-clima') motivos.push('Só aparece em certo horário');
+  const secreto = motivos.length > 0;
+  if (/tribute|homage|paul walker/i.test(t)) motivos.push('Homenagem');
+  if (/\bpink\b/i.test(t)) motivos.push('Variante rosa');
+  if (RE_DOURADO.test(t)) motivos.push('Variante dourada');
+  if (/\bpurple\b/i.test(t)) motivos.push('Variante roxa');
+  if (tipo === 'spawn') motivos.push('Nem sempre aparece');
+  if (!motivos.length) return null;
+  return { nivel: secreto ? 'secreto' : 'raro', motivos };
+}
+/** Como a fonte descreve o veículo: homenagem, variante de cor ou peça única (vira a 1ª parte do subtítulo). */
+export function varianteDe(nome, desc, sub) {
+  const t = `${nome}. ${desc}`;
+  if (sub === 'wyman') return 'Peça de Clássico do Wyman';
+  if (sub === 'encomenda') { const q = nome.match(/\((\w+)'s? request\)/i); return q ? `Encomenda do ${q[1]}` : 'Encomenda'; }
+  if (/tribute|homage|paul walker/i.test(t)) return 'Homenagem';
+  if (/\bpink\b/i.test(t)) return 'Variante Rosa';
+  if (RE_DOURADO.test(t)) return 'Variante Dourada';
+  if (/\bpurple\b/i.test(t)) return 'Variante Roxa';
+  if (/\b(unique|one-off|one-of-a-kind|one of a kind)\b/i.test(t)) return 'Variante Única';
+  return sub === 'spawn' ? 'Ponto de Veículo' : 'Veículo Especial';
+}
+const ITENS_VEICULO = [
+  [/key cloner/i, 'Clonador de chave'], [/slim jim/i, 'Slim Jim'], [/cut-?off tool|\bcutter\b/i, 'Cortador (Cut-Off Tool)'],
+  [/bigger truck/i, 'Um caminhão maior, para subir nos contêineres'], [/\bwith a vehicle\b/i, 'Um veículo para empurrar o que está na frente'],
+  [/\bwaink\b|\bscan it\b/i, 'O celular com o WAiNK, para escanear'],
+];
+/**
+ * Guia de obtenção de um veículo (especiais, spawns, encomendas e peças do Wyman).
+ * @param {{ name?: string, description?: string, area?: string }} r registro da fonte
+ * @param {string} sub
+ * @param {{ frases?: Record<string, string> | null }} [opcoes]
+ */
+export function guiaVeiculoDe(r, sub, { frases } = {}) {
+  const nome = String(r?.name || ''), desc = String(r?.description || '').trim(), area = typeof r?.area === 'string' ? r.area.trim() : '';
+  const hor = horarioDe(desc) ?? (/\bin the evening\b/i.test(desc) ? { texto: 'à noitinha', exato: false } : null);
+  const prerequisitos = {};
+  if (hor) prerequisitos.horario = maiusc(hor.texto);
+  const cap = desc.match(/\(chapter (\d)\)/i)?.[1];
+  const missao = missaoDe(desc) || (cap ? `A partir do capítulo ${cap}` : '') || (/\bafter the mission for (\w+)/i.test(desc) ? `Depois da missão para o ${desc.match(/\bafter the mission for (\w+)/i)[1]}` : '');
+  if (missao) prerequisitos.missao = missao;
+  const itens = ITENS_VEICULO.filter(([re]) => re.test(desc)).map(([, x]) => x);
+  if (itens.length) prerequisitos.itens = itens;
+  const outros = [];
+  const etapas = [], desfecho = [], dicas = [], alertas = [], relatos = [];
+  let local = '', aparencia = '', colecao = '', acoes = 0;
+  const RE_LOCAL = /^(estacionad|achad|encontrad|descobert|guardad|parad|na |no |nos |nas |num |numa |dentro|atr[áa]s|perto|em frente|ao lado|do lado|embaixo|debaixo|rio acima|em cima|nos fundos|entre |à |ao |o carro |sempre |um .*(?:aparece|fica)|aparece)/i;
+  for (const u of unidades(desc, frases)) {
+    let pt = u.pt.trim().replace(/;$/, '');
+    if (!pt) continue;
+    const col = pt.match(/^cole[çc][ãa]o:\s*(.+?)\.?$/i);
+    if (col) { colecao = col[1].trim(); continue; }
+    if (/^precisa d/i.test(pt) && /clonador|cortador|slim/i.test(pt)) continue; // já está em "Antes de ir"
+    if (/^(trancado|com alarme|sem alarme|sem rastreador)/i.test(pt)) { alertas.push(fimPonto(maiusc(pt))); continue; }
+    if (RE_SPAWN_V.test(u.en) && /salve|carregue|nem sempre|n[ãa]o aparece sempre/i.test(pt)) continue; // vira alerta abaixo
+    if (!ehImperativo(pt) && RE_RELATO.test(pt)) { relatos.push(fimPonto(maiusc(pt))); continue; }
+    if (ehImperativo(pt)) {
+      const c = pt.match(/^([^:]{3,140}):\s+(.+)$/);
+      if (c && !ehImperativo(c[1]) && ehImperativo(c[2])) { if (!local) local = c[1]; etapas.push(fimPonto(maiusc(c[2]))); }
+      else if (c && ehImperativo(c[1]) && !ehImperativo(c[2])) { etapas.push(fimPonto(maiusc(c[1]))); desfecho.push(fimPonto(maiusc(c[2]))); }
+      else etapas.push(fimPonto(maiusc(pt)));
+      acoes++; continue;
+    }
+    const c = pt.match(/^([^:]{3,140}):\s+(.+)$/);
+    if (c && ehImperativo(c[2])) { if (!local) local = c[1]; etapas.push(fimPonto(maiusc(c[2]))); acoes++; continue; }
+    if (RE_RECOMPENSA_V.test(u.en) || RE_ENCONTRO_V.test(u.en)) { outros.push(fimPonto(maiusc(pt))); continue; } // condição para ganhar: "Antes de ir"
+    if (!local && sub === 'wyman') { local = pt; continue; }
+    if (!local && (RE_LOCAL.test(pt) || /garagem|galp[ãa]o|celeiro|hangar|armaz[ée]m|cont[êe]iner|estacionamento|mans[ãa]o|resid[êe]ncia|casa|pr[ée]dio|doca|marina|pista|aut[óo]dromo|heliponto|telhado|parque|trailer|beco|lagoa|ponte|pasto|loja|posto/i.test(pt))) { local = pt; continue; }
+    if (/c[óo]digo|senha|\bpin\b/i.test(pt)) { etapas.push(fimPonto(maiusc(pt))); acoes++; continue; } // pista do código: é um passo
+    if (!aparencia && RE_APARENCIA.test(pt)) { aparencia = pt; continue; }
+    dicas.push(fimPonto(maiusc(pt)));
+  }
+  const tracker = desc.match(/\b(no|standard|advanced) tracker\b/i)?.[1]?.toLowerCase();
+  if (tracker === 'no') dicas.push('Sem rastreador, segundo a fonte.');
+  else if (tracker) alertas.push(`Tem rastreador ${tracker === 'standard' ? 'padrão' : 'avançado'}, segundo a fonte.`);
+  if (/\balarm(ed)?\b/i.test(desc) && !/\bno alarm\b/i.test(desc) && !alertas.some(a => /alarme/i.test(a))) alertas.push('Tem alarme, segundo a fonte.');
+  if (/save and reload/i.test(desc)) alertas.push('Se não estiver lá, salve e carregue o jogo de novo até aparecer (dica da fonte).');
+  else if (/doesn'?t always spawn|not always|may not be a fixed spawn/i.test(desc)) alertas.push('Nem sempre está lá, segundo a fonte.');
+  if (/attacks? you/i.test(desc)) alertas.push('Cuidado: a fonte avisa que você é atacado no local.');
+  // método de obtenção (do mais específico ao mais simples)
+  let tipo;
+  if (sub === 'wyman') tipo = 'etapas';
+  else if (RE_CONTAINER_V.test(desc)) tipo = 'container';
+  else if (RE_RECOMPENSA_V.test(desc)) tipo = 'recompensa';
+  else if (RE_ENCONTRO_V.test(desc)) tipo = 'encontro';
+  else if (acoes >= 2 || /\bcode\b/i.test(desc)) tipo = 'etapas';
+  else if (hor) tipo = 'horario-clima';
+  else if (RE_SPAWN_V.test(desc)) tipo = 'spawn';
+  else if (sub === 'encomenda') tipo = 'encomenda';
+  else if (RE_GARAGEM_V.test(desc) && !RE_ESTACIONAMENTO.test(desc)) tipo = 'garagem';
+  else if (RE_ESCONDIDO_V.test(desc) && !RE_ESTACIONAMENTO.test(desc)) tipo = 'escondido';
+  else tipo = 'rua';
+  // passo a passo
+  const passos = [`Vá até o ponto marcado no mapa${area ? `, em ${area}` : ''}${hor ? `, ${hor.texto}` : ''}.`];
+  if (sub === 'encomenda') {
+    const q = nome.match(/^(.*?)\s*\((\w+)'s? request\)/i);
+    if (q) passos.push(`Procure o ${q[1].trim()}: é uma encomenda do ${q[2]}.`);
+  }
+  if (local) passos.push(fimPonto(`Procure ${sub === 'wyman' ? 'a peça' : 'o veículo'}: ${MINUSCULA.has(primeira(local)) || RE_LOCAL.test(local) || /^(ouro|avi[ãa]o|helic[óo]ptero|carro|moto|barco|um|uma)$/i.test(primeira(local)) ? local.replace(/^\s*(\S)/, (_, ch) => ch.toLowerCase()) : local}`));
+  passos.push(...etapas);
+  if (itens.includes('Cortador (Cut-Off Tool)') && !passos.some(x => /cortador|cut-off/i.test(x))) passos.push('Abra o contêiner com o cortador (Cut-Off Tool).');
+  if (itens.includes('Clonador de chave')) passos.push('Use o clonador de chave para destravar e ligar o veículo.');
+  if (sub !== 'wyman' && desc && !passos.slice(1).some(x => /\b(pegue|leve|dirija|saia com|ligue)\b/i.test(x))) passos.push(sub === 'encomenda' ? 'Pegue o veículo para a encomenda.' : 'Entre no veículo e saia com ele.');
+  if (sub === 'wyman') {
+    const p = nome.match(/^(.*?)\s+part (\d+)\/(\d+)/i);
+    if (p) passos.push(`Pegue a peça ${p[2]} de ${p[3]} do ${p[1].trim()}.`);
+  }
+  const rr = {};
+  if (desfecho.length) rr.desfecho = desfecho;
+  if (relatos.length) rr.relatos = relatos;
+  const ref = /paul walker/i.test(`${nome} ${desc}`) ? { referencia: "Brian O'Conner (Velozes e Furiosos)", explicacao: "Homenagem ao ator Paul Walker, que viveu Brian O'Conner na franquia Velozes e Furiosos.", confirmada: true } : referenciaExplicadaDe(`${nome}. ${desc}`);
+  if (ref) Object.assign(rr, ref);
+  if (aparencia) dicas.unshift(fimPonto(`Como reconhecer: ${MINUSCULA.has(primeira(aparencia)) ? aparencia.replace(/^\s*(\S)/, (_, ch) => ch.toLowerCase()) : aparencia}`));
+  if (colecao) dicas.push(`Faz parte da coleção “${colecao.replace(/^\S/, ch => ch.toUpperCase())}” de veículos.`);
+  if (sub === 'wyman') { const p = nome.match(/^(.*?)\s+part (\d+)\/(\d+)/i); if (p) dicas.push(`Faz parte do projeto do Wyman: junte as ${p[3]} peças do ${p[1].trim()}.`); }
+  if (outros.length) prerequisitos.outros = outros;
+  const faltaSaber = [];
+  if (!desc) faltaSaber.push('como pegar (a fonte só marca o lugar)');
+  if (sub === 'encomenda' && !/waink|scan/i.test(desc)) faltaSaber.push('onde entregar a encomenda');
+  const raridade = raridadeVeiculoDe(nome, desc, sub, tipo);
+  const cadeia = cadeiaVeiculoDe(`${nome}. ${desc}`, sub);
+  return {
+    tipoAtivacao: tipo, variante: varianteDe(nome, desc, sub), prerequisitos, etapas: passos,
+    ...(Object.keys(rr).length ? { recompensaOuReferencia: rr } : {}),
+    ...(alertas.length ? { alertas: [...new Set(alertas)] } : {}),
+    ...(dicas.length ? { dicas: [...new Set(dicas)] } : {}),
+    ...(faltaSaber.length ? { faltaSaber } : {}),
+    ...(raridade ? { raridade } : {}),
+    ...(cadeia ? { cadeia } : {}),
+  };
+}
+/** Projetos do Wyman: as peças, a encomenda e o carro-projeto do mesmo modelo viram uma série. */
+const PROJETOS_WYMAN = [['transgressor', "Transgressor '67"], ['riata', "Riata '70"], ['mamba', "Mamba GT '64"], ['kit car', 'Kit Car Reynolds']];
+export function cadeiaVeiculoDe(texto, sub) {
+  const t = String(texto || '');
+  if (sub === 'wyman' || /\bwyman\b/i.test(t)) for (const [k, nome] of PROJETOS_WYMAN) if (t.toLowerCase().includes(k)) return { id: `wyman-${k.replace(/\s+/g, '-')}`, nome: `Projeto do Wyman: ${nome}` };
+  return null;
+}
+
 /* Ligações entre pontos: série (cadeia) com 2+ pontos e itens que a fonte diz serem recompensa de um evento. */
 const PALAVRAS_FORA = new Set(['the', 'two', 'with', 'random', 'event', 'events', 'easter', 'egg', 'mission', 'secret', 'reward', 'from', 'after', 'and', 'you',
   'this', 'that', 'get', 'once', "you've", 'his', 'her', 'their', 'here', 'there', 'for', 'off', 'out', 'into', 'near', 'take', 'can', 'will', 'one', 'who']);
@@ -363,10 +531,12 @@ export function ligarGuias(marcadores, fontes) {
     if (ms.length < 2) { ms.forEach(m => { delete m.guia.cadeia; }); continue; }
     ms.forEach(m => {
       m.guia.cadeia.total = ms.length;
-      if (m.guia.tipoAtivacao === 'passivo' || m.guia.tipoAtivacao === 'encontro' || m.guia.tipoAtivacao === 'interacao') m.guia.tipoAtivacao = 'etapas';
+      if (['passivo', 'encontro', 'interacao', 'rua', 'garagem', 'escondido', 'encomenda'].includes(m.guia.tipoAtivacao)) m.guia.tipoAtivacao = 'etapas';
+      if (SUBS_VEICULO.has(m.subcategory) && !m.guia.raridade) m.guia.raridade = { nivel: 'secreto', motivos: ['Faz parte de um projeto de carro do Wyman'] };
     });
   }
-  const nomes = comGuia.map(m => ({ m, ks: new Set(chaves(fontes.get(m.id)?.name ?? m.tituloOriginal ?? m.title)) }));
+  const nomes = comGuia.filter(m => m.subcategory === 'easter' || m.subcategory === 'evento').map(m => ({ m, ks: new Set(chaves(fontes.get(m.id)?.name ?? m.tituloOriginal ?? m.title)) }));
+  ligarVeiculos(marcadores, fontes);
   for (const x of marcadores) {
     if (x.guia) continue;
     const f = fontes.get(x.id); if (!f) continue;
@@ -385,6 +555,36 @@ export function ligarGuias(marcadores, fontes) {
       m.guia.ligados = [...(m.guia.ligados ?? []).filter(l => l.id !== x.id), { id: x.id, titulo: x.title }];
       if (m.guia.faltaSaber) { m.guia.faltaSaber = m.guia.faltaSaber.filter(s => s !== 'recompensa'); if (!m.guia.faltaSaber.length) delete m.guia.faltaSaber; }
     });
+  }
+}
+
+/*
+ * Veículos que a fonte liga a outros pontos: as encomendas do Moses ao carro que ele dá de presente, o Cheetah do 1010
+ * aos 5 murais (e à garagem que vem com ele) e o carro das marcações de bueiro às 10 marcações e ao QG.
+ */
+function ligarVeiculos(marcadores, fontes) {
+  const txt = m => { const f = fontes.get(m.id); return `${f?.name ?? ''} ${f?.description ?? ''}`; };
+  const liga = (m, alvos) => {
+    if (!m?.guia || !alvos.length) return;
+    const novos = alvos.filter(a => a.id !== m.id && !(m.guia.ligados ?? []).some(l => l.id === a.id)).map(a => ({ id: a.id, titulo: a.title }));
+    m.guia.ligados = [...(m.guia.ligados ?? []), ...novos].sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR', { numeric: true })).slice(0, 12);
+  };
+  const presentes = marcadores.filter(m => m.guia && /\bgifted by (\w+)/i.test(txt(m)));
+  for (const m of marcadores) {
+    if (!m.guia || m.subcategory !== 'encomenda') continue;
+    const quem = (fontes.get(m.id)?.name ?? '').match(/\((\w+)'s? request\)/i)?.[1];
+    const premio = quem && presentes.find(p => txt(p).match(/\bgifted by (\w+)/i)[1].toLowerCase() === quem.toLowerCase());
+    if (premio) {
+      liga(m, [premio]); liga(premio, [m]);
+      (m.guia.dicas ??= []).push(`O ${quem} dá de presente o ${premio.title} em troca de ajuda com a oficina dele (veja o ponto ligado).`);
+      if (!(premio.guia.dicas ?? []).some(d => d.startsWith('As encomendas'))) (premio.guia.dicas ??= []).push(`As encomendas do ${quem} estão nos pontos ligados.`);
+    }
+  }
+  for (const m of marcadores) {
+    if (!m.guia || !SUBS_VEICULO.has(m.subcategory)) continue;
+    const t = txt(m);
+    if (/\b(?:1010 )?murals?\b/i.test(t) && /\bafter all \d|reward/i.test(t)) liga(m, marcadores.filter(x => x.subcategory === 'mural' || (x.subcategory === 'garagem' && /1010 mural/i.test(txt(x)))));
+    if (/manhole tags?/i.test(t)) liga(m, marcadores.filter(x => x !== m && /manhole tag/i.test(fontes.get(x.id)?.name ?? '')));
   }
 }
 

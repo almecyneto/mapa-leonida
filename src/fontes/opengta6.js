@@ -13,7 +13,7 @@
  * Nada é inventado: registro sem tipo conhecido ou sem posição fica de fora e aparece no relatório.
  */
 
-import { guiaDe, ligarGuias, mesclarGuia, dinheiroDe } from './guias.js';
+import { guiaDe, guiaVeiculoDe, ligarGuias, mesclarGuia, dinheiroDe, SUBS_VEICULO } from './guias.js';
 import { GUIAS_CURADAS } from '../dados/guias-curadas.js';
 
 export const FONTE_OPENGTA6 = {
@@ -512,7 +512,7 @@ export function converterOpenGta6(lista, { traducoes, lugares } = {}) {
       status: r.confidence === 'verified' ? 'verificado' : 'nao-verificado',
       tags: ['fonte-externa', 'opengta6', ...etiquetasDe(r, sub)], ficha: fichaDe(r, sub), fonte: FONTE_OPENGTA6.credito,
       ...(fotoDe(r) ? { midia: [fotoDe(r)] } : {}),
-      ...(sub === 'easter' || sub === 'evento' ? { guia: guiaDe(r, sub, { frases: dicFrases }) } : {}),
+      ...(sub === 'easter' || sub === 'evento' ? { guia: guiaDe(r, sub, { frases: dicFrases }) } : SUBS_VEICULO.has(sub) ? { guia: guiaVeiculoDe(r, sub, { frases: dicFrases }) } : {}),
     });
     const pers = sub === 'evento' || sub === 'easter' ? desc.match(/\bonly as (jason|lucia)\b/i) : null;
     if (pers) out[out.length - 1].requirements.character = pers[1].toLowerCase();
@@ -527,6 +527,10 @@ export function converterOpenGta6(lista, { traducoes, lugares } = {}) {
     // referência explicada no guia também conta para o filtro "Referências" e para a ficha
     if (!m.tags.includes('referencia')) m.tags.push('referencia');
     if (!m.ficha.referencia) m.ficha.referencia = m.guia.recompensaOuReferencia.referencia;
+  }
+  for (const m of out) if (m.guia?.raridade) {
+    // carros raros e escondidos (3.11): "raro" em todos, mais "secreto" ou "variante-rara"
+    for (const t of ['raro', m.guia.raridade.nivel === 'secreto' ? 'secreto' : 'variante-rara']) if (!m.tags.includes(t)) m.tags.push(t);
   }
   for (const m of out) if (m.guia) { m.guia = mesclarGuia(m.guia, GUIAS_CURADAS[m.id]); rel.guias = (rel.guias || 0) + 1; if (m.guia.curado) rel.guiasRevisados = (rel.guiasRevisados || 0) + 1; }
   if (Array.isArray(lugares)) converterLugares(lugares, Array.isArray(lista) ? lista : [], { out, rel, vistos, dicNomes });

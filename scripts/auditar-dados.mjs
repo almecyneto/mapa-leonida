@@ -24,7 +24,7 @@ for (const f of idx.fontes ?? []) {
 }
 
 const TEMAS = {
-  veiculos: { nome: 'Veículos (especiais, spawns, encomendas)', subs: ['especial', 'spawn', 'encomenda'], campos: ['aparece', 'referencia', 'ferramenta', 'rastreador'], etiquetas: ['garagem', 'rosa', 'homenagem', 'noite'] },
+  veiculos: { nome: 'Veículos (especiais, spawns, encomendas, peças do Wyman)', subs: ['especial', 'spawn', 'encomenda', 'wyman'], campos: ['aparece', 'referencia', 'ferramenta', 'rastreador'], etiquetas: ['raro', 'secreto', 'variante-rara', 'garagem', 'rosa', 'homenagem', 'noite'] },
   eventos: { nome: 'Eventos aleatórios', subs: ['evento'], campos: ['gatilho', 'pagamento', 'consequencia', 'referencia'], etiquetas: ['noite', 'historia', 'referencia'] },
   easter: { nome: 'Easter eggs', subs: ['easter'], campos: ['gatilho', 'referencia', 'recompensa'], etiquetas: ['noite', 'historia', 'referencia'] },
 };

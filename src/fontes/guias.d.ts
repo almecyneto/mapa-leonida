@@ -1,5 +1,6 @@
 /** Como o easter egg ou evento começa. */
-export type TipoAtivacao = 'passivo' | 'interacao' | 'horario-clima' | 'etapas' | 'encontro' | 'pistas';
+export type TipoAtivacao = 'passivo' | 'interacao' | 'horario-clima' | 'etapas' | 'encontro' | 'pistas'
+  | 'rua' | 'garagem' | 'escondido' | 'container' | 'recompensa' | 'spawn' | 'encomenda';
 /** Guia de interação (esquema unificado de easter eggs e eventos aleatórios). */
 export interface GuiaInteracao {
   tipoAtivacao: TipoAtivacao;
@@ -16,6 +17,10 @@ export interface GuiaInteracao {
   ligados?: { id: string; titulo: string }[];
   curado?: boolean;
   repete?: string;
+  /** veículos: como a fonte descreve (homenagem, variante rosa/dourada/roxa, única, encomenda do X) */
+  variante?: string;
+  /** veículos: "secreto" (garagem fechada, galpão, contêiner, etapas, recompensa) ou "raro" (variante especial) */
+  raridade?: { nivel: 'secreto' | 'raro'; motivos: string[] };
 }
 export declare const TIPOS_ATIVACAO: Record<TipoAtivacao, { label: string; curto: string; dica: string }>;
 export declare const ORDEM_TIPOS: TipoAtivacao[];
@@ -33,3 +38,9 @@ export declare function mesclarGuia(auto: GuiaInteracao, curado?: Partial<GuiaIn
 export declare function naturezaDe(guia: GuiaInteracao, sub: string): string;
 export declare function subtituloDe(guia: GuiaInteracao | undefined | null, sub: string): string;
 export declare function nomeCompletoDe(titulo: string, guia: GuiaInteracao | undefined | null, sub: string): string;
+export declare const SUBS_VEICULO: Set<string>;
+export declare const TIPOS_VEICULO: TipoAtivacao[];
+export declare function guiaVeiculoDe(r: unknown, sub: string, opcoes?: { frases?: Record<string, string> | null }): GuiaInteracao;
+export declare function raridadeVeiculoDe(nome: string, desc: string, sub: string, tipo: TipoAtivacao): GuiaInteracao['raridade'] | null;
+export declare function varianteDe(nome: string, desc: string, sub: string): string;
+export declare function cadeiaVeiculoDe(texto: string, sub: string): { id: string; nome: string } | null;

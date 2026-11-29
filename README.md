@@ -61,6 +61,16 @@ O build transforma o CHANGELOG na página `guia/novidades/` e no `data/novidades
 - **Campos tirados do texto da fonte** (`src/fontes/opengta6.js`: `quandoDe`, `maiorValorDe`, `referenciaDe`, `etiquetasDe`):
   onde e como pegar os veículos, quando os eventos aparecem, recompensa e referência; viram filtros finos em `opcoesRefino`.
   `npm run auditar-dados` (`--json=arquivo.json` para o relatório completo) mostra a cobertura e o que está vago na fonte.
+- **Veículos (3.11)**: `guiaVeiculoDe` em `src/fontes/guias.js` dá o mesmo guia aos veículos, com o método de obtenção no
+  `tipoAtivacao` (rua, garagem, escondido, container, recompensa, spawn, encomenda, etapas…), `variante` e `raridade`
+  (`secreto` ou `raro`, com os motivos). O conversor põe as etiquetas `raro` + `secreto`/`variante-rara`; o app desenha o anel roxo/dourado
+  (`raridadeDoPin`, `.mp-secreto`/`.mp-raro`), o chip "Carros raros e escondidos" (`verRaros`) e a lista `ListaCarrosRaros` (Veículos › Raros).
+- **Contador de acessos (3.11)**: `public/contador.php` (vai no zip do site) guarda o total em `contador-dados/visitas.json`, criado na
+  primeira visita (não vem no zip, então subir uma versão nova não zera; não apague essa pasta). Começa em 200. O app (`useVisitas`,
+  regra em `src/visitas.js`) pede "somar" uma vez por sessão e não antes de 30 min; robôs não contam. Para conferir depois de subir:
+  abra `https://SEU-SITE/mapa-gta6/contador.php?acao=ler` — deve aparecer `{"total":200}` (ou mais). Se aparecer o código do arquivo
+  ou ele baixar, a hospedagem não roda PHP: rode o trecho "Contador de acessos" do `supabase/schema.sql` e configure o `data/nuvem.json`
+  (o site usa a função `contar_visita`). Sem nenhum dos dois, o contador fica escondido (nunca mostra número inventado).
 - **Base compacta** (`src/fontes/compactar.js`): o `opengta6.json` guarda uma vez só, no cabeçalho `padrao`, o que se repete em
   todos os pontos; o site e os scripts expandem de volta ao ler (arquivos antigos, sem `padrao`, continuam valendo).
 - **Perto daqui e Próximo** (`faltandoPerto`): na ficha, o que falta em volta do ponto (raio `RAIO_PERTO`) e, depois de marcar,
@@ -528,7 +538,8 @@ public/data/veiculos.json catálogo de veículos com as fotos
 public/imagens/veiculos/  fotos dos veículos (WebP) + creditos.json
 public/sw.js              modo offline
 public/privacidade.html   privacidade (LGPD) e aviso de fã
-supabase/schema.sql       banco opcional (progresso + relatórios + apagar conta)
+supabase/schema.sql       banco opcional (progresso + relatórios + apagar conta + contador de acessos sem PHP)
+public/contador.php       contador de acessos (PHP, sem serviço de fora) · src/visitas.js: a regra de quando contar
 supabase/email-codigo.html  modelo do e-mail com o código de entrada
 src/conta.ts              login com e-mail: configuração (data/nuvem.json), chave secreta recusada, mensagens de erro
 public/data/nuvem.exemplo.json  modelo do data/nuvem.json que liga o login no site

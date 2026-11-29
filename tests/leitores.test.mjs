@@ -321,7 +321,7 @@ test('guias revisados à mão: cada um aponta para um pin que existe e só usa c
   assert.ok(ids.length >= 50);
   const CAMPOS = new Set(['tipoAtivacao', 'prerequisitos', 'etapas', 'recompensaOuReferencia', 'alertas', 'dicas', 'cadeia', 'ligados', 'faltaSaber', 'repete']);
   for (const [id, g] of Object.entries(GUIAS_CURADAS)) {
-    assert.match(id, /^og-(easter-egg|random-event|hidden-package)-\d+$/, id);
+    assert.match(id, /^og-(easter-egg|random-event|hidden-package|vehicle-spawn|standout-vehicle|vehicle-request|wyman-car)-\d+$/, id);
     for (const k of Object.keys(g)) assert.ok(CAMPOS.has(k), `${id}: campo ${k}`);
     if (g.etapas) assert.ok(g.etapas.length >= 1 && g.etapas.every(e => typeof e === 'string' && e.length > 3), `${id}: etapas`);
   }
@@ -634,4 +634,95 @@ test('dados tirados do texto da fonte: garagem, rosa, homenagem, quando aparece,
   assert.equal(ee.subcategory, 'easter');
   assert.equal(ee.ficha.referencia, 'Dexter');
   assert.ok(ee.tags.includes('referencia'));
+});
+
+test('veículos: método de obtenção, raridade, ferramentas e passos saem do texto da fonte', async () => {
+  const gs = await import('../src/fontes/guias.js');
+  const { subtituloDe } = await import('../src/fontes/guias-rotulos.js');
+  const frases = {
+    'Solid gold, in the garage next to two gold jet skis.': 'Ouro maciço, na garagem ao lado de dois jet skis dourados.',
+    'Needs the key cloner and has a standard tracker.': 'Precisa do clonador de chave e tem rastreador padrão.',
+    'Set: Street Racer;': 'Coleção: Street Racer;',
+    'Custom Emperor Sultan.': 'Emperor Sultan personalizado.',
+    'Gifted by Moses Watkins in return for helping out with his auto business.': 'Presente de Moses Watkins em troca de ajuda com a oficina dele.',
+    'Inside a yellow container at the back of the construction site: move the portable toilet and use the Cut-Off Tool.': 'Dentro de um contêiner amarelo no fundo da obra: tire o banheiro químico e use o cortador (Cut-Off Tool).',
+    'Purple Infernus around the side of the building.': 'Infernus roxo na lateral do prédio.',
+    'Discovered in a Balsero parking garage.': 'Achado num estacionamento de Balsero.',
+    'Guaranteed Tempesta spawn: if it is not here, save and reload until it appears.': 'O Tempesta sempre aparece aqui: se não estiver, salve e carregue de novo até ele aparecer.',
+    'East Gellhorn: open the garage of the grey farmhouse.': 'Leste de Gellhorn: abra a garagem da casa de fazenda cinza.',
+  };
+  const v = (name, description, sub = 'especial') => gs.guiaVeiculoDe({ name, description }, sub, { frases });
+  const dub = v('Benefactor Gilded Dubsta', 'Solid gold, in the garage next to two gold jet skis. Needs the key cloner and has a standard tracker.');
+  assert.deepEqual([dub.tipoAtivacao, dub.variante, dub.raridade.nivel], ['garagem', 'Variante Dourada', 'secreto']);
+  assert.deepEqual(dub.prerequisitos.itens, ['Clonador de chave']);
+  assert.ok(dub.etapas.includes('Use o clonador de chave para destravar e ligar o veículo.'));
+  assert.ok(dub.alertas.includes('Tem rastreador padrão, segundo a fonte.'));
+  assert.equal(subtituloDe(dub, 'especial'), 'Variante Dourada - Dentro de Garagem');
+  const sultan = v("Emperor Moses' Sultan", 'Set: Street Racer; Custom Emperor Sultan. Gifted by Moses Watkins in return for helping out with his auto business.');
+  assert.equal(sultan.tipoAtivacao, 'recompensa');
+  assert.deepEqual(sultan.prerequisitos.outros, ['Presente de Moses Watkins em troca de ajuda com a oficina dele.']);
+  assert.ok(sultan.dicas.includes('Faz parte da coleção “Street Racer” de veículos.'));
+  const elegy = v('Annis Pixel Elegy', 'Inside a yellow container at the back of the construction site: move the portable toilet and use the Cut-Off Tool.');
+  assert.deepEqual([elegy.tipoAtivacao, elegy.prerequisitos.itens], ['container', ['Cortador (Cut-Off Tool)']]);
+  const inf = v('Pegassi Infernus (purple)', 'Purple Infernus around the side of the building.');
+  assert.deepEqual([inf.tipoAtivacao, inf.raridade.nivel, inf.variante], ['rua', 'raro', 'Variante Roxa']);
+  assert.equal(v('Vapid Anarchist Dominator', 'Discovered in a Balsero parking garage.').tipoAtivacao, 'rua', 'estacionamento não é garagem fechada');
+  assert.equal(v('Pegassi Toros', 'Linked to an NPC near the MacAlister Gold Mine.').variante, 'Veículo Especial', '"Gold Mine" não é carro dourado');
+  const tem = v('Pegassi Tempesta', 'Guaranteed Tempesta spawn: if it is not here, save and reload until it appears.', 'spawn');
+  assert.equal(tem.tipoAtivacao, 'spawn');
+  assert.ok(tem.alertas.some(a => /salve e carregue/.test(a)));
+  const pw = v('Maibatsu Penumbra FF (Paul Walker tribute)', 'Paul Walker Maibatsu Penumbra FF');
+  assert.deepEqual([pw.variante, pw.raridade.nivel], ['Homenagem', 'raro']);
+  assert.match(pw.recompensaOuReferencia.referencia, /Brian O'Conner/);
+  const peca = v("'64 Mamba GT part 1/4", 'East Gellhorn: open the garage of the grey farmhouse.', 'wyman');
+  assert.deepEqual([peca.tipoAtivacao, peca.cadeia.id], ['etapas', 'wyman-mamba']);
+  assert.ok(peca.etapas.includes('Abra a garagem da casa de fazenda cinza.') && peca.etapas.includes("Pegue a peça 1 de 4 do '64 Mamba GT."));
+  assert.equal(v('Bombora S23', '').faltaSaber[0], 'como pegar (a fonte só marca o lugar)');
+  // no conversor: etiquetas "raro"/"secreto" e as encomendas ligadas ao carro que o contato dá de presente
+  const { marcadores } = converterOpenGta6([
+    { id: 'standout-vehicle-950', kind: 'vehicle', type: 'Standout vehicle', name: "Emperor Moses' Sultan", x: 500, y: 650, description: 'Gifted by Moses Watkins in return for helping out with his auto business.' },
+    { id: 'vehicle-request-950', kind: 'vehicle', type: 'Vehicle request', name: "Karin '85 Futo (Moses' request)", x: 505, y: 650, description: '' },
+    { id: 'standout-vehicle-951', kind: 'vehicle', type: 'Standout vehicle', name: 'Pink Gallivanter Baller II', x: 510, y: 650, description: 'In the garage.' },
+    { id: 'standout-vehicle-952', kind: 'vehicle', type: 'Standout vehicle', name: 'Imponte Ruiner Turbo', x: 515, y: 650, description: 'Parked in Key Lento.' },
+  ]);
+  const por = id => marcadores.find(m => m.id === `og-${id}`);
+  assert.deepEqual(por('vehicle-request-950').guia.ligados.map(l => l.id), ['og-standout-vehicle-950']);
+  assert.deepEqual(por('standout-vehicle-950').guia.ligados.map(l => l.id), ['og-vehicle-request-950']);
+  assert.ok(por('standout-vehicle-951').tags.includes('raro') && por('standout-vehicle-951').tags.includes('secreto'));
+  assert.ok(!por('standout-vehicle-952').tags.includes('raro'));
+  assert.equal(por('vehicle-request-950').guia.tipoAtivacao, 'encomenda');
+});
+
+test('contador de acessos: conta 1 vez por sessão, não conta F5 nem robô, e o servidor começa em 200', async () => {
+  const { deveContarVisita, totalValido, BASE_VISITAS, JANELA_VISITA } = await import('../src/visitas.js');
+  const UA = 'Mozilla/5.0 (X11; Linux x86_64) Chrome/130';
+  assert.equal(BASE_VISITAS, 200);
+  assert.equal(deveContarVisita(1e12, null, null, UA), true, 'primeiro acesso conta');
+  assert.equal(deveContarVisita(1e12, '1', null, UA), false, 'F5 na mesma sessão não conta');
+  assert.equal(deveContarVisita(1e12, null, String(1e12 - 60000), UA), false, 'outra aba 1 min depois não conta');
+  assert.equal(deveContarVisita(1e12, null, String(1e12 - JANELA_VISITA - 1), UA), true, 'voltou depois de 30 min: conta');
+  assert.equal(deveContarVisita(1e12, null, null, 'Googlebot/2.1'), false);
+  assert.equal(deveContarVisita(1e12, null, null, 'Mozilla/5.0 HeadlessChrome/130'), false);
+  assert.deepEqual([totalValido(232), totalValido('201'), totalValido(150), totalValido('x')], [232, 201, null, null]);
+  // o contador.php de verdade (só se o PHP estiver instalado; no GitHub Actions está)
+  const { spawnSync, spawn } = await import('node:child_process');
+  if (spawnSync('php', ['-v']).status !== 0) return;
+  const { mkdtempSync, copyFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const pasta = mkdtempSync(`${tmpdir()}/contador-`);
+  copyFileSync(new URL('../public/contador.php', import.meta.url), `${pasta}/contador.php`);
+  const porta = 18000 + Math.floor(Math.random() * 2000);
+  const srv = spawn('php', ['-S', `127.0.0.1:${porta}`, '-t', pasta], { stdio: 'ignore' });
+  try {
+    const url = `http://127.0.0.1:${porta}/contador.php`;
+    for (let i = 0; i < 30; i++) { try { await fetch(`${url}?acao=ler`); break; } catch { await new Promise(r => setTimeout(r, 100)); } }
+    const pedir = async (acao, metodo = 'GET', ua = UA) => (await (await fetch(`${url}?acao=${acao}`, { method: metodo, headers: { 'User-Agent': ua } })).json()).total;
+    assert.equal(await pedir('ler'), 200, 'começa em 200');
+    assert.equal(await pedir('somar', 'POST'), 201);
+    assert.equal(await pedir('somar', 'POST'), 201, 'o mesmo aparelho em menos de 30 min não soma');
+    assert.equal(await pedir('somar', 'POST', 'Outro navegador'), 202);
+    assert.equal(await pedir('somar', 'GET', 'Mais um'), 202, 'somar só com POST');
+    await Promise.all(Array.from({ length: 20 }, (_, i) => pedir('somar', 'POST', `nav ${i}`)));
+    assert.equal(await pedir('ler'), 222, 'acessos juntos: nenhuma soma se perde');
+  } finally { srv.kill(); }
 });

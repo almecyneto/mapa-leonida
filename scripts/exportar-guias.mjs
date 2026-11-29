@@ -5,7 +5,7 @@
  * etapas [], recompensa_ou_referencia, alertas. Lê as bases publicadas em public/data/fontes/ (as mesmas
  * que o site usa), então roda sem internet. Não muda nenhum arquivo do projeto.
  *
- *   npm run exportar-guias                       grava em ./exportacao/
+ *   npm run exportar-guias                       grava em ./exportacao/ (easter-eggs.json, eventos-aleatorios.json, veiculos.json)
  *   npm run exportar-guias -- --saida=pasta      grava em outra pasta
  *   npm run exportar-guias -- --site=https://…   endereço usado nos links (padrão: o do site)
  */
@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expandirBase } from '../src/fontes/compactar.js';
-import { TIPOS_ATIVACAO, subtituloDe, nomeCompletoDe } from '../src/fontes/guias-rotulos.js';
+import { TIPOS_ATIVACAO, subtituloDe, nomeCompletoDe, rotuloTipo, ehVeiculo } from '../src/fontes/guias-rotulos.js';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = n => (process.argv.find(a => a.startsWith(`--${n}=`)) ?? '').split('=').slice(1).join('=');
@@ -36,6 +36,7 @@ const regiaoDe = c => (Array.isArray(c) ? REGIOES.find(r => dentro(c, r.poly))?.
 
 const ESQUEMA = {
   tipo_ativacao: Object.fromEntries(Object.entries(TIPOS_ATIVACAO).map(([k, v]) => [k, `${v.label}: ${v.dica}`])),
+  veiculos: 'metodo_obtencao (o tipo de ativação do carro: Estacionado no Local, Dentro de Garagem, Escondido em Lugar Fechado, Dentro de Contêiner, Recompensa de Desafio ou Missão, Obtenção por Etapas, Só em Certo Horário, Via Evento ou Missão, Aparece às Vezes, Encomenda), variante (homenagem, rosa, dourada, roxa, única) e raridade { nivel: secreto | raro, motivos [] }',
   prerequisitos: 'horario, clima, missao (progresso na história), personagem, itens [] e outros []; null = a fonte não diz',
   etapas: 'passo a passo numerado, em português, na ordem',
   recompensa_ou_referencia: 'desfecho [], recompensa [], dinheiro (ganho, em $ do jogo), custo (o que a cena pede), itens [] (pontos ligados), referencia + explicacao (referência cultural), relatos [] (relatos de jogadores, não confirmados)',
@@ -50,8 +51,14 @@ function item(m) {
     nome: m.title,
     nome_completo: nomeCompletoDe(m.title, g, m.subcategory),
     subtitulo: subtituloDe(g, m.subcategory) || null,
-    categoria: m.subcategory === 'easter' ? 'Easter Egg' : 'Evento Aleatório',
-    tipo_ativacao: g ? TIPOS_ATIVACAO[g.tipoAtivacao].label : null,
+    categoria: ehVeiculo(m.subcategory) ? (m.subcategory === 'wyman' ? 'Peça de carro do Wyman' : m.subcategory === 'encomenda' ? 'Encomenda de veículo' : 'Veículo') : m.subcategory === 'easter' ? 'Easter Egg' : 'Evento Aleatório',
+    tipo_ativacao: g ? rotuloTipo(g.tipoAtivacao, m.subcategory) : null,
+    ...(ehVeiculo(m.subcategory) ? {
+      metodo_obtencao: g ? rotuloTipo(g.tipoAtivacao, m.subcategory) : null,
+      variante: g?.variante ?? null,
+      raro: !!g?.raridade,
+      raridade: g?.raridade ? { nivel: g.raridade.nivel === 'secreto' ? 'secreto (escondido ou por etapas)' : 'raro (variante especial)', motivos: g.raridade.motivos } : null,
+    } : {}),
     tipo_ativacao_id: g?.tipoAtivacao ?? null,
     prerequisitos: { horario: nulo(p.horario), clima: nulo(p.clima), missao: nulo(p.missao), personagem: nulo(p.personagem), itens: nulo(p.itens), outros: nulo(p.outros) },
     etapas: g?.etapas ?? [],
@@ -78,15 +85,21 @@ function item(m) {
 }
 const ordem = (a, b) => a.nome.localeCompare(b.nome, 'pt-BR') || a.id.localeCompare(b.id);
 mkdirSync(SAIDA, { recursive: true });
-for (const [sub, arquivo, titulo] of [['easter', 'easter-eggs.json', 'Easter eggs'], ['evento', 'eventos-aleatorios.json', 'Eventos aleatórios']]) {
-  const itens = pontos.filter(m => m.subcategory === sub).map(item).sort(ordem);
+const LISTAS = [[['easter'], 'easter-eggs.json', 'Easter eggs'], [['evento'], 'eventos-aleatorios.json', 'Eventos aleatórios'],
+  [['especial', 'spawn', 'encomenda', 'wyman'], 'veiculos.json', 'Veículos (especiais, pontos, encomendas e peças do Wyman)']];
+for (const [subs, arquivo, titulo] of LISTAS) {
+  const sub = subs[0];
+  // veículos: os raros primeiro (escondidos/por etapas, depois variantes), depois o resto em ordem alfabética
+  const peso = i => (i.raridade ? (i.raridade.nivel.startsWith('secreto') ? 0 : 1) : 2);
+  const itens = pontos.filter(m => subs.includes(m.subcategory) && (m.guia || sub !== 'especial')).map(item).sort((a, b) => (ehVeiculo(sub) ? peso(a) - peso(b) : 0) || ordem(a, b));
   const porTipo = {}; itens.forEach(i => { porTipo[i.tipo_ativacao ?? 'sem guia'] = (porTipo[i.tipo_ativacao ?? 'sem guia'] ?? 0) + 1; });
   const doc = {
     app: 'o-corre', tipo: 'lista-de-guias', titulo: `${titulo} do GTA VI (Leonida): lista completa com passo a passo`,
     versao: pkg.version, geradoEm: new Date().toISOString(), dadosAtualizadosEm: idx.atualizadoEm ?? null,
     total: itens.length, porTipoDeAtivacao: porTipo,
-    revisadosAMao: itens.filter(i => i.revisado_a_mao).length, comRecompensaOuReferencia: itens.filter(i => Object.values(i.recompensa_ou_referencia).some(v => v !== null)).length,
-    fontes: [...new Set(pontos.filter(m => m.subcategory === sub).map(m => `${m._fonte?.nome ?? ''} (${m._fonte?.licenca ?? ''})`))],
+    revisadosAMao: itens.filter(i => i.revisado_a_mao).length,
+    ...(ehVeiculo(sub) ? { raros: itens.filter(i => i.raro).length, rarosEscondidosOuPorEtapas: itens.filter(i => i.raridade?.nivel.startsWith('secreto')).length, variantesRaras: itens.filter(i => i.raridade?.nivel.startsWith('raro')).length } : {}), comRecompensaOuReferencia: itens.filter(i => Object.values(i.recompensa_ou_referencia).some(v => v !== null)).length,
+    fontes: [...new Set(pontos.filter(m => subs.includes(m.subcategory) && m.guia).map(m => `${m._fonte?.nome ?? ''} (${m._fonte?.licenca ?? ''})`))],
     aviso: 'Projeto de fã, gratuito e sem fins comerciais. Texto da fonte traduzido e organizado em passos; o que nenhuma fonte aberta diz fica em "falta_saber", sem invenção.',
     esquema: ESQUEMA,
     itens,

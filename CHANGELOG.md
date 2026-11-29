@@ -7,6 +7,39 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.11.0 — 29/11/2026 · Carros raros, guia de cada veículo e contador
+
+Inclui tudo da 3.10.0 (e, com ela, das anteriores).
+
+- **Guia de obtenção para todos os veículos da Open GTA 6 Map** (473 pontos: especiais, pontos de veículo, encomendas e as 15 peças dos
+  carros do Wyman; os outros 24 pontos, do GTA Wiki, são viaturas e caminhões de bombeiro), no mesmo modelo dos easter eggs:
+  - **subtítulo com o método**: "(Variante Dourada - Dentro de Garagem)", "(Veículo Especial - Obtenção por Etapas)",
+    "(Variante Única - Dentro de Contêiner)", "(Encomenda do Randy)";
+  - **método de obtenção**: Estacionado no Local, Dentro de Garagem, Escondido em Lugar Fechado, Dentro de Contêiner, Recompensa de Desafio
+    ou Missão, Obtenção por Etapas, Só em Certo Horário, Via Evento ou Missão, Aparece às Vezes e Encomenda;
+  - **"Antes de ir"** com o que levar (clonador de chave, cortador, caminhão maior, celular com o WAiNK) e a condição para ganhar
+    ("presente do Moses em troca de ajuda com a oficina", "prêmio por concluir as manobras debaixo das pontes"), **passos numerados**,
+    "Como reconhecer" (cor, pintura, placa), **alertas** (rastreador, alarme, "nem sempre está lá: salve e carregue", ataque no local) e a
+    coleção do veículo;
+  - **pontos ligados**: o Cheetah 1010 mostra os 5 murais e a garagem Southside Storage; o carro das marcações de bueiro, as 10 marcações e o
+    QG (com o PIN); as encomendas do Moses, o Sultan que ele dá de presente (e vice-versa);
+  - **séries dos projetos do Wyman** (Transgressor '67, Riata '70, Mamba GT '64 e Kit Car Reynolds): as peças, a encomenda e o carro-projeto
+    juntos.
+- **Revisados à mão**: Cheetah 1010 (murais), carro das marcações de bueiro (com o PIN 85584013), Spiderweb Coquette (código nas fotos),
+  Growler rosa da Vanessa e as encomendas do Wyman (escanear com o WAiNK).
+- **Nova categoria "Carros raros e escondidos"** (153 veículos): chip próprio na barra de filtros (logo depois de "Carros e veículos", com
+  arrastar para rolar), visão **Veículos › Raros** com a lista separada em "Por etapas e recompensas", "Projetos do Wyman", "Em garagens
+  fechadas", "Escondidos", "Trancados em contêineres" e "Variantes raras e homenagens", cada carro com o passo a passo a um toque.
+  No mapa eles têm **anel e selo roxo** (escondido ou por etapas, com uma chave) ou **dourado** (variante rara, com uma joia), também na
+  camada leve de muitos pins. Filtros finos novos em Carros: Raros e escondidos, Escondidos e por etapas, Variantes raras e homenagens,
+  por método de obtenção e por projeto do Wyman.
+- **Contador de acessos**, começando em **200**: aparece no rodapé do painel e no cartão de boas-vindas, com o número subindo. Conta no
+  próprio servidor (`contador.php`, sem serviço de fora, sem cookie): cada aparelho soma no máximo uma vez a cada 30 minutos, F5 e abas
+  abertas juntas não contam, robôs não contam. Hospedagem sem PHP pode usar a função `contar_visita` do Supabase (`supabase/schema.sql`).
+  A política de privacidade explica o contador.
+- **Listas para o portal**: `npm run exportar-guias` agora grava também `veiculos.json`, com método de obtenção, variante, raridade e o
+  passo a passo de cada veículo.
+
 ## 3.10.0 — 29/11/2026 · Guias passo a passo de easter eggs e eventos
 
 Inclui tudo da 3.9.0 (e, com ela, das anteriores).

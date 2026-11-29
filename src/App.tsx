@@ -19,6 +19,7 @@
 import { createContext, memo, useCallback, useContext, useDeferredValue, useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AUTOR, PIX_APOIO, PIX_CIDADE, PIX_NOME } from './dados/autor';
 import { brCodePix, qrCaminhoSvg, qrMatriz } from './qr';
+import { BASE_VISITAS, deveContarVisita, totalValido } from './visitas.js';
 import { expandirBase } from './fontes/compactar.js';
 export { AUTOR, PIX_APOIO };
 /** Pix copia e cola (BR Code) da chave do apoio: o mesmo texto vira o QR Code. */
@@ -26,7 +27,7 @@ export const PIX_COPIA_E_COLA = brCodePix({ chave: PIX_APOIO, nome: PIX_NOME, ci
 import { VERSAO, VERSAO_DATA, VERSAO_TITULO } from './versao';
 import { REGIOES } from './dados/regioes';
 import { ICONE_DA_CAMADA, CAMADAS_DE_CARRO, IconeTipo, LEGENDA, type TipoIcone } from './dados/tipos-de-pin';
-import { ORDEM_TIPOS, TIPOS_ATIVACAO, subtituloDe } from './fontes/guias-rotulos.js';
+import { ORDEM_TIPOS, TIPOS_ATIVACAO, ehVeiculo, rotuloTipo, subtituloDe } from './fontes/guias-rotulos.js';
 import type { GuiaInteracao, TipoAtivacao } from './fontes/guias';
 import { chaveSecreta, codigoLimpo, emailValido, lerConfigNuvem, mensagemDeErroConta, type ErroConta } from './conta';
 import { createPortal } from 'react-dom';
@@ -1704,6 +1705,7 @@ const GLOBAL_CSS = `
 .dock-btn:hover .dica,.dock-btn:focus-visible .dica{opacity:1}
 .dock-btn .marca{position:absolute;right:6px;top:6px;width:8px;height:8px;border-radius:50%;background:#FFB84D;box-shadow:0 0 8px #FFB84D}
 @media (max-height:720px) and (min-width:768px){.dock-btn{width:42px;height:42px}}
+.chip.chip-raro{background-image:linear-gradient(90deg,rgba(255,209,102,.18),rgba(199,125,255,.18));border-color:rgba(255,209,102,.55)}
 @media (max-width:767px){.chip{height:36px;font-size:13px;padding:0 12px 0 5px;gap:6px}.chip .chip-ico{width:26px;height:26px}
  .dock-btn{flex:1 0 54px;width:auto;height:54px;grid-template-rows:auto auto;align-content:center;gap:3px;padding:0 3px}
  .dock-btn .dica{position:static;transform:none;opacity:1;padding:0;border:0;background:none;font-size:10.5px;line-height:1;color:inherit}
@@ -1765,6 +1767,10 @@ button:not(:disabled),label[for],[role=switch]{cursor:pointer}
  border:1px solid #272B4D;color:#F4F2FF;font:600 13px/1.2 Inter,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .15s}
 .mp-pin:hover .mp-tip,.mp-pin:focus-visible .mp-tip{opacity:1}
 .mp-pin.is-done .mp-dot{opacity:.42;filter:saturate(.3)}
+.mp-secreto .mp-dot{box-shadow:0 0 0 2.5px #C77DFF,0 0 16px rgba(199,125,255,.75),0 6px 12px rgba(0,0,0,.45)}
+.mp-raro .mp-dot{box-shadow:0 0 0 2.5px #FFD166,0 0 16px rgba(255,209,102,.7),0 6px 12px rgba(0,0,0,.45)}
+.mp-rar{position:absolute;left:-27px;top:-25px;width:18px;height:18px;border-radius:9999px;display:grid;place-items:center;color:#140A22;box-shadow:0 0 8px rgba(0,0,0,.6)}
+.mp-secreto .mp-rar{background:#C77DFF}.mp-raro .mp-rar{background:#FFD166}
 .mp-check{position:absolute;left:6px;top:-25px;width:19px;height:19px;border-radius:9999px;background:#00F0FF;color:#070913;display:grid;place-items:center;box-shadow:0 0 10px rgba(0,240,255,.85)}
 .mp-pin.is-sel .mp-dot{transform:scale(1.3);box-shadow:0 0 0 3px #fff,0 0 22px var(--c)}
 .mp-ping{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:9999px;border:2px solid var(--c);animation:mp-ping 1.6s ease-out infinite}
@@ -1980,16 +1986,20 @@ export function tipoDoPin(m: MapMarker): TipoIcone | null {
   if (m.subcategory === 'caca') return /jacar|crocod/i.test(m.title) ? 'reptil' : /\bperu/i.test(m.title) ? 'ave' : 'pata';
   return ICONE_DA_CAMADA[m.subcategory] ?? null;
 }
+/** Carros raros e escondidos (3.11): "secreto" (garagem fechada, galpão, contêiner, etapas) ou "raro" (variante especial). */
+export const raridadeDoPin = (m: MapMarker) => (ehVeiculo(m.subcategory) ? m.guia?.raridade?.nivel ?? null : null);
+export const COR_RARIDADE = { secreto: '#C77DFF', raro: '#FFD166' } as const;
 const MarkerPin = memo(function MarkerPin({ m, done, sel, note, onSelect, pinRef, onHover }: { m: MapMarker; done: boolean; sel: boolean; note: boolean; onSelect(id: string): void; pinRef: PinRef; onHover?: (m: MapMarker, el: HTMLElement | null) => void }) {
-  const cat = CATEGORY[m.category], SubIcon = SUB[m.subcategory].icon, tipo = tipoDoPin(m), foto = !!m.midia?.length;
+  const cat = CATEGORY[m.category], SubIcon = SUB[m.subcategory].icon, tipo = tipoDoPin(m), foto = !!m.midia?.length, rar = raridadeDoPin(m);
   return (
-    <button ref={pinRef} data-ui className={cx('mp-pin', done && 'is-done', sel && 'is-sel', foto && 'tem-foto')} style={{ '--c': cat.color } as CSSProperties}
+    <button ref={pinRef} data-ui className={cx('mp-pin', done && 'is-done', sel && 'is-sel', foto && 'tem-foto', rar && `mp-${rar}`)} style={{ '--c': cat.color } as CSSProperties} data-raridade={rar ?? undefined}
       onPointerEnter={foto && onHover ? e => { if (e.pointerType === 'mouse') onHover(m, e.currentTarget); } : undefined}
       onPointerLeave={foto && onHover ? () => onHover(m, null) : undefined}
       onClick={() => onSelect(m.id)} aria-label={`${m.title} — ${SUB[m.subcategory].label}${done ? ' (concluído)' : ''}`}>
       {sel && <span className="mp-ping" />}
       <span className="mp-dot">{tipo ? <IconeTipo tipo={tipo} size={19} /> : <SubIcon size={17} />}</span>
       {done && <span className="mp-check"><Check size={12} /></span>}
+      {rar && <span className="mp-rar" title={rar === 'secreto' ? 'Carro escondido ou por etapas' : 'Carro raro'}>{rar === 'secreto' ? <KeyRound size={10} /> : <Gem size={10} />}</span>}
       {note && <span className="mp-note" title="Tem nota"><Pencil size={9} /></span>}
       <span className="mp-tip">{m.title}</span>
     </button>
@@ -2093,7 +2103,7 @@ function MapViewport({ ref, markers, completed, selectedId, destaques, layer, on
     const buckets = new Map<string, { color: string; done: boolean; pts: number[] }>();
     if (canvasMode) for (const m of markers) {
       if (m.id === selectedId) continue;
-      const done = completed.has(m.id), color = CATEGORY[m.category].color, key = color + (done ? '1' : '0');
+      const rar = raridadeDoPin(m), done = completed.has(m.id), color = rar ? COR_RARIDADE[rar] : CATEGORY[m.category].color, key = color + (done ? '1' : '0');
       let b = buckets.get(key); if (!b) buckets.set(key, (b = { color, done, pts: [] }));
       b.pts.push(m.coordinates[0], m.coordinates[1]);
     }
@@ -2956,6 +2966,10 @@ interface SidebarProps {
   onAddVeiculo(): void; selectedId: string | null;
   /** Ir direto ao ponto no mapa (fecha o painel e destaca o pin). */
   onIrNoMapa(id: string): void;
+  /** Vários pontos de uma vez (lista de carros raros). */
+  onIrNoMapaVarios?: (ids: string[]) => void;
+  /** Carros raros e escondidos no mapa (o mesmo do chip da barra de filtros). */
+  onRaros?: (qual?: string) => void;
   /** Painel flutuante do HUD: onde abre (topo; no celular, também a distância do rodapé) e como fecha. */
   isMobile: boolean; topo: number; baixo: number; onClose(): void; onSave(): void; conta?: ContaResumo;
 }
@@ -3190,6 +3204,70 @@ function ListaRoubos({ completed, hiddenSubs, onToggleDone, onIr, onSolo }: { co
       </ul>
       {lista.length > mostrar && <button onClick={() => setMostrar(x => x + 120)} className={cx(SMALL_BTN, 'mt-2 w-full justify-center')}>Mostrar mais {Math.min(120, lista.length - mostrar)} de {lista.length - mostrar}</button>}
       <p className="m-0 mt-3 text-[12px] leading-snug text-[#9A98BE]">Valor e segurança vêm das bases abertas e dos guias de jogadores. Onde ainda não se sabe, aparece "a confirmar" (nada é inventado).</p>
+    </section>
+  );
+}
+
+/* ---------- Aba Veículos › Raros (3.11): carros escondidos, por etapas e variantes raras, com o passo a passo ---------- */
+const GRUPOS_RAROS: { id: string; label: string; dica: string; teste(m: MapMarker): boolean }[] = [
+  { id: 'etapas', label: 'Por etapas e recompensas', dica: 'Saem completando algo: murais, trilhas, desafios, missões, códigos.', teste: m => ['recompensa', 'etapas', 'encontro', 'horario-clima', 'pistas'].includes(m.guia?.tipoAtivacao ?? '') && !m.guia?.cadeia?.id.startsWith('wyman-') },
+  { id: 'wyman', label: 'Projetos do Wyman (peças e encomendas)', dica: 'As peças de cada clássico ficam espalhadas; a encomenda pede para escanear com o WAiNK.', teste: m => !!m.guia?.cadeia?.id.startsWith('wyman-') },
+  { id: 'garagem', label: 'Em garagens fechadas', dica: 'Dentro de garagens de casas, mansões e lojas.', teste: m => m.guia?.tipoAtivacao === 'garagem' },
+  { id: 'escondido', label: 'Escondidos (galpões, celeiros, hangares)', dica: 'Em lugares fechados ou fora de vista.', teste: m => m.guia?.tipoAtivacao === 'escondido' },
+  { id: 'container', label: 'Trancados em contêineres', dica: 'Precisam do cortador (Cut-Off Tool) e, às vezes, de um veículo para tirar o que está na frente.', teste: m => m.guia?.tipoAtivacao === 'container' },
+  { id: 'variante', label: 'Variantes raras e homenagens', dica: 'Rosa, dourados, roxos e a homenagem ao Paul Walker.', teste: m => m.guia?.raridade?.nivel === 'raro' },
+];
+function ListaCarrosRaros({ completed, onToggleDone, onOpen, onVer, onRaros }: { completed: Set<string>; onToggleDone(id: string): void; onOpen(id: string): void; onVer?: (ids: string[]) => void; onRaros?: (qual?: string) => void }) {
+  const [aberto, setAberto] = useState<string | null>('etapas');
+  const todos = markersData.filter(m => raridadeDoPin(m));
+  const usados = new Set<string>();
+  const grupos = GRUPOS_RAROS.map(g => { const ms = todos.filter(m => !usados.has(m.id) && g.teste(m)); ms.forEach(m => usados.add(m.id)); return { ...g, ms }; }).filter(g => g.ms.length);
+  const feitos = todos.filter(m => completed.has(m.id)).length;
+  return (
+    <section data-lista-raros>
+      <div className="rounded-2xl border border-[#FFD166]/35 bg-gradient-to-br from-[#FFD166]/[.10] to-[#C77DFF]/[.10] p-3">
+        <div className="flex items-center justify-between gap-3">
+          <p className="m-0 min-w-0 flex-1 text-sm leading-snug text-[#C4C2E0]"><Gem size={16} className="mr-1.5 inline align-[-3px] text-[#FFD166]" /><b className="text-[#F4F2FF]">{feitos} de {todos.length}</b> carros raros e escondidos</p>
+          {onRaros && <button onClick={() => onRaros('raros')} className={cx(SMALL_BTN, 'h-8 shrink-0 whitespace-nowrap')} data-ver-raros><MapPin size={13} />Ver no mapa</button>}
+        </div>
+        <p className="m-0 mt-2 text-[12px] leading-snug text-[#9A98BE]">
+          <span className="mr-1 inline-flex items-center gap-1 font-semibold text-[#C77DFF]"><KeyRound size={12} />roxo</span>= escondido ou por etapas ·
+          <span className="mx-1 inline-flex items-center gap-1 font-semibold text-[#FFD166]"><Gem size={12} />dourado</span>= variante rara. Toque num carro para ver o passo a passo.
+        </p>
+      </div>
+      {grupos.map(g => {
+        const open = aberto === g.id, ok = g.ms.filter(m => completed.has(m.id)).length;
+        return (
+          <div key={g.id} className="mt-3 rounded-xl border border-white/10 bg-white/[.03]" data-grupo-raro={g.id}>
+            <div className="flex items-center gap-1">
+              <button aria-expanded={open} onClick={() => setAberto(open ? null : g.id)} className={cx('flex min-w-0 flex-1 items-center gap-2 rounded-xl px-2.5 py-2 text-left', FOCUS)}>
+                <ChevronRight size={16} className={cx('shrink-0 text-[#9A98BE] transition-transform', open && 'rotate-90')} />
+                <span className="min-w-0 flex-1"><b className="block truncate text-[14px]">{g.label}</b><span className="block truncate text-[11.5px] text-[#9A98BE]">{g.dica}</span></span>
+                <span className="shrink-0 text-[12px] tabular-nums text-[#C4C2E0]">{ok}/{g.ms.length}</span>
+              </button>
+              {onVer && <button onClick={() => onVer(g.ms.map(m => m.id))} aria-label={`Ver no mapa: ${g.label}`} className={cx('grid h-10 w-9 shrink-0 place-items-center rounded-lg text-[#9A98BE] hover:bg-white/10 hover:text-[#F4F2FF]', FOCUS)}><MapPin size={16} /></button>}
+            </div>
+            {open && (
+              <ul className="m-0 mb-2 ml-3 mr-2 list-none border-l border-white/10 p-0 pl-1.5">
+                {g.ms.map(m => { const d = completed.has(m.id), rar = raridadeDoPin(m); return (
+                  <li key={m.id} className="flex items-center gap-0.5" data-carro-raro={rar ?? 'serie'}>
+                    <button role="checkbox" aria-checked={d} aria-label={`Peguei: ${m.title}`} onClick={() => onToggleDone(m.id)} className={cx('grid h-8 w-8 shrink-0 place-items-center rounded-full hover:bg-white/10', FOCUS)} style={{ color: d ? '#00F0FF' : '#9A98BE' }}>
+                      {d ? <CircleCheck size={17} /> : <CircleIcon size={17} />}
+                    </button>
+                    <button onClick={() => onOpen(m.id)} className={cx('flex min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1 text-left hover:bg-white/5', FOCUS)}>
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full" style={{ background: `${rar ? COR_RARIDADE[rar] : '#D49BFF'}26`, color: rar ? COR_RARIDADE[rar] : '#D49BFF' }}>{rar === 'raro' ? <Gem size={14} /> : rar === 'secreto' ? <KeyRound size={14} /> : <Route size={14} />}</span>
+                      <span className="min-w-0 flex-1">
+                        <span className={cx('block truncate text-sm', d && 'text-[#9A98BE] line-through')}>{m.title}</span>
+                        <span className="block truncate text-[12px] text-[#9A98BE]">{subtituloDoPin(m)} · {m.guia?.etapas.length ?? 0} passos</span>
+                      </span>
+                    </button>
+                  </li>); })}
+              </ul>
+            )}
+          </div>
+        );
+      })}
+      <p className="m-0 mt-3 text-[12px] leading-snug text-[#7E7CA3]">Raro = o que a fonte diz: garagem fechada, galpão, contêiner, etapas, recompensa, horário, variante rosa, dourada ou roxa e homenagem. Nada inventado.</p>
     </section>
   );
 }
@@ -3510,16 +3588,19 @@ export function opcoesRefino(g: GrupoFiltro): OpcaoRefino[] {
   const tem = (m: MapMarker, k: string, x: string) => { const v = m.ficha?.[k]; return Array.isArray(v) ? v.includes(x) : String(v ?? '') === x; };
   // atributos tirados do texto da fonte (só aparecem quando há pelo menos um ponto)
   const etiqueta = (id: string, label: string, tag: string) => { const o = contar(pins, { id, label, tipo: 'atributo', teste: m => !!m.tags?.includes(tag) }); if (o.n) out.push(o); };
-  if (g.id === 'carros') {
-    etiqueta('garagem', 'Em garagens', 'garagem'); etiqueta('rosa', 'Carros rosa', 'rosa'); etiqueta('homenagem', 'Homenagens', 'homenagem'); etiqueta('noite-v', 'Só à noite', 'noite');
-    CLASSES_REFINO.forEach(([id, label, cs]) => out.push(contar(pins, { id: `classe-${id}`, label, tipo: 'atributo', teste: m => cs.includes(classeDoPin(m)) })));
-  }
   // tipo de ativação e séries do guia (3.10): "Só ver", "Interação", "Horário", "Etapas", "Encontro", "Pistas"
   const porGuia = () => {
-    ORDEM_TIPOS.forEach(t => { const o = contar(pins, { id: `tipo-${t}`, label: TIPOS_ATIVACAO[t].label, tipo: 'atributo', teste: m => m.guia?.tipoAtivacao === t }); if (o.n) out.push(o); });
+    ORDEM_TIPOS.forEach(t => { const o = contar(pins, { id: `tipo-${t}`, label: rotuloTipo(t, g.id === 'carros' ? 'especial' : 'evento'), tipo: 'atributo', teste: m => m.guia?.tipoAtivacao === t }); if (o.n) out.push(o); });
     const series = new Map<string, string>(); pins.forEach(m => { const c = m.guia?.cadeia; if (c && (c.total ?? 0) > 1) series.set(c.id, c.nome); });
     [...series].sort((a, b) => a[1].localeCompare(b[1])).forEach(([id, nome]) => out.push(contar(pins, { id: `serie-${id}`, label: `Série: ${nome}`, tipo: 'atributo', teste: m => m.guia?.cadeia?.id === id })));
   };
+  if (g.id === 'carros') {
+    // carros raros e escondidos (3.11): o chip "Carros raros" abre o grupo já com "raros" ligado
+    etiqueta('raros', 'Raros e escondidos', 'raro'); etiqueta('raros-secreto', 'Escondidos e por etapas', 'secreto'); etiqueta('raros-variante', 'Variantes raras e homenagens', 'variante-rara');
+    etiqueta('garagem', 'Em garagens', 'garagem'); etiqueta('rosa', 'Carros rosa', 'rosa'); etiqueta('homenagem', 'Homenagens', 'homenagem'); etiqueta('noite-v', 'Só à noite', 'noite');
+    CLASSES_REFINO.forEach(([id, label, cs]) => out.push(contar(pins, { id: `classe-${id}`, label, tipo: 'atributo', teste: m => cs.includes(classeDoPin(m)) })));
+    porGuia();
+  }
   if (g.id === 'easter') { etiqueta('referencia-ee', 'Referências (filmes, séries, jogos e lendas)', 'referencia'); etiqueta('noite-ee', 'À noite', 'noite'); porGuia(); }
   if (g.id === 'roubos') {
     (['Baixa', 'Média', 'Alta'] as const).forEach(nv => out.push(contar(pins, { id: `nivel-${nv}`, label: `Segurança ${nv.toLowerCase()}`, tipo: 'atributo', teste: m => m.ficha?.nivel === nv })));
@@ -3565,6 +3646,8 @@ interface BarraFiltrosProps {
   soComFoto: boolean; onSoComFoto(v: boolean): void; soUltimate: boolean; onSoUltimate(v: boolean): void;
   /** Pontos novos desde a última visita (chip "Novos"). */
   novos?: number; novosAtivo?: boolean; onNovos?: () => void;
+  /** Carros raros e escondidos (3.11): chip próprio, logo depois de "Carros e veículos". */
+  raros?: number; rarosAtivo?: boolean; onRaros?: () => void;
 }
 /** Janelinha que abre embaixo de um botão (Mais, Filtros). Fecha tocando fora ou com Esc. */
 /*
@@ -3705,7 +3788,13 @@ function BarraFiltros(p: BarraFiltrosProps) {
             title="Pontos que entraram no mapa desde a sua última visita"><span className="chip-ico"><Sparkles size={15} /></span>Novos<span className="n">{p.novos}</span></button>
         ) : null}
         {sep}
-        {GRUPOS_FILTRO.map(g => <ChipGrupo key={g.id} g={g} hiddenSubs={hiddenSubs} visiveis={visiveis} onGrupo={p.onGrupo} />)}
+        {GRUPOS_FILTRO.map(g => g.id === 'carros' && p.raros && p.onRaros ? (
+          <span key={g.id} className="contents">
+            <ChipGrupo g={g} hiddenSubs={hiddenSubs} visiveis={visiveis} onGrupo={p.onGrupo} />
+            <button className={cx('chip chip-raro', FOCUS)} aria-pressed={!!p.rarosAtivo} data-filtro="raros" style={{ '--c': COR_RARIDADE.raro } as CSSProperties} onClick={p.onRaros}
+              title="Carros que ficam em garagens fechadas, galpões e contêineres, que saem por etapas, e as variantes raras"><span className="chip-ico"><Gem size={15} /></span>Carros raros e escondidos<span className="n">{p.raros}</span></button>
+          </span>
+        ) : <ChipGrupo key={g.id} g={g} hiddenSubs={hiddenSubs} visiveis={visiveis} onGrupo={p.onGrupo} />)}
         <button ref={maisRef} className={cx('chip', FOCUS)} aria-haspopup="dialog" aria-expanded={aberto === 'mais'} aria-pressed={!!maisAtivo} data-filtro="mais"
           style={{ '--c': maisAtivo?.cor ?? '#C4C2E0' } as CSSProperties} onClick={() => setAberto(x => (x === 'mais' ? null : 'mais'))}>
           <span className="chip-ico livre">{maisAtivo ? <IconeTipo tipo={maisAtivo.tipo} size={16} /> : <Plus size={17} />}</span>{maisAtivo ? `Mais: ${maisAtivo.label}` : 'Mais'}<ChevronDown size={15} className={cx('transition-transform', aberto === 'mais' && 'rotate-180')} />
@@ -4050,7 +4139,8 @@ function Sidebar(p: SidebarProps) {
   const [expanded, setExpanded] = useState<Set<CategoryId>>(() => new Set());
   const [expandedSubs, setExpandedSubs] = useState<Set<SubcategoryId>>(() => new Set());
   const [armed, setArmed] = useState(false);
-  const [vistaVeic, setVistaVeic] = useState<'catalogo' | 'mapa'>('catalogo');
+  const [vistaVeic, setVistaVeic] = useState<'catalogo' | 'raros' | 'mapa'>('catalogo');
+  const nRaros = useMemo(() => markersData.filter(m => raridadeDoPin(m)).length, [open]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!armed) return; const t = setTimeout(() => setArmed(false), 4000); return () => clearTimeout(t); }, [armed]);
   useEffect(() => { const s = TAB_SCOPE[tab]; if (s) setExpanded(new Set(s)); setArmed(false); }, [tab]);
 
@@ -4103,8 +4193,8 @@ function Sidebar(p: SidebarProps) {
 
       <div className="thin-scroll flex-1 overflow-y-auto px-3.5 pb-5 pt-4">
         {tab === 'veiculos' && (
-          <div role="group" aria-label="Como ver os veículos" className="mb-3 grid grid-cols-2 overflow-hidden rounded-xl border border-[#272B4D]">
-            {([['catalogo', `Catálogo · ${veiculosData.length}`], ['mapa', 'No mapa']] as const).map(([v, label], k) => (
+          <div role="group" aria-label="Como ver os veículos" className="mb-3 grid grid-cols-3 overflow-hidden rounded-xl border border-[#272B4D]">
+            {([['catalogo', `Catálogo · ${veiculosData.length}`], ['raros', `Raros · ${nRaros}`], ['mapa', 'No mapa']] as const).map(([v, label], k) => (
               <button key={v} aria-pressed={vistaVeic === v} onClick={() => setVistaVeic(v)}
                 className={cx('h-10 text-[13px] font-semibold', FOCUS, k > 0 && 'border-l border-[#272B4D]', vistaVeic === v ? 'sunset-bg text-white' : 'text-[#C4C2E0] hover:bg-white/5')}>{label}</button>
             ))}
@@ -4116,6 +4206,8 @@ function Sidebar(p: SidebarProps) {
           <ListaRoubos completed={completed} hiddenSubs={hiddenSubs} onToggleDone={p.onToggleDone} onIr={p.onIrNoMapa} onSolo={p.onSolo} />
         ) : tab === 'colecionaveis' ? (
           <ListaColecionaveis completed={completed} hiddenSubs={hiddenSubs} onToggleDone={p.onToggleDone} onIr={p.onIrNoMapa} onSolo={p.onSolo} />
+        ) : tab === 'veiculos' && vistaVeic === 'raros' ? (
+          <ListaCarrosRaros completed={completed} onToggleDone={p.onToggleDone} onOpen={p.onOpenMarker} onVer={p.onIrNoMapaVarios} onRaros={p.onRaros} />
         ) : tab === 'veiculos' && vistaVeic === 'catalogo' ? (
           <CatalogoVeiculos completed={completed} onOpen={p.onOpenMarker} editor={p.editor} onAdd={p.onAddVeiculo} selectedId={p.selectedId} />
         ) : (
@@ -4397,6 +4489,7 @@ function Sidebar(p: SidebarProps) {
             Versão {VERSAO} · {VERSAO_DATA.split('-').reverse().join('/')} · {VERSAO_TITULO} · <span className="underline underline-offset-2">novidades</span>
           </button>
           {DADOS_EM && <p className="m-0 mt-1 text-[12px] text-[#9A98BE]" data-dados-em>Pontos das bases atualizados em {dataCurta(DADOS_EM)}</p>}
+          <ContadorAcessos />
           <Apoio onPix={p.onPix} onQr={p.onQr} variante="rodape" />
           <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#9A98BE]">
             {DATASET_SOURCE === 'editor' ? 'Mostrando a sua cópia de trabalho do modo editor. ' : markersData.every(m => m.status === 'exemplo') ? 'Marcações e troféus de demonstração, não verificados no jogo. ' : ''}Mapa oficial de Leonida © Rockstar Games. Mapa detalhado e prédios: gtadb.org e colaboradores (CC BY 4.0).{FONTES.filter(f => f.id !== 'gtadb').map(f => ` Pontos: ${f.credito}.`).join('')} Veículos, missões e troféus: GTA Wiki (CC BY-NC-SA 3.0). Os pontos vêm de bases abertas, atualizadas sozinhas, e cada um mostra de onde veio. Gratuito, sem cadastro obrigatório. Projeto de fã, sem afiliação com a Rockstar Games.
@@ -4539,8 +4632,10 @@ function MidiaDoPin({ m, cor, tiles, onAmpliar, onReport }: { m: MapMarker; cor:
 /** Passo a passo de um easter egg (easterEggsGuides): antes de ir, passos numerados, o que acontece e a referência. */
 /* ---------- Guia de interação (easter eggs e eventos, 3.10): selos, passo a passo, desfecho e recompensa ---------- */
 const fmtMoney = (n: number) => `$${BRL.format(n)}`;
-const ICONE_TIPO: Record<TipoAtivacao, Icon> = { passivo: Eye, interacao: MousePointer2, 'horario-clima': Clock, etapas: ListOrdered, encontro: Shuffle, pistas: Search };
-const COR_TIPO: Record<TipoAtivacao, string> = { passivo: '#4CC9F0', interacao: '#34D399', 'horario-clima': '#B15CFF', etapas: '#FF7B00', encontro: '#FF6FB5', pistas: '#FFB84D' };
+const ICONE_TIPO: Record<TipoAtivacao, Icon> = { passivo: Eye, interacao: MousePointer2, 'horario-clima': Clock, etapas: ListOrdered, encontro: Shuffle, pistas: Search,
+  rua: CarFront, garagem: Warehouse, escondido: Lock, container: Container, recompensa: Award, spawn: RefreshCw, encomenda: ClipboardList };
+const COR_TIPO: Record<TipoAtivacao, string> = { passivo: '#4CC9F0', interacao: '#34D399', 'horario-clima': '#B15CFF', etapas: '#FF7B00', encontro: '#FF6FB5', pistas: '#FFB84D',
+  rua: '#22D3EE', garagem: '#C77DFF', escondido: '#C77DFF', container: '#FF7B00', recompensa: '#FFD166', spawn: '#94A3B8', encomenda: '#7DD3FC' };
 /** Subtítulo padronizado do pin ("Aparição Noturna - Gatilho de Horário/Clima"); vazio quando não há guia. */
 export const subtituloDoPin = (m: MapMarker) => (m.guia ? subtituloDe(m.guia, m.subcategory) : '');
 let cadeiasDe: [MapMarker[], Map<string, MapMarker[]>] | null = null;
@@ -4561,7 +4656,7 @@ function Selo({ icon: I, cor, children, title, ...rest }: { icon: Icon; cor: str
   );
 }
 function GuiaInteracaoView({ m, g, H4, onOpen, onIrVarios }: { m: MapMarker; g: GuiaInteracao; H4: string; onOpen?(id: string): void; onIrVarios?(ids: string[]): void }) {
-  const tipo = TIPOS_ATIVACAO[g.tipoAtivacao], TI = ICONE_TIPO[g.tipoAtivacao], cor = COR_TIPO[g.tipoAtivacao];
+  const tipo = TIPOS_ATIVACAO[g.tipoAtivacao], TI = ICONE_TIPO[g.tipoAtivacao], cor = COR_TIPO[g.tipoAtivacao], veiculo = ehVeiculo(m.subcategory);
   const p = g.prerequisitos, rr = g.recompensaOuReferencia ?? {};
   const serie = g.cadeia ? membrosDaCadeia(g.cadeia.id) : [];
   const outros = serie.filter(x => x.id !== m.id);
@@ -4569,9 +4664,10 @@ function GuiaInteracaoView({ m, g, H4, onOpen, onIrVarios }: { m: MapMarker; g: 
   const temRecompensa = !!(rr.recompensa?.length || rr.dinheiro || rr.itens?.length);
   return (
     <div data-guia data-guia-tipo={g.tipoAtivacao}>
-      <h4 className={H4}><ListOrdered size={16} />{m.subcategory === 'easter' ? 'Como desbloquear' : 'Como acontece'} · passo a passo</h4>
+      <h4 className={H4}><ListOrdered size={16} />{veiculo ? 'Como conseguir' : m.subcategory === 'easter' ? 'Como desbloquear' : 'Como acontece'} · passo a passo</h4>
       <div className="mb-3 flex flex-wrap gap-1.5" data-selos>
-        <Selo icon={TI} cor={cor} title={tipo.dica} data-selo="tipo">{tipo.label}</Selo>
+        {g.raridade && <Selo icon={g.raridade.nivel === 'secreto' ? KeyRound : Gem} cor={COR_RARIDADE[g.raridade.nivel]} title={g.raridade.motivos.join(' · ')} data-selo="raridade">{g.raridade.nivel === 'secreto' ? 'Raro · escondido' : 'Raro · variante especial'}</Selo>}
+        <Selo icon={TI} cor={cor} title={tipo.dica} data-selo="tipo">{rotuloTipo(g.tipoAtivacao, m.subcategory)}</Selo>
         {p.horario && <Selo icon={Clock} cor="#B15CFF" data-selo="horario">{p.horario}</Selo>}
         {p.clima && <Selo icon={CloudSun} cor="#4CC9F0" data-selo="clima">{p.clima}</Selo>}
         {p.missao && <Selo icon={Flag} cor="#FF2A85" data-selo="missao">{p.missao}</Selo>}
@@ -4580,6 +4676,7 @@ function GuiaInteracaoView({ m, g, H4, onOpen, onIrVarios }: { m: MapMarker; g: 
         {rr.custo ? <Selo icon={HandCoins} cor="#FF7B00" data-selo="custo">Pedem até {fmtMoney(rr.custo)}</Selo> : null}
         {g.cadeia && serie.length > 1 && <Selo icon={Route} cor="#D49BFF" data-selo="cadeia">Série: {g.cadeia.nome}</Selo>}
       </div>
+      {g.raridade && <p className="m-0 -mt-1.5 mb-3 text-[13px] leading-snug text-[#C4C2E0]" data-motivos><b style={{ color: COR_RARIDADE[g.raridade.nivel] }}>Por que é raro: </b>{g.raridade.motivos.join(' · ')}.</p>}
       {(p.itens?.length || p.outros?.length) ? (
         <div className="mb-3 rounded-xl border border-[#FFB84D]/35 bg-[#FFB84D]/[.07] px-3 py-2.5" data-antes>
           <p className="m-0 mb-1 text-[12px] font-bold uppercase tracking-[.08em] text-[#FFB84D]">Antes de ir</p>
@@ -4599,7 +4696,7 @@ function GuiaInteracaoView({ m, g, H4, onOpen, onIrVarios }: { m: MapMarker; g: 
       </ol>
       {rr.desfecho?.length ? (
         <div className="m-0 mt-3 rounded-xl border border-[#00F0FF]/35 bg-[#00F0FF]/[.07] px-3 py-2.5 text-[15px] leading-snug" data-desfecho>
-          <b className="text-[#00F0FF]">{m.subcategory === 'easter' ? 'O que acontece: ' : 'Desfecho: '}</b>{rr.desfecho.join(' ')}
+          <b className="text-[#00F0FF]">{m.subcategory === 'evento' ? 'Desfecho: ' : 'O que acontece: '}</b>{rr.desfecho.join(' ')}
         </div>
       ) : null}
       {temRecompensa && (
@@ -4649,6 +4746,24 @@ function GuiaInteracaoView({ m, g, H4, onOpen, onIrVarios }: { m: MapMarker; g: 
           )}
         </div>
       )}
+      {(() => {
+        const outrosLig = ligados.filter(l => !(rr.itens ?? []).includes(l.titulo));
+        if (!outrosLig.length || !onOpen) return null;
+        return (
+          <div className="mt-3 rounded-xl border border-white/10 bg-white/[.03] px-3 py-2.5" data-ligados>
+            <p className="m-0 flex flex-wrap items-center gap-2 text-[14px]"><LinkIcon size={15} className="text-[#7FE3F7]" /><span className="min-w-0 flex-1"><b>Pontos ligados</b> · {outrosLig.length}</span>
+              {onIrVarios && <button onClick={() => onIrVarios([m.id, ...outrosLig.map(l => l.id)])} className={cx(SMALL_BTN, 'h-7')}><MapPin size={13} />Ver no mapa</button>}
+            </p>
+            <ul className="m-0 mt-1.5 grid list-none gap-0.5 p-0">
+              {outrosLig.slice(0, 8).map(l => { const x = markersData.find(y => y.id === l.id)!; return (
+                <li key={l.id}><button onClick={() => onOpen(l.id)} className={cx('flex w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left text-[14px] transition hover:bg-white/5', FOCUS)}>
+                  <IconeDoPin m={x} cor={CATEGORY[x.category].color} size={22} /><span className="min-w-0 flex-1 truncate">{l.titulo}</span><ChevronRight size={14} className="shrink-0 text-[#9A98BE]" />
+                </button></li>); })}
+              {outrosLig.length > 8 && <li className="px-1.5 text-[13px] text-[#9A98BE]">e mais {outrosLig.length - 8}…</li>}
+            </ul>
+          </div>
+        );
+      })()}
       {g.faltaSaber?.length ? <p className="m-0 mt-3 flex items-start gap-1.5 text-[13px] leading-snug text-[#9A98BE]" data-falta-saber><CircleHelp size={14} className="mt-0.5 shrink-0" />A fonte ainda não diz: {g.faltaSaber.join(' · ')}.</p> : null}
       <p className="m-0 mt-2 text-[12px] leading-snug text-[#7E7CA3]">{g.curado ? 'Passo a passo revisado à mão a partir das fontes abertas.' : 'Passo a passo montado frase a frase a partir do texto da fonte, sem inventar o que ela não diz.'}</p>
     </div>
@@ -6103,6 +6218,67 @@ export async function copiarTexto(t: string): Promise<boolean> {
   } catch { return false; }
 }
 /** Quem faz o site e o convite (discreto) para apoiar com Pix. */
+/* ---------- Contador de acessos (3.11): começa em 200, conta 1 vez por sessão ---------- */
+const VISITA_SESSAO = 'o-corre:visita-sessao', VISITA_EM = 'o-corre:visita-em', VISITAS_CACHE = 'o-corre:visitas';
+/** Lê (ou soma e lê) o total: primeiro no contador.php do próprio servidor; sem PHP, na função contar_visita do Supabase (se configurado). */
+async function pedirVisitas(somar: boolean): Promise<number | null> {
+  const ok = totalValido;
+  try {
+    const r = await fetchComPrazo(`contador.php?acao=${somar ? 'somar' : 'ler'}`, 4000, { method: somar ? 'POST' : 'GET', cache: 'no-store' });
+    if (r.ok && /json/i.test(r.headers.get('content-type') ?? '')) { const n = ok(((await r.json()) as { total?: unknown }).total); if (n !== null) return n; }
+  } catch { /* sem PHP no servidor: tenta a nuvem */ }
+  await carregarConfigNuvem();
+  if (CLOUD_ENABLED) {
+    try {
+      const r = await fetchComPrazo(`${SUPA_URL}/rest/v1/rpc/contar_visita`, 4000, { method: 'POST', headers: cabecalhos(), body: JSON.stringify({ somar }) });
+      if (r.ok) { const n = ok(await r.json()); if (n !== null) return n; }
+    } catch { /* sem a função no Supabase: o contador fica escondido */ }
+  }
+  return null;
+}
+let visitaPedido: Promise<number | null> | null = null; // um pedido só por carregamento, mesmo com o contador em dois lugares
+function buscarVisitas(): Promise<number | null> {
+  if (!visitaPedido) visitaPedido = (async () => {
+    let sessao: string | null = null, ultima: string | null = null;
+    try { sessao = sessionStorage.getItem(VISITA_SESSAO); ultima = localStorage.getItem(VISITA_EM); } catch { /* navegador sem armazenamento: só lê */ }
+    const somar = deveContarVisita(Date.now(), sessao, ultima, navigator.userAgent);
+    const total = await pedirVisitas(somar);
+    if (total !== null) try {
+      if (somar) { sessionStorage.setItem(VISITA_SESSAO, '1'); localStorage.setItem(VISITA_EM, String(Date.now())); }
+      localStorage.setItem(VISITAS_CACHE, String(total));
+    } catch { /* ok */ }
+    return total;
+  })();
+  return visitaPedido;
+}
+/** Total de acessos (o último conhecido aparece na hora; o do servidor chega em seguida). null = sem contador no servidor. */
+export function useVisitas(): number | null {
+  const [n, setN] = useState<number | null>(() => { try { const c = Number(localStorage.getItem(VISITAS_CACHE)); return c >= BASE_VISITAS ? c : null; } catch { return null; } });
+  useEffect(() => { let vivo = true; void buscarVisitas().then(t => { if (vivo && t !== null) setN(t); }); return () => { vivo = false; }; }, []);
+  return n;
+}
+/** Número que sobe até o valor (só quando muda). */
+function NumeroQueSobe({ n }: { n: number }) {
+  const [v, setV] = useState(n), de = useRef(n);
+  useEffect(() => {
+    const a = de.current, ini = performance.now(); let raf = 0;
+    if (a === n) return;
+    const passo = (t: number) => { const k = Math.min(1, (t - ini) / 700); setV(Math.round(a + (n - a) * (1 - (1 - k) ** 3))); if (k < 1) raf = requestAnimationFrame(passo); else de.current = n; };
+    raf = requestAnimationFrame(passo);
+    return () => cancelAnimationFrame(raf);
+  }, [n]);
+  return <>{BRL.format(v)}</>;
+}
+function ContadorAcessos({ variante = 'rodape' }: { variante?: 'rodape' | 'cartao' }) {
+  const n = useVisitas();
+  if (n === null) return null;
+  return (
+    <p className={cx('m-0 inline-flex items-center gap-1.5 text-[12px] text-[#9A98BE]', variante === 'cartao' ? 'mt-2 rounded-full border border-white/10 bg-white/[.04] px-2.5 py-1' : 'mt-1')} data-visitas aria-label={`${BRL.format(n)} acessos ao mapa`}>
+      <Eye size={13} className="text-[#FF6FB5]" /><b className="tabular-nums font-semibold text-[#C4C2E0]"><NumeroQueSobe n={n} /></b> acessos ao mapa
+    </p>
+  );
+}
+
 function Apoio({ onPix, onQr, variante = 'cartao' }: { onPix(): void; onQr(): void; variante?: 'cartao' | 'rodape' }) {
   const autor = <a href={AUTOR.instagram} target="_blank" rel="noopener noreferrer" className={cx('rounded font-semibold text-[#FFB84D] underline-offset-2 hover:underline', FOCUS)} data-autor>{AUTOR.nome}</a>;
   if (variante === 'rodape') return (
@@ -6114,6 +6290,7 @@ function Apoio({ onPix, onQr, variante = 'cartao' }: { onPix(): void; onQr(): vo
     <div className="w-full border-t border-white/10 pt-3 text-[13px] leading-snug text-[#9A98BE]" data-apoio="cartao">
       <p className="m-0">Desenvolvido por {autor} · totalmente grátis</p>
       <p className="m-0 mt-1">Se quiser ajudar este e outros projetos, um Pix de qualquer valor faz diferença.</p>
+      <ContadorAcessos variante="cartao" />
       <div className="mt-2.5 flex flex-wrap justify-center gap-2">
         <button onClick={onQr} className={SMALL_BTN} data-abrir-pix><QrCode size={13} className="text-[#00F0FF]" />QR Code do Pix</button>
         <button onClick={onPix} className={SMALL_BTN} data-copiar-pix><Heart size={13} className="text-[#FF2A85]" />Copiar chave Pix</button>
@@ -6234,6 +6411,8 @@ function HelpModal({ onClose, onNovidades, onPix, onQr, onInstalar }: { onClose(
     ['O que são Meus atalhos?', 'As camadas que você marcou com estrela (abra a categoria pela setinha para ver a estrela). O botão de alvo ao lado de cada categoria mostra só ela.'],
     ['Qual versão do site estou usando?', `A ${VERSAO}, de ${VERSAO_DATA.split('-').reverse().join('/')} (${VERSAO_TITULO})${DADOS_EM ? `, com os pontos das bases atualizados em ${dataCurta(DADOS_EM)}` : ''}. A versão só muda quando o site ganha funções novas; os pontos são atualizados todo dia. O número também aparece no rodapé do painel Camadas; toque nele (ou em “Novidades”, aqui embaixo) para ver o que mudou em cada versão.`],
     ['A barra de cima não cabe na tela. Como vejo o resto?', 'No computador: clique, segure e arraste a barra para os lados, use a roda do mouse em cima dela ou as setas ‹ › que aparecem nas pontas. No celular, é só deslizar o dedo. Vale para os filtros finos, os tipos de veículo, as fotos e as partes da ficha.'],
+    ['O que são os “Carros raros e escondidos”?', 'São os veículos que a fonte diz que ficam em garagens fechadas, galpões, celeiros, hangares ou contêineres, que saem por etapas ou como prêmio (como o Cheetah dos murais 1010 e o carro das marcações de bueiro), e as variantes rosa, douradas, roxas e a homenagem ao Paul Walker. No mapa eles têm anel e selo roxo (escondido/por etapas) ou dourado (variante rara). Toque no chip “Carros raros e escondidos” na barra de cima, ou em Veículos › Raros para a lista com o passo a passo de cada um.'],
+    ['O que é o número de acessos?', 'Quantas vezes o mapa foi aberto desde que o contador começou (a partir de 200). Cada aparelho conta no máximo uma vez a cada 30 minutos: atualizar a página ou abrir outra aba não soma. Não usa cookie nem guarda dado pessoal.'],
     ['Como funciona o passo a passo dos easter eggs e eventos?', 'Abra o pin: embaixo do nome aparece o tipo, como “Aparição Noturna - Gatilho de Horário/Clima” ou “Evento Aleatório - Múltiplas Etapas”. Em “Passo a passo” vêm os selos (horário, clima, missão, dinheiro), o que levar, os passos numerados, o que acontece, a recompensa, a referência explicada e os avisos. Tudo sai do texto das bases abertas; o que nenhuma fonte diz aparece como “a fonte ainda não diz”, sem inventar. Em “Easter eggs” e “Eventos aleatórios”, a segunda linha de filtros separa por tipo (Só ver, Interação, Horário, Etapas, Encontro, Pistas) e por série (Skunk Ape, OVNIs…).'],
     ['Como acho os carros em garagens, os rosa ou a homenagem ao Paul Walker?', 'Toque em “Carros e veículos” na barra de cima: na segunda linha aparecem “Em garagens”, “Carros rosa”, “Homenagens” e “Só à noite”. Na ficha de cada veículo, “Onde e como pegar” diz se ele fica numa garagem, se precisa do clonador de chave e se tem rastreador, sempre como a base aberta descreve.'],
     ['Como evito spoiler da história?', 'Em Camadas › História › Missões principais, escolha “Sem spoiler” e diga em que capítulo você está. Os nomes das missões (e dos capítulos) que vêm depois ficam escondidos; toque em “ver” se quiser ver um. Ao marcar uma missão de um capítulo à frente como feita, o site entende que você chegou lá. A escolha fica só no seu navegador.'],
@@ -6476,6 +6655,12 @@ export function sanitizeGuia(raw: unknown): GuiaInteracao | null {
     if (l.length) g.ligados = l;
   }
   if (o.curado === true) g.curado = true;
+  const variante = txt(o.variante, 60);
+  if (variante) g.variante = variante;
+  if (o.raridade && typeof o.raridade === 'object') {
+    const r = o.raridade as Record<string, unknown>;
+    if (r.nivel === 'secreto' || r.nivel === 'raro') g.raridade = { nivel: r.nivel, motivos: lista(r.motivos, 8, 80) };
+  }
   return g;
 }
 function sanitizeMapConfig(raw: unknown): MapConfig | null {
@@ -7177,7 +7362,10 @@ export default function App() {
   }, [hiddenSubs, dataVersion]); // eslint-disable-line react-hooks/exhaustive-deps
   const opcoesRefinoAtivas = useMemo(() => (grupoAtivo ? opcoesRefino(grupoAtivo) : []), [grupoAtivo, dataVersion]); // eslint-disable-line react-hooks/exhaustive-deps
   const refinoAtual = opcoesRefinoAtivas.find(o => o.id === refino) ?? null;
-  useEffect(() => setRefino(null), [grupoAtivo?.id]);
+  const refinoPendente = useRef<string | null>(null); // o chip "Carros raros" liga o grupo e já escolhe o filtro fino
+  useEffect(() => { setRefino(refinoPendente.current); refinoPendente.current = null; }, [grupoAtivo?.id]);
+  const totalRaros = useMemo(() => markersData.filter(m => raridadeDoPin(m)).length, [dataVersion]); // eslint-disable-line react-hooks/exhaustive-deps
+  const rarosAtivo = grupoAtivo?.id === 'carros' && !!refinoAtual?.id.startsWith('raros');
   const visibleMarkers = useMemo(() => {
     const q = norm(query.trim());
     const source = stress ? markersData.concat(getStressMarkers()) : markersData;
@@ -7375,6 +7563,18 @@ export default function App() {
     const ms = markersData.filter(m => grupoAtivo.subs.includes(m.subcategory) && o.teste(m) && (region === 'todas' || m.region === region));
     if (ms.length > 1) fitPontos(ms.map(m => m.coordinates)); else if (ms.length === 1) mapRef.current?.flyTo(ms[0], { perto: true });
     showToast(`${o.label}: ${o.n} no mapa`);
+  };
+  /** Carros raros e escondidos: mostra os veículos com o filtro "raros" (ou o pedido) e enquadra só os raros. */
+  const verRaros = (qual = 'raros') => {
+    const carros = GRUPOS_FILTRO.find(x => x.id === 'carros')!;
+    if (rarosAtivo && refino === qual) { limparMapa(); return; }
+    const teste = qual === 'raros-secreto' ? (m: MapMarker) => raridadeDoPin(m) === 'secreto' : qual === 'raros-variante' ? (m: MapMarker) => raridadeDoPin(m) === 'raro' : (m: MapMarker) => !!raridadeDoPin(m);
+    if (grupoAtivo?.id === 'carros') setRefino(qual);
+    else { refinoPendente.current = qual; const set = new Set(carros.subs.filter(subTemConteudo)); setHiddenSubs(new Set(ALL_SUBS.filter(x => !set.has(x)))); }
+    setTab('leonida'); mostrar(); setFoco([]); closeDrawer();
+    const ms = markersData.filter(m => teste(m) && (region === 'todas' || m.region === region));
+    if (ms.length > 1) fitPontos(ms.map(m => m.coordinates)); else if (ms.length === 1) mapRef.current?.flyTo(ms[0], { perto: true });
+    showToast(`Carros raros e escondidos: ${ms.length} no mapa`);
   };
   const escolherGrupo = (g: { subs: SubcategoryId[]; label: string }, somar: boolean) => {
     const subs = g.subs.filter(subTemConteudo), set = new Set(subs);
@@ -7714,6 +7914,7 @@ export default function App() {
           region={region} onRegion={changeRegion} soComFoto={soComFoto} onSoComFoto={setSoComFoto} soUltimate={soUltimate} onSoUltimate={setSoUltimate}
           onImportantes={mostrarImportantes} onTudo={mostrarTudo} onLimpar={limparMapa}
           novos={novos.ids.length} novosAtivo={novosAtivo} onNovos={verNovos}
+          raros={totalRaros} rarosAtivo={rarosAtivo} onRaros={() => verRaros()}
           style={{ top: hud.topo + 8, left: isMobile ? 8 : 12, right: isMobile ? 8 : direita }} />
 
         {banner && (
@@ -7778,7 +7979,8 @@ export default function App() {
           manualTrophies={manualTrophies} onToggleTrophy={toggleTrophy} onShowTrophy={showTrophy} onHelp={() => setModal('ajuda')} onNovidades={abrirNovidades} onPix={copiarPix} onQr={() => setModal('pix')} onInstalar={onInstalar}
           activeFilters={activeFilters} onClearFilters={() => clearFilters()} clustering={clustering} onClustering={setClustering} stress={stress} onStress={toggleStress}
           favSubs={favSubs} onToggleFav={toggleFav} onSolo={solo} chapter={chapter} onChapter={setChapter} editor={editor} onEditor={toggleEditor}
-          onAddVeiculo={() => setEditorTarget({ coordinates: [0, 0], catalogo: true })} selectedId={selectedId} onIrNoMapa={irNoMapa} />
+          onAddVeiculo={() => setEditorTarget({ coordinates: [0, 0], catalogo: true })} selectedId={selectedId} onIrNoMapa={irNoMapa}
+          onIrNoMapaVarios={irNoMapaVarios} onRaros={q => verRaros(q)} />
         {!isMobile && !painelAberto && <div data-ui className="absolute bottom-4 z-30" style={{ left: 84 }}><Legenda /></div>}
 
         <PinDrawer marker={selected && escondido(selected, capitulo) ? missaoSemSpoiler(selected) : selected} onRevelar={selected && escondido(selected, capitulo) ? () => revelar(selected.id) : undefined} done={!!selected && completed.has(selected.id)} isMobile={isMobile} topo={hud.topo + 8} tiles={tiles} note={selected ? notes[selected.id] ?? '' : ''}

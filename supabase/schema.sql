@@ -61,3 +61,32 @@ as $$
 $$;
 revoke all on function public.apagar_minha_conta() from public, anon;
 grant execute on function public.apagar_minha_conta() to authenticated;
+
+-- Contador de acessos (3.11), para hospedagem SEM PHP. Com PHP, o site usa o contador.php e isto fica sem uso.
+-- Começa em 200. A tabela não tem regra de leitura nem de escrita: só a função mexe nela.
+-- O site já evita contar F5 e abas repetidas (1 vez por sessão, 30 min); aqui só soma ou lê.
+create table if not exists public.contador_acessos (
+  id    int primary key check (id = 1),
+  total bigint not null default 200 check (total >= 200)
+);
+insert into public.contador_acessos (id, total) values (1, 200) on conflict (id) do nothing;
+alter table public.contador_acessos enable row level security;
+
+create or replace function public.contar_visita(somar boolean default false)
+returns bigint
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare t bigint;
+begin
+  if somar then
+    update public.contador_acessos set total = total + 1 where id = 1 returning total into t;
+  else
+    select total into t from public.contador_acessos where id = 1;
+  end if;
+  return coalesce(t, 200);
+end;
+$$;
+revoke all on function public.contar_visita(boolean) from public;
+grant execute on function public.contar_visita(boolean) to anon, authenticated;
