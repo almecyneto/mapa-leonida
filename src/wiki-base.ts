@@ -88,7 +88,7 @@ export const MISSOES: WikiMissao[] = [
   ["Fresh Evidence", 4, "Dre'Quan Priest", "", 0, "Jack of Hearts|Crosstown"],
   ["Power Play", 4, "Kordell Grant", "", 0, "Vice-Dale County Water and Sewage|Salton"],
   ["Child's Play", 4, "Andrés de León", "", 0, "Megamundo Building|Downtown Vice City"],
-  ["Headliners", 4, "Andrés de León", "", 0],
+  ["Headliners", 4, "Andrés de León", "", 0, "VYB|Doight d'Or|Ocean Beach"],
   ["Close Surveillance", 4, "Karim", "", 0, "Fig Street|Ocean Beach"],
   ["Delivery Method", 4, "Karim", "", 0, "Raul's Planning Room|Stockyard"],
   ["Team Building", 4, "Karim", "", 0, "Ajax Gym|Oldby Island|Washington Beach"],
