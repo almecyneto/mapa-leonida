@@ -229,16 +229,20 @@ for chave, v in d.items():
             tit = 'Prédio com interior' if entra else (f'{TIPO_TAG[tipo][1]} sem nome' if tipo >= 0 else 'Prédio sem nome')
         if (generico or tit in GENERICO.values()) and bairro(partes):
             tit = f'{tit} · {bairro(partes)}'
-        for r in linhas:  # o gtadb às vezes tem o mesmo lugar duas vezes (loja e bombas, por ex.)
-            if r[1] == sub and abs(r[3] - x) < 3.5 and abs(r[4] - y) < 3.5 and (r[2] == tit or generico or r[7] & 8):
-                if not r[6] and insp:
-                    r[6] = insp
-                return
         flags = (1 if entra else 0) | (2 if sem_conf else 0) | (4 if incerto else 0) | (8 if generico else 0) | (16 if apelido else 0)
         if '#fence' in t:
             flags |= 32
         if foto:
             flags |= 64
+        for r in linhas:  # o gtadb às vezes tem o mesmo lugar duas vezes (loja e bombas, por ex.)
+            if r[1] == sub and abs(r[3] - x) < 3.5 and abs(r[4] - y) < 3.5 and (r[2] == tit or generico or r[7] & 8):
+                if (r[7] & 8) and not generico:
+                    # o que já estava não tinha nome (ex.: prédio sem nome com foto) e este tem: fica o com nome
+                    r[:] = [chave, sub, tit, x, y, endereco, insp or r[6], flags, tipo, extra]
+                    return
+                if not r[6] and insp:
+                    r[6] = insp
+                return
         linhas.append([chave, sub, tit, x, y, endereco, insp, flags, tipo, extra])
         contagem[(cat, sub)] += 1
 

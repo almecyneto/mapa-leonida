@@ -7,6 +7,24 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.22.0 — 30/11/2026 · Passo a passo do primeiro acesso
+
+Inclui tudo da 3.21.0 (e, com ela, das anteriores).
+
+- **Passo a passo de primeiro acesso**: quem abre o site pela primeira vez vê um tour de um minuto, que escurece a tela e destaca
+  cada parte, uma de cada vez:
+  - a busca, a barra de filtros (e por que o mapa começa limpo), a ficha do pin, o progresso, as listas (Veículos, Colecionáveis,
+    Easter eggs, Roubos e Novidades), as ferramentas e o "Salvar" com código;
+  - no fim, "Ligar os importantes" já deixa o mapa pronto para usar;
+  - no celular, os destaques mudam para a barra de baixo e o menu Mais;
+  - dá para voltar, pular (ou Esc) e usar as setas do teclado; não abre quando a pessoa chega por um link direto de um ponto.
+- Quem já usava o site recebe, uma vez só, o convite "Dúvida de como usar? Veja o passo a passo" (some sozinho em 20 segundos).
+- Para rever quando quiser: **Ajuda › Como usar o mapa: passo a passo** e, no celular, **Mais › Como usar**. A ajuda ganhou a pergunta
+  "Primeira vez aqui. Por onde começo?".
+- **Correção**: na 3.21, ao entrarem os prédios sem nome com foto, cerca de 55 prédios **com nome** que ficavam colados a eles saíram
+  do mapa (o robô juntava os dois e ficava o sem nome). Agora fica sempre o com nome, e eles voltaram. São 86 prédios sem nome com
+  foto a mais, sem perder nenhum.
+
 ## 3.21.0 — 30/11/2026 · Explorar por fotos
 
 Inclui tudo da 3.20.1 (e, com ela, das anteriores).

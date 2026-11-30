@@ -1280,3 +1280,44 @@ test('fotos (3.21): galeria, prédios sem nome com foto e fotos dos veículos qu
   assert.match(wf, /baixar-imagens-veiculos\.mjs --fotos-faltando/); assert.match(wf, /git add public\/imagens\/veiculos/);
   assert.ok(!/,rl\.jpg/.test(app), 'foto da vida real do gtadb continua de fora');
 });
+
+test('passo a passo do primeiro acesso (3.22): abre sozinho na primeira visita, cada passo com o seu destaque', async () => {
+  const jan = readFileSync(new URL('../src/telas/janelas.tsx', import.meta.url), 'utf8');
+  assert.match(jan, /export function TourPrimeiroAcesso/);
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /const TOUR_KEY = 'o-corre:tour:v1'/);
+  assert.match(app, /if \(PRIMEIRA_VISITA\) setTour\(true\); else setConviteTour\(true\);/, 'primeira visita: abre; quem já usava: convite');
+  assert.match(app, /if \(location\.hash\.slice\(1\)\) return;/, 'link direto de um ponto não abre o passo a passo');
+  assert.match(app, /onTour=\{abrirTour\}/, 'dá para rever pela Ajuda');
+  // todo alvo dos passos existe na tela (o atributo ou o rótulo está no App)
+  const bloco = jan.slice(jan.indexOf('export const PASSOS_TOUR'), jan.indexOf('export function TourPrimeiroAcesso'));
+  const alvos = [...bloco.matchAll(/alvo(?:Celular)?: '([^']+)'/g)].map(m => m[1]);
+  assert.ok(alvos.length >= 6);
+  for (const a of alvos) {
+    const m = a.match(/^\[data-([a-z-]+)(?:="([^"]+)")?\]$/) ?? a.match(/^nav\[aria-label="([^"]+)"\]$/);
+    assert.ok(m, `alvo conhecido: ${a}`);
+    const busca = a.startsWith('nav') ? `aria-label="${m[1]}"` : m[2] ? new RegExp(`data-${m[1]}(=\\{?["']${m[2]}["']\\}?|=\\{it\\.id\\})`) : `data-${m[1]}`;
+    assert.ok(typeof busca === 'string' ? app.includes(busca) : busca.test(app), `o App tem o alvo ${a}`);
+  }
+});
+
+test('gtadb (3.22): prédio sem nome com foto não engole o prédio com nome ao lado', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const { mkdtempSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const py = spawnSync('python3', ['--version']);
+  if (py.status !== 0) return; // sem Python: o robô roda com Python, mas aqui pula
+  const dir = mkdtempSync(join(tmpdir(), 'gtadb-'));
+  const entrada = join(dir, 'landmarks.json'), saida = join(dir, 'base.ts');
+  writeFileSync(entrada, JSON.stringify({
+    L1: ['?, Washington Beach, Vice Beach', [1409.4, 2803.2], [1142, 720], '', null, null, ['enterable', 'retail'], '', []],
+    L2: ["Aline's Thrift Store, Washington Beach, Vice Beach", [1410.4, 2804.2], null, '', null, null, ['retail'], '', []],
+    L3: ['?, Ocean Beach, Vice Beach', [1600, 2600], null, '', null, null, ['residential'], '', []],
+  }));
+  const r = spawnSync('python3', [new URL('../scripts/gerar_gtadb.py', import.meta.url).pathname, entrada, saida], { cwd: new URL('..', import.meta.url).pathname, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  const linhas = readFileSync(saida, 'utf8').split('\n').filter(l => /^ {2}\["L/.test(l)).map(l => JSON.parse(l.trim().replace(/,$/, '')));
+  assert.deepEqual(linhas.map(l => [l[0], l[2]]), [['L2', "Aline's Thrift Store"]], 'fica o com nome; o sem nome sem foto e sem interesse não entra');
+  rmSync(dir, { recursive: true, force: true });
+});

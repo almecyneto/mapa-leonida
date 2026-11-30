@@ -5771,6 +5771,7 @@ const janela = <K extends keyof typeof import('./telas/janelas')>(nome: K) =>
   lazy(() => janelas().then(m => ({ default: m[nome] as never as ComponentType<any> })).catch(() => ({ default: SemJanela as ComponentType<any> })));
 const HelpModal = janela('HelpModal') as unknown as typeof import('./telas/janelas').HelpModal;
 const FotosModal = janela('FotosModal') as unknown as typeof import('./telas/janelas').FotosModal;
+const TourPrimeiroAcesso = janela('TourPrimeiroAcesso') as unknown as typeof import('./telas/janelas').TourPrimeiroAcesso;
 const CodigoModal = janela('CodigoModal') as unknown as typeof import('./telas/janelas').CodigoModal;
 const DatasetModal = janela('DatasetModal') as unknown as typeof import('./telas/janelas').DatasetModal;
 const MarkerEditorModal = janela('MarkerEditorModal') as unknown as typeof import('./telas/janelas').MarkerEditorModal;
@@ -6031,6 +6032,10 @@ function useToast() {
 }
 
 const STORAGE_KEY = 'gta6-leonida-mapa:v1';
+/* Passo a passo do primeiro acesso (3.22): quem nunca abriu o site vê sozinho; quem já usava recebe um convite uma vez. */
+const TOUR_KEY = 'o-corre:tour:v1';
+/** Primeira visita neste navegador (lido antes de o site gravar qualquer coisa). */
+const PRIMEIRA_VISITA = (() => { try { return !localStorage.getItem(STORAGE_KEY) && !localStorage.getItem('o-corre:novos:v2') && !localStorage.getItem('o-corre:ids-vistos'); } catch { return false; } })();
 /** O botão "Só os importantes" esconde tudo que não está em IMPORTANTES. */
 const OCULTAS_PADRAO: SubcategoryId[] = ALL_SUBS.filter(s => !IMPORTANTES.includes(s));
 /**
@@ -6768,6 +6773,13 @@ export default function App() {
   const [foco, setFoco] = useState<string[]>([]);
   /** Convite "O que você quer ver?": só na abertura, até a primeira escolha (nunca depois de "Limpar mapa"). */
   const [convite, setConvite] = useState(true);
+  // passo a passo do primeiro acesso
+  const [tour, setTour] = useState(false);
+  const [conviteTour, setConviteTour] = useState(false);
+  const tourEstado = () => { try { return localStorage.getItem(TOUR_KEY); } catch { return 'sem-armazenamento'; } };
+  const marcarTour = (v: string) => { try { localStorage.setItem(TOUR_KEY, v); } catch { /* sem armazenamento */ } };
+  const abrirTour = () => { setConviteTour(false); setModal(null); setMais(false); setSidebarOpen(false); setFerramenta(null); setSelectedId(null); setTour(true); };
+  const fimTour = (motivo: 'fim' | 'pulou') => { setTour(false); marcarTour(motivo === 'fim' ? 'visto' : 'pulou'); };
   const [meusOcultos, setMeusOcultos] = useState(false); // "Limpar mapa" esconde também os marcadores pessoais
   const [refino, setRefino] = useState<string | null>(null); // filtro fino do grupo que está sozinho no mapa
   const [soComFoto, setSoComFoto] = useState(false);
@@ -6838,6 +6850,13 @@ export default function App() {
     return () => { ro?.disconnect(); window.removeEventListener('resize', medir); };
   }, [isMobile]);
   const [toast, showToast] = useToast();
+  // primeiro acesso: o passo a passo abre sozinho (quem já usava o site recebe um convite, uma vez só)
+  useEffect(() => {
+    if (DATASET_SOURCE === 'editor' || tourEstado()) return;
+    if (location.hash.slice(1)) return; // veio por um link direto de um ponto: não atrapalha
+    const t = setTimeout(() => { if (PRIMEIRA_VISITA) setTour(true); else setConviteTour(true); }, 1200);
+    return () => clearTimeout(t);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // rota pelas ruas (3.19): carrega o grafo na primeira rota e refaz o desenho quando a rota ou a opção mudam
   useEffect(() => {
     if (!rota || !pelasRuas || ruas !== null) return;
@@ -6885,6 +6904,13 @@ export default function App() {
     } catch { /* sem armazenamento: sem "novos" */ }
   }, [dataVersion]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!avisoNovos) return; const t = setTimeout(() => setAvisoNovos(false), 15000); return () => clearTimeout(t); }, [avisoNovos]);
+  // o convite do passo a passo (para quem já usava) aparece uma vez: some em 20 s e não volta
+  const conviteTourVisivel = conviteTour && !tour && !novaVersao && !avisoNovos && !modoNovos;
+  useEffect(() => {
+    if (!conviteTourVisivel) return;
+    const t = setTimeout(() => { setConviteTour(false); marcarTour('oferecido'); }, 20000);
+    return () => clearTimeout(t);
+  }, [conviteTourVisivel]); // eslint-disable-line react-hooks/exhaustive-deps
   const dispensar = (ids: string[] | null = null) => { const e = dispensarNovos(estadoNovos.current, ids); if (e) guardarNovos(e); };
   /** Abriu a ficha de uma novidade: ela sai da aba (a ficha aberta continua mostrando "Novo no mapa"). */
   const vistoRef = useRef<(id: string) => void>(() => {});
@@ -7512,7 +7538,7 @@ export default function App() {
             ))}
           </nav>}
           <div className={isMobile ? 'flex min-w-0 flex-1 gap-1.5' : 'min-w-0 flex-1'}>
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1" data-tour="busca">
               <SearchBox query={query} setQuery={setQuery} completed={completed} customMarkers={customMarkers} inputRef={searchRef} isMobile={isMobile} dataVersion={dataVersion}
                 onPick={h => (h.kind === 'marker' ? openMarker(h.m.id) : openCustom(h.c.id))} />
             </div>
@@ -7569,6 +7595,16 @@ export default function App() {
             <button onClick={sairNovidades} className={cx(SMALL_BTN, 'shrink-0 whitespace-nowrap')} data-modo-novos-sair>{isMobile ? 'Mapa todo' : 'Ver o mapa todo'}</button>
           </div>
         )}
+        {conviteTour && !tour && !banner && !modal && !selected && !novaVersao && !avisoNovos && !modoNovos && (
+          <div data-ui data-convite-tour style={{ left: `calc(50% + ${bannerLeft / 2}px)`, top: hud.filtros + 8 + (calor && isMobile ? 46 : 0) }}
+            className={cx('absolute z-[46] flex max-w-[calc(100%_-_24px)] -translate-x-1/2 items-center gap-1 rounded-2xl py-1.5 pl-1.5 pr-1.5 text-sm font-semibold', PANEL)}>
+            <button onClick={() => { marcarTour('oferecido'); abrirTour(); }} className={cx('flex min-w-0 items-center gap-2 rounded-xl py-1 pl-2 pr-3 hover:bg-white/5', FOCUS)}>
+              <Lightbulb size={17} className="shrink-0 text-[#FFD84D]" />
+              <span className="min-w-0 truncate">Dúvida de como usar? <span className="text-[#FFD84D]">Veja o passo a passo</span></span>
+            </button>
+            <button onClick={() => { marcarTour('dispensou'); setConviteTour(false); }} className={cx('grid h-8 w-8 shrink-0 place-items-center rounded-xl text-[#C4C2E0] hover:bg-white/10 hover:text-[#F4F2FF]', FOCUS)} aria-label="Fechar o convite do passo a passo"><X size={15} /></button>
+          </div>
+        )}
         {avisoNovos && novos.ids.length > 0 && !modoNovos && !banner && !modal && !selected && !(novaVersao) && (
           <div data-ui data-aviso-novos style={{ left: `calc(50% + ${bannerLeft / 2}px)`, top: hud.filtros + 8 + (calor && isMobile ? 46 : 0) }}
             className={cx('absolute z-[46] flex max-w-[calc(100%_-_24px)] -translate-x-1/2 items-center gap-1 rounded-2xl py-1.5 pl-1.5 pr-1.5 text-sm font-semibold', PANEL)}>
@@ -7594,6 +7630,7 @@ export default function App() {
             {mais && <FolhaMais baixo={DOCK_BAIXO} onClose={() => setMais(false)} itens={[
               ...dockItens.filter((it): it is DockItem => it !== 'sep' && it.id !== 'camadas'),
               { id: 'ajuda', label: 'Dúvidas e atalhos', curto: 'Ajuda', icon: CircleHelp, run: () => setModal('ajuda') },
+              { id: 'tour', label: 'Como usar o mapa (passo a passo)', curto: 'Como usar', icon: Lightbulb, run: abrirTour },
               { id: 'novos', label: 'Novidades no mapa', curto: 'Novidades', icon: Sparkles, marca: novos.ids.length > 0, run: verNovidadesMapa },
               { id: 'novidades', label: 'O que mudou no site', curto: 'Versões', icon: Megaphone, marca: novaVersao, run: abrirNovidades },
               { id: 'salvar', label: 'Exportar ou importar progresso', curto: 'Salvar progresso', icon: FileJson, run: () => setModal('save') },
@@ -7664,9 +7701,10 @@ export default function App() {
         <SaveModal exportText={exportText} completedCount={done} downloads={downloads} toast={showToast} onClose={() => setModal(null)}
           onImport={importSave} onReset={resetProgress} conta={conta} />
       )}
-      {modal === 'ajuda' && <HelpModal onClose={() => setModal(null)} onNovidades={abrirNovidades} onPix={copiarPix} onQr={() => setModal('pix')} onInstalar={onInstalar} />}
+      {modal === 'ajuda' && <HelpModal onClose={() => setModal(null)} onNovidades={abrirNovidades} onPix={copiarPix} onQr={() => setModal('pix')} onInstalar={onInstalar} onTour={abrirTour} />}
       {modal === 'pix' && <PixModal onClose={() => setModal(null)} toast={showToast} />}
       {modal === 'instalar' && <InstalarIphoneModal onClose={() => setModal(null)} />}
+      {tour && <TourPrimeiroAcesso isMobile={isMobile} onFim={fimTour} onImportantes={mostrarImportantes} />}
       {modal === 'fotos' && <FotosModal completed={completed} onClose={() => setModal(null)} onOpen={id => { setModal(null); closeSidebarOnMobile(); openMarker(id); }} />}
       {modal === 'novidades' && <NovidadesModal onClose={() => setModal(null)} onAbrir={id => openMarker(id)} />}
       {modal === 'dados' && (

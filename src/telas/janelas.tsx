@@ -9,8 +9,8 @@ import { AUTOR, PIX_APOIO } from '../dados/autor';
 import { VERSAO, VERSAO_DATA, VERSAO_TITULO } from '../versao';
 import { diaCurto, mudancasValidas, pinsNa } from '../mudancas.js';
 import type { Mudancas } from '../mudancas.js';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { LuArrowDown as ArrowDown, LuArrowUp as ArrowUp, LuCheck as Check, LuChevronDown as ChevronDown, LuCircleHelp as CircleHelp, LuCloud as Cloud, LuCloudOff as CloudOff, LuCopy as Copy, LuDownload as Download, LuExternalLink as ExternalLink, LuFileJson as FileJson, LuImage as ImageIcon, LuImagePlus as ImagePlus, LuImageUp as ImageUp, LuKeyboard as Keyboard, LuKeyRound as KeyRound, LuLink as LinkIcon, LuListChecks as ListChecks, LuListTree as ListTree, LuMap as MapIcon, LuMegaphone as Megaphone, LuQrCode as QrCode, LuRefreshCw as RefreshCw, LuRotateCcw as RotateCcw, LuShare2 as Share2, LuSmartphone as Smartphone, LuTrash2 as Trash2, LuTriangleAlert as TriangleAlert, LuUpload as Upload, LuX as X } from 'react-icons/lu';
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { LuArrowDown as ArrowDown, LuArrowUp as ArrowUp, LuCheck as Check, LuChevronDown as ChevronDown, LuChevronRight as ChevronRight, LuLightbulb as Lightbulb, LuCircleHelp as CircleHelp, LuCloud as Cloud, LuCloudOff as CloudOff, LuCopy as Copy, LuDownload as Download, LuExternalLink as ExternalLink, LuFileJson as FileJson, LuImage as ImageIcon, LuImagePlus as ImagePlus, LuImageUp as ImageUp, LuKeyboard as Keyboard, LuKeyRound as KeyRound, LuLink as LinkIcon, LuListChecks as ListChecks, LuListTree as ListTree, LuMap as MapIcon, LuMegaphone as Megaphone, LuQrCode as QrCode, LuRefreshCw as RefreshCw, LuRotateCcw as RotateCcw, LuShare2 as Share2, LuSmartphone as Smartphone, LuTrash2 as Trash2, LuTriangleAlert as TriangleAlert, LuUpload as Upload, LuX as X } from 'react-icons/lu';
 import { bairroDe, imgSrc, veiculosData } from '../App';
 import { ALL_SUBS, Apoio, BaseImage, CATEGORIES, CATEGORY, CHAPTERS, CHARACTER_LABEL, CLASSE_SUB, CUSTOM_COLORS, CodigoApi, CategoryId, Character, ContaResumo, ConviteConta, Coords, LIMITE_DICA, CustomMarker, DADOS_EM, DATASET_SOURCE, DownloadsApi, FICHAS, FIELD, FOCUS, FONTES, FichaRascunho, Foto, FotosLocaisSection, ICON_BTN, KEYS, LOCAL_IMG, Legenda, MARKER, MESCLA, MODAL_BTN, MODAL_H4, MODAL_TA, MapMarker, Midia, Modal, Novidade, OCULTOS, PIX_COPIA_E_COLA, PIX_QR, PRIMARY, ProgressBar, REGION, REGIONS, REPORT_ENDPOINT, REPORT_TYPES, REWARD_LABEL, RegionId, Requirements, Reward, SELECT, SMALL_BTN, SUB, SubcategoryId, TextoMd, VEICULO, VEIC_SOURCE, WEATHER_LABEL, Weather, blob, cat, clamp, classeIndex, compartilharProgresso, contaNoProgresso, copiarTexto, cx, dataCurta, downloadText, escondido, fichaCampos, fichaParaRascunho, hoje, juntar, markersData, norm, novidadesValidas, numBR, onde, pendentesData, pl, prepararFoto, progressoDe, rascunhoParaFicha, regionAt, safeImageSrc, saveLocalImage, slugify, StatusCodigo } from '../App';
 
@@ -771,12 +771,13 @@ export function NovidadesModal({ onClose, onAbrir }: { onClose(): void; onAbrir?
   );
 }
 
-export function HelpModal({ onClose, onNovidades, onPix, onQr, onInstalar }: { onClose(): void; onNovidades(): void; onPix(): void; onQr(): void; onInstalar?: () => void }) {
+export function HelpModal({ onClose, onNovidades, onPix, onQr, onInstalar, onTour }: { onClose(): void; onNovidades(): void; onPix(): void; onQr(): void; onInstalar?: () => void; onTour?: () => void }) {
   const KEYS: [string, string][] = [
     ['/', 'Buscar'], ['Esc', 'Fechar painel ou janela, cancelar marcador'], ['?', 'Abrir esta ajuda'], ['N', 'Com uma ficha aberta: ir para o próximo que falta da mesma camada'],
     ['Duplo clique', 'Aproximar no ponto'], ['Roda do mouse', 'Zoom'], ['Arrastar', 'Mover o mapa'], ['Pinça', 'Zoom no celular'],
   ];
   const FAQ: [string, string][] = [
+    ['Primeira vez aqui. Por onde começo?', 'Toque em “Como usar o mapa: passo a passo”, no alto desta janela: em um minuto ele mostra cada parte da tela. Depois, o caminho mais rápido é a barra de filtros (toque num grupo, como Cofres ou Easter eggs) ou a busca.'],
     ['Onde meu progresso fica salvo?', 'Neste navegador, automaticamente. Para não perder e ter em qualquer aparelho, toque em “Salvar” (a nuvem no topo) e crie um código: o progresso fica guardado nele. Também dá para levar com “Exportar / Importar progresso”.'],
     ['Como funciona o código?', 'Sem cadastro e sem e-mail: o mapa cria um código de 16 letras e números. No outro aparelho, toque em “Salvar”, depois em “Já tenho um código” e digite (ou leia o QR). O progresso junta sozinho, sem perder nada. Guarde o código: quem tiver ele vê e muda o progresso, e se perder não tem como recuperar.'],
     ['Como marco um achado?', 'Abra o pin e toque em “Marcar como visitado”, ou toque no círculo ao lado do item na lista da subcategoria (painel Camadas).'],
@@ -819,6 +820,13 @@ export function HelpModal({ onClose, onNovidades, onPix, onQr, onInstalar }: { o
   return (
     <Modal title="Dúvidas e atalhos" onClose={onClose}>
       <div className="px-5 pb-5 pt-2">
+        {onTour && (
+          <button onClick={onTour} className={cx('mb-3 flex w-full items-center gap-3 rounded-xl border border-[#FFD84D]/45 bg-[#FFD84D]/[.08] px-3 py-3 text-left', FOCUS)} data-ajuda-tour>
+            <Lightbulb size={20} className="shrink-0 text-[#FFD84D]" />
+            <span className="min-w-0 flex-1"><b className="block">Como usar o mapa: passo a passo</b><span className="block text-[13px] text-[#C4C2E0]">Um minuto, mostrando cada parte da tela</span></span>
+            <ChevronRight size={16} className="shrink-0 text-[#9A98BE]" />
+          </button>
+        )}
         <h4 className={cx(MODAL_H4, 'mt-2 flex items-center gap-2')}><Keyboard size={16} />Atalhos</h4>
         <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
           {KEYS.map(([k, v]) => (
@@ -1121,3 +1129,101 @@ export function FotosModal({ completed, onClose, onOpen }: { completed: Set<stri
   );
 }
 
+
+/* ---------- Passo a passo do primeiro acesso (3.22) ---------- */
+/** Um passo: o que destacar (seletor; no celular pode ser outro) e o que dizer. Sem alvo na tela, o cartão fica no meio. */
+export interface PassoTour { id: string; titulo: string; texto: string; alvo?: string; alvoCelular?: string }
+export const PASSOS_TOUR: PassoTour[] = [
+  { id: 'inicio', titulo: 'Bem-vindo!', texto: 'Este é O Corre, o mapa 100% do GTA VI, de graça e em português. Em um minuto você aprende o básico: são só alguns passos.' },
+  { id: 'busca', titulo: 'Busque qualquer coisa', alvo: '[data-tour="busca"]', texto: 'Um lugar, um colecionável, um carro. Vale apelido e até erro de digitação: “ovni”, “cofre”, “posto port gellhorn”.' },
+  { id: 'filtros', titulo: 'Escolha o que aparece', alvo: '[data-faixa="filtros"]', texto: 'O mapa começa limpo, de propósito. Toque num grupo (Cofres, Carros, Easter eggs…) para ver só aquilo, ou em “Só os importantes”. Tocar de novo limpa.' },
+  { id: 'pin', titulo: 'Toque num pin', texto: 'A ficha mostra a foto do jogo, onde fica, o passo a passo e o botão “Marcar como visitado”. Cada achado marcado conta para os seus 100%.' },
+  { id: 'progresso', titulo: 'Seu progresso', alvo: '[data-progresso]', texto: 'Aqui fica quanto falta para os 100%. Toque para ver categoria por categoria.' },
+  { id: 'listas', titulo: 'Listas prontas', alvo: 'nav[aria-label="Partes do mapa"]', alvoCelular: '[data-barra-celular]', texto: 'Veículos, Colecionáveis, Easter eggs e Roubos, com tudo organizado. Em “Novidades” fica o que entrou no mapa desde a sua última visita.' },
+  { id: 'ferramentas', titulo: 'Ferramentas', alvo: 'nav[aria-label="Ferramentas"]', alvoCelular: '[data-dock="mais"]', texto: 'Rota de coleta pelas ruas, “Estou aqui” (o que falta perto de você), explorar por fotos, comparar com um amigo e mais.' },
+  { id: 'salvar', titulo: 'Não perca o progresso', alvo: '[data-botao-codigo]', texto: 'Tudo fica salvo neste aparelho. Para usar no celular e no computador, toque em “Salvar” e crie um código: sem cadastro e sem e-mail.' },
+  { id: 'fim', titulo: 'Pronto!', texto: 'Ficou alguma dúvida? Em “Ajuda” (o “?”) estão as perguntas mais comuns, e dá para rever este passo a passo quando quiser.' },
+];
+
+export function TourPrimeiroAcesso({ passos = PASSOS_TOUR, isMobile, onFim, onImportantes }: {
+  passos?: PassoTour[]; isMobile: boolean; onFim(motivo: 'fim' | 'pulou'): void; onImportantes?: () => void;
+}) {
+  const [i, setI] = useState(0);
+  const [r, setR] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+  const [vp, setVp] = useState({ w: window.innerWidth, h: window.innerHeight });
+  const cardRef = useRef<HTMLDivElement>(null), proxRef = useRef<HTMLButtonElement>(null);
+  const tituloId = useId();
+  const p = passos[i], ultimo = i === passos.length - 1;
+  // acha o alvo na tela (e acompanha mudanças de layout: painel abrindo, girar o celular…)
+  useEffect(() => {
+    const sel = (isMobile && p.alvoCelular) || p.alvo;
+    const medir = () => {
+      setVp({ w: window.innerWidth, h: window.innerHeight });
+      const el = sel ? document.querySelector(sel) : null;
+      const b = el?.getBoundingClientRect();
+      if (!b || b.width < 4 || b.height < 4 || b.bottom < 0 || b.top > window.innerHeight) { setR(null); return; }
+      const pad = 6, x = Math.max(4, b.left - pad), y = Math.max(4, b.top - pad);
+      setR({ x, y, w: Math.min(window.innerWidth - 4, b.right + pad) - x, h: Math.min(window.innerHeight - 4, b.bottom + pad) - y });
+    };
+    medir();
+    const t = setInterval(medir, 400);
+    window.addEventListener('resize', medir);
+    return () => { clearInterval(t); window.removeEventListener('resize', medir); };
+  }, [i, isMobile]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { proxRef.current?.focus(); }, [i]);
+  useEffect(() => {
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { e.preventDefault(); onFim('pulou'); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); if (ultimo) onFim('fim'); else setI(x => x + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); setI(x => Math.max(0, x - 1)); }
+    };
+    window.addEventListener('keydown', tecla, true);
+    return () => window.removeEventListener('keydown', tecla, true);
+  }, [ultimo, onFim]);
+  // onde fica o cartão: abaixo do destaque se couber, senão acima; sem destaque, no meio
+  const CW = Math.min(360, vp.w - 24), CH = 230;
+  let pos: CSSProperties;
+  if (!r) pos = { left: (vp.w - CW) / 2, top: Math.max(16, vp.h / 2 - CH / 2) };
+  else {
+    const abaixo = r.y + r.h + 12, acima = r.y - 12 - CH;
+    const cabeAbaixo = abaixo + CH < vp.h - 8, cabeAcima = acima > 8;
+    const lado = r.x + r.w + 12 + CW < vp.w - 8 ? r.x + r.w + 12 : r.x - 12 - CW > 8 ? r.x - 12 - CW : null;
+    if (!cabeAbaixo && !cabeAcima && lado !== null) {
+      // alvo alto (o dock do lado): o cartão vai ao lado dele
+      pos = { left: lado, top: Math.min(Math.max(8, r.y + r.h / 2 - CH / 2), vp.h - CH - 8) };
+    } else {
+      const top = cabeAbaixo ? abaixo : cabeAcima ? acima : Math.max(8, vp.h - CH - 8);
+      const left = Math.min(Math.max(12, r.x + r.w / 2 - CW / 2), vp.w - CW - 12);
+      pos = { left, top };
+    }
+  }
+  return (
+    <div className="fixed inset-0 z-[80]" data-tour-ativo={p.id} onPointerDown={e => { if (e.target === e.currentTarget) e.preventDefault(); }}>
+      {r ? (
+        <div aria-hidden="true" className="pointer-events-none absolute rounded-2xl ring-2 ring-[#FFD84D] transition-all duration-300"
+          style={{ left: r.x, top: r.y, width: r.w, height: r.h, boxShadow: '0 0 0 200vmax rgba(5,2,10,.74), 0 0 24px rgba(255,216,77,.45)' }} data-tour-destaque />
+      ) : <div aria-hidden="true" className="absolute inset-0 bg-[#05020A]/75" />}
+      <div ref={cardRef} role="dialog" aria-modal="true" aria-labelledby={tituloId} data-tour-cartao
+        className="absolute rounded-[20px] border border-[#272B4D] bg-[#12142B] p-4 shadow-[0_24px_70px_rgba(0,0,0,.6)] transition-all duration-300"
+        style={{ ...pos, width: CW }}>
+        <div className="flex items-center gap-2">
+          <span className="text-[12px] font-bold uppercase tracking-[.08em] text-[#FFD84D]" data-tour-contador>{i + 1} de {passos.length}</span>
+          <span className="flex flex-1 gap-1" aria-hidden="true">{passos.map((_, k) => <span key={k} className={cx('h-1 flex-1 rounded-full', k <= i ? 'bg-[#FFD84D]' : 'bg-white/15')} />)}</span>
+        </div>
+        <h3 id={tituloId} className="ff-display m-0 mt-2 text-[24px] uppercase leading-none tracking-[.03em]">{p.titulo}</h3>
+        <p className="m-0 mt-2 text-[14.5px] leading-snug text-[#C4C2E0]">{p.texto}</p>
+        <div className="mt-3.5 flex items-center gap-2">
+          {!ultimo && <button onClick={() => onFim('pulou')} className={cx('h-10 rounded-xl px-2 text-[13px] font-semibold text-[#9A98BE] hover:text-[#F4F2FF]', FOCUS)} data-tour-pular>Pular</button>}
+          <span className="flex-1" />
+          {i > 0 && <button onClick={() => setI(x => x - 1)} className={cx(SMALL_BTN, 'h-10 px-3')} data-tour-voltar>Voltar</button>}
+          {ultimo && onImportantes
+            ? <>
+              <button onClick={() => onFim('fim')} className={cx(SMALL_BTN, 'h-10 px-3')} data-tour-so-mapa>Ver o mapa</button>
+              <button ref={proxRef} onClick={() => { onFim('fim'); onImportantes(); }} className={cx(PRIMARY, 'h-10 px-3.5 text-[14px]')} data-tour-proximo>Ligar os importantes</button>
+            </>
+            : <button ref={proxRef} onClick={() => (ultimo ? onFim('fim') : setI(x => x + 1))} className={cx(PRIMARY, 'h-10 px-4 text-[14px]')} data-tour-proximo>{i === 0 ? 'Começar' : ultimo ? 'Começar a usar' : 'Próximo'}</button>}
+        </div>
+      </div>
+    </div>
+  );
+}
