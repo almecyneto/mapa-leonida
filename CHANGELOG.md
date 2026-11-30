@@ -7,6 +7,26 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.20.1 — 30/11/2026 · Aba Novidades
+
+Inclui tudo da 3.20.0 (e, com ela, das anteriores).
+
+- **Aba Novidades**, no topo (no celular, o chip "Novidades" na barra de filtros e o menu Mais):
+  - tudo o que entrou no mapa desde as suas visitas anteriores fica lá: pontos, missões e agora também os **veículos novos do
+    catálogo**. A aba mostra quantas faltam ver;
+  - ao abrir a aba, o **mapa mostra só as novidades**, com a lista do lado, separada por categoria e com o dia em que cada uma chegou.
+    No celular, fechando a lista, um aviso no mapa lembra que estão só as novidades, com "Lista" e "Ver o mapa todo";
+  - **abriu a ficha, ela sai da aba** (a ficha ainda mostra "Novo no mapa" naquela visita); "Já vi todas" limpa de uma vez. A próxima
+    novidade que entrar vai para lá;
+  - quando tem novidade, o site avisa ao abrir ("3 novidades no mapa: ver quais");
+  - antes, a marca de novo sumia em 7 dias; agora fica até você ver (ou 30 dias sem abrir);
+  - os veículos que já existiam não viram novidade de uma vez: só os que entrarem daqui para a frente.
+- A janela das versões do site passou a se chamar **"O que mudou no site"** (no menu Mais, "Versões"), para não confundir com a aba.
+- **Regras novas para o que o robô trouxe do GTA Wiki**:
+  - as academias da página "Gyms in GTA VI" entram na camada **Academias** (com o nome de cada uma), em vez de "Outros pontos";
+  - camada nova **Turistas desaparecidos (Port Gellhorn)**, em Mistérios e easter eggs, com os corpos em ordem;
+  - o nome dos pins sem regra não leva mais a palavra "Locations".
+
 ## 3.20.0 — 30/11/2026 · O robô traz tudo o que entra de novo
 
 Inclui tudo da 3.19.0 (e, com ela, das anteriores).

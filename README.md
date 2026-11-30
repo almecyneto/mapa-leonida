@@ -401,6 +401,10 @@ versão por cima), para os dados nunca ficarem mais velhos que os da fonte. Dá 
 - `npm run importar-fontes` faz a mesma coisa no seu computador (`--gtadb` inclui o gtadb; `--arquivo=locations.json --lugares=places.json` converte arquivos já baixados).
 - `npm run importar-fontes -- --so-mapa` refaz só os bairros e as ruas (`--bairros=districts.json --ruas=roads.json` para arquivos já baixados).
 
+**Aba Novidades (3.20.1):** o navegador guarda um resumo (hash curto) dos ids de pontos e veículos já vistos (`src/novos.js`).
+O que aparece de novo vai para a aba Novidades: o mapa mostra só aquilo, abrir a ficha tira da aba, "Já vi todas" limpa e, sem abrir,
+sai em 30 dias. Nada sai do aparelho.
+
 **O que mais o robô traz sozinho (3.20):**
 - **Fotos do jogo do gtadb:** quando o gtadb publica a captura de um lugar (`map/photos/6/<chave>,ig.jpg` no GitHub dele, que
   convida a usar), o pin ganha a aba "Foto do jogo", com crédito à Rockstar via gtadb. A foto da vida real fica de fora.

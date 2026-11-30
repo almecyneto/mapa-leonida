@@ -31,6 +31,14 @@ const POR_PAGINA = [
   [/^3D Universe Portal$/, (p, pg, n) => ({ sub: 'easter', titulo: /substation/i.test(p.secao) ? `Portal do Universo 3D: subestação ${n}` : `Portal do Universo 3D${p.titulo ? `: ${p.titulo}` : p.secao && !/^description$/i.test(p.secao) ? `: ${p.secao}` : ''}` })],
   // navios parados que viram ponto de referência
   [/^(Delmar|Reef Clipper II)$/, (p, pg) => ({ sub: 'atracao', titulo: `Navio ${pg.titulo}` })],
+  // academias (3.20.1): cada pin é uma academia, com o nome dela
+  [/^Gyms in GTA VI$/, (p) => ({ sub: 'academia', titulo: p.titulo || p.linha || 'Academia' })],
+  // mistério dos turistas desaparecidos de Port Gellhorn (3.20.1): os corpos, em ordem
+  [/^Gellhorn's Missing Tourists$/, (p, pg, n) => {
+    const ordem = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8 };
+    const k = ordem[String(p.titulo || p.secao).toLowerCase().match(/^(\w+) body/)?.[1] ?? ''] ?? n;
+    return { sub: 'desaparecidos', titulo: `Turistas desaparecidos: ${k}º corpo`, id: `gw-turistas-desaparecidos-${k}` };
+  }],
 ];
 /** Categoria guardada pelo wiki (store=yes) -> subcategoria. "town" e áreas ficam de fora (são regiões, não pontos). */
 const REGIOES_WIKI = /^(town|city|area|district|neighbou?rhood|region|county|island|zone)$/i;
@@ -95,7 +103,7 @@ export function converterPinsWiki(paginas, ctx = {}) {
         // sem regra: entra como "outro" (com o nome do wiki), menos marcação de região
         if (REGIOES_WIKI.test(String(p.guardar?.categoria ?? ''))) { rel.ignoradas[pg.titulo] = (rel.ignoradas[pg.titulo] || 0) + 1; continue; }
         const base = String(p.titulo || p.guardar?.nome || p.linha || '').trim() || pg.titulo;
-        const ctx = p.secao && !/^description$/i.test(p.secao) && p.secao !== base ? p.secao : '';
+        const ctx = p.secao && !/^(description|locations?|map|gallery)$/i.test(p.secao) && p.secao !== base ? p.secao : '';
         r = { sub: 'outro', titulo: `${base}${ctx ? ` · ${ctx}` : ''}`.slice(0, 120), semRegra: true };
         rel.semRegra[pg.titulo] = (rel.semRegra[pg.titulo] || 0) + 1;
       }

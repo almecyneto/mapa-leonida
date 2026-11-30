@@ -1,7 +1,8 @@
 /*
- * Novos no mapa (3.18). O navegador guarda um resumo (hash curto) de todos os ids de ponto que já viu.
- * Quando aparece um id que não estava lá, ele é "novo" e continua marcado por 7 dias, ou até a pessoa tocar
- * em "Já vi". Tudo fica só no aparelho. Testado em tests/leitores.test.mjs.
+ * Novidades no mapa (3.18; aba "Novidades" na 3.20.1). O navegador guarda um resumo (hash curto) de todos os ids de
+ * ponto e de veículo que já viu. Quando aparece um id que não estava lá, ele é novidade e fica na aba Novidades até a
+ * pessoa abrir a ficha dele (ou tocar em "Já vi todas"); depois de 30 dias sem abrir, sai sozinho.
+ * Tudo fica só no aparelho. Testado em tests/leitores.test.mjs.
  *
  * Cuidados:
  * • primeira visita: nada é novo, e o que chega nos primeiros 30 minutos (bases que carregam depois) também entra
@@ -11,7 +12,9 @@
  */
 export const CHAVE_NOVOS = 'o-corre:novos:v2';
 export const CHAVE_VISTOS_ANTIGA = 'o-corre:ids-vistos';
-export const DIAS_NOVO = 7;
+export const DIAS_NOVO = 30;
+/** Versão do que fica guardado: 2 = os veículos do catálogo também contam (3.20.1). */
+export const VERSAO_NOVOS = 2;
 export const JANELA_INICIAL_MS = 30 * 60 * 1000;
 export const MAX_VISTOS = 40000;
 const DIA_MS = 864e5;
@@ -32,29 +35,31 @@ export function lerEstado(raw, antigo = null) {
     if (g && typeof g === 'object' && typeof g.h === 'string' && dataValida(g.em)) {
       const novos = {};
       if (g.novos && typeof g.novos === 'object') for (const [id, q] of Object.entries(g.novos)) if (typeof id === 'string' && dataValida(q)) novos[id] = q;
-      return { em: g.em, vistos: new Set(g.h ? g.h.split('.') : []), novos };
+      return { em: g.em, vistos: new Set(g.h ? g.h.split('.') : []), novos, versao: Number.isInteger(g.v) ? g.v : 1 };
     }
   } catch { /* estragado: tenta o antigo */ }
   try {
     const a = antigo ? JSON.parse(antigo) : null;
-    if (a && typeof a.h === 'string' && a.h) return { em: dataValida(a.em) ? a.em : new Date(0).toISOString(), vistos: new Set(a.h.split('.')), novos: {} };
+    if (a && typeof a.h === 'string' && a.h) return { em: dataValida(a.em) ? a.em : new Date(0).toISOString(), vistos: new Set(a.h.split('.')), novos: {}, versao: 1 };
   } catch { /* sem nada que preste */ }
   return null;
 }
 
 /** Texto para guardar no localStorage. */
 export function serializar(estado) {
-  return JSON.stringify({ em: estado.em, h: [...estado.vistos].slice(-MAX_VISTOS).join('.'), novos: estado.novos });
+  return JSON.stringify({ v: VERSAO_NOVOS, em: estado.em, h: [...estado.vistos].slice(-MAX_VISTOS).join('.'), novos: estado.novos });
 }
 
 /**
  * Junta os ids de agora ao que já foi visto. Devolve o estado novo e os ids novos ainda valendo
  * (do que chegou por último para o mais antigo).
+ * `silenciosos`: ids que entram como já vistos sem virar novidade (ex.: os veículos, na primeira vez que passam a contar).
  */
-export function atualizarNovos(estado, ids, agora = new Date()) {
+export function atualizarNovos(estado, ids, agora = new Date(), { silenciosos = [] } = {}) {
   const t = agora.getTime(), iso = agora.toISOString();
-  if (!estado) return { estado: { em: iso, vistos: new Set(ids.map(hashId)), novos: {} }, novos: [] };
-  const desconhecidos = ids.filter(id => !estado.vistos.has(hashId(id)));
+  if (!estado) return { estado: { em: iso, vistos: new Set(ids.map(hashId)), novos: {}, versao: VERSAO_NOVOS }, novos: [] };
+  const quietos = new Set(silenciosos);
+  const desconhecidos = ids.filter(id => !quietos.has(id) && !estado.vistos.has(hashId(id)));
   const inicio = t - Date.parse(estado.em) < JANELA_INICIAL_MS;
   const trocouTudo = desconhecidos.length > Math.min(1500, ids.length * 0.4);
   const novos = {};
@@ -62,7 +67,7 @@ export function atualizarNovos(estado, ids, agora = new Date()) {
   if (!inicio && !trocouTudo) for (const id of desconhecidos) if (!novos[id]) novos[id] = iso;
   const vistos = new Set(estado.vistos);
   for (const id of ids) vistos.add(hashId(id));
-  return { estado: { em: estado.em, vistos, novos }, novos: ordenarNovos(novos) };
+  return { estado: { em: estado.em, vistos, novos, versao: VERSAO_NOVOS }, novos: ordenarNovos(novos) };
 }
 
 /** Ids do mais recente para o mais antigo. */

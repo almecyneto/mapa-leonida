@@ -128,7 +128,7 @@ export interface FichaGrupo { id: string; label: string; icon: Icon; campos: Fic
 /** Marcador criado pelo próprio jogador (só ele vê). */
 export interface CustomMarker { id: string; title: string; note: string; color: string; coordinates: Coords; createdAt: string }
 export type StatusFilter = 'todos' | 'achados' | 'faltam';
-export type SidebarTab = 'leonida' | 'roubos' | 'colecionaveis' | 'veiculos' | 'easter' | 'platina';
+export type SidebarTab = 'leonida' | 'roubos' | 'colecionaveis' | 'veiculos' | 'easter' | 'platina' | 'novos';
 export type TrophyTier = 'bronze' | 'prata' | 'ouro' | 'platina';
 export type TrophyRule =
   | { kind: 'sub'; sub: SubcategoryId; meta?: number }          // meta: quantos bastam (sem meta, todos)
@@ -278,7 +278,8 @@ export const CATEGORIES: Category[] = [
     ['flusher', 'Marcas No Flusher', Sparkle, 15, 'Marca No Flusher']]),
   cat('misterios', 'colecoes', 'Mistérios & easter eggs', '#E040FB', Sparkles, 'Como Encontrar', [
     ['easter', 'Easter eggs', Gift, 121, 'Easter egg'], ['ovni', 'OVNIs', Radar], ['fantasma', 'Fantasmas e noite', Ghost],
-    ['classico', 'Referências clássicas (1986)', CassetteTape], ['lenda', 'Lendas de Grassrivers', Footprints], ['submerso', 'Segredos submersos', Sparkle]]),
+    ['classico', 'Referências clássicas (1986)', CassetteTape], ['lenda', 'Lendas de Grassrivers', Footprints], ['submerso', 'Segredos submersos', Sparkle],
+    ['desaparecidos', 'Turistas desaparecidos (Port Gellhorn)', UserX]]),
   cat('fauna', 'natureza', 'Animais', '#A3E635', PawPrint, 'Como Encontrar', [
     ['caca-local', 'Áreas de caça', Target, 21, 'Área de caça'], ['caca', 'Animais de caça', Target, 61, 'Animal de caça'],
     ['peixe', 'Peixes', Fish, 35, 'Peixe'], ['pesca', 'Pontos de pesca', Fish, 36, 'Ponto de pesca'], ['ave', 'Aves', Bird, 60, 'Ave'],
@@ -703,7 +704,7 @@ export const HIGHLIGHTS: Highlight[] = [
   { id: 'arsenal', label: 'Arsenal', icon: Sword, color: '#FF4D6D', subs: ['arma', 'arma-unica', 'paraquedas', 'protecao', 'loja-armas'] },
   { id: 'garagem', label: 'Garagem dos sonhos', icon: Car, color: '#22D3EE', subs: ['unico', 'especial', 'wyman', 'gratis', 'encomenda', 'abandonado'] },
   { id: 'invasao', label: 'Cofres e invasões', icon: Vault, color: '#FFB347', subs: ['cofre', 'computador', 'porta', 'lab'] },
-  { id: 'misterio', label: 'Caça aos mistérios', icon: Sparkles, color: '#E040FB', subs: ['easter', 'ovni', 'fantasma', 'classico', 'lenda', 'submerso'] },
+  { id: 'misterio', label: 'Caça aos mistérios', icon: Sparkles, color: '#E040FB', subs: ['easter', 'ovni', 'fantasma', 'classico', 'lenda', 'submerso', 'desaparecidos'] },
   { id: 'colecao', label: 'Colecionador', icon: WalletCards, color: '#B15CFF', subs: [...CARTAS.map(c => c[0]), 'meteorito', 'flamingo', 'container', 'relogio', 'pacote', 'garrafa', 'maleta'] },
 ];
 
@@ -2880,11 +2881,11 @@ export function ProgressBar({ value, color, height = 'h-2.5' }: { value: number;
 }
 
 /** Categorias que o painel lista em cada aba (o mapa mostra o que estiver ligado; ao trocar de aba, liga só o daquela aba). */
-const TAB_SCOPE: Record<SidebarTab, CategoryId[] | null> = { leonida: null, roubos: ['roubos'], colecionaveis: ['reliquias', 'cartas', 'midia', 'exploracao'], veiculos: ['veiculos', 'servicos-auto', 'transporte'], easter: ['misterios'], platina: null };
+const TAB_SCOPE: Record<SidebarTab, CategoryId[] | null> = { leonida: null, roubos: ['roubos'], colecionaveis: ['reliquias', 'cartas', 'midia', 'exploracao'], veiculos: ['veiculos', 'servicos-auto', 'transporte'], easter: ['misterios'], platina: null, novos: null };
 /* Abas na ordem do que mais se procura: o mapa, veículos, coleção, segredos e, por fim, os roubos (que também estão nos chips). */
 const TABS: { id: SidebarTab; label: string; curto?: string }[] = [
   { id: 'leonida', label: 'Mapa' }, { id: 'veiculos', label: 'Veículos' }, { id: 'colecionaveis', label: 'Colecionáveis', curto: 'Coleção' },
-  { id: 'easter', label: 'Easter eggs' }, { id: 'roubos', label: 'Roubos' },
+  { id: 'easter', label: 'Easter eggs' }, { id: 'roubos', label: 'Roubos' }, { id: 'novos', label: 'Novidades' },
 ];
 /** O que liga no mapa ao entrar em cada aba (só aquilo: o resto sai do mapa). */
 const SUBS_DA_ABA = (t: SidebarTab): SubcategoryId[] => t === 'roubos' ? GRUPOS_ROUBO.flatMap(g => g.subs) : (TAB_SCOPE[t] ?? []).flatMap(c => CATEGORY[c].subs.map(x => x.id));
@@ -2993,10 +2994,12 @@ interface SidebarProps {
   onRaros?: (qual?: string) => void;
   /** Rota de coleta só com estes pontos (lista de easter eggs por tema). */
   onRotaDe?: (ids: string[], nome: string) => void;
+  /** Aba Novidades (3.20.1): o que entrou no mapa desde as visitas anteriores. */
+  novidades?: NovidadesPainel;
   /** Painel flutuante do HUD: onde abre (topo; no celular, também a distância do rodapé) e como fecha. */
   isMobile: boolean; topo: number; baixo: number; onClose(): void; onSave(): void; conta?: ContaResumo;
 }
-const TITULO_PAINEL: Record<SidebarTab, string> = { leonida: 'Camadas e listas', roubos: 'Roubos', colecionaveis: 'Colecionáveis', veiculos: 'Veículos', easter: 'Easter eggs', platina: 'Platina' };
+const TITULO_PAINEL: Record<SidebarTab, string> = { leonida: 'Camadas e listas', roubos: 'Roubos', colecionaveis: 'Colecionáveis', veiculos: 'Veículos', easter: 'Easter eggs', platina: 'Platina', novos: 'Novidades no mapa' };
 /** Itens sem local de uma subcategoria: números (abrem a ficha), +1 e −1 para contar rápido. */
 /*
  * Tradução de textos que chegaram em inglês das bases abertas. Usa o tradutor
@@ -3598,6 +3601,9 @@ export function mesmoItem(m: MapMarker): string[] {
 }
 /* Novos no mapa (3.18): o resumo do que já foi visto e a marca de novo por 7 dias ficam em src/novos.js. */
 export let NOVOS_AGORA = new Set<string>();
+/** Novidades que a pessoa abriu nesta visita: já saíram da aba, mas a ficha ainda mostra "Novo no mapa". */
+export const NOVOS_VISTOS_AGORA = new Set<string>();
+const eNovo = (id: string) => NOVOS_AGORA.has(id) || NOVOS_VISTOS_AGORA.has(id);
 /** Raio de "perto daqui" na ficha, em unidades do mapa (uns 2% da largura de Leonida). */
 export const RAIO_PERTO = 16;
 export interface PertoDaqui { perto: MapMarker[]; total: number; proximo: MapMarker | null }
@@ -3710,7 +3716,7 @@ interface BarraFiltrosProps {
   grupoAtivo: GrupoFiltro | null; opcoes: OpcaoRefino[]; refino: string | null; onRefino(id: string | null): void;
   region: RegionId | 'todas'; onRegion(r: RegionId | 'todas'): void;
   soComFoto: boolean; onSoComFoto(v: boolean): void; soUltimate: boolean; onSoUltimate(v: boolean): void;
-  /** Pontos novos desde a última visita (chip "Novos"). */
+  /** Novidades desde a última visita (chip "Novidades", que abre a aba). */
   novos?: number; novosAtivo?: boolean; onNovos?: () => void;
   /** Carros raros e escondidos (3.11): chip próprio, logo depois de "Carros e veículos". */
   raros?: number; rarosAtivo?: boolean; onRaros?: () => void;
@@ -3846,13 +3852,13 @@ function BarraFiltros(p: BarraFiltrosProps) {
   return (
     <div ref={p.barRef} data-ui className="absolute z-40 transition-[right] duration-300" style={p.style}>
       <FaixaRolavel role="toolbar" aria-label="O que mostrar no mapa" data-faixa="filtros" className="barra-filtros flex gap-2 px-0.5 pb-1 pt-0.5">
+        {p.novos || p.novosAtivo ? (
+          <button className={cx('chip', FOCUS)} aria-pressed={!!p.novosAtivo} data-filtro="novos" style={{ '--c': '#FFD84D' } as CSSProperties} onClick={p.onNovos}
+            title="O que entrou no mapa desde a sua última visita"><span className="chip-ico"><Sparkles size={15} /></span>Novidades{p.novos ? <span className="n">{p.novos}</span> : null}</button>
+        ) : null}
         <button className={cx('chip destaque', FOCUS)} aria-pressed={impOn} data-filtro="importantes" onClick={p.onImportantes}><span className="chip-ico"><Star size={15} /></span>Só os importantes</button>
         <button className={cx('chip', FOCUS)} aria-pressed={tudoOn} data-filtro="tudo" style={{ '--c': '#00F0FF' } as CSSProperties} onClick={p.onTudo}><span className="chip-ico"><Layers size={15} /></span>Mostrar tudo</button>
         <button className={cx('chip', FOCUS)} data-filtro="limpar" style={{ '--c': '#C4C2E0' } as CSSProperties} onClick={p.onLimpar} title="Tirar todos os pins do mapa"><span className="chip-ico livre"><Eraser size={17} /></span>Limpar mapa</button>
-        {p.novos ? (
-          <button className={cx('chip', FOCUS)} aria-pressed={!!p.novosAtivo} data-filtro="novos" style={{ '--c': '#FFD84D' } as CSSProperties} onClick={p.onNovos}
-            title="Pontos que entraram no mapa desde a sua última visita"><span className="chip-ico"><Sparkles size={15} /></span>Novos<span className="n">{p.novos}</span></button>
-        ) : null}
         {sep}
         {GRUPOS_FILTRO.map(g => g.id === 'carros' && p.raros && p.onRaros ? (
           <span key={g.id} className="contents">
@@ -4223,6 +4229,68 @@ function PainelFerramentas(p: FerramentasProps) {
 /* Dentro de cada seção, o que mais interessa primeiro (roubos antes de contratos, relíquias e easter eggs antes das cartas…). */
 const ORDEM_CAT = ['roubos', 'cofres', 'dinheiro', 'contratos', 'reliquias', 'misterios', 'cartas', 'midia', 'fauna', 'exploracao', 'veiculos', 'servicos-auto'];
 const ordemCat = (id: string) => { const i = ORDEM_CAT.indexOf(id); return i < 0 ? 99 : i; };
+/** Aba Novidades: a lista (de quando a aba abriu), o que ainda falta ver e as ações. */
+export interface NovidadesPainel { ids: string[]; pendentes: Set<string>; quando: Record<string, string>; onVerNoMapa(): void; onDispensar(): void; onHistorico(): void }
+function ListaNovidades({ d, completed, onOpen }: { d: NovidadesPainel; completed: Set<string>; onOpen(id: string): void }) {
+  const MAX = 200;
+  const itens = d.ids.map(id => MARKER[id] ?? VEICULO[id]).filter((m): m is MapMarker => !!m);
+  const pend = itens.filter(m => d.pendentes.has(m.id)).length;
+  const dia = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : '');
+  const historico = (
+    <button onClick={d.onHistorico} className={cx(SMALL_BTN, 'mt-4')} data-novidades-historico><Megaphone size={13} />Histórico do que mudou nos dados</button>
+  );
+  if (!itens.length) return (
+    <div className="rounded-xl border border-white/10 bg-white/[.03] p-4 text-center" data-novidades-vazio>
+      <Sparkles size={26} className="mx-auto text-[#FFD84D]" />
+      <p className="m-0 mt-2 font-bold">Você já viu todas as novidades</p>
+      <p className="m-0 mt-1 text-[13.5px] text-[#C4C2E0]">Quando entrar ponto, veículo ou missão nova no mapa, aparece aqui, com um aviso quando você abrir o site. As bases são conferidas 4 vezes por dia.</p>
+      {historico}
+    </div>
+  );
+  const veic = itens.filter(m => m.semLocal);
+  const grupos = [...CATEGORIES.map(c => ({ id: c.id, label: c.label, cor: c.color, itens: itens.filter(m => !m.semLocal && m.category === c.id) })),
+    { id: 'catalogo', label: 'Veículos novos no catálogo', cor: '#22D3EE', itens: veic }].filter(g => g.itens.length);
+  let mostrados = 0;
+  return (
+    <div data-novidades-lista>
+      <p className="m-0 text-[14px] text-[#C4C2E0]">
+        {pend ? <><b className="text-[#FFD84D]">{pend} {pend === 1 ? 'novidade para ver' : 'novidades para ver'}</b>{itens.length > pend ? ` · ${itens.length - pend} já vista${itens.length - pend > 1 ? 's' : ''}` : ''}</> : 'Você viu todas desta lista.'}
+        {' '}O mapa mostra só elas. Quando você abre a ficha, ela sai da aba.
+      </p>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <button className={cx(PRIMARY, 'h-11 px-3 text-[14px]')} onClick={d.onVerNoMapa} data-novidades-ver><MapIcon size={16} />Ver no mapa</button>
+        <button className={cx('inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#272B4D] bg-white/[.04] text-[14px] font-semibold hover:bg-white/10', FOCUS)} onClick={d.onDispensar} data-novidades-dispensar><Check size={16} />Já vi todas</button>
+      </div>
+      {grupos.map(g => (
+        <section key={g.id} className="mt-4" data-novidades-grupo={g.id}>
+          <h3 className="m-0 mb-1.5 flex items-center gap-2 text-[13px] font-bold uppercase tracking-[.06em] text-[#C4C2E0]"><span className="h-2.5 w-2.5 rounded-full" style={{ background: g.cor }} />{g.label}<span className="font-normal text-[#9A98BE]">· {g.itens.length}</span></h3>
+          <ul className="m-0 grid min-w-0 grid-cols-1 list-none gap-0.5 p-0">
+            {g.itens.map(m => {
+              if (mostrados >= MAX) return null;
+              mostrados++;
+              const visto = !d.pendentes.has(m.id);
+              return (
+                <li key={m.id} className="min-w-0">
+                  <button onClick={() => onOpen(m.id)} className={cx('flex w-full min-w-0 items-center gap-2.5 rounded-xl px-2.5 py-2 text-left hover:bg-white/5', FOCUS)} data-novidade-item={m.id} data-visto={visto ? '1' : undefined}>
+                    {!visto ? <span className="h-2 w-2 shrink-0 rounded-full bg-[#FFD84D]" aria-label="não vista" /> : <Check size={14} className="shrink-0 text-[#9A98BE]" aria-label="já vista" />}
+                    <span className="min-w-0 flex-1">
+                      <b className={cx('block truncate text-[14.5px] font-semibold', visto && 'text-[#9A98BE]')}>{m.title}</b>
+                      <small className="block truncate text-[12.5px] text-[#9A98BE]">{m.semLocal ? String(m.ficha?.classe ?? 'Catálogo de veículos') : `${SUB[m.subcategory]?.label ?? ''} · ${ondeFica(m)}`}{d.quando[m.id] ? ` · chegou em ${dia(d.quando[m.id])}` : ''}</small>
+                    </span>
+                    {completed.has(m.id) && <CircleCheck size={16} className="shrink-0 text-[#00F0FF]" />}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+      {itens.length > MAX && <p className="m-0 mt-3 text-[13px] text-[#9A98BE]">E mais {itens.length - MAX}: todas estão no mapa.</p>}
+      {historico}
+    </div>
+  );
+}
+
 function Sidebar(p: SidebarProps) {
   const { open, tab, completed, hiddenSubs, region, status } = p;
   const [expanded, setExpanded] = useState<Set<CategoryId>>(() => new Set());
@@ -4262,7 +4330,7 @@ function Sidebar(p: SidebarProps) {
           <h2 className="ff-display m-0 min-w-0 flex-1 truncate text-[24px] leading-none tracking-[.04em]">{TITULO_PAINEL[tab]}</h2>
           <button onClick={p.onClose} aria-label="Fechar o painel" className={cx('grid h-9 w-9 shrink-0 place-items-center rounded-lg text-[#C4C2E0] hover:bg-white/10 hover:text-[#F4F2FF]', FOCUS)}><X size={18} /></button>
         </div>
-        <div className="mt-3 grid grid-cols-2 gap-2">
+        {tab !== 'novos' && <><div className="mt-3 grid grid-cols-2 gap-2">
           <button aria-pressed={status === 'faltam'} onClick={() => p.onStatus(status === 'faltam' ? 'todos' : 'faltam')}
             className={cx('inline-flex h-10 items-center justify-center gap-2 rounded-xl border text-[13px] font-semibold transition', FOCUS,
               status === 'faltam' ? 'border-[#FF2A85]/70 bg-[#FF2A85]/15 text-[#F4F2FF]' : 'border-[#272B4D] bg-white/[.04] text-[#F4F2FF] hover:bg-white/10')}>
@@ -4274,8 +4342,8 @@ function Sidebar(p: SidebarProps) {
             {p.activeFilters > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[#00F0FF] px-1 text-[13px] leading-none text-[#070913]">{p.activeFilters}</span>}
           </button>
         </div>
-        <TipBubble />
-        {p.conta && !p.conta.codigo && (
+        <TipBubble /></>}
+        {tab !== 'novos' && p.conta && !p.conta.codigo && (
           <button onClick={p.conta.abrir} className={cx('mt-3 flex w-full items-center gap-2.5 rounded-xl border border-[#FFB84D]/40 bg-[#FFB84D]/[.08] px-3 py-2.5 text-left text-sm', FOCUS)} data-convite-codigo>
             <Cloud size={18} className="shrink-0 text-[#FFB84D]" /><span className="min-w-0 flex-1"><b>Salve seu progresso com um código</b><span className="block text-[13px] text-[#C4C2E0]">Sem cadastro: abre em qualquer aparelho</span></span><ChevronRight size={16} className="text-[#9A98BE]" />
           </button>
@@ -4299,7 +4367,9 @@ function Sidebar(p: SidebarProps) {
             ))}
           </div>
         )}
-        {tab === 'platina' ? (
+        {tab === 'novos' && p.novidades ? (
+          <ListaNovidades d={p.novidades} completed={completed} onOpen={p.onOpenMarker} />
+        ) : tab === 'platina' ? (
           <PlatinaPanel completed={completed} manual={p.manualTrophies} onToggle={p.onToggleTrophy} onShow={p.onShowTrophy} />
         ) : tab === 'roubos' ? (
           <ListaRoubos completed={completed} hiddenSubs={hiddenSubs} onToggleDone={p.onToggleDone} onIr={p.onIrNoMapa} onSolo={p.onSolo} />
@@ -5419,12 +5489,12 @@ function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, on
               </p>
             )}
             <MidiaDoPin m={m} cor={cat.color} tiles={tiles} onAmpliar={setFoto} onReport={onReport} />
-            {NOVOS_AGORA.has(m.id) && (
+            {eNovo(m.id) && (
               <p className="m-0 mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#FFD84D]/55 bg-[#FFD84D]/10 px-2.5 py-0.5 text-[13px] font-bold text-[#FFE58A]" data-novo-ficha>
                 <Sparkles size={13} />Novo no mapa
               </p>
             )}
-            <h3 id="pin-title" className={cx('ff-display m-0 text-[34px] uppercase leading-[1.02] [text-wrap:balance]', NOVOS_AGORA.has(m.id) ? 'mt-2' : 'mt-4')}>{m.title}</h3>
+            <h3 id="pin-title" className={cx('ff-display m-0 text-[34px] uppercase leading-[1.02] [text-wrap:balance]', eNovo(m.id) ? 'mt-2' : 'mt-4')}>{m.title}</h3>
             {guia && subtitulo && (
               <p className="m-0 mt-1.5 inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[13px] font-semibold text-[#F4F2FF]" style={{ borderColor: `${COR_TIPO[guia.tipoAtivacao]}66`, background: `${COR_TIPO[guia.tipoAtivacao]}1a` }} data-subtitulo>
                 {(() => { const I = ICONE_TIPO[guia.tipoAtivacao]; return <I size={13} className="shrink-0" style={{ color: COR_TIPO[guia.tipoAtivacao] }} />; })()}<span className="min-w-0">({subtitulo})</span>
@@ -5701,7 +5771,6 @@ const janela = <K extends keyof typeof import('./telas/janelas')>(nome: K) =>
   lazy(() => janelas().then(m => ({ default: m[nome] as never as ComponentType<any> })).catch(() => ({ default: SemJanela as ComponentType<any> })));
 const HelpModal = janela('HelpModal') as unknown as typeof import('./telas/janelas').HelpModal;
 const CodigoModal = janela('CodigoModal') as unknown as typeof import('./telas/janelas').CodigoModal;
-const NovosModal = janela('NovosModal') as unknown as typeof import('./telas/janelas').NovosModal;
 const DatasetModal = janela('DatasetModal') as unknown as typeof import('./telas/janelas').DatasetModal;
 const MarkerEditorModal = janela('MarkerEditorModal') as unknown as typeof import('./telas/janelas').MarkerEditorModal;
 const CustomMarkerModal = janela('CustomMarkerModal') as unknown as typeof import('./telas/janelas').CustomMarkerModal;
@@ -6714,7 +6783,7 @@ export default function App() {
   const revelar = useCallback((id: string) => { SPOILER.vistos.add(id); setSpoilerTick(t => t + 1); }, []);
   const spoilerValor = useMemo<SpoilerValor>(() => ({ cap: capitulo, tick: spoilerTick, setCap: setCapitulo, revelar }), [capitulo, spoilerTick, setCapitulo, revelar]);
   const [mais, setMais] = useState(false); // celular: folha "Mais" com as ferramentas
-  const [modal, setModal] = useState<null | 'progresso' | 'save' | 'ajuda' | 'dados' | 'conta' | 'novidades' | 'pix' | 'instalar' | 'codigo' | 'novos'>(null);
+  const [modal, setModal] = useState<null | 'progresso' | 'save' | 'ajuda' | 'dados' | 'conta' | 'novidades' | 'pix' | 'instalar' | 'codigo'>(null);
   // quem já usava o site e voltou numa versão nova vê o aviso de novidades (quem chega pela primeira vez, não)
   const [novaVersao, setNovaVersao] = useState(() => {
     try {
@@ -6788,14 +6857,16 @@ export default function App() {
     showToast(`Rota ${aqui ? 'de onde você está' : 'do centro do mapa'} até ${avisoRota}: ≈ ${textoDistancia(desenhoRota.unidades)} ${pelas ? 'pelas ruas' : 'em linha reta'}${aqui ? '' : '. Marque "Estou aqui" para sair de onde você está'}`);
     setAvisoRota(null);
   }, [avisoRota, desenhoRota, aqui, showToast]);
-  // novos no mapa (3.18): o que entrou desde as visitas anteriores fica marcado por 7 dias ou até "Já vi"
+  // novidades no mapa (3.18; aba "Novidades" na 3.20.1): o que entrou desde as visitas anteriores fica na aba até a pessoa abrir
   const [novos, setNovos] = useState<{ ids: string[]; quando: Record<string, string> }>({ ids: [], quando: {} });
+  /** Aba Novidades aberta: o mapa mostra só estas (a lista de quando a aba abriu, para o pin não sumir ao ser visto). */
+  const [modoNovos, setModoNovos] = useState<string[] | null>(null);
   const [avisoNovos, setAvisoNovos] = useState(false);
   const estadoNovos = useRef<EstadoNovos | null>(null);
   const guardarNovos = (e: EstadoNovos) => {
     estadoNovos.current = e;
     try { localStorage.setItem(CHAVE_NOVOS, serializar(e)); localStorage.removeItem(CHAVE_VISTOS_ANTIGA); } catch { /* sem armazenamento */ }
-    const ids = ordenarNovos(e.novos).filter(id => !!MARKER[id]);
+    const ids = ordenarNovos(e.novos).filter(id => !!MARKER[id] || !!VEICULO[id]);
     NOVOS_AGORA = new Set(ids);
     setNovos({ ids, quando: e.novos });
     return ids;
@@ -6804,7 +6875,9 @@ export default function App() {
     if (DATASET_SOURCE === 'editor') return; // cópia de trabalho do editor não é o mapa publicado
     try {
       const antes = estadoNovos.current ?? lerEstado(localStorage.getItem(CHAVE_NOVOS), localStorage.getItem(CHAVE_VISTOS_ANTIGA));
-      const r = atualizarNovos(antes, markersData.map(m => m.id));
+      // pins do mapa e veículos do catálogo; na primeira vez que os veículos contam (resumo de antes da 3.20.1), eles entram como vistos
+      const veic = veiculosData.map(v => v.id);
+      const r = atualizarNovos(antes, [...markersData.map(m => m.id), ...veic], new Date(), { silenciosos: antes && (antes.versao ?? 1) < 2 ? veic : [] });
       const ids = guardarNovos(r.estado);
       // avisa uma vez por sessão, quando há novos
       if (ids.length && !sessionStorage.getItem('o-corre:aviso-novos')) { sessionStorage.setItem('o-corre:aviso-novos', '1'); setAvisoNovos(true); }
@@ -6812,6 +6885,9 @@ export default function App() {
   }, [dataVersion]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!avisoNovos) return; const t = setTimeout(() => setAvisoNovos(false), 15000); return () => clearTimeout(t); }, [avisoNovos]);
   const dispensar = (ids: string[] | null = null) => { const e = dispensarNovos(estadoNovos.current, ids); if (e) guardarNovos(e); };
+  /** Abriu a ficha de uma novidade: ela sai da aba (a ficha aberta continua mostrando "Novo no mapa"). */
+  const vistoRef = useRef<(id: string) => void>(() => {});
+  vistoRef.current = (id: string) => { if (!NOVOS_AGORA.has(id)) return; NOVOS_VISTOS_AGORA.add(id); dispensar([id]); };
   // instalar como app (Chrome/Edge: aviso do navegador; iPhone: passo a passo)
   const { modo: modoInstalar, instalar } = useInstalar();
   const pedirInstalar = async () => {
@@ -6883,9 +6959,11 @@ export default function App() {
   useEffect(() => { setRefino(refinoPendente.current); refinoPendente.current = null; }, [grupoAtivo?.id]);
   const totalRaros = useMemo(() => markersData.filter(m => raridadeDoPin(m)).length, [dataVersion]); // eslint-disable-line react-hooks/exhaustive-deps
   const rarosAtivo = grupoAtivo?.id === 'carros' && !!refinoAtual?.id.startsWith('raros');
+  const modoNovosSet = useMemo(() => (modoNovos ? new Set(modoNovos) : null), [modoNovos]);
   const visibleMarkers = useMemo(() => {
     const q = norm(query.trim()), consulta = q ? consultaDe(query) : null;
     const source = stress ? markersData.concat(getStressMarkers()) : markersData;
+    if (modoNovosSet) return source.filter(m => m.id === selectedId || modoNovosSet.has(m.id)); // aba Novidades: só o que é novo
     return source.filter(m => m.id === selectedId || focoSet.has(m.id) || (
       (q.length >= 2 || !hiddenSubs.has(m.subcategory)) && // buscando, acha em todas as camadas (o mapa pode estar limpo)
       (!refinoAtual || refinoAtual.teste(m)) &&
@@ -6896,7 +6974,10 @@ export default function App() {
       (chapter === null || m.category !== 'historia' || m.chapter === chapter) &&
       (!soDoAmigo || !amigo || (amigo.ids.has(m.id) && !completed.has(m.id))) &&
       (!consulta || bateBusca(consulta, SEARCH_INDEX.get(m.id) ?? indiceBusca([m.title])))));
-  }, [query, hiddenSubs, region, status, completed, selectedId, focoSet, stress, chapter, dataVersion, soDoAmigo, amigo, refinoAtual, soComFoto, soUltimate]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [query, hiddenSubs, region, status, completed, selectedId, focoSet, stress, chapter, dataVersion, soDoAmigo, amigo, refinoAtual, soComFoto, soUltimate, modoNovosSet]); // eslint-disable-line react-hooks/exhaustive-deps
+  // mexeu em camada, busca ou filtro: sai do modo Novidades (o mapa volta a seguir os filtros)
+  const modoNovosRef = useRef(modoNovos); modoNovosRef.current = modoNovos;
+  useEffect(() => { if (modoNovosRef.current) { setModoNovos(null); setTab(t => (t === 'novos' ? 'leonida' : t)); } }, [hiddenSubs, query, region, status, refino, soComFoto, soUltimate, chapter, soDoAmigo]);
   const algumaLigada = ALL_SUBS.some(s => !hiddenSubs.has(s));
   useEffect(() => { if (algumaLigada || query.trim()) setConvite(false); }, [algumaLigada, query]);
   // ferramentas (rota, estou aqui): com o mapa limpo, usam os itens importantes
@@ -6911,6 +6992,7 @@ export default function App() {
     const m = findMarker(id); if (!m) return;
     setPlacing(false); setMoving(null); setConvite(false); setFoco([]);
     setSelectedId(id);
+    vistoRef.current(id);
     const alvo = fly ? alvosNoMapa(m) : [];
     if (fly && !alvo.length && !m.semLocal && !m.pendente) mapRef.current?.flyTo(m, { drawer: true });
     else if (fly && alvo.length) {
@@ -6935,8 +7017,18 @@ export default function App() {
     showToast(`${m.title}: toque no pin para ver a ficha`);
   };
   /** Vários pontos de uma vez (onde um veículo costuma aparecer): fecha tudo e enquadra todos. */
-  const novosAtivo = novos.ids.length > 0 && foco.length === novos.ids.length && foco[0] === novos.ids[0];
-  const verNovos = () => { setAvisoNovos(false); setModal('novos'); };
+  const novosAtivo = !!modoNovos;
+  /** Aba Novidades: abre a lista e deixa no mapa só o que é novo (até a pessoa sair ou mexer nos filtros). */
+  const verNovidadesMapa = () => {
+    setAvisoNovos(false); setMais(false); setConvite(false); setFerramenta(null); setToque(null); setPinsHidden(false); setFoco([]); closeDrawer();
+    setTab('novos'); setSidebarOpen(true);
+    const ids = novos.ids;
+    setModoNovos(ids);
+    const ms = ids.map(id => MARKER[id]).filter((m): m is MapMarker => !!m);
+    if (ms.length > 1) fitPontos(ms.map(m => m.coordinates)); else if (ms.length === 1) mapRef.current?.flyTo(ms[0], { perto: true });
+  };
+  const sairNovidades = () => { setModoNovos(null); setTab(t => (t === 'novos' ? 'leonida' : t)); if (isMobile) setSidebarOpen(false); };
+  const verNovos = () => (modoNovos ? sairNovidades() : verNovidadesMapa());
   const irNoMapaVarios = (ids: string[]) => {
     const ms = ids.map(id => MARKER[id]).filter((m): m is MapMarker => !!m);
     if (!ms.length) return;
@@ -7111,6 +7203,8 @@ export default function App() {
   /** Trocar de aba: abre a lista da aba e deixa no mapa só o daquela aba (Mapa não mexe no que está ligado). */
   const mudarAba = (t: SidebarTab) => {
     if (isMobile && t === tab && sidebarOpen && t !== 'leonida') { setSidebarOpen(false); return; } // celular: tocar de novo na aba fecha a lista
+    if (t === 'novos') { verNovidadesMapa(); return; }
+    setModoNovos(null);
     setTab(t); setConvite(false);
     if (t === 'leonida') return;
     setFerramenta(null); setSidebarOpen(true); closeDrawer();
@@ -7368,7 +7462,7 @@ export default function App() {
           crosshair={placing || editor || !!moving || !!toque} baseImage={baseImage} tiles={tiles} tilesDown={!officialBase || tilesStatus === 'falhou'}
           waitTiles={officialBase && layer !== 'poster' && tilesStatus === 'testando'} canvasMode={!pinsHidden && !clustering && visibleMarkers.length > 300}
           rota={desenhoRota?.pontos ?? null} aqui={aqui} calor={pontosCalor}
-          empty={(pinsHidden || mapaVazio || (visibleMarkers.length === 0 && algumaLigada)) && !placing && !editor && !toque && (
+          empty={!modoNovos && (pinsHidden || mapaVazio || (visibleMarkers.length === 0 && algumaLigada)) && !placing && !editor && !toque && (
             // centralizado no espaço livre entre os filtros e o dock; em tela baixa, encolhe e rola por dentro
             <div className="pointer-events-none absolute inset-x-0 z-10 flex items-center justify-center px-3"
               style={isMobile ? { top: hud.filtros + 8, bottom: DOCK_BAIXO + 8 } : { top: hud.filtros + 8, bottom: 24, paddingLeft: esquerda, paddingRight: direita }}>
@@ -7411,6 +7505,7 @@ export default function App() {
                 className={cx('h-9 shrink-0 whitespace-nowrap rounded-[9px] font-bold transition', FOCUS, isMobile ? 'px-2.5 text-[12.5px]' : 'px-3 text-[14px] xl:px-3.5',
                   tab === t.id ? 'bg-[#F4F2FF] text-[#0B0B18]' : 'text-[#C4C2E0] hover:bg-white/5 hover:text-[#F4F2FF]')}>
                 {t.curto && !largo ? <><span className="sr-only">{t.label}</span><span aria-hidden="true">{t.curto}</span></> : t.label}
+                {t.id === 'novos' && novos.ids.length > 0 && <span className="ml-1.5 inline-grid h-5 min-w-5 place-items-center rounded-full bg-[#FFD84D] px-1 align-[1px] text-[12px] leading-none text-[#070913]" data-aba-novos-n aria-label={`${novos.ids.length} novidades`}>{novos.ids.length > 99 ? '99+' : novos.ids.length}</span>}
               </button>
             ))}
           </nav>}
@@ -7463,12 +7558,21 @@ export default function App() {
           </div>
         )}
 
-        {avisoNovos && novos.ids.length > 0 && !banner && !modal && !selected && !(novaVersao) && (
+        {modoNovos && !sidebarOpen && !selected && !modal && (
+          <div data-ui data-modo-novos style={{ left: `calc(50% + ${bannerLeft / 2}px)`, top: hud.filtros + 8 + (calor && isMobile ? 46 : 0) }}
+            className={cx('absolute z-[46] flex max-w-[calc(100%_-_24px)] -translate-x-1/2 items-center gap-1 rounded-2xl py-1.5 pl-3 pr-1.5 text-sm font-semibold', PANEL)}>
+            <Sparkles size={16} className="shrink-0 text-[#FFD84D]" />
+            <span className="min-w-0 truncate">{isMobile ? 'Só novidades' : 'Só as novidades no mapa'}{modoNovos.length ? ` (${modoNovos.filter(id => MARKER[id]).length})` : ''}</span>
+            <button onClick={() => { setTab('novos'); setSidebarOpen(true); }} className={cx(SMALL_BTN, 'ml-1 shrink-0 whitespace-nowrap')} data-modo-novos-lista>Lista</button>
+            <button onClick={sairNovidades} className={cx(SMALL_BTN, 'shrink-0 whitespace-nowrap')} data-modo-novos-sair>{isMobile ? 'Mapa todo' : 'Ver o mapa todo'}</button>
+          </div>
+        )}
+        {avisoNovos && novos.ids.length > 0 && !modoNovos && !banner && !modal && !selected && !(novaVersao) && (
           <div data-ui data-aviso-novos style={{ left: `calc(50% + ${bannerLeft / 2}px)`, top: hud.filtros + 8 + (calor && isMobile ? 46 : 0) }}
             className={cx('absolute z-[46] flex max-w-[calc(100%_-_24px)] -translate-x-1/2 items-center gap-1 rounded-2xl py-1.5 pl-1.5 pr-1.5 text-sm font-semibold', PANEL)}>
-            <button onClick={verNovos} className={cx('flex min-w-0 items-center gap-2 rounded-xl py-1 pl-2 pr-3 hover:bg-white/5', FOCUS)}>
+            <button onClick={verNovidadesMapa} className={cx('flex min-w-0 items-center gap-2 rounded-xl py-1 pl-2 pr-3 hover:bg-white/5', FOCUS)}>
               <Sparkles size={17} className="shrink-0 text-[#FFD84D]" />
-              <span className="min-w-0 truncate">{novos.ids.length} {novos.ids.length === 1 ? 'ponto novo' : 'pontos novos'} no mapa: <span className="text-[#FFD84D]">ver quais</span></span>
+              <span className="min-w-0 truncate">{novos.ids.length} {novos.ids.length === 1 ? 'novidade' : 'novidades'} no mapa: <span className="text-[#FFD84D]">ver quais</span></span>
             </button>
             <button onClick={() => setAvisoNovos(false)} className={cx('grid h-8 w-8 shrink-0 place-items-center rounded-xl text-[#C4C2E0] hover:bg-white/10 hover:text-[#F4F2FF]', FOCUS)} aria-label="Fechar o aviso de pontos novos"><X size={15} /></button>
           </div>
@@ -7488,7 +7592,8 @@ export default function App() {
             {mais && <FolhaMais baixo={DOCK_BAIXO} onClose={() => setMais(false)} itens={[
               ...dockItens.filter((it): it is DockItem => it !== 'sep' && it.id !== 'camadas'),
               { id: 'ajuda', label: 'Dúvidas e atalhos', curto: 'Ajuda', icon: CircleHelp, run: () => setModal('ajuda') },
-              { id: 'novidades', label: 'Novidades', curto: 'Novidades', icon: Megaphone, marca: novaVersao, run: abrirNovidades },
+              { id: 'novos', label: 'Novidades no mapa', curto: 'Novidades', icon: Sparkles, marca: novos.ids.length > 0, run: verNovidadesMapa },
+              { id: 'novidades', label: 'O que mudou no site', curto: 'Versões', icon: Megaphone, marca: novaVersao, run: abrirNovidades },
               { id: 'salvar', label: 'Exportar ou importar progresso', curto: 'Salvar progresso', icon: FileJson, run: () => setModal('save') },
               ...(onInstalar ? [{ id: 'instalar', label: 'Instalar o app', curto: 'Instalar app', icon: Smartphone, run: onInstalar }] : []),
               { id: 'pix', label: 'Apoiar com Pix', curto: 'Apoiar', icon: Heart, run: () => setModal('pix') },
@@ -7517,7 +7622,17 @@ export default function App() {
           activeFilters={activeFilters} onClearFilters={() => clearFilters()} clustering={clustering} onClustering={setClustering} stress={stress} onStress={toggleStress}
           favSubs={favSubs} onToggleFav={toggleFav} onSolo={solo} chapter={chapter} onChapter={setChapter} editor={editor} onEditor={toggleEditor}
           onAddVeiculo={() => setEditorTarget({ coordinates: [0, 0], catalogo: true })} selectedId={selectedId} onIrNoMapa={irNoMapa}
-          onIrNoMapaVarios={irNoMapaVarios} onRaros={q => verRaros(q)} onRotaDe={rotaDe} />
+          onIrNoMapaVarios={irNoMapaVarios} onRaros={q => verRaros(q)} onRotaDe={rotaDe}
+          novidades={{
+            ids: modoNovos ?? novos.ids, pendentes: new Set(novos.ids), quando: novos.quando, onHistorico: abrirNovidades,
+            onVerNoMapa: () => {
+              if (!modoNovos) { verNovidadesMapa(); return; }
+              const ms = modoNovos.map(id => MARKER[id]).filter((m): m is MapMarker => !!m);
+              if (ms.length > 1) fitPontos(ms.map(m => m.coordinates)); else if (ms.length === 1) mapRef.current?.flyTo(ms[0], { perto: true });
+              closeSidebarOnMobile();
+            },
+            onDispensar: () => { const n = novos.ids.length; dispensar(); sairNovidades(); showToast(n ? `Pronto: ${n} ${n === 1 ? 'novidade vista' : 'novidades vistas'}` : 'Pronto'); },
+          }} />
         {!isMobile && !painelAberto && <div data-ui className="absolute bottom-4 z-30" style={{ left: 84 }}><Legenda /></div>}
 
         <PinDrawer marker={selected && escondido(selected, capitulo) ? missaoSemSpoiler(selected) : selected} onRevelar={selected && escondido(selected, capitulo) ? () => revelar(selected.id) : undefined} done={!!selected && completed.has(selected.id)} isMobile={isMobile} topo={hud.topo + 8} tiles={tiles} note={selected ? notes[selected.id] ?? '' : ''}
@@ -7557,9 +7672,7 @@ export default function App() {
           onImport={t => { importDataset(t); setModal(null); }} onRestore={() => { void restoreDataset(); setModal(null); }}
           onImage={f => { void uploadBaseImage(f); }} onRemoveImage={removeBaseImage} onClose={() => setModal(null)} />
       )}
-      {modal === 'novos' && <NovosModal ids={novos.ids} quando={novos.quando} completed={completed} onClose={() => setModal(null)}
-        onOpen={id => { setModal(null); openMarker(id); }} onVerTodos={() => { setModal(null); irNoMapaVarios(novos.ids); showToast(`${novos.ids.length} ${novos.ids.length === 1 ? 'ponto novo' : 'pontos novos'} no mapa`); }}
-        onDispensar={() => { dispensar(); setFoco([]); setModal(null); showToast('Pronto: nada mais marcado como novo'); }} />}
+
       {modal === 'codigo' && <CodigoModal salvo={salvo} pedido={codigoDoEndereco} toast={showToast} onClose={() => { setModal(null); setCodigoDoEndereco(null); }} onArquivo={() => { setModal('save'); setCodigoDoEndereco(null); }} />}
       {dicaPara && <ContribuirModal key={dicaPara.m.id} marker={dicaPara.m} perguntas={dicaPara.perguntas} toast={showToast} onClose={() => setDicaPara(null)} />}
       {editorTarget && (

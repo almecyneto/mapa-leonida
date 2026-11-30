@@ -734,7 +734,7 @@ export function NovidadesModal({ onClose, onAbrir }: { onClose(): void; onAbrir?
     return () => { vivo = false; };
   }, []);
   return (
-    <Modal title="Novidades" onClose={onClose} wide>
+    <Modal title="O que mudou no site" onClose={onClose} wide>
       <div className="px-5 pb-5 pt-2" data-novidades>
         <p className="m-0 text-[15px] text-[#C4C2E0]">Você está na versão <b className="text-[#FFB84D]">{VERSAO}</b> ({VERSAO_TITULO}). Cada versão inclui tudo o que veio antes.</p>
         {mudancas && <MudancasDados dados={mudancas} onAbrir={onAbrir ? id => { onClose(); onAbrir(id); } : undefined} />}
@@ -790,7 +790,7 @@ export function HelpModal({ onClose, onNovidades, onPix, onQr, onInstalar }: { o
     ['O que quer dizer cada desenho de pin?', 'Cada tipo tem o seu: carro de luxo e carro comum, banco, joalheria, cofre, grana, relógio, meteorito, easter egg, cada animal, as lojas, os eventos… A “Legenda” (canto de baixo, ou no painel Camadas) mostra todos.'],
     ['Como uso a rota de coleta?', 'No dock (a barra do lado; no celular, embaixo), abra “Rota de coleta”, escolha o que coletar e quantas paradas. A rota começa onde você marcou “Estou aqui” (ou no centro do mapa) e segue as ruas, com a distância aproximada em km. Onde não tem rua perto (mato, água, ilha), aquele trecho fica em linha reta; desmarque “Seguir as ruas” para ver tudo em linha reta. Com o mapa limpo, ela usa os itens importantes. Na ficha de um pin, “Rota até aqui” traça o caminho só até ele.'],
     ['O que é o bairro que aparece nos pins?', 'É o bairro onde o ponto fica (Vice Beach, Port Gellhorn, Hamlet…), pelos contornos do Open GTA 6 Map. Dá para buscar por ele também: “posto port gellhorn”, “oficina vice beach”. Fora dos bairros conhecidos, aparece só o condado.'],
-    ['O que é “Dados do mapa” em Novidades?', 'O robô do site confere as bases abertas 4 vezes por dia (o GTA Wiki, uma vez). Quando entra ou sai algum ponto, missão, troféu ou veículo, o dia aparece lá, com o que mudou; toque num item para abrir no mapa. Veículo novo no wiki entra sozinho no catálogo, e foto nova de um lugar no gtadb aparece sozinha na ficha.'],
+    ['O que é “Dados do mapa” em “O que mudou no site”?', 'O robô do site confere as bases abertas 4 vezes por dia (o GTA Wiki, uma vez). Quando entra ou sai algum ponto, missão, troféu ou veículo, o dia aparece lá, com o que mudou; toque num item para abrir no mapa. Veículo novo no wiki entra sozinho no catálogo, e foto nova de um lugar no gtadb aparece sozinha na ficha.'],
     ['Como comparo com um amigo?', 'Em “Comparar com amigo”, copie o seu link e mande. Quem abre vê o que só um ou só o outro achou. A lista vai dentro do próprio link, sem servidor.'],
     ['Por que alguns pins viram um círculo com número?', 'É o agrupamento: pins vizinhos se juntam quando o mapa está afastado. Toque no número para aproximar, ou desligue no painel Camadas, em “Ferramentas › Agrupar pins próximos”.'],
     ['Por que alguns pins não têm foto?', 'Só entra captura de verdade do jogo, nunca imagem inventada. Onde ainda não há, a ficha abre em “Onde fica no mapa” (um recorte aproximado do mapa com o pin no meio) e tem o botão para mandar uma foto.'],
@@ -805,13 +805,12 @@ export function HelpModal({ onClose, onNovidades, onPix, onQr, onInstalar }: { o
     ['Como achar os easter eggs?', 'Na aba Easter eggs, “Por tema” mostra os 71 agrupados (filmes e séries, homenagens ao GTA, lendas da Flórida, sobrenatural, alienígenas, enigmas, debaixo d’água, bichos, crimes, curiosidades e +18). Na ficha de cada um: onde fica, o que aparece na foto, o que está por trás do segredo, o que mais tem no mesmo lugar (cartas, cofres, armas, meteoritos) e os outros segredos por perto. Os +18 avisam antes e a foto só aparece se você pedir.'],
     ['Como acho os carros em garagens, os rosa ou a homenagem ao Paul Walker?', 'Toque em “Carros e veículos” na barra de cima: na segunda linha aparecem “Em garagens”, “Carros rosa”, “Homenagens” e “Só à noite”. Na ficha de cada veículo, “Onde e como pegar” diz se ele fica numa garagem, se precisa do clonador de chave e se tem rastreador, sempre como a base aberta descreve.'],
     ['Como evito spoiler da história?', 'Em Camadas › História › Missões principais, escolha “Sem spoiler” e diga em que capítulo você está. Os nomes das missões (e dos capítulos) que vêm depois ficam escondidos; toque em “ver” se quiser ver um. Ao marcar uma missão de um capítulo à frente como feita, o site entende que você chegou lá. A escolha fica só no seu navegador.'],
-    ['O que é o botão “Novos”?', 'As bases abertas ganham pontos quase todo dia. Quando você volta ao site, o botão “Novos” na barra de filtros mostra só o que entrou desde a sua última visita. O site guarda no seu navegador um resumo do que você já viu, nada sai do aparelho.'],
     ['Dá para usar como aplicativo?', 'Dá. No Android e no computador (Chrome ou Edge), toque em “Instalar o app” (em Dúvidas e atalhos, no rodapé do painel Camadas ou, no celular, em Mais). No iPhone, abra no Safari, toque em Compartilhar › Adicionar à Tela de Início. Depois da primeira visita, ele abre até sem internet.'],
     ['Como funciona a ficha no celular?', 'Ela abre baixa, só com o nome e os botões (Visitado, Próximo, rota), para o mapa continuar à vista. Toque no nome ou arraste a alça para cima para ver tudo; arraste para baixo para baixar ou fechar.'],
     ['O que é “Aproveite: falta perto daqui”?', 'Na ficha de um ponto, a lista do que ainda falta para os 100% em volta dele, do mais perto ao mais longe, de qualquer categoria. Assim você pega tudo de uma vez quando passa pela área.'],
     ['Para que serve o botão “Próximo”?', 'Depois de marcar um ponto como visitado, ele aparece no rodapé da ficha e leva ao que falta da mesma camada mais perto dali (o próximo meteorito, o próximo relógio…). No computador, a tecla N faz o mesmo.'],
     ['Como funciona a busca?', 'Digite do seu jeito: as palavras podem vir em qualquer ordem, sem acento e no plural. Apelidos e nomes em inglês também valem (OVNI, pé grande, carro de ouro, Miami, ATM). Errou uma letra? O mapa mostra o que tiver o nome parecido.'],
-    ['O que é o “Novos”?', 'São os pontos que entraram no mapa desde as suas visitas anteriores (as bases são atualizadas todo dia). Eles ficam marcados por 7 dias: toque no chip “Novos” para ver a lista, mostrar todos no mapa ou marcar como vistos.'],
+    ['O que é a aba “Novidades”?', 'É tudo o que entrou no mapa desde as suas visitas anteriores: pontos, veículos e missões (as bases são conferidas 4 vezes por dia). Quando tem novidade, o site avisa ao abrir. Toque em “Novidades” (no topo; no celular, o chip da barra de filtros ou o menu Mais): o mapa mostra só o que é novo e a lista fica do lado. Abriu a ficha, ela sai da aba; “Já vi todas” limpa de uma vez. A próxima novidade que entrar vai para lá. O site guarda no seu navegador um resumo do que você já viu: nada sai do aparelho.'],
     ['Preciso pagar ou criar conta?', 'Não. Tudo é gratuito e funciona sem cadastro. O código de salvamento é opcional e só serve para levar o progresso para outros aparelhos.'],
     ['Como cadastro pontos reais?', 'No painel Camadas, ligue “Ferramentas › Modo editor”. Clique no mapa para criar, use Editar/Mover/Excluir no painel do pin e exporte o JSON em “Dados e mapa-base”. Publique o arquivo como data/markers.json.'],
   ];
@@ -1028,48 +1027,3 @@ export function CodigoModal({ salvo, pedido, onClose, onArquivo, toast }: { salv
 }
 
 /* ---------- Novos no mapa (3.18) ---------- */
-export function NovosModal({ ids, quando, completed, onClose, onOpen, onVerTodos, onDispensar }: {
-  ids: string[]; quando: Record<string, string>; completed: Set<string>; onClose(): void; onOpen(id: string): void; onVerTodos(): void; onDispensar(): void;
-}) {
-  const MAX = 200;
-  const ms = ids.map(id => MARKER[id]).filter((m): m is MapMarker => !!m);
-  const grupos = CATEGORIES.map(c => ({ c, itens: ms.filter(m => m.category === c.id) })).filter(g => g.itens.length);
-  const dia = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : '');
-  let mostrados = 0;
-  return (
-    <Modal title="Novos no mapa" onClose={onClose}>
-      <div className="px-5 pb-5 pt-2" data-novos-janela>
-        <p className="m-0 text-sm text-[#C4C2E0]">
-          {ms.length === 1 ? 'Este ponto entrou' : `Estes ${ms.length} pontos entraram`} no mapa desde as suas visitas anteriores. A marca de novo some sozinha em 7 dias.
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <button className={PRIMARY} onClick={onVerTodos} data-novos-ver-todos><MapIcon size={17} />Mostrar todos no mapa</button>
-          <button className={MODAL_BTN} onClick={onDispensar} data-novos-dispensar><Check size={17} />Já vi todos</button>
-        </div>
-        {grupos.map(({ c, itens }) => (
-          <section key={c.id} className="mt-4" data-novos-grupo={c.id}>
-            <h4 className={cx(MODAL_H4, 'flex items-center gap-2')}><span className="h-2.5 w-2.5 rounded-full" style={{ background: c.color }} />{c.label} <span className="font-normal text-[#9A98BE]">· {itens.length}</span></h4>
-            <ul className="m-0 grid list-none gap-1 p-0">
-              {itens.map(m => {
-                if (mostrados >= MAX) return null;
-                mostrados++;
-                return (
-                  <li key={m.id}>
-                    <button onClick={() => onOpen(m.id)} className={cx('flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left hover:bg-white/5', FOCUS)} data-novo-item={m.id}>
-                      <span className="min-w-0 flex-1">
-                        <b className="block truncate text-[15px] font-semibold">{m.title}</b>
-                        <small className="block truncate text-[13px] text-[#C4C2E0]">{SUB[m.subcategory]?.label ?? ''} · {REGION[m.region]?.label ?? ''}{quando[m.id] ? ` · chegou em ${dia(quando[m.id])}` : ''}</small>
-                      </span>
-                      {completed.has(m.id) && <Check size={16} className="shrink-0 text-[#00F0FF]" />}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ))}
-        {ms.length > MAX && <p className="m-0 mt-3 text-[13px] text-[#9A98BE]">E mais {ms.length - MAX}: use “Mostrar todos no mapa” para ver todos.</p>}
-      </div>
-    </Modal>
-  );
-}

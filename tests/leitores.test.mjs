@@ -87,6 +87,17 @@ test('mapa do wiki: pins com contexto e conversão por página', () => {
   const outro = marcadores.find(m => m.subcategory === 'outro' && /Some_Random_Page$/.test(m.fonteUrl));
   assert.equal(outro.title, 'Some Random Page');
   assert.ok(marcadores.some(m => m.subcategory === 'outro' && /^Search for Tree Effigies/.test(m.title)), 'os outros pontos da missão (efígies) também entram');
+  // 3.20.1: regras novas para páginas que apareceram no wiki
+  const r2 = converterPinsWiki([
+    { titulo: 'Gyms in GTA VI', texto: '== Zenith ==\n=== Locations ===\n{{LeonidaDayMap|x:1000, y:-1000, title:Zenith}}\n== Ajax Gym ==\n=== Locations ===\n{{LeonidaDayMap|x:1400, y:-900, title:Ajax Gym}}' },
+    { titulo: "Gellhorn's Missing Tourists", texto: '== Second Body ==\n=== Locations ===\n{{LeonidaDayMap|x:-3000, y:3000, title:Second Body}}' },
+    { titulo: 'Ilayda', texto: '== Ilayda ==\n=== Locations ===\n{{LeonidaDayMap|x:500, y:500}}' },
+  ]);
+  assert.deepEqual(r2.marcadores.filter(m => m.subcategory === 'academia').map(m => m.title), ['Zenith', 'Ajax Gym'], 'academias do wiki viram Academias, com o nome');
+  const corpo = r2.marcadores.find(m => m.subcategory === 'desaparecidos');
+  assert.deepEqual([corpo.title, corpo.id], ['Turistas desaparecidos: 2º corpo', 'gw-turistas-desaparecidos-2'], 'turistas desaparecidos têm camada própria, em ordem');
+  assert.equal(r2.marcadores.find(m => m.subcategory === 'outro')?.title, 'Ilayda', 'seção "Locations" não entra no nome');
+  assert.deepEqual(Object.keys(r2.relatorio.semRegra), ['Ilayda']);
   assert.equal(relatorio.ignoradas['Some Random Page'], undefined);
   assert.ok(marcadores.every(m => m.fonteUrl.startsWith('https://gta.wiki/w/') && m.tags.includes('gtawiki')));
 });
@@ -643,7 +654,15 @@ test('novos no mapa e modo sem spoiler', async () => {
   assert.deepEqual(outroDia.novos.sort(), ['novo-1', 'novo-2'], 'continua novo nos dias seguintes, mesmo se a base falhar');
   const semFalha = N.atualizarNovos(outroDia.estado, [...ids, 'remota-1'], depois(50));
   assert.ok(!semFalha.novos.includes('remota-1'), 'os vistos só crescem: a base que falhou não volta como nova');
-  assert.deepEqual(N.atualizarNovos(volta.estado, ids, depois(24 * 8)).novos, [], 'some em 7 dias');
+  assert.deepEqual(N.atualizarNovos(volta.estado, ids, depois(24 * 8)).novos.sort(), ['novo-1', 'novo-2'], '3.20.1: fica até a pessoa ver (não some em 7 dias)');
+  assert.deepEqual(N.atualizarNovos(volta.estado, ids, depois(24 * 31)).novos, [], 'sem abrir em 30 dias, sai sozinho');
+  // 3.20.1: os veículos passam a contar; na primeira vez entram como já vistos (não viram 300 novidades de uma vez)
+  const veic = Array.from({ length: 30 }, (_, i) => `v-carro-${i}`);
+  const comVeic = N.atualizarNovos(N.lerEstado(salvo), [...ids, ...veic], depois(24), { silenciosos: veic });
+  assert.deepEqual(comVeic.novos, [], 'veículos já existentes não viram novidade');
+  assert.equal(JSON.parse(N.serializar(comVeic.estado)).v, N.VERSAO_NOVOS);
+  assert.equal(N.lerEstado(salvo).versao, 2); assert.equal(N.lerEstado(JSON.stringify({ em: t0.toISOString(), h: 'a.b' })).versao, 1, 'resumo de antes da 3.20.1');
+  assert.deepEqual(N.atualizarNovos(comVeic.estado, [...ids, ...veic, 'v-carro-novo'], depois(30)).novos, ['v-carro-novo'], 'veículo novo depois disso é novidade');
   assert.deepEqual(N.atualizarNovos(N.dispensarNovos(volta.estado), ids, depois(25)).novos, [], '"Já vi" tira a marca');
   assert.deepEqual(N.atualizarNovos(N.dispensarNovos(volta.estado, ['novo-1']), ids, depois(25)).novos, ['novo-2']);
   assert.deepEqual(N.atualizarNovos(primeira.estado, ids.map(i => 'x' + i), depois(24)).novos, [], 'fonte trocou quase todos os ids: não é "novo"');
@@ -1228,4 +1247,17 @@ test('notas do robô (3.20): última mudança e o que falta classificar, para a 
   const dados = readFileSync(new URL('../.github/workflows/atualizar-dados.yml', import.meta.url), 'utf8');
   assert.match(dados, /cron: '17 3,15,21 \* \* \*'/, 'bases do GitHub 4 vezes por dia');
   assert.equal((dados.match(/github\.event\.schedule == '17 9 \* \* \*'/g) ?? []).length, 2, 'o wiki, uma vez por dia');
+});
+
+test('aba Novidades (3.20.1): o mapa mostra só o que é novo, e abrir a ficha tira da aba', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /\{ id: 'novos', label: 'Novidades' \}/, 'aba no topo');
+  assert.match(app, /if \(modoNovosSet\) return source\.filter\(m => m\.id === selectedId \|\| modoNovosSet\.has\(m\.id\)\)/, 'no modo Novidades, só as novidades no mapa');
+  assert.match(app, /setSelectedId\(id\);\n {4}vistoRef\.current\(id\);/, 'abrir a ficha marca como vista');
+  assert.match(app, /data-aba-novos-n/, 'contador na aba');
+  assert.match(app, /data-modo-novos-sair/, 'dá para voltar ao mapa todo');
+  assert.match(app, /silenciosos: antes && \(antes\.versao \?\? 1\) < 2 \? veic : \[\]/, 'veículos de antes não viram novidade de uma vez');
+  assert.match(app, /'desaparecidos', 'Turistas desaparecidos \(Port Gellhorn\)'/);
+  const jan = readFileSync(new URL('../src/telas/janelas.tsx', import.meta.url), 'utf8');
+  assert.ok(!/export function NovosModal/.test(jan), 'a janela antiga de "Novos" saiu (virou a aba)');
 });
