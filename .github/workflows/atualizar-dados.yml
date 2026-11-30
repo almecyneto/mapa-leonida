@@ -8,7 +8,8 @@
 #   • missões, troféus, totais dos colecionáveis e os pins do mapa do GTA Wiki (src/wiki-base.ts e
 #     public/data/fontes/gtawiki.json); pin de página que o robô ainda não conhece entra em "Outros pontos das bases";
 #   • veículos do GTA Wiki (public/data/veiculos.json): veículo novo na lista do wiki entra sozinho no catálogo, e a
-#     ficha (fabricante, lugares, carroceria, preço) é preenchida;
+#     ficha (fabricante, lugares, carroceria, preço) é preenchida; veículo sem foto ganha a imagem da galeria do wiki
+#     (public/imagens/veiculos, com o crédito em creditos.json);
 #   • o resumo "o que mudou nos dados" (public/data/mudancas.json, na janela Novidades), comparando com
 #     o que o robô viu da última vez (scripts/estado/pontos-vistos.json). Esses dois arquivos não vão no zip do
 #     projeto: extrair uma versão nova não apaga o histórico.
@@ -82,6 +83,16 @@ jobs:
           CONTATO_WIKI: ${{ vars.CONTATO_WIKI }}
         run: node scripts/baixar-imagens-veiculos.mjs --fichas
 
+      - name: Fotos dos veículos que ainda não têm (GTA Wiki)
+        if: github.event_name != 'schedule' || github.event.schedule == '17 9 * * *'
+        continue-on-error: true
+        env:
+          CONTATO_WIKI: ${{ vars.CONTATO_WIKI }}
+        run: |
+          # com o "sharp", as imagens viram .webp (bem menores); sem ele, ficam no formato do wiki
+          npm install --no-save --no-package-lock --no-audit --no-fund --omit=dev sharp > /dev/null 2>&1 || echo "Sem sharp: as fotos ficam no formato do wiki."
+          node scripts/baixar-imagens-veiculos.mjs --fotos-faltando
+
       - name: O que mudou nos dados
         continue-on-error: true
         run: node scripts/resumir-mudancas.mjs
@@ -94,6 +105,7 @@ jobs:
           git config user.name "mapa-leonida-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data/fontes src/gtadb-base.ts src/wiki-base.ts src/bairros-base.ts public/data/veiculos.json public/data/ruas.json
+          if [ -d public/imagens/veiculos ]; then git add public/imagens/veiculos; fi
           if [ -f public/data/mudancas.json ]; then git add public/data/mudancas.json; fi
           if [ -d scripts/estado ]; then git add scripts/estado; fi
           if git diff --cached --quiet; then

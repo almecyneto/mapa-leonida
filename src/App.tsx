@@ -5654,13 +5654,13 @@ function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, on
 }
 
 /* ---------- 7.7 Modais ---------- */
-export function Modal({ title, onClose, children, wide }: { title: string; onClose(): void; children: ReactNode; wide?: boolean }) {
+export function Modal({ title, onClose, children, wide }: { title: string; onClose(): void; children: ReactNode; wide?: boolean | 'xl' }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(() => { closeRef.current?.focus(); }, []);
   return (
     <div className="fixed inset-0 z-[60] grid place-items-center bg-[#05020A]/75 p-4" onPointerDown={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div role="dialog" aria-modal="true" aria-label={title}
-        className={cx('thin-scroll max-h-[calc(100dvh_-_32px)] w-full overflow-auto rounded-[20px] border border-[#272B4D] bg-[#12142B] shadow-[0_30px_80px_rgba(0,0,0,.6)]', wide ? 'max-w-[680px]' : 'max-w-[560px]')}>
+        className={cx('thin-scroll max-h-[calc(100dvh_-_32px)] w-full overflow-auto rounded-[20px] border border-[#272B4D] bg-[#12142B] shadow-[0_30px_80px_rgba(0,0,0,.6)]', wide === 'xl' ? 'max-w-[1120px]' : wide ? 'max-w-[680px]' : 'max-w-[560px]')}>
         <div className="flex items-center justify-between gap-3 px-5 pb-1 pt-4">
           <h3 className="ff-display m-0 text-[30px] uppercase leading-none">{title}</h3>
           <button ref={closeRef} className={ICON_BTN} onClick={onClose} aria-label="Fechar"><X size={18} /></button>
@@ -5770,6 +5770,7 @@ function SemJanela({ onClose }: { onClose(): void }) {
 const janela = <K extends keyof typeof import('./telas/janelas')>(nome: K) =>
   lazy(() => janelas().then(m => ({ default: m[nome] as never as ComponentType<any> })).catch(() => ({ default: SemJanela as ComponentType<any> })));
 const HelpModal = janela('HelpModal') as unknown as typeof import('./telas/janelas').HelpModal;
+const FotosModal = janela('FotosModal') as unknown as typeof import('./telas/janelas').FotosModal;
 const CodigoModal = janela('CodigoModal') as unknown as typeof import('./telas/janelas').CodigoModal;
 const DatasetModal = janela('DatasetModal') as unknown as typeof import('./telas/janelas').DatasetModal;
 const MarkerEditorModal = janela('MarkerEditorModal') as unknown as typeof import('./telas/janelas').MarkerEditorModal;
@@ -6783,7 +6784,7 @@ export default function App() {
   const revelar = useCallback((id: string) => { SPOILER.vistos.add(id); setSpoilerTick(t => t + 1); }, []);
   const spoilerValor = useMemo<SpoilerValor>(() => ({ cap: capitulo, tick: spoilerTick, setCap: setCapitulo, revelar }), [capitulo, spoilerTick, setCapitulo, revelar]);
   const [mais, setMais] = useState(false); // celular: folha "Mais" com as ferramentas
-  const [modal, setModal] = useState<null | 'progresso' | 'save' | 'ajuda' | 'dados' | 'conta' | 'novidades' | 'pix' | 'instalar' | 'codigo'>(null);
+  const [modal, setModal] = useState<null | 'progresso' | 'save' | 'ajuda' | 'dados' | 'conta' | 'novidades' | 'pix' | 'instalar' | 'codigo' | 'fotos'>(null);
   // quem já usava o site e voltou numa versão nova vê o aviso de novidades (quem chega pela primeira vez, não)
   const [novaVersao, setNovaVersao] = useState(() => {
     try {
@@ -7432,6 +7433,7 @@ export default function App() {
       marca: f === 'rota' ? !!rota : f === 'aqui' ? !!aqui : f === 'comparar' ? !!amigo : false, run: () => abrirFerramenta(ferramenta === f ? null : f) })),
     { id: 'calor', label: calor ? 'Esconder o mapa de calor' : 'Mapa de calor: onde falta mais coisa', curto: 'Calor', icon: Flame, on: calor,
       run: () => { const v = !calor; setCalor(v); setConvite(false); if (v) showToast(algumaLigada ? 'Mapa de calor: quanto mais quente, mais coisa faltando nas camadas ligadas' : 'Mapa de calor: quanto mais quente, mais coisa faltando para os 100%'); } },
+    { id: 'fotos', label: 'Explorar por fotos', curto: 'Fotos', icon: ImageIcon, on: modal === 'fotos', run: () => { setMais(false); setModal('fotos'); } },
     'sep',
     ...(isMobile ? [] : [{ id: 'marcador', label: placing ? 'Cancelar marcador pessoal' : 'Criar marcador pessoal', curto: 'Marcador', icon: Star, on: placing, run: () => (placing ? setPlacing(false) : startPlacing()) }]),
     { id: 'segunda', label: 'Segunda tela', curto: 'Segunda tela', icon: MonitorSmartphone, on: segundaTela, run: toggleSegundaTela },
@@ -7665,6 +7667,7 @@ export default function App() {
       {modal === 'ajuda' && <HelpModal onClose={() => setModal(null)} onNovidades={abrirNovidades} onPix={copiarPix} onQr={() => setModal('pix')} onInstalar={onInstalar} />}
       {modal === 'pix' && <PixModal onClose={() => setModal(null)} toast={showToast} />}
       {modal === 'instalar' && <InstalarIphoneModal onClose={() => setModal(null)} />}
+      {modal === 'fotos' && <FotosModal completed={completed} onClose={() => setModal(null)} onOpen={id => { setModal(null); closeSidebarOnMobile(); openMarker(id); }} />}
       {modal === 'novidades' && <NovidadesModal onClose={() => setModal(null)} onAbrir={id => openMarker(id)} />}
       {modal === 'dados' && (
         <DatasetModal count={soProprios(markersData).length} baseImage={baseImage} downloads={downloads} toast={showToast} getExport={exportDataset}

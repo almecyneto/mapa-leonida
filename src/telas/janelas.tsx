@@ -9,8 +9,9 @@ import { AUTOR, PIX_APOIO } from '../dados/autor';
 import { VERSAO, VERSAO_DATA, VERSAO_TITULO } from '../versao';
 import { diaCurto, mudancasValidas, pinsNa } from '../mudancas.js';
 import type { Mudancas } from '../mudancas.js';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { LuArrowDown as ArrowDown, LuArrowUp as ArrowUp, LuCheck as Check, LuChevronDown as ChevronDown, LuCircleHelp as CircleHelp, LuCloud as Cloud, LuCloudOff as CloudOff, LuCopy as Copy, LuDownload as Download, LuExternalLink as ExternalLink, LuFileJson as FileJson, LuImage as ImageIcon, LuImagePlus as ImagePlus, LuImageUp as ImageUp, LuKeyboard as Keyboard, LuKeyRound as KeyRound, LuLink as LinkIcon, LuListChecks as ListChecks, LuListTree as ListTree, LuMap as MapIcon, LuMegaphone as Megaphone, LuQrCode as QrCode, LuRefreshCw as RefreshCw, LuRotateCcw as RotateCcw, LuShare2 as Share2, LuSmartphone as Smartphone, LuTrash2 as Trash2, LuTriangleAlert as TriangleAlert, LuUpload as Upload, LuX as X } from 'react-icons/lu';
+import { bairroDe, imgSrc, veiculosData } from '../App';
 import { ALL_SUBS, Apoio, BaseImage, CATEGORIES, CATEGORY, CHAPTERS, CHARACTER_LABEL, CLASSE_SUB, CUSTOM_COLORS, CodigoApi, CategoryId, Character, ContaResumo, ConviteConta, Coords, LIMITE_DICA, CustomMarker, DADOS_EM, DATASET_SOURCE, DownloadsApi, FICHAS, FIELD, FOCUS, FONTES, FichaRascunho, Foto, FotosLocaisSection, ICON_BTN, KEYS, LOCAL_IMG, Legenda, MARKER, MESCLA, MODAL_BTN, MODAL_H4, MODAL_TA, MapMarker, Midia, Modal, Novidade, OCULTOS, PIX_COPIA_E_COLA, PIX_QR, PRIMARY, ProgressBar, REGION, REGIONS, REPORT_ENDPOINT, REPORT_TYPES, REWARD_LABEL, RegionId, Requirements, Reward, SELECT, SMALL_BTN, SUB, SubcategoryId, TextoMd, VEICULO, VEIC_SOURCE, WEATHER_LABEL, Weather, blob, cat, clamp, classeIndex, compartilharProgresso, contaNoProgresso, copiarTexto, cx, dataCurta, downloadText, escondido, fichaCampos, fichaParaRascunho, hoje, juntar, markersData, norm, novidadesValidas, numBR, onde, pendentesData, pl, prepararFoto, progressoDe, rascunhoParaFicha, regionAt, safeImageSrc, saveLocalImage, slugify, StatusCodigo } from '../App';
 
 export function ProgressModal({ completed, onClose, onOpen, conta, toast }: { completed: Set<string>; onClose(): void; onOpen(id: string): void; conta?: ContaResumo; toast(m: string): void }) {
@@ -810,6 +811,7 @@ export function HelpModal({ onClose, onNovidades, onPix, onQr, onInstalar }: { o
     ['O que é “Aproveite: falta perto daqui”?', 'Na ficha de um ponto, a lista do que ainda falta para os 100% em volta dele, do mais perto ao mais longe, de qualquer categoria. Assim você pega tudo de uma vez quando passa pela área.'],
     ['Para que serve o botão “Próximo”?', 'Depois de marcar um ponto como visitado, ele aparece no rodapé da ficha e leva ao que falta da mesma camada mais perto dali (o próximo meteorito, o próximo relógio…). No computador, a tecla N faz o mesmo.'],
     ['Como funciona a busca?', 'Digite do seu jeito: as palavras podem vir em qualquer ordem, sem acento e no plural. Apelidos e nomes em inglês também valem (OVNI, pé grande, carro de ouro, Miami, ATM). Errou uma letra? O mapa mostra o que tiver o nome parecido.'],
+    ['Como acho um lugar pela foto?', 'Abra “Explorar por fotos” (no dock; no celular, no menu Mais): são as fotos do jogo dos lugares e veículos do mapa. Filtre pelo tipo ou pelo bairro, marque “Só o que falta” ou embaralhe, e toque na foto para abrir o ponto no mapa.'],
     ['O que é a aba “Novidades”?', 'É tudo o que entrou no mapa desde as suas visitas anteriores: pontos, veículos e missões (as bases são conferidas 4 vezes por dia). Quando tem novidade, o site avisa ao abrir. Toque em “Novidades” (no topo; no celular, o chip da barra de filtros ou o menu Mais): o mapa mostra só o que é novo e a lista fica do lado. Abriu a ficha, ela sai da aba; “Já vi todas” limpa de uma vez. A próxima novidade que entrar vai para lá. O site guarda no seu navegador um resumo do que você já viu: nada sai do aparelho.'],
     ['Preciso pagar ou criar conta?', 'Não. Tudo é gratuito e funciona sem cadastro. O código de salvamento é opcional e só serve para levar o progresso para outros aparelhos.'],
     ['Como cadastro pontos reais?', 'No painel Camadas, ligue “Ferramentas › Modo editor”. Clique no mapa para criar, use Editar/Mover/Excluir no painel do pin e exporte o JSON em “Dados e mapa-base”. Publique o arquivo como data/markers.json.'],
@@ -1027,3 +1029,95 @@ export function CodigoModal({ salvo, pedido, onClose, onArquivo, toast }: { salv
 }
 
 /* ---------- Novos no mapa (3.18) ---------- */
+
+/* ---------- Explorar por fotos (3.21) ---------- */
+/**
+ * Galeria com as fotos do jogo que o mapa tem (Open GTA 6 Map, gtadb, fotos dos veículos): filtra por tipo e por bairro,
+ * e tocar na foto abre o ponto no mapa. As imagens carregam aos poucos (48 por vez, só as que aparecem na tela).
+ */
+export function FotosModal({ completed, onClose, onOpen }: { completed: Set<string>; onClose(): void; onOpen(id: string): void }) {
+  const PAGINA = 48;
+  type Item = { m: MapMarker; src: string; grupo: string; onde: string };
+  const [grupo, setGrupo] = useState('todos');
+  const [onde, setOnde] = useState('todos');
+  const [faltam, setFaltam] = useState(false);
+  const [n, setN] = useState(PAGINA);
+  const [ordem, setOrdem] = useState(0); // 0 = por tipo; >0 = embaralhado (semente)
+  const [quebradas, setQuebradas] = useState<Set<string>>(() => new Set());
+  const todos = useMemo<Item[]>(() => {
+    const out: Item[] = [];
+    for (const m of markersData) {
+      const f = m.midia?.[0]?.src;
+      if (!f || m.semLocal || m.pendente) continue;
+      const b = bairroDe(m), r = REGION[m.region]?.label ?? '';
+      out.push({ m, src: imgSrc(f), grupo: m.category, onde: b || r });
+    }
+    for (const v of veiculosData) { const f = v.midia?.[0]?.src; if (f) out.push({ m: v, src: imgSrc(f), grupo: 'catalogo', onde: '' }); }
+    return out;
+  }, []);
+  const grupos = useMemo(() => {
+    const c = new Map<string, number>();
+    for (const it of todos) c.set(it.grupo, (c.get(it.grupo) ?? 0) + 1);
+    const lista = CATEGORIES.filter(k => c.has(k.id)).map(k => ({ id: k.id, label: k.label, cor: k.color, n: c.get(k.id)! }));
+    if (c.has('catalogo')) lista.push({ id: 'catalogo', label: 'Veículos', cor: '#22D3EE', n: c.get('catalogo')! });
+    return lista;
+  }, [todos]);
+  const lugares = useMemo(() => [...new Set(todos.map(it => it.onde).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR')), [todos]);
+  const filtrados = useMemo(() => {
+    let l = todos.filter(it => (grupo === 'todos' || it.grupo === grupo) && (onde === 'todos' || it.onde === onde) && (!faltam || !completed.has(it.m.id)) && !quebradas.has(it.m.id));
+    if (ordem) {
+      // embaralha com semente (a ordem não muda a cada render)
+      let x = ordem >>> 0; const rnd = () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
+      l = l.map(it => [rnd(), it] as const).sort((a, b) => a[0] - b[0]).map(p => p[1]);
+    }
+    return l;
+  }, [todos, grupo, onde, faltam, ordem, quebradas, completed]);
+  useEffect(() => setN(PAGINA), [grupo, onde, faltam, ordem]);
+  const chip = (on: boolean) => cx('inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[13px] font-semibold transition', FOCUS, on ? 'border-[#FF2A85] bg-[#FF2A85]/15 text-[#F4F2FF]' : 'border-[#272B4D] text-[#C4C2E0] hover:bg-white/5');
+  return (
+    <Modal title="Explorar por fotos" onClose={onClose} wide="xl">
+      <div className="px-5 pb-5 pt-2" data-fotos-janela>
+        <p className="m-0 text-[14px] text-[#C4C2E0]"><b className="text-[#F4F2FF]">{todos.length.toLocaleString('pt-BR')} fotos do jogo</b> dos lugares e veículos do mapa. Viu um lugar no jogo e não sabe onde fica? Procure pela foto e toque para abrir no mapa.</p>
+        <div className="sem-barra mt-3 flex gap-1.5 overflow-x-auto pb-1" role="group" aria-label="Tipo de lugar" data-fotos-grupos>
+          <button className={chip(grupo === 'todos')} aria-pressed={grupo === 'todos'} onClick={() => setGrupo('todos')}>Tudo <span className="text-[#9A98BE]">{todos.length}</span></button>
+          {grupos.map(g => (
+            <button key={g.id} className={chip(grupo === g.id)} aria-pressed={grupo === g.id} onClick={() => setGrupo(g.id)} data-fotos-grupo={g.id}>
+              <span className="h-2.5 w-2.5 rounded-full" style={{ background: g.cor }} />{g.label} <span className="text-[#9A98BE]">{g.n}</span>
+            </button>
+          ))}
+        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <label className="flex items-center gap-2 text-[13px] font-semibold">Onde
+            <select value={onde} onChange={e => setOnde(e.target.value)} className={cx(SELECT, 'mt-0 h-9 w-auto min-w-[150px] text-[14px]')} data-fotos-onde>
+              <option value="todos">Leonida inteira</option>
+              {lugares.map(l => <option key={l} value={l}>{l}</option>)}
+            </select>
+          </label>
+          <label className="flex cursor-pointer items-center gap-2 text-[13px] font-semibold"><input type="checkbox" checked={faltam} onChange={e => setFaltam(e.target.checked)} className="h-4 w-4 accent-[#FF2A85]" />Só o que falta</label>
+          <button className={SMALL_BTN} onClick={() => setOrdem(o => (o ? 0 : (Date.now() % 100000) + 1))} data-fotos-embaralhar>{ordem ? 'Voltar à ordem por tipo' : 'Embaralhar'}</button>
+          <span className="ml-auto text-[13px] text-[#9A98BE]">{filtrados.length.toLocaleString('pt-BR')} {filtrados.length === 1 ? 'foto' : 'fotos'}</span>
+        </div>
+        {filtrados.length === 0 ? <p className="m-0 mt-4 rounded-xl border border-white/10 bg-white/[.03] p-4 text-sm text-[#C4C2E0]">Nenhuma foto com esses filtros.</p> : (
+          <ul className="m-0 mt-3 grid list-none gap-2 p-0 [grid-template-columns:repeat(auto-fill,minmax(150px,1fr))]" data-fotos-grade>
+            {filtrados.slice(0, n).map(({ m, src, onde: o }) => (
+              <li key={m.id} className="min-w-0">
+                <button onClick={() => onOpen(m.id)} className={cx('group relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#272B4D] bg-[#070913] text-left', FOCUS)} data-foto-item={m.id} title={m.title}>
+                  <img src={src} alt={m.title} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    onError={() => setQuebradas(q => new Set(q).add(m.id))} />
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-2 pb-1.5 pt-5">
+                    <b className="block truncate text-[13px] leading-tight text-white">{m.title}</b>
+                    <small className="block truncate text-[11.5px] text-[#C4C2E0]">{m.semLocal ? String(m.ficha?.classe ?? 'Veículo') : `${SUB[m.subcategory]?.label ?? ''}${o ? ` · ${o}` : ''}`}</small>
+                  </span>
+                  {completed.has(m.id) && <span className="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-[#00F0FF] text-[#070913]" aria-label="já achado"><Check size={14} /></span>}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {filtrados.length > n && <div className="mt-3 text-center"><button className={PRIMARY} onClick={() => setN(x => x + PAGINA)} data-fotos-mais>Mostrar mais fotos ({(filtrados.length - n).toLocaleString('pt-BR')})</button></div>}
+        <p className="m-0 mt-4 text-[12px] text-[#9A98BE]">Fotos: capturas do jogo © Rockstar Games, via Open GTA 6 Map, gtadb.org (CC BY 4.0) e GTA Wiki. O crédito de cada uma aparece na ficha.</p>
+      </div>
+    </Modal>
+  );
+}
+

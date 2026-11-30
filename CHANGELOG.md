@@ -7,6 +7,23 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.21.0 — 30/11/2026 · Explorar por fotos
+
+Inclui tudo da 3.20.1 (e, com ela, das anteriores).
+
+- **Explorar por fotos**: uma galeria com as fotos do jogo que o mapa tem (cerca de 2.700 entre lugares e veículos), no dock (no
+  celular, no menu Mais):
+  - filtra por tipo (Grana e roubos, Coleção, Segredos, Veículos…) e por bairro, com "Só o que falta" e "Embaralhar";
+  - tocou na foto, o mapa abre o ponto (ou a ficha do veículo);
+  - as fotos carregam aos poucos (48 por vez, só as que aparecem na tela).
+- **Mais fotos do gtadb**: prédios sem nome que têm captura no jogo e que interessam (dá para entrar, lojas, hotéis, lazer, prédios
+  públicos) entram na camada Prédios e endereços, com a foto: são cerca de 50 a mais, e cerca de 940 pins do gtadb com foto no total.
+- **Fotos dos veículos sozinhas**: o robô baixa, uma vez por dia, a imagem da galeria do GTA Wiki dos veículos que ainda não têm
+  foto, inclusive os que acabaram de entrar no catálogo (só quando a galeria liga a imagem à página do veículo, sem chute pelo nome).
+  Crédito em cada foto (Rockstar Games, via GTA Wiki) e a origem anotada em `public/imagens/veiculos/creditos.json`.
+- As fotos da vida real do gtadb continuam de fora: muitas são capturas do Google Street View (com a marca do Google) ou fotos de
+  terceiros, que o gtadb não tem como liberar.
+
 ## 3.20.1 — 30/11/2026 · Aba Novidades
 
 Inclui tudo da 3.20.0 (e, com ela, das anteriores).

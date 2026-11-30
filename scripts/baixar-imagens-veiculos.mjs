@@ -23,6 +23,12 @@
  * Opções: --largura=1280  --pausa=1500 (ms entre downloads)  --saida=pasta  --forcar (baixa de novo)
  *         --sem-webp (com o pacote "sharp" instalado, as imagens viram .webp; isto desliga)
  *
+ * Só as fotos que faltam (o robô roda todo dia, 3.21):
+ *   node scripts/baixar-imagens-veiculos.mjs --fotos-faltando
+ *     baixa só a imagem dos veículos que ainda não têm foto em public/imagens/veiculos (inclusive os que acabaram de
+ *     entrar no catálogo), só quando a galeria liga a imagem à página do veículo (sem chute pelo nome), no máximo 60
+ *     por vez, e já publica (copia, liga no veiculos.json e anota o crédito em creditos.json).
+ *
  * Fichas (texto, sem imagens):
  *   node scripts/baixar-imagens-veiculos.mjs --fichas
  *     lê a infobox de cada veículo no wiki e preenche em public/data/veiculos.json o que valer
@@ -52,6 +58,9 @@ const SAIDA = resolve(RAIZ, String(arg('saida', 'imagens-veiculos')));
 const FORCAR = !!arg('forcar', false), APLICAR = !!arg('aplicar', false), SEM_WEBP = !!arg('sem-webp', false);
 const CONTATO = arg('contato', process.env.CONTATO_WIKI ?? '');
 const FICHAS = !!arg('fichas', false), FORCAR_FICHAS = !!arg('forcar-fichas', false);
+const FALTANDO = !!arg('fotos-faltando', false), MAX_FOTOS = 60;
+const DEST_FOTOS = join(RAIZ, 'public', 'imagens', 'veiculos');
+const temFoto = id => ['.webp', '.jpg', '.jpeg', '.png', '.gif'].some(e => existsSync(join(DEST_FOTOS, id + e)));
 // identificação honesta, só ASCII, no formato recomendado pelo MediaWiki: nome/versão (contato) biblioteca/versão
 const UA = `MapaLeonidaBot/1.1 (fan map, non-commercial${CONTATO ? `; ${String(CONTATO).replace(/[^\x20-\x7e]/g, '')}` : ''}) node/${process.versions.node}`;
 const CREDITO = 'Rockstar Games (via GTA Wiki)';
@@ -191,6 +200,7 @@ async function main() {
   console.log(`  ${tabela.lista.length} itens na tabela${novosNoWiki.length ? ` (${novosNoWiki.length} ainda fora do catálogo: veja relatorio.json)` : ', todos no catálogo'}.`);
   await espera(PAUSA);
   if (FICHAS) return fichas(tabela, porId, classes, novosNoWiki);
+  if (FALTANDO && [...porId.keys()].every(temFoto)) { console.log('Todos os veículos do catálogo já têm foto.'); return; }
   console.log('Lendo a galeria de imagens…');
   const galeria = lerGaleria(await htmlDe('Vehicles_in_GTA_VI/images'));
   console.log(`  ${galeria.length} imagens na galeria.\n`);
@@ -211,10 +221,18 @@ async function main() {
   }
   console.log(`Ligadas ao catálogo: ${ligados.length} · sem par: ${sobras.length}`);
 
+  // --fotos-faltando: só quem ainda não tem foto, e só ligação pela página do veículo (sem chute pelo nome)
+  let alvo = ligados;
+  if (FALTANDO) {
+    alvo = ligados.filter(x => x.como === 'pagina' && !temFoto(x.id)).slice(0, MAX_FOTOS);
+    console.log(`Faltando foto e com imagem no wiki: ${alvo.length}${alvo.length ? ` (${alvo.map(x => x.titulo).join(', ')})` : ''}`);
+    if (!alvo.length) return;
+  }
+
   // endereços (versões reduzidas) em lotes de 50
   const info = new Map();
-  for (let i = 0; i < ligados.length; i += 50) {
-    const lote = ligados.slice(i, i + 50);
+  for (let i = 0; i < alvo.length; i += 50) {
+    const lote = alvo.slice(i, i + 50);
     const j = await api({ action: 'query', prop: 'imageinfo', iiprop: 'url|size|user', iiurlwidth: String(LARGURA), titles: lote.map(x => 'File:' + x.arquivo).join('|') });
     const norm = new Map((j.query.normalized ?? []).map(n => [n.to, n.from]));
     for (const p of j.query.pages ?? []) {
@@ -234,10 +252,10 @@ async function main() {
   mkdirSync(SAIDA, { recursive: true });
   const manifesto = [];
   let n = 0, baixadas = 0, puladas = 0, falhas = 0;
-  for (const x of ligados) {
+  for (const x of alvo) {
     n++;
     const ii = info.get(x.arquivo) ?? info.get(x.arquivo.replace(/_/g, ' '));
-    if (!ii) { falhas++; console.log(`  [${n}/${ligados.length}] ${x.titulo}: sem endereço da imagem`); continue; }
+    if (!ii) { falhas++; console.log(`  [${n}/${alvo.length}] ${x.titulo}: sem endereço da imagem`); continue; }
     const url = ii.thumburl ?? ii.url;
     const ext = sharp ? '.webp' : (extname(new URL(url).pathname).toLowerCase() || '.jpg');
     const arquivo = `${x.id}${ext}`, destino = join(SAIDA, arquivo);
@@ -253,8 +271,8 @@ async function main() {
       if (sharp) buf = await sharp(buf).resize({ width: LARGURA, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
       writeFileSync(destino, buf);
       baixadas++; manifesto.push({ ...reg, baixadoEm: new Date().toISOString() });
-      console.log(`  [${n}/${ligados.length}] ${x.titulo} → ${arquivo} (${Math.round(buf.length / 1024)} KB)`);
-    } catch (e) { falhas++; console.log(`  [${n}/${ligados.length}] ${x.titulo}: falhou (${e.message})`); }
+      console.log(`  [${n}/${alvo.length}] ${x.titulo} → ${arquivo} (${Math.round(buf.length / 1024)} KB)`);
+    } catch (e) { falhas++; console.log(`  [${n}/${alvo.length}] ${x.titulo}: falhou (${e.message})`); }
     await espera(PAUSA);
   }
 
@@ -266,7 +284,7 @@ async function main() {
   const conferir = manifesto.filter(m => m.ligadoPor !== 'pagina');
   if (conferir.length) console.log(`Confira ${conferir.length} ligação(ões) (feitas pelo nome ou com variante diferente): ${conferir.map(m => `${m.titulo} ← "${m.legendaNoWiki}"`).join('; ')}`);
 
-  if (APLICAR) aplicar(manifesto, porId, classes);
+  if (APLICAR || FALTANDO) aplicar(manifesto, porId, classes);
   else console.log('\nNada foi publicado. Para colocar no site: rode de novo com --aplicar (copia para public/imagens/veiculos e atualiza public/data/veiculos.json).');
 }
 
@@ -294,6 +312,19 @@ function aplicar(manifesto, porId, classes) {
   }
   arq.atualizadoEm = new Date().toISOString();
   writeFileSync(jsonPath, JSON.stringify(arq, null, 2));
+  // créditos de cada imagem (de onde veio, quem enviou ao wiki)
+  try {
+    const cPath = join(destDir, 'creditos.json');
+    const cred = existsSync(cPath) ? JSON.parse(readFileSync(cPath, 'utf8')) : { sobre: 'Créditos das imagens dos veículos. Capturas e artes © Rockstar Games, usadas no GTA Wiki como uso justo (fair use); não cobertas pela licença CC do wiki.', imagens: [] };
+    const ja = new Map((cred.imagens ?? []).map((c, i) => [c.id, i]));
+    for (const m of manifesto) {
+      if (!existsSync(join(destDir, m.arquivo))) continue;
+      const c = { id: m.id, titulo: m.titulo, arquivoNoWiki: m.arquivoNoWiki, paginaDoArquivo: m.paginaDoArquivo, enviadoPor: m.enviadoPor, credito: m.credito, arquivo: `imagens/veiculos/${m.arquivo}` };
+      if (ja.has(m.id)) cred.imagens[ja.get(m.id)] = { ...cred.imagens[ja.get(m.id)], ...c }; else (cred.imagens ??= []).push(c);
+    }
+    cred.geradoEm = new Date().toISOString();
+    writeFileSync(cPath, JSON.stringify(cred, null, 1));
+  } catch (e) { console.log(`  (créditos.json não atualizado: ${e.message})`); }
   console.log(`\n--aplicar: ${ligadas} imagens em public/imagens/veiculos e ligadas em public/data/veiculos.json.`);
   console.log('Rode "npm run dev" para conferir e publique como sempre. O crédito aparece em cada foto.');
 }

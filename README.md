@@ -411,6 +411,10 @@ sai em 30 dias. Nada sai do aparelho.
 - **Veículos novos:** veículo que entra na lista do GTA Wiki e ainda não está no catálogo vira item do catálogo (nome, variante,
   classe, novo ou de volta), e a ficha vem na mesma rodada (`scripts/lib/veiculos-novos.mjs`). Mais de 40 de uma vez fica para
   conferir (tabela do wiki mudou de formato). Foto do veículo não entra sozinha (é da Rockstar).
+- **Fotos dos veículos:** veículo sem foto ganha a imagem da galeria do GTA Wiki (`--fotos-faltando`, uma vez por dia): só quando a
+  galeria liga a imagem à página do veículo, no máximo 60 por vez, com o crédito em `public/imagens/veiculos/creditos.json`.
+- **Prédios sem nome com foto (3.21):** do gtadb entram também os prédios sem nome que têm captura no jogo e que interessam (dá para
+  entrar, lojas, hotéis, lazer, prédios públicos). A foto da vida real do gtadb fica de fora (muitas são do Google Street View).
 - **Pins do wiki sem regra:** página nova do wiki que marca pontos e que o robô ainda não conhece entra em "Outros pontos das bases",
   com o nome e o link da página (só marcação de região fica de fora). O mesmo já valia para tipos novos da Open GTA 6 Map.
 - **O que falta classificar** (tipos novos, páginas sem regra, frases em inglês) aparece nas notas da release site-pronto

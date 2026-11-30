@@ -1246,7 +1246,7 @@ test('notas do robô (3.20): última mudança e o que falta classificar, para a 
   assert.match(wf, /NOTAS_ROBO=\$\(node scripts\/notas-robo\.mjs/);
   const dados = readFileSync(new URL('../.github/workflows/atualizar-dados.yml', import.meta.url), 'utf8');
   assert.match(dados, /cron: '17 3,15,21 \* \* \*'/, 'bases do GitHub 4 vezes por dia');
-  assert.equal((dados.match(/github\.event\.schedule == '17 9 \* \* \*'/g) ?? []).length, 2, 'o wiki, uma vez por dia');
+  assert.equal((dados.match(/github\.event\.schedule == '17 9 \* \* \*'/g) ?? []).length, 3, 'o wiki (missões, veículos e fotos), uma vez por dia');
 });
 
 test('aba Novidades (3.20.1): o mapa mostra só o que é novo, e abrir a ficha tira da aba', () => {
@@ -1260,4 +1260,23 @@ test('aba Novidades (3.20.1): o mapa mostra só o que é novo, e abrir a ficha t
   assert.match(app, /'desaparecidos', 'Turistas desaparecidos \(Port Gellhorn\)'/);
   const jan = readFileSync(new URL('../src/telas/janelas.tsx', import.meta.url), 'utf8');
   assert.ok(!/export function NovosModal/.test(jan), 'a janela antiga de "Novos" saiu (virou a aba)');
+});
+
+test('fotos (3.21): galeria, prédios sem nome com foto e fotos dos veículos que faltam', () => {
+  const jan = readFileSync(new URL('../src/telas/janelas.tsx', import.meta.url), 'utf8');
+  assert.match(jan, /export function FotosModal/); assert.match(jan, /loading="lazy"/); assert.match(jan, /data-fotos-mais/);
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /\{ id: 'fotos', label: 'Explorar por fotos'/, 'no dock');
+  const py = readFileSync(new URL('../scripts/gerar_gtadb.py', import.meta.url), 'utf8');
+  assert.match(py, /INTERESSA_SEM_NOME = \{'enterable'/);
+  const ts = readFileSync(new URL('../src/gtadb-base.ts', import.meta.url), 'utf8');
+  const linhas = ts.split('\n').filter(l => /^ {2}\["L/.test(l)).map(l => JSON.parse(l.trim().replace(/,$/, '')));
+  const semNome = linhas.filter(l => /^(Prédio com interior|.+ sem nome)( · |$)/.test(l[2]) && l[1] === 'predio');
+  assert.ok(semNome.length > 10 && semNome.every(l => l[7] & 64), 'prédio sem nome só entra com foto');
+  const sc = readFileSync(new URL('../scripts/baixar-imagens-veiculos.mjs', import.meta.url), 'utf8');
+  assert.match(sc, /x\.como === 'pagina' && !temFoto\(x\.id\)/, 'só quem não tem foto e só ligação pela página');
+  assert.match(sc, /if \(APLICAR \|\| FALTANDO\) aplicar/);
+  const wf = readFileSync(new URL('../.github/workflows/atualizar-dados.yml', import.meta.url), 'utf8');
+  assert.match(wf, /baixar-imagens-veiculos\.mjs --fotos-faltando/); assert.match(wf, /git add public\/imagens\/veiculos/);
+  assert.ok(!/,rl\.jpg/.test(app), 'foto da vida real do gtadb continua de fora');
 });

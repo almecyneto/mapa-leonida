@@ -71,6 +71,9 @@ INFRA = {  # nomes genéricos de infraestrutura que não entram na camada de pr�
     'boat ramp', 'pool', 'cabin', 'grandstands', 'lifeguard tower', 'river', 'canal', 'billboard', 'sign', 'fence',
     'gate', 'shed', 'barn', 'silo', 'dock', 'jetty', 'overpass', 'underpass', 'ramp', 'road', 'track', 'tower',
 }
+# prédio sem nome entra só com foto e uma destas tags (3.21): dá para entrar ou é um lugar que o jogador procura
+INTERESSA_SEM_NOME = {'enterable', 'retail', 'hotel', 'leisure', 'landmark', 'restaurant', 'government', 'office', 'public'}
+
 TIPO_TAG = [  # tag do gtadb -> "Tipo" (o primeiro que bater)
     ('hotel', 'Hotel'), ('government', 'Prédio público'), ('residential', 'Residencial'), ('office', 'Escritórios'),
     ('restaurant', 'Restaurante'), ('retail', 'Comércio'), ('industrial', 'Industrial'), ('leisure', 'Lazer'),
@@ -206,18 +209,24 @@ for chave, v in d.items():
 
     principal = next(((c, s) for f, c, s in SERVICO if f(n, t)), None)
     roubo = None if 'natural' in t else next((s for f, s in ROUBO if f(n, t)), None)
+    sem_nome_com_foto = False
+    if principal is None and roubo is None and not n and foto and not ({'demolished', 'utilities'} & t) and (INTERESSA_SEM_NOME & t):
+        # prédio sem nome, mas com captura no jogo e algo que interessa (dá para entrar, loja, hotel, lazer…): entra (3.21)
+        principal, sem_nome_com_foto = ('lugares', 'predio'), True
     if principal is None and roubo is None:
         if not n or 'utilities' in t:
             continue  # sem nome e sem tipo: não interessa
         if n in INFRA or re.match(r'^(lake|park|bridge|turn)\b', n) or re.search(r'\(\d+\)$|\bcrane\b', n):
             continue
-        if nome_jogo in vistos_predio:
+        if nome_jogo in vistos_predio and not sem_nome_com_foto:
             continue  # mesmo prédio em vários pedaços (ex.: Vice City Oceanarium)
         vistos_predio.add(nome_jogo)
         principal = ('lugares', 'natural' if 'natural' in t or NATURAL_RX.search(n) else 'predio')
 
     def linha(cat, sub, extra=''):
         tit, incerto, apelido, generico = titulo(primeira, sub)
+        if sem_nome_com_foto:
+            tit = 'Prédio com interior' if entra else (f'{TIPO_TAG[tipo][1]} sem nome' if tipo >= 0 else 'Prédio sem nome')
         if (generico or tit in GENERICO.values()) and bairro(partes):
             tit = f'{tit} · {bairro(partes)}'
         for r in linhas:  # o gtadb às vezes tem o mesmo lugar duas vezes (loja e bombas, por ex.)
