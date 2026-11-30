@@ -1,6 +1,6 @@
 {
  "sobre": "Créditos das imagens dos veículos. Capturas e artes © Rockstar Games, usadas no GTA Wiki como uso justo (fair use); não cobertas pela licença CC do wiki. Convertidas para WebP (até 1280 px).",
- "geradoEm": "2026-11-28T14:40:32.994Z",
+ "geradoEm": "2026-11-30T17:54:07.011Z",
  "imagens": [
   {
    "id": "v-kit-car",
@@ -2584,6 +2584,24 @@
    "enviadoPor": "Monkeypolice188",
    "credito": "Rockstar Games (via GTA Wiki)",
    "arquivo": "v-freight-train-tanque.webp"
+  },
+  {
+   "id": "v-gauntlet-custom-1969",
+   "titulo": "Gauntlet Custom (1969)",
+   "arquivoNoWiki": "GauntletClassicCustom-GTAVI-Trailer1.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:GauntletClassicCustom-GTAVI-Trailer1.png",
+   "enviadoPor": "Bmxm",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-gauntlet-custom-1969.webp"
+  },
+  {
+   "id": "v-youga-1974",
+   "titulo": "Youga (1974)",
+   "arquivoNoWiki": "YougaClassic-GTAVI-AnExtendedLook.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:YougaClassic-GTAVI-AnExtendedLook.png",
+   "enviadoPor": "Bmxm",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-youga-1974.webp"
   }
  ]
 }

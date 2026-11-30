@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-11-30T17:12:31.301Z",
+  "atualizadoEm": "2026-11-30T17:54:07.009Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -6190,7 +6190,37 @@
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
       "fonteUrl": "https://gta.wiki/w/Youga_Classic",
-      "atualizadoEm": "2026-11-30"
+      "atualizadoEm": "2026-11-30",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-youga-1974.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
+    },
+    {
+      "id": "v-gauntlet-custom-1969",
+      "title": "Gauntlet Custom (1969)",
+      "estreia": "retorno",
+      "status": "nao-verificado",
+      "ficha": {
+        "classe": "Musculosos e de luxo",
+        "fabricante": "Bravado",
+        "lugares": 2,
+        "estilo": "cupê de 2 portas",
+        "era": "1969"
+      },
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "fonteUrl": "https://gta.wiki/w/Gauntlet_Classic_Custom",
+      "atualizadoEm": "2026-11-30",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-gauntlet-custom-1969.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     }
   ]
 }
