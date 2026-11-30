@@ -112,6 +112,10 @@ O build transforma o CHANGELOG na página `guia/novidades/` e no `data/novidades
     referência ou revisados à mão (o mesmo evento em vários lugares divide uma página);
   - **acessos por dia**: o `contador.php` também soma por dia (horário de Brasília, até 400 dias; `?acao=dias`) e a página
     `estatisticas.html` (sem link no mapa, fora do Google) mostra o gráfico.
+- **Busca e novos (3.18)**: a busca (`src/busca.js`) aceita palavras em qualquer ordem, plural, acento, ~50 grupos de apelidos
+  (OVNI/UFO, pé grande/bigfoot/Skunk Ape, Miami/Vice City…) e, se nada bater, a palavra parecida que existe no mapa (1 letra; 2 nas longas).
+  Os apelidos ficam em `APELIDOS`: para incluir um, ponha o grupo já sem acento. Os pontos novos (`src/novos.js`) ficam marcados por 7 dias
+  (aviso na abertura, chip **Novos** com a lista e "Já vi todos", selo na ficha), só no aparelho.
 - **Salvar com código (3.17)**: sem cadastro, sem e-mail e sem configuração. O botão **Salvar** (a nuvem no topo) cria um código de 16 letras e
   números (sem 0, O, 1, I e L; `src/codigo-salvo.js`) e o progresso vai para o `public/progresso.php` do próprio site, que guarda cada código em
   `progresso-dados/<sha256 do código>.json` (a pasta é criada sozinha e fechada para a web; não vem no zip, então não apague ao subir uma versão
@@ -548,6 +552,7 @@ public/imagens/veiculos/  fotos dos veículos (WebP) + creditos.json
 public/sw.js              modo offline
 public/privacidade.html   privacidade (LGPD) e aviso de fã
 src/telas/janelas.tsx     janelas pouco usadas (carregam só quando abrem): ajuda, salvar com código, editor, arquivo, Pix, novidades, dicas
+src/busca.js              busca: apelidos, ordem livre, plural e palavra parecida · src/novos.js: pontos novos por 7 dias
 public/progresso.php      progresso salvo por código (PHP, sem serviço de fora) · src/codigo-salvo.js: o código, o link e as mensagens
 public/estatisticas.html  acessos por dia (gráfico) · public/estatisticas.js: lê o contador.php
 src/dados/conferido-no-jogo.js  fichas tiradas do jogo (por modelo) e correções de pins

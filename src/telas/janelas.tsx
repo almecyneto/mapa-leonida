@@ -751,6 +751,8 @@ export function HelpModal({ onClose, onNovidades, onPix, onQr, onInstalar }: { o
     ['Como funciona a ficha no celular?', 'Ela abre baixa, só com o nome e os botões (Visitado, Próximo, rota), para o mapa continuar à vista. Toque no nome ou arraste a alça para cima para ver tudo; arraste para baixo para baixar ou fechar.'],
     ['O que é “Aproveite: falta perto daqui”?', 'Na ficha de um ponto, a lista do que ainda falta para os 100% em volta dele, do mais perto ao mais longe, de qualquer categoria. Assim você pega tudo de uma vez quando passa pela área.'],
     ['Para que serve o botão “Próximo”?', 'Depois de marcar um ponto como visitado, ele aparece no rodapé da ficha e leva ao que falta da mesma camada mais perto dali (o próximo meteorito, o próximo relógio…). No computador, a tecla N faz o mesmo.'],
+    ['Como funciona a busca?', 'Digite do seu jeito: as palavras podem vir em qualquer ordem, sem acento e no plural. Apelidos e nomes em inglês também valem (OVNI, pé grande, carro de ouro, Miami, ATM). Errou uma letra? O mapa mostra o que tiver o nome parecido.'],
+    ['O que é o “Novos”?', 'São os pontos que entraram no mapa desde as suas visitas anteriores (as bases são atualizadas todo dia). Eles ficam marcados por 7 dias: toque no chip “Novos” para ver a lista, mostrar todos no mapa ou marcar como vistos.'],
     ['Preciso pagar ou criar conta?', 'Não. Tudo é gratuito e funciona sem cadastro. O código de salvamento é opcional e só serve para levar o progresso para outros aparelhos.'],
     ['Como cadastro pontos reais?', 'No painel Camadas, ligue “Ferramentas › Modo editor”. Clique no mapa para criar, use Editar/Mover/Excluir no painel do pin e exporte o JSON em “Dados e mapa-base”. Publique o arquivo como data/markers.json.'],
   ];
@@ -961,6 +963,53 @@ export function CodigoModal({ salvo, pedido, onClose, onArquivo, toast }: { salv
           Vai junto: achados, notas, marcadores pessoais, troféus e atalhos. Fica guardado no servidor do O Corre, sem nada sobre você.{' '}
           <button className="font-semibold text-[#7FE3F7] underline-offset-4 hover:underline" onClick={onArquivo}>Prefere um arquivo?</button>
         </p>
+      </div>
+    </Modal>
+  );
+}
+
+/* ---------- Novos no mapa (3.18) ---------- */
+export function NovosModal({ ids, quando, completed, onClose, onOpen, onVerTodos, onDispensar }: {
+  ids: string[]; quando: Record<string, string>; completed: Set<string>; onClose(): void; onOpen(id: string): void; onVerTodos(): void; onDispensar(): void;
+}) {
+  const MAX = 200;
+  const ms = ids.map(id => MARKER[id]).filter((m): m is MapMarker => !!m);
+  const grupos = CATEGORIES.map(c => ({ c, itens: ms.filter(m => m.category === c.id) })).filter(g => g.itens.length);
+  const dia = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : '');
+  let mostrados = 0;
+  return (
+    <Modal title="Novos no mapa" onClose={onClose}>
+      <div className="px-5 pb-5 pt-2" data-novos-janela>
+        <p className="m-0 text-sm text-[#C4C2E0]">
+          {ms.length === 1 ? 'Este ponto entrou' : `Estes ${ms.length} pontos entraram`} no mapa desde as suas visitas anteriores. A marca de novo some sozinha em 7 dias.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button className={PRIMARY} onClick={onVerTodos} data-novos-ver-todos><MapIcon size={17} />Mostrar todos no mapa</button>
+          <button className={MODAL_BTN} onClick={onDispensar} data-novos-dispensar><Check size={17} />Já vi todos</button>
+        </div>
+        {grupos.map(({ c, itens }) => (
+          <section key={c.id} className="mt-4" data-novos-grupo={c.id}>
+            <h4 className={cx(MODAL_H4, 'flex items-center gap-2')}><span className="h-2.5 w-2.5 rounded-full" style={{ background: c.color }} />{c.label} <span className="font-normal text-[#9A98BE]">· {itens.length}</span></h4>
+            <ul className="m-0 grid list-none gap-1 p-0">
+              {itens.map(m => {
+                if (mostrados >= MAX) return null;
+                mostrados++;
+                return (
+                  <li key={m.id}>
+                    <button onClick={() => onOpen(m.id)} className={cx('flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left hover:bg-white/5', FOCUS)} data-novo-item={m.id}>
+                      <span className="min-w-0 flex-1">
+                        <b className="block truncate text-[15px] font-semibold">{m.title}</b>
+                        <small className="block truncate text-[13px] text-[#C4C2E0]">{SUB[m.subcategory]?.label ?? ''} · {REGION[m.region]?.label ?? ''}{quando[m.id] ? ` · chegou em ${dia(quando[m.id])}` : ''}</small>
+                      </span>
+                      {completed.has(m.id) && <Check size={16} className="shrink-0 text-[#00F0FF]" />}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+        {ms.length > MAX && <p className="m-0 mt-3 text-[13px] text-[#9A98BE]">E mais {ms.length - MAX}: use “Mostrar todos no mapa” para ver todos.</p>}
       </div>
     </Modal>
   );

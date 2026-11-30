@@ -624,16 +624,28 @@ test('novos no mapa e modo sem spoiler', async () => {
   if (!ts) return;
   const src = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const fatia = (a, b) => ts.default.transpileModule(src.slice(src.indexOf(a), src.indexOf(b)).replace(/export /g, ''), { compilerOptions: { target: 99 } }).outputText;
-  const novosJs = fatia('const CHAVE_VISTOS', '/** Raio de "perto daqui"');
-  const { calcularNovos } = new Function(`${novosJs}; return { calcularNovos };`)();
+  const N = await import('../src/novos.js');
   const ids = Array.from({ length: 100 }, (_, i) => `p${i}`);
-  const primeira = calcularNovos(ids, null, new Date('2026-11-29T12:00:00Z'));
+  const t0 = new Date('2026-11-29T12:00:00Z'), depois = h => new Date(t0.getTime() + h * 3600e3);
+  const primeira = N.atualizarNovos(null, ids, t0);
   assert.deepEqual(primeira.novos, [], 'primeira visita: nada é novo');
-  const volta = calcularNovos([...ids, 'novo-1', 'novo-2'], primeira.resumo);
-  assert.deepEqual(volta.novos, ['novo-1', 'novo-2']);
-  assert.equal(volta.desde, '2026-11-29T12:00:00.000Z');
-  assert.deepEqual(calcularNovos(ids.map(i => 'x' + i), primeira.resumo).novos, [], 'fonte trocou quase todos os ids: não é "novo"');
-  assert.deepEqual(calcularNovos(ids, '{lixo').novos, [], 'resumo estragado: sem erro');
+  const cedo = N.atualizarNovos(primeira.estado, [...ids, 'remota-1'], depois(0.2));
+  assert.deepEqual(cedo.novos, [], 'o que chega nos primeiros 30 min (base que carrega depois) não é novo');
+  const salvo = N.serializar(cedo.estado);
+  const volta = N.atualizarNovos(N.lerEstado(salvo), [...ids, 'remota-1', 'novo-1', 'novo-2'], depois(24));
+  assert.deepEqual(volta.novos.sort(), ['novo-1', 'novo-2']);
+  const outroDia = N.atualizarNovos(volta.estado, ids, depois(48));
+  assert.deepEqual(outroDia.novos.sort(), ['novo-1', 'novo-2'], 'continua novo nos dias seguintes, mesmo se a base falhar');
+  const semFalha = N.atualizarNovos(outroDia.estado, [...ids, 'remota-1'], depois(50));
+  assert.ok(!semFalha.novos.includes('remota-1'), 'os vistos só crescem: a base que falhou não volta como nova');
+  assert.deepEqual(N.atualizarNovos(volta.estado, ids, depois(24 * 8)).novos, [], 'some em 7 dias');
+  assert.deepEqual(N.atualizarNovos(N.dispensarNovos(volta.estado), ids, depois(25)).novos, [], '"Já vi" tira a marca');
+  assert.deepEqual(N.atualizarNovos(N.dispensarNovos(volta.estado, ['novo-1']), ids, depois(25)).novos, ['novo-2']);
+  assert.deepEqual(N.atualizarNovos(primeira.estado, ids.map(i => 'x' + i), depois(24)).novos, [], 'fonte trocou quase todos os ids: não é "novo"');
+  assert.equal(N.lerEstado('{lixo'), null, 'resumo estragado: sem erro');
+  const antigo = JSON.stringify({ em: '2026-11-01T00:00:00Z', h: ids.map(N.hashId).join('.') });
+  const migrado = N.atualizarNovos(N.lerEstado(null, antigo), [...ids, 'novo-3'], depois(1));
+  assert.deepEqual(migrado.novos, ['novo-3'], 'aceita o resumo da versão anterior');
   const spJs = fatia('const CHAVE_CAPITULO', '/** Cópia da missão sem nada');
   const sp = new Function('localStorage', 'CAPITULOS_WIKI', `${spJs}; return { escondido, nomeDoCapitulo };`)({ getItem: () => null }, { 0: 'Prologue', 3: 'Nome do 3' });
   const m3 = { id: 'ms-x', subcategory: 'principal', chapter: 3 };
@@ -994,4 +1006,50 @@ test('páginas dos eventos mais procurados (3.16): série numa página só, mesm
   assert.match(pg, /m\.guia\.cadeia \? `cadeia:\$\{m\.guia\.cadeia\.id\}` : `nome:\$\{slugify\(m\.title\)\}`/, 'agrupa por série ou pelo nome');
   assert.match(pg, /eventoProcurado = m => m\.subcategory === 'evento'/);
   assert.match(pg, /slugEv\.get\(m\.id\) \? ` · <a href="\.\.\/eventos\//, 'a lista de eventos aponta para o guia completo');
+});
+
+test('busca que entende apelido (3.18): ordem, plural, acento, nomes em inglês e palavra parecida', async () => {
+  const B = await import('../src/busca.js');
+  const docs = {
+    skunk: B.indiceBusca(['Monstro do pântano', 'Skunk Ape', 'Grassrivers', 'Evento']),
+    pe: B.indiceBusca(['Susto do Pé-grande', 'Bigfoot scare']),
+    ouro: B.indiceBusca(['Pegassi Tempesta dourado', 'Gold Rush Tempesta', 'Carros raros e escondidos']),
+    ovni: B.indiceBusca(['Mistério dos OVNIs', 'UFO Mystery']),
+    nave: B.indiceBusca(['Avistamento de nave espacial']),
+    hellion: B.indiceBusca(['Hellion', 'veiculo']),
+    jacare: B.indiceBusca(['Jacaré gigante', 'gator']),
+    vice: B.indiceBusca(['Ocean Drive', 'Vice City']),
+    atm: B.indiceBusca(['Caixa eletrônico', 'ATM']),
+    gato: B.indiceBusca(['Casa dos gatos']),
+    catedral: B.indiceBusca(['Catedral']),
+  };
+  const busca = q => {
+    let c = B.prepararBusca(q);
+    let r = Object.entries(docs).filter(([, d]) => B.bateBusca(c, d)).map(([k]) => k);
+    if (!r.length) { const c2 = B.buscaParecida(c, B.vocabularioDe(Object.values(docs))); if (c2) r = Object.entries(docs).filter(([, d]) => B.bateBusca(c2, d)).map(([k]) => k); }
+    return r.sort();
+  };
+  assert.deepEqual(busca('ovni'), ['nave', 'ovni'], 'OVNI também acha UFO e nave espacial');
+  assert.deepEqual(busca('UFO'), ['nave', 'ovni']);
+  assert.deepEqual(busca('pé grande'), ['pe', 'skunk'], 'pé grande, bigfoot e skunk ape são o mesmo bicho para quem procura');
+  assert.deepEqual(busca('pe-grande'), ['pe', 'skunk'], 'hífen não atrapalha');
+  assert.deepEqual(busca('carro de ouro'), ['ouro']); assert.deepEqual(busca('ouro carro'), ['ouro'], 'palavras em qualquer ordem');
+  assert.deepEqual(busca('jacarés'), ['jacare'], 'plural e acento');
+  assert.deepEqual(busca('ellion'), ['hellion'], 'pedaço do nome continua valendo');
+  assert.deepEqual(busca('miami'), ['vice'], 'nome real da cidade');
+  assert.deepEqual(busca('atm'), ['atm']); assert.deepEqual(busca('caixa eletronico'), ['atm']);
+  assert.deepEqual(busca('cat'), ['catedral', 'gato'], 'o que o jogador digita vale em qualquer lugar; o apelido "cat" só como palavra inteira');
+  assert.deepEqual(busca('skunck'), ['skunk'], 'uma letra errada');
+  assert.deepEqual(busca('tempseta'), ['ouro'], 'letras trocadas');
+  assert.deepEqual(busca('xyzw'), []);
+  assert.equal(B.prepararBusca('   '), null);
+  assert.equal(B.singular('missoes'), 'missao'); assert.equal(B.singular('flores'), 'flor'); assert.equal(B.singular('ovnis'), 'ovni'); assert.equal(B.singular('gas'), 'gas');
+  assert.equal(B.distancia('skunck', 'skunk'), 1); assert.equal(B.distancia('tempseta', 'tempesta'), 1); assert.ok(B.distancia('casa', 'cobra') > 2);
+  const c = B.prepararBusca('tempesta');
+  assert.ok(B.notaBusca(c, 'Pegassi Tempesta') > B.notaBusca(c, 'Gold Rush'), 'o nome que tem a palavra vem primeiro');
+  for (const g of B.APELIDOS) for (const t of g) assert.equal(t, B.normBusca(t), `apelido já normalizado: ${t}`);
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /export function consultaDe\(texto: string\)/);
+  assert.match(app, /bateBusca\(consulta, SEARCH_INDEX\.get\(m\.id\)/, 'a lista e o mapa usam a mesma busca');
+  assert.match(app, /data-busca-parecida/, 'avisa quando mostra resultado parecido');
 });

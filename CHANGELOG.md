@@ -7,6 +7,27 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.18.0 — 30/11/2026 · Busca que entende apelido e pontos novos
+
+Inclui tudo da 3.17.0 (e, com ela, das anteriores).
+
+- **Busca que entende apelido**:
+  - as palavras podem vir em qualquer ordem, sem acento e no plural ("ouro carro" acha os carros dourados; "jacarés" acha jacaré);
+  - apelidos e nomes em inglês também valem: OVNI (UFO, alien, nave espacial), pé grande (bigfoot, Skunk Ape), carro de ouro (gold,
+    dourado), Miami (Vice City), ATM (caixa eletrônico), cesta (basquete) e mais uns 50 grupos;
+  - errou uma letra ou trocou duas? Se nada bater, o mapa mostra o que tem o nome parecido e avisa ("skunck" mostra Skunk Ape;
+    "tempseta" mostra Tempesta);
+  - os resultados vêm em ordem melhor: primeiro o que tem a palavra no nome, depois o que é daquele tipo de ponto;
+  - vale para a busca do topo, para os pins do mapa e para a busca do catálogo de veículos.
+- **Pontos novos no mapa, de verdade**:
+  - o que entra no mapa desde as suas visitas anteriores fica marcado como **novo por 7 dias** (antes valia só naquela visita);
+  - na abertura aparece um aviso ("3 pontos novos no mapa: ver quais") e o chip **Novos** abre a lista separada por categoria, com o
+    dia em que cada um chegou, o botão "Mostrar todos no mapa" e o "Já vi todos";
+  - a ficha do ponto mostra "Novo no mapa";
+  - não confunde mais base que só demorou a carregar com ponto novo, e uma base que falhou num dia não faz os pontos dela voltarem como
+    novos no outro. Fica tudo só no seu aparelho.
+- A ajuda explica a busca e o "Novos".
+
 ## 3.17.0 — 30/11/2026 · Salvar com código, sem cadastro
 
 Inclui tudo da 3.16.0 (e, com ela, das anteriores).

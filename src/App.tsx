@@ -31,6 +31,8 @@ import { REGIOES } from './dados/regioes';
 import { ICONE_DA_CAMADA, CAMADAS_DE_CARRO, IconeTipo, LEGENDA, type TipoIcone } from './dados/tipos-de-pin';
 import { ORDEM_TIPOS, TIPOS_ATIVACAO, ehVeiculo, rotuloTipo, subtituloDe } from './fontes/guias-rotulos.js';
 import type { GuiaInteracao, TipoAtivacao } from './fontes/guias';
+import { bateBusca, buscaParecida, indiceBusca, notaBusca, prepararBusca, vocabularioDe, type Consulta } from './busca.js';
+import { CHAVE_NOVOS, CHAVE_VISTOS_ANTIGA, atualizarNovos, dispensarNovos, lerEstado, ordenarNovos, serializar, type EstadoNovos } from './novos.js';
 import { CODIGO_KEY, codigoDoLink, codigoValido, gerarCodigo, mascararCodigo, normalizarCodigo } from './codigo-salvo.js';
 import { createPortal } from 'react-dom';
 import type { ComponentType, CSSProperties, HTMLAttributes, MouseEvent as RMouseEvent, PointerEvent as RPointerEvent, ReactNode, Ref, RefObject } from 'react';
@@ -1359,8 +1361,19 @@ export function setDataset(list: MapMarker[]) {
   MARKER = Object.fromEntries(list.map(m => [m.id, m]));
   gerarPendentes();
   SEARCH_INDEX = new Map(list.map(m => [m.id,
-    norm([m.title, m.tituloOriginal ?? '', REGION[m.region].label, CATEGORY[m.category].label, SUB[m.subcategory].label, m.description, m.collection ?? '',
-      ...Object.values(m.ficha ?? {}).flatMap(v => (typeof v === 'string' ? [v] : Array.isArray(v) ? v : []))].join(' '))]));
+    indiceBusca([m.title, m.tituloOriginal ?? '', REGION[m.region].label, CATEGORY[m.category].label, SUB[m.subcategory].label, m.description, m.collection ?? '',
+      ...Object.values(m.ficha ?? {}).flatMap(v => (typeof v === 'string' ? [v] : Array.isArray(v) ? v : []))])]));
+  VOCAB = null;
+}
+/* Busca (3.18): apelidos, palavras em qualquer ordem e, se nada bater, a palavra parecida (src/busca.js). */
+let VOCAB: Set<string> | null = null;
+const vocabulario = () => (VOCAB ??= vocabularioDe([...SEARCH_INDEX.values(), ...VEIC_INDEX.values()]));
+/** A busca do jeito que o mapa e a lista usam: se nada bate, tenta as palavras parecidas que existem no mapa. */
+export function consultaDe(texto: string): Consulta | null {
+  const c = prepararBusca(texto);
+  if (!c) return null;
+  const algum = markersData.some(m => bateBusca(c, SEARCH_INDEX.get(m.id) ?? '')) || veiculosData.some(m => bateBusca(c, VEIC_INDEX.get(m.id) ?? ''));
+  return algum ? c : buscaParecida(c, vocabulario()) ?? c;
 }
 setDataset(DEFAULT_MARKERS);
 
@@ -1402,7 +1415,8 @@ export function setVeiculos(list0: MapMarker[]) {
   const list = comFichaDoJogo(list0);
   veiculosData = list;
   VEICULO = Object.fromEntries(list.map(m => [m.id, m]));
-  VEIC_INDEX = new Map(list.map(m => [m.id, norm([m.title, 'veiculo', ...Object.values(m.ficha ?? {}).flatMap(v => (typeof v === 'string' ? [v] : Array.isArray(v) ? v : []))].join(' '))]));
+  VEIC_INDEX = new Map(list.map(m => [m.id, indiceBusca([m.title, 'veiculo', ...Object.values(m.ficha ?? {}).flatMap(v => (typeof v === 'string' ? [v] : Array.isArray(v) ? v : []))])]));
+  VOCAB = null;
 }
 setVeiculos(DEFAULT_VEICULOS);
 
@@ -2751,17 +2765,19 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
   const [idx, setIdx] = useState(0);
   const boxRef = useRef<HTMLDivElement>(null);
   const q = norm(query.trim());
+  const consulta = useMemo(() => consultaDe(query), [query, dataVersion]); // eslint-disable-line react-hooks/exhaustive-deps
   const results = useMemo<SearchHit[]>(() => {
-    if (!q) return [];
-    const ms = markersData.filter(m => SEARCH_INDEX.get(m.id)!.includes(q))
-      .sort((a, b) => Number(!norm(a.title).includes(q)) - Number(!norm(b.title).includes(q))).slice(0, 8)
+    if (!consulta) return [];
+    const nota = (m: MapMarker) => notaBusca(consulta, m.title, `${SUB[m.subcategory]?.label ?? ''} ${m.tituloOriginal ?? ''}`);
+    const porNota = (a: MapMarker, b: MapMarker) => nota(b) - nota(a) || a.title.localeCompare(b.title, 'pt-BR', { numeric: true });
+    const ms = markersData.filter(m => bateBusca(consulta, SEARCH_INDEX.get(m.id) ?? '')).sort(porNota).slice(0, 8)
       .map(m => ({ kind: 'marker' as const, m }));
-    const vs = veiculosData.filter(m => (VEIC_INDEX.get(m.id) ?? '').includes(q))
-      .sort((a, b) => Number(!norm(a.title).startsWith(q)) - Number(!norm(b.title).startsWith(q))).slice(0, 6)
+    const vs = veiculosData.filter(m => bateBusca(consulta, VEIC_INDEX.get(m.id) ?? '')).sort(porNota).slice(0, 6)
       .map(m => ({ kind: 'marker' as const, m }));
-    const cs = customMarkers.filter(c => norm(`${c.title} ${c.note}`).includes(q)).slice(0, 4).map(c => ({ kind: 'custom' as const, c }));
+    const cs = customMarkers.filter(c => bateBusca(consulta, indiceBusca([c.title, c.note]))).slice(0, 4).map(c => ({ kind: 'custom' as const, c }));
     return [...ms, ...vs, ...cs];
-  }, [q, customMarkers, dataVersion]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [consulta, customMarkers, dataVersion]); // eslint-disable-line react-hooks/exhaustive-deps
+  const parecidas = consulta?.parecida ? [...new Set(consulta.clausulas.flatMap(c => c.parecidas ?? []))].slice(0, 3) : [];
   useEffect(() => setIdx(0), [q]);
   useEffect(() => {
     const close = (e: PointerEvent) => { if (!boxRef.current?.contains(e.target as Node)) setOpen(false); };
@@ -2791,6 +2807,7 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
       {showList && (
         <div id="search-results" role="listbox" className="vidro thin-scroll absolute inset-x-0 top-[52px] z-50 max-h-[min(440px,60vh)] overflow-auto rounded-2xl p-1.5" style={{ background: 'rgba(13,15,32,.94)' }}>
           {results.length === 0 && <p className="m-0 p-3.5 text-[#C4C2E0]">Nada encontrado para “{query.trim()}”.</p>}
+          {results.length > 0 && parecidas.length > 0 && <p className="m-0 px-2.5 pb-1 pt-1.5 text-[13px] text-[#9A98BE]" data-busca-parecida>Mostrando resultados parecidos com <b className="text-[#F4F2FF]">{parecidas.join(', ')}</b></p>}
           {results.map((h, i) => {
             const id = hitId(h), color = h.kind === 'marker' ? CATEGORY[h.m.category].color : h.c.color;
             return (
@@ -3390,10 +3407,10 @@ function CatalogoVeiculos({ completed, onOpen, editor, onAdd, selectedId }: { co
   const [classe, setClasse] = useState(-1); // -1 = todos, -2 = valem a pena
   const [estreia, setEstreia] = useState<'todos' | 'novo' | 'retorno'>('todos');
   const [soFaltam, setSoFaltam] = useState(false);
-  const nq = norm(q.trim()), campos = fichaCampos('veiculos').filter(c => c.id !== 'classe');
+  const cq = useMemo(() => prepararBusca(q), [q]), campos = fichaCampos('veiculos').filter(c => c.id !== 'classe');
   const preenchidos = (m: MapMarker) => campos.filter(c => temValor(m.ficha?.[c.id])).length;
   const lista = veiculosData.filter(m => (classe === -1 || (classe === -2 ? valeAPena(m) : classeIndex(m.ficha?.classe) === classe)) && (estreia === 'todos' || m.estreia === estreia)
-    && (!soFaltam || !completed.has(m.id)) && (!nq || (VEIC_INDEX.get(m.id) ?? '').includes(nq)));
+    && (!soFaltam || !completed.has(m.id)) && (!cq || bateBusca(cq, VEIC_INDEX.get(m.id) ?? '')));
   const grupos = CLASSES_VEICULO.map((c, i) => ({ c, i, itens: lista.filter(m => classeIndex(m.ficha?.classe) === i) })).filter(g => g.itens.length);
   const dirigidos = veiculosData.filter(m => completed.has(m.id)).length, total = veiculosData.length;
   const comFicha = veiculosData.filter(m => preenchidos(m) > 0).length;
@@ -3560,28 +3577,8 @@ export function mesmoItem(m: MapMarker): string[] {
   const k = chaveDoItem(m), l = k ? mesmoItemDe[1].get(k) ?? [] : [];
   return l.length >= 2 && l.length <= 12 ? l : [];
 }
-/*
- * Novos no mapa: o navegador guarda um resumo (hash curto) dos ids que já viu; na volta, o que não estava lá é novo.
- * Só fica no aparelho. Se a fonte trocar os ids de quase tudo, não chama isso de novo.
- */
-const CHAVE_VISTOS = 'o-corre:ids-vistos', CHAVE_NOVOS = 'o-corre:novos-sessao';
-export function hashId(s: string): string {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
-  return (h >>> 0).toString(36);
-}
-export function calcularNovos(ids: string[], guardado: string | null, agora = new Date()): { novos: string[]; desde: string | null; resumo: string } {
-  const resumo = JSON.stringify({ em: agora.toISOString(), h: ids.map(hashId).join('.') });
-  if (!guardado) return { novos: [], desde: null, resumo };
-  try {
-    const g = JSON.parse(guardado) as { em?: unknown; h?: unknown };
-    if (typeof g.h !== 'string' || !g.h) return { novos: [], desde: null, resumo };
-    const vistos = new Set(g.h.split('.'));
-    const novos = ids.filter(id => !vistos.has(hashId(id)));
-    if (novos.length > Math.min(1500, ids.length * 0.4)) return { novos: [], desde: null, resumo };
-    return { novos, desde: typeof g.em === 'string' ? g.em : null, resumo };
-  } catch { return { novos: [], desde: null, resumo }; }
-}
+/* Novos no mapa (3.18): o resumo do que já foi visto e a marca de novo por 7 dias ficam em src/novos.js. */
+export let NOVOS_AGORA = new Set<string>();
 /** Raio de "perto daqui" na ficha, em unidades do mapa (uns 2% da largura de Leonida). */
 export const RAIO_PERTO = 16;
 export interface PertoDaqui { perto: MapMarker[]; total: number; proximo: MapMarker | null }
@@ -5378,7 +5375,12 @@ function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, on
               </p>
             )}
             <MidiaDoPin m={m} cor={cat.color} tiles={tiles} onAmpliar={setFoto} onReport={onReport} />
-            <h3 id="pin-title" className="ff-display m-0 mt-4 text-[34px] uppercase leading-[1.02] [text-wrap:balance]">{m.title}</h3>
+            {NOVOS_AGORA.has(m.id) && (
+              <p className="m-0 mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#FFD84D]/55 bg-[#FFD84D]/10 px-2.5 py-0.5 text-[13px] font-bold text-[#FFE58A]" data-novo-ficha>
+                <Sparkles size={13} />Novo no mapa
+              </p>
+            )}
+            <h3 id="pin-title" className={cx('ff-display m-0 text-[34px] uppercase leading-[1.02] [text-wrap:balance]', NOVOS_AGORA.has(m.id) ? 'mt-2' : 'mt-4')}>{m.title}</h3>
             {guia && subtitulo && (
               <p className="m-0 mt-1.5 inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[13px] font-semibold text-[#F4F2FF]" style={{ borderColor: `${COR_TIPO[guia.tipoAtivacao]}66`, background: `${COR_TIPO[guia.tipoAtivacao]}1a` }} data-subtitulo>
                 {(() => { const I = ICONE_TIPO[guia.tipoAtivacao]; return <I size={13} className="shrink-0" style={{ color: COR_TIPO[guia.tipoAtivacao] }} />; })()}<span className="min-w-0">({subtitulo})</span>
@@ -5655,6 +5657,7 @@ const janela = <K extends keyof typeof import('./telas/janelas')>(nome: K) =>
   lazy(() => janelas().then(m => ({ default: m[nome] as never as ComponentType<any> })).catch(() => ({ default: SemJanela as ComponentType<any> })));
 const HelpModal = janela('HelpModal') as unknown as typeof import('./telas/janelas').HelpModal;
 const CodigoModal = janela('CodigoModal') as unknown as typeof import('./telas/janelas').CodigoModal;
+const NovosModal = janela('NovosModal') as unknown as typeof import('./telas/janelas').NovosModal;
 const DatasetModal = janela('DatasetModal') as unknown as typeof import('./telas/janelas').DatasetModal;
 const MarkerEditorModal = janela('MarkerEditorModal') as unknown as typeof import('./telas/janelas').MarkerEditorModal;
 const CustomMarkerModal = janela('CustomMarkerModal') as unknown as typeof import('./telas/janelas').CustomMarkerModal;
@@ -6667,7 +6670,7 @@ export default function App() {
   const revelar = useCallback((id: string) => { SPOILER.vistos.add(id); setSpoilerTick(t => t + 1); }, []);
   const spoilerValor = useMemo<SpoilerValor>(() => ({ cap: capitulo, tick: spoilerTick, setCap: setCapitulo, revelar }), [capitulo, spoilerTick, setCapitulo, revelar]);
   const [mais, setMais] = useState(false); // celular: folha "Mais" com as ferramentas
-  const [modal, setModal] = useState<null | 'progresso' | 'save' | 'ajuda' | 'dados' | 'conta' | 'novidades' | 'pix' | 'instalar' | 'codigo'>(null);
+  const [modal, setModal] = useState<null | 'progresso' | 'save' | 'ajuda' | 'dados' | 'conta' | 'novidades' | 'pix' | 'instalar' | 'codigo' | 'novos'>(null);
   // quem já usava o site e voltou numa versão nova vê o aviso de novidades (quem chega pela primeira vez, não)
   const [novaVersao, setNovaVersao] = useState(() => {
     try {
@@ -6716,21 +6719,30 @@ export default function App() {
     return () => { ro?.disconnect(); window.removeEventListener('resize', medir); };
   }, [isMobile]);
   const [toast, showToast] = useToast();
-  // novos no mapa desde a última visita (calculado uma vez por sessão; recarregar a página mantém a lista)
-  const [novos, setNovos] = useState<{ ids: string[]; desde: string | null }>({ ids: [], desde: null });
+  // novos no mapa (3.18): o que entrou desde as visitas anteriores fica marcado por 7 dias ou até "Já vi"
+  const [novos, setNovos] = useState<{ ids: string[]; quando: Record<string, string> }>({ ids: [], quando: {} });
+  const [avisoNovos, setAvisoNovos] = useState(false);
+  const estadoNovos = useRef<EstadoNovos | null>(null);
+  const guardarNovos = (e: EstadoNovos) => {
+    estadoNovos.current = e;
+    try { localStorage.setItem(CHAVE_NOVOS, serializar(e)); localStorage.removeItem(CHAVE_VISTOS_ANTIGA); } catch { /* sem armazenamento */ }
+    const ids = ordenarNovos(e.novos).filter(id => !!MARKER[id]);
+    NOVOS_AGORA = new Set(ids);
+    setNovos({ ids, quando: e.novos });
+    return ids;
+  };
   useEffect(() => {
+    if (DATASET_SOURCE === 'editor') return; // cópia de trabalho do editor não é o mapa publicado
     try {
-      const sess = sessionStorage.getItem(CHAVE_NOVOS);
-      if (sess) {
-        const v = JSON.parse(sess) as { ids?: unknown; desde?: unknown };
-        if (Array.isArray(v.ids)) { setNovos({ ids: v.ids.filter((id): id is string => typeof id === 'string' && !!MARKER[id]), desde: typeof v.desde === 'string' ? v.desde : null }); return; }
-      }
-      const r = calcularNovos(markersData.map(m => m.id), localStorage.getItem(CHAVE_VISTOS));
-      localStorage.setItem(CHAVE_VISTOS, r.resumo);
-      sessionStorage.setItem(CHAVE_NOVOS, JSON.stringify({ ids: r.novos, desde: r.desde }));
-      setNovos({ ids: r.novos, desde: r.desde });
+      const antes = estadoNovos.current ?? lerEstado(localStorage.getItem(CHAVE_NOVOS), localStorage.getItem(CHAVE_VISTOS_ANTIGA));
+      const r = atualizarNovos(antes, markersData.map(m => m.id));
+      const ids = guardarNovos(r.estado);
+      // avisa uma vez por sessão, quando há novos
+      if (ids.length && !sessionStorage.getItem('o-corre:aviso-novos')) { sessionStorage.setItem('o-corre:aviso-novos', '1'); setAvisoNovos(true); }
     } catch { /* sem armazenamento: sem "novos" */ }
-  }, []);
+  }, [dataVersion]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!avisoNovos) return; const t = setTimeout(() => setAvisoNovos(false), 15000); return () => clearTimeout(t); }, [avisoNovos]);
+  const dispensar = (ids: string[] | null = null) => { const e = dispensarNovos(estadoNovos.current, ids); if (e) guardarNovos(e); };
   // instalar como app (Chrome/Edge: aviso do navegador; iPhone: passo a passo)
   const { modo: modoInstalar, instalar } = useInstalar();
   const pedirInstalar = async () => {
@@ -6803,7 +6815,7 @@ export default function App() {
   const totalRaros = useMemo(() => markersData.filter(m => raridadeDoPin(m)).length, [dataVersion]); // eslint-disable-line react-hooks/exhaustive-deps
   const rarosAtivo = grupoAtivo?.id === 'carros' && !!refinoAtual?.id.startsWith('raros');
   const visibleMarkers = useMemo(() => {
-    const q = norm(query.trim());
+    const q = norm(query.trim()), consulta = q ? consultaDe(query) : null;
     const source = stress ? markersData.concat(getStressMarkers()) : markersData;
     return source.filter(m => m.id === selectedId || focoSet.has(m.id) || (
       (q.length >= 2 || !hiddenSubs.has(m.subcategory)) && // buscando, acha em todas as camadas (o mapa pode estar limpo)
@@ -6814,7 +6826,7 @@ export default function App() {
       (status === 'todos' || (status === 'achados') === completed.has(m.id)) &&
       (chapter === null || m.category !== 'historia' || m.chapter === chapter) &&
       (!soDoAmigo || !amigo || (amigo.ids.has(m.id) && !completed.has(m.id))) &&
-      (!q || (SEARCH_INDEX.get(m.id) ?? norm(m.title)).includes(q))));
+      (!consulta || bateBusca(consulta, SEARCH_INDEX.get(m.id) ?? indiceBusca([m.title])))));
   }, [query, hiddenSubs, region, status, completed, selectedId, focoSet, stress, chapter, dataVersion, soDoAmigo, amigo, refinoAtual, soComFoto, soUltimate]); // eslint-disable-line react-hooks/exhaustive-deps
   const algumaLigada = ALL_SUBS.some(s => !hiddenSubs.has(s));
   useEffect(() => { if (algumaLigada || query.trim()) setConvite(false); }, [algumaLigada, query]);
@@ -6855,12 +6867,7 @@ export default function App() {
   };
   /** Vários pontos de uma vez (onde um veículo costuma aparecer): fecha tudo e enquadra todos. */
   const novosAtivo = novos.ids.length > 0 && foco.length === novos.ids.length && foco[0] === novos.ids[0];
-  const verNovos = () => {
-    if (novosAtivo) { setFoco([]); return; }
-    irNoMapaVarios(novos.ids);
-    const quando = novos.desde ? new Date(novos.desde).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : '';
-    showToast(`${novos.ids.length} ${novos.ids.length === 1 ? 'ponto novo' : 'pontos novos'} no mapa${quando ? ` desde ${quando}` : ' desde a sua última visita'}`);
-  };
+  const verNovos = () => { setAvisoNovos(false); setModal('novos'); };
   const irNoMapaVarios = (ids: string[]) => {
     const ms = ids.map(id => MARKER[id]).filter((m): m is MapMarker => !!m);
     if (!ms.length) return;
@@ -7387,6 +7394,17 @@ export default function App() {
           </div>
         )}
 
+        {avisoNovos && novos.ids.length > 0 && !banner && !modal && !selected && !(novaVersao) && (
+          <div data-ui data-aviso-novos style={{ left: `calc(50% + ${bannerLeft / 2}px)`, top: hud.filtros + 8 + (calor && isMobile ? 46 : 0) }}
+            className={cx('absolute z-[46] flex max-w-[calc(100%_-_24px)] -translate-x-1/2 items-center gap-1 rounded-2xl py-1.5 pl-1.5 pr-1.5 text-sm font-semibold', PANEL)}>
+            <button onClick={verNovos} className={cx('flex min-w-0 items-center gap-2 rounded-xl py-1 pl-2 pr-3 hover:bg-white/5', FOCUS)}>
+              <Sparkles size={17} className="shrink-0 text-[#FFD84D]" />
+              <span className="min-w-0 truncate">{novos.ids.length} {novos.ids.length === 1 ? 'ponto novo' : 'pontos novos'} no mapa: <span className="text-[#FFD84D]">ver quais</span></span>
+            </button>
+            <button onClick={() => setAvisoNovos(false)} className={cx('grid h-8 w-8 shrink-0 place-items-center rounded-xl text-[#C4C2E0] hover:bg-white/10 hover:text-[#F4F2FF]', FOCUS)} aria-label="Fechar o aviso de pontos novos"><X size={15} /></button>
+          </div>
+        )}
+
         {/* ---------- HUD: dock, painel da ferramenta, painel de camadas e legenda ---------- */}
         {isMobile ? (
           <>
@@ -7469,6 +7487,9 @@ export default function App() {
           onImport={t => { importDataset(t); setModal(null); }} onRestore={() => { void restoreDataset(); setModal(null); }}
           onImage={f => { void uploadBaseImage(f); }} onRemoveImage={removeBaseImage} onClose={() => setModal(null)} />
       )}
+      {modal === 'novos' && <NovosModal ids={novos.ids} quando={novos.quando} completed={completed} onClose={() => setModal(null)}
+        onOpen={id => { setModal(null); openMarker(id); }} onVerTodos={() => { setModal(null); irNoMapaVarios(novos.ids); showToast(`${novos.ids.length} ${novos.ids.length === 1 ? 'ponto novo' : 'pontos novos'} no mapa`); }}
+        onDispensar={() => { dispensar(); setFoco([]); setModal(null); showToast('Pronto: nada mais marcado como novo'); }} />}
       {modal === 'codigo' && <CodigoModal salvo={salvo} pedido={codigoDoEndereco} toast={showToast} onClose={() => { setModal(null); setCodigoDoEndereco(null); }} onArquivo={() => { setModal('save'); setCodigoDoEndereco(null); }} />}
       {dicaPara && <ContribuirModal key={dicaPara.m.id} marker={dicaPara.m} perguntas={dicaPara.perguntas} toast={showToast} onClose={() => setDicaPara(null)} />}
       {editorTarget && (
