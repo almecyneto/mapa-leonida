@@ -6,6 +6,11 @@
  *   npm run importar-fontes -- --gtadb      também baixa o landmarks.json do gtadb (GitHub) e refaz src/gtadb-base.ts
  *   npm run importar-fontes -- --arquivo=caminho/locations.json   converte um arquivo já baixado (sem internet)
  *   npm run importar-fontes -- --arquivo=locations.json --lugares=places.json   idem, com os lugares com nome
+ *   npm run importar-fontes -- --so-mapa                                         só bairros e ruas (sem mexer nos pontos)
+ *   npm run importar-fontes -- --so-mapa --bairros=districts.json --ruas=roads.json   idem, de arquivos já baixados
+ *
+ * Do Open GTA 6 Map vêm também os bairros (src/bairros-base.ts: o "onde fica" de cada ponto e a busca por bairro)
+ * e as ruas (public/data/ruas.json: a rota de coleta pelas ruas). Ver scripts/lib/og-geo.mjs.
  *
  * O site lê public/data/fontes/index.json e junta os pontos por cima dos dados próprios, sem duplicar
  * (mesma subcategoria, quase no mesmo lugar = um ponto só). O GitHub Actions (.github/workflows/
@@ -20,6 +25,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { FONTE_OPENGTA6, converterOpenGta6 } from '../src/fontes/opengta6.js';
 import { compactarMarcadores } from '../src/fontes/compactar.js';
+import { OG_DADOS, compilarBairros, compilarRuas } from './lib/og-geo.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SAIDA = join(RAIZ, 'public', 'data', 'fontes');
@@ -112,12 +118,74 @@ async function importarGtadb() {
   console.log('gtadb: src/gtadb-base.ts atualizado (o site embute esses pontos no próximo build).');
 }
 
+/** Marca que a fonte foi lida hoje (scripts/resumir-mudancas.mjs só compara as fontes que deram certo). */
+function marcarOk(nome) {
+  try { mkdirSync(join(CACHE, 'ok'), { recursive: true }); writeFileSync(join(CACHE, 'ok', nome), new Date().toISOString()); } catch { /* sem cache: segue */ }
+}
+
+/** Lê um arquivo da base (local, baixado agora ou a cópia anterior do cache). */
+async function lerOg(nome, local) {
+  if (typeof local === 'string') return JSON.parse(readFileSync(local, 'utf8'));
+  const cache = join(CACHE, `opengta6-${nome}`);
+  try { return JSON.parse(await baixar(OG_DADOS + nome, cache)); }
+  catch (e) {
+    if (!existsSync(cache)) throw e;
+    console.warn(`  ! ${e.message}: usando a cópia anterior de ${nome}`);
+    return JSON.parse(readFileSync(cache, 'utf8'));
+  }
+}
+
+/** Bairros (src/bairros-base.ts) e ruas (public/data/ruas.json) do Open GTA 6 Map. */
+async function importarBairrosERuas() {
+  const credito = 'Open GTA 6 Map (fbritoferreira), CC BY 4.0';
+  // bairros: um por linha, sem data dentro (se nada mudou, o arquivo fica igual e não tem commit)
+  const { bairros, pontos } = compilarBairros(await lerOg('districts.json', arg('bairros', null)));
+  if (bairros.length < 3) throw new Error(`bairros: só ${bairros.length} na base; mantive o arquivo atual`);
+  const ts = `/*
+ * GERADO por scripts/importar-fontes.mjs a partir do districts.json do Open GTA 6 Map. Não edite à mão:
+ * o GitHub Action refaz todo dia. Fonte: Open GTA 6 Map (fbritoferreira e colaboradores), CC BY 4.0
+ * (https://github.com/fbritoferreira/gta6). Contornos convertidos para o mapa do site e simplificados.
+ */
+export const BAIRROS_FONTE = { nome: 'Open GTA 6 Map (fbritoferreira)', licenca: 'CC BY 4.0', url: 'https://github.com/fbritoferreira/gta6', credito: '${credito}' } as const;
+/** [nome, ponto do rótulo, contornos (x, y, x, y…)] em unidades do mapa (largura 1000, altura 1396), do menor bairro para o maior. */
+export type BairroLinha = [nome: string, rotulo: [number, number], aneis: number[][]];
+export const BAIRROS: BairroLinha[] = [
+${bairros.map(b => '  ' + JSON.stringify(b) + ',').join('\n')}
+];
+`;
+  const arqTs = join(RAIZ, 'src', 'bairros-base.ts');
+  if (!existsSync(arqTs) || readFileSync(arqTs, 'utf8') !== ts) writeFileSync(arqTs, ts);
+  console.log(`Bairros: ${bairros.length} (${bairros.map(b => b[0]).join(', ')}), ${pontos} pontos de contorno → src/bairros-base.ts`);
+
+  // ruas: grafo compacto; a data só muda quando o grafo muda
+  const { grafo, relatorio } = compilarRuas(await lerOg('roads.json', arg('ruas', null)));
+  if (relatorio.nos < 2000) throw new Error(`ruas: só ${relatorio.nos} nós no grafo; mantive o arquivo atual`);
+  mkdirSync(SAIDA, { recursive: true });
+  const destino = join(RAIZ, 'public', 'data', 'ruas.json');
+  let geradoEm = new Date().toISOString();
+  if (existsSync(destino)) {
+    try { const a = JSON.parse(readFileSync(destino, 'utf8')); if (JSON.stringify(a.n) === JSON.stringify(grafo.n) && JSON.stringify(a.e) === JSON.stringify(grafo.e)) geradoEm = a.geradoEm ?? geradoEm; }
+    catch { /* arquivo antigo estragado: reescreve */ }
+  }
+  const cab = { app: 'gta6-leonida-mapa', tipo: 'ruas', versao: 1, fonte: { nome: 'Open GTA 6 Map', licenca: 'CC BY 4.0', url: 'https://github.com/fbritoferreira/gta6', credito }, geradoEm,
+    aviso: 'Ruas do Open GTA 6 Map (fbritoferreira), CC BY 4.0, convertidas para o mapa do site e montadas como grafo para a rota (scripts/lib/og-geo.mjs). n: nós em décimos de unidade, com diferença para o anterior; e: pares de nós, com diferença para o par anterior.',
+    relatorio };
+  writeFileSync(destino, JSON.stringify({ ...cab, n: grafo.n, e: grafo.e }) + '\n');
+  console.log(`Ruas: ${relatorio.nos} nós e ${relatorio.ligacoes} ligações (${Math.round(relatorio.noMaior * 100)}% na rede principal; ${relatorio.cruzamentos} cortes em cruzamentos, ${relatorio.pontasLigadas} pontas e ${relatorio.pontes} pedaços ligados) → public/data/ruas.json`);
+}
+
 const aviso = msg => console.log(process.env.GITHUB_ACTIONS ? `::warning::${msg}` : `  ! ${msg}`);
 async function main() {
+  if (arg('so-mapa', false)) { // só bairros e ruas (sem mexer nos pontos)
+    try { await importarBairrosERuas(); process.exit(0); } catch (e) { aviso(`bairros e ruas: ${e.message}`); process.exit(1); }
+  }
   const fontes = [];
   let ok = 0, tentou = 0;
-  tentou++; try { fontes.push(await importarOpenGta6()); ok++; } catch (e) { aviso(`Open GTA 6 Map: ${e.message}`); }
-  if (arg('gtadb', false)) { tentou++; try { await importarGtadb(); ok++; } catch (e) { aviso(`gtadb: ${e.message}`); } }
+  tentou++; try { fontes.push(await importarOpenGta6()); ok++; marcarOk('opengta6'); } catch (e) { aviso(`Open GTA 6 Map: ${e.message}`); }
+  if (!arg('sem-ruas', false) && (typeof arg('arquivo', null) !== 'string' || arg('ruas', null) || arg('bairros', null))) {
+    try { await importarBairrosERuas(); } catch (e) { aviso(`bairros e ruas do Open GTA 6 Map: ${e.message}`); }
+  }
+  if (arg('gtadb', false)) { tentou++; try { await importarGtadb(); ok++; marcarOk('gtadb'); } catch (e) { aviso(`gtadb: ${e.message}`); } }
   if (fontes.length) {
     // mantém no índice as fontes que não foram atualizadas desta vez
     const idxPath = join(SAIDA, 'index.json');

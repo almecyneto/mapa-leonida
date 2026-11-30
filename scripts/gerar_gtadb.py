@@ -16,7 +16,9 @@ O que sai daqui:
   - um pin a mais em "Roubos rápidos" para cada lugar que dá para assaltar
     (penhor, joalheria, banco, bebidas, conveniência, lanchonete);
   - a inspiração na vida real só com o NOME do lugar e a cidade: o número da
-    rua fica de fora (casas particulares nunca aparecem com endereço).
+    rua fica de fora (casas particulares nunca aparecem com endereço);
+  - se o gtadb tem a captura do lugar no jogo, a marca 64 nas flags: o site mostra a foto
+    direto do repositório do gtadb no GitHub (só a do jogo; a foto da vida real fica de fora).
 """
 import json, re, sys
 from collections import Counter
@@ -180,7 +182,8 @@ def titulo(primeira, sub):
 linhas, contagem, enriquece = [], Counter(), {}
 vistos_predio = set()
 for chave, v in d.items():
-    nome_jogo, g, _, rl, _, _, tags, *_ = v
+    nome_jogo, g, ig, rl, _, _, tags, *_ = v
+    foto = isinstance(ig, list) and len(ig) == 2  # o gtadb tem captura do lugar no jogo (map/photos/6/<chave>,ig.jpg)
     if not (isinstance(g, list) and len(g) == 2):
         continue
     partes = [x.strip() for x in nome_jogo.split(',')]
@@ -225,6 +228,8 @@ for chave, v in d.items():
         flags = (1 if entra else 0) | (2 if sem_conf else 0) | (4 if incerto else 0) | (8 if generico else 0) | (16 if apelido else 0)
         if '#fence' in t:
             flags |= 32
+        if foto:
+            flags |= 64
         linhas.append([chave, sub, tit, x, y, endereco, insp, flags, tipo, extra])
         contagem[(cat, sub)] += 1
 
@@ -247,7 +252,7 @@ with open(SAIDA, 'w', encoding='utf-8') as f:
     f.write('   Fonte: gtadb.org e colaboradores, CC BY 4.0 (https://gtadb.org). Inspiração real só com nome e cidade. */\n')
     f.write("export const GTADB_FONTE = { nome: 'gtadb.org e colaboradores', licenca: 'CC BY 4.0', url: 'https://gtadb.org' } as const;\n")
     f.write(f'export const GTADB_TIPOS = {js(TIPOS)} as const;\n')
-    f.write('/** flags: 1 dá para entrar · 2 não confirmado no gtadb · 4 nome incerto · 8 sem nome · 16 apelido da comunidade · 32 marcado como receptador */\n')
+    f.write('/** flags: 1 dá para entrar · 2 não confirmado no gtadb · 4 nome incerto · 8 sem nome · 16 apelido da comunidade · 32 marcado como receptador · 64 tem captura do lugar no jogo (gtadb: map/photos/6/<chave>,ig.jpg) */\n')
     f.write('export type GtadbLinha = [chave: string, sub: string, titulo: string, x: number, y: number, endereco: string, inspirado: string, flags: number, tipo: number, extra: string];\n')
     f.write('export const GTADB_BASE: GtadbLinha[] = [\n')
     for r in linhas:

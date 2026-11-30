@@ -7,6 +7,52 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.20.0 — 30/11/2026 · O robô traz tudo o que entra de novo
+
+Inclui tudo da 3.19.0 (e, com ela, das anteriores).
+
+- **O robô roda 4 vezes por dia** (0h17, 6h17, 12h17 e 18h17): as bases que ficam no GitHub (Open GTA 6 Map e gtadb) são lidas
+  toda vez. O GTA Wiki continua uma vez por dia, para não pesar no servidor deles. O "Gerar site" só monta um zip novo quando algo mudou.
+- **Fotos do jogo nos lugares do gtadb**: cerca de 850 pins (prédios, lojas, serviços, alvos de assalto) ganharam a aba "Foto do
+  jogo", com a captura que a comunidade do gtadb publica (crédito: Rockstar Games, via gtadb.org, CC BY 4.0). Foto nova no gtadb
+  aparece sozinha na próxima rodada. A foto da vida real fica de fora.
+- **Veículos novos entram sozinhos no catálogo**: quando o GTA Wiki põe um veículo novo na lista, ele entra com nome, variante,
+  classe e se é novo ou de volta, e a ficha (fabricante, lugares, carroceria, preço) vem junto. Não duplica (mesmo nome e classe) e,
+  se aparecerem mais de 40 de uma vez, espera alguém conferir. A foto do veículo continua manual (é da Rockstar).
+- **Nada novo do wiki fica de fora**: pin de página do wiki que o robô ainda não conhece entra em "Outros pontos das bases", com o
+  nome e o link da página (antes ficava de fora). Só as marcações de região (cidade, bairro) não entram.
+- **Release site-pronto mais útil**: além da última mudança nos dados, as notas listam o que o robô ainda não sabe classificar
+  (tipos novos da Open GTA 6 Map, páginas do wiki sem regra, frases ainda em inglês). É a lista do que vale pedir uma regra.
+
+## 3.19.0 — 30/11/2026 · Bairros, rota pelas ruas e o que mudou nos dados
+
+Inclui tudo da 3.18.0 (e, com ela, das anteriores).
+
+- **Rota pelas ruas**:
+  - a rota de coleta e o "Rota até aqui" agora seguem as ruas de Leonida, em vez da linha reta, e mostram a distância
+    aproximada ("≈ 4,3 km pelas ruas");
+  - onde não tem rua perto (mato, água, ilha sem ponte), só aquele trecho fica reto, e o painel avisa quantos trechos;
+  - a opção **Seguir as ruas** volta para a linha reta; o mapa lembra a escolha;
+  - as ruas carregam só na primeira rota (cerca de 80 KB), sem pesar na abertura do mapa.
+- **Bairro de cada ponto**:
+  - pins de Vice Beach, Port Gellhorn, Hamlet, Capri, Watson Bay, Key Lento, Ambrosia, Waning Sands, Gloriana Key e Vice City mostram
+    o bairro, na ficha e na busca ("Vice Beach · Vice City");
+  - dá para buscar pelo bairro: "posto port gellhorn", "academia vice beach";
+  - as páginas do guia também mostram o bairro.
+- **O que mudou nos dados**:
+  - em **Novidades**, a parte nova "Dados do mapa" mostra os últimos dias em que entrou ou saiu algum ponto, missão, troféu ou veículo,
+    com o que mudou; toque num item para abrir no mapa;
+  - a página guia/novidades mostra o mesmo resumo, e a release site-pronto conta a última mudança.
+- **O robô atualiza mais coisas sozinho, todo dia**:
+  - bairros e ruas, do Open GTA 6 Map (CC BY 4.0), além dos pontos. As ruas viram um grafo para a rota: os cruzamentos que a base não
+    liga viram esquina, as pontas soltas se ligam à rua do lado e as pontes que param a poucos metros da rua se conectam;
+  - o resumo do dia (`public/data/mudancas.json`) compara com o que ele viu da última vez (`scripts/estado/`); fonte que não foi lida
+    naquele dia não conta, para não dar notícia falsa;
+  - a mensagem do commit do robô já diz o que mudou ("Dados: +12 pontos, 3 saíram · +1 missão").
+  - Os dois arquivos do resumo **não vão no zip do projeto**: extrair uma versão nova não apaga o histórico do robô.
+- Ficou de fora de propósito: baixar fotos dos veículos sozinho. São imagens da Rockstar (o script de fotos continua manual).
+- A ajuda explica a rota pelas ruas, o bairro e os "Dados do mapa".
+
 ## 3.18.0 — 30/11/2026 · Busca que entende apelido e pontos novos
 
 Inclui tudo da 3.17.0 (e, com ela, das anteriores).

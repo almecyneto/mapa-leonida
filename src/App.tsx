@@ -51,6 +51,10 @@ import type { TraducoesOpenGta6 } from './fontes/opengta6.js';
 const carregarConversor = () => import('./fontes/opengta6.js');
 import { CAPITULOS_WIKI, MISSOES, TOTAIS_WIKI, TROFEUS_WIKI, WIKI_FONTE } from './wiki-base';
 import type { WikiMissao } from './wiki-base';
+import { BAIRROS } from './bairros-base';
+import { bairroEm } from './bairros.js';
+import { lerRuas, rotaPelasRuas, textoDistancia } from './ruas.js';
+import type { Ruas } from './ruas.js';
 
 /* =========================================================================
    1. TIPOS
@@ -160,6 +164,16 @@ export interface TileSet {
    ========================================================================= */
 /* Condados e cidade do mapa oficial: banco em src/dados/regioes.ts. */
 export const REGIONS: Region[] = REGIOES;
+/* Bairro de cada ponto (3.19): contornos do Open GTA 6 Map em src/bairros-base.ts, que o robô refaz todo dia. */
+const BAIRRO_CACHE = new Map<string, string>();
+/** Bairro onde o pin fica ("Vice Beach", "Port Gellhorn"…), ou '' fora dos bairros conhecidos. */
+export function bairroDe(m: Pick<MapMarker, 'coordinates'> & { semLocal?: boolean; pendente?: boolean }): string {
+  if (m.semLocal || m.pendente || !Array.isArray(m.coordinates)) return '';
+  const k = `${m.coordinates[0]},${m.coordinates[1]}`;
+  let b = BAIRRO_CACHE.get(k);
+  if (b === undefined) { b = bairroEm(BAIRROS, m.coordinates); BAIRRO_CACHE.set(k, b); }
+  return b;
+}
 
 /* Seções da sidebar (agrupam as categorias). */
 /* Seções na mesma ordem dos chips (3.9): situar-se, veículos, coleção, eventos e segredos, atividades, história, grana… */
@@ -708,6 +722,10 @@ const PLACE_TEXT: Record<string, string> = {
   bairro: 'Cidade ou bairro', natural: 'Área natural', aeroporto: 'Aeroporto ou porto', atracao: 'Ponto de referência', predio: 'Prédio',
 };
 const GTADB_CREDITO = `Nome e posição: ${GTADB_FONTE.nome} (${GTADB_FONTE.licenca})`;
+/* Capturas dos lugares no jogo (3.20): o gtadb publica no repositório do GitHub (map/photos/6/<chave>,ig.jpg) e convida a usar;
+   o site mostra direto de lá, como os blocos do mapa. Foto nova no gtadb aparece no próximo robô (marca 64 em src/gtadb-base.ts). */
+export const GTADB_FOTOS = 'https://raw.githubusercontent.com/rolux/gtadb.org/main/map/photos/6/';
+const GTADB_FOTO_CREDITO = 'Rockstar Games (captura via gtadb.org, CC BY 4.0)';
 const INSPIRA_LC: Record<string, string> = Object.fromEntries(Object.entries(GTADB_INSPIRA).map(([k, v]) => [k.toLowerCase(), v]));
 /** Lugar nomeado no mapa oficial. A região é calculada pela posição (pointInPoly é declarada mais abaixo). */
 export function pl(sub: SubcategoryId, title: string, coordinates: Coords): MapMarker {
@@ -800,6 +818,7 @@ function gd([chave, sub, title, x, y, endereco, inspirado, flags, tipo, extra]: 
     id: 'gd-' + chave.toLowerCase() + (roubo ? '-roubo' : ''), title, region: rg.id, category, subcategory: sub, coordinates,
     description, howToSteps: roubo && info ? info.passos : [], requirements: { character: 'ambos' }, rewards: [], status: 'nao-verificado',
     tags: ['fonte-externa', 'gtadb', ...(roubo ? [] : ['referencia']), ...(flags & 2 ? ['nao-confirmado'] : [])], ficha,
+    ...(flags & 64 && /^L\d{1,6}$/.test(chave) ? { midia: [{ src: `${GTADB_FOTOS}${chave},ig.jpg`, legenda: 'Captura do local no jogo', credito: GTADB_FOTO_CREDITO }] } : {}),
     fonte: roubo ? `${GTADB_CREDITO} · Valores: faixas publicadas em guias de jogadores, a confirmar no jogo` : GTADB_CREDITO,
   };
 }
@@ -1361,7 +1380,7 @@ export function setDataset(list: MapMarker[]) {
   MARKER = Object.fromEntries(list.map(m => [m.id, m]));
   gerarPendentes();
   SEARCH_INDEX = new Map(list.map(m => [m.id,
-    indiceBusca([m.title, m.tituloOriginal ?? '', REGION[m.region].label, CATEGORY[m.category].label, SUB[m.subcategory].label, m.description, m.collection ?? '',
+    indiceBusca([m.title, m.tituloOriginal ?? '', REGION[m.region].label, bairroDe(m), CATEGORY[m.category].label, SUB[m.subcategory].label, m.description, m.collection ?? '',
       ...Object.values(m.ficha ?? {}).flatMap(v => (typeof v === 'string' ? [v] : Array.isArray(v) ? v : []))])]));
   VOCAB = null;
 }
@@ -3599,10 +3618,13 @@ export function faltandoPerto(m: MapMarker, completed: Set<string>, base: MapMar
   perto.sort((a, b) => a.d - b.d);
   return { perto: perto.slice(0, 6).map(p => p.m), total: perto.length, proximo };
 }
-/** Onde fica: bairro (da ficha, quando a base diz) e condado. Ex.: "Capri · Vice-Dale County". */
+/** Onde fica: bairro (da ficha, quando a base diz; senão, pelo contorno dos bairros) e condado. Ex.: "Capri · Vice-Dale County". */
 export function ondeFica(m: MapMarker): string {
   const r = REGION[m.region]?.label ?? '', e = typeof m.ficha?.endereco === 'string' ? m.ficha.endereco.trim() : '';
-  if (!e) return r;
+  if (!e) {
+    const b = bairroDe(m);
+    return b && norm(b) !== norm(r) && !norm(r).startsWith(norm(b)) ? `${b} · ${r}` : r;
+  }
   // a base já diz o condado (às vezes outro, perto da divisa): fica só o que ela diz
   return REGIONS.some(x => norm(e).includes(norm(x.label))) ? e : `${e} · ${r}`;
 }
@@ -4030,6 +4052,9 @@ function FolhaMais({ itens, baixo, onClose }: { itens: DockItem[]; baixo: number
 export type Ferramenta = 'rota' | 'aqui' | 'achei' | 'comparar';
 export interface Amigo { ids: Set<string> }
 export type RotaAtiva = { inicio: Coords; ids: string[] };
+/** Rota desenhada (3.19): pelas ruas quando o grafo carregou; senão, em linha reta. */
+export interface RotaDesenho { pontos: Coords[]; unidades: number; reta: number; trechos: number; retos: number; ruas: 'ok' | 'carregando' | 'erro' | 'desligado' }
+const RUAS_KEY = 'o-corre:rota-ruas';
 const FERRAMENTAS: [Ferramenta, string, Icon][] = [['rota', 'Rota de coleta', Route], ['aqui', 'Estou aqui', LocateFixed], ['achei', 'Achei aqui', MapPinPlus], ['comparar', 'Comparar com amigo', Users]];
 const FERRAMENTA_CURTA: Record<Ferramenta, string> = { rota: 'Rota', aqui: 'Estou aqui', achei: 'Achei', comparar: 'Amigo' };
 interface FerramentasProps {
@@ -4041,8 +4066,22 @@ interface FerramentasProps {
   completed: Set<string>;
   aqui: Coords | null; toque: 'aqui' | 'achei' | null; onToque(t: 'aqui' | 'achei' | null): void;
   rota: RotaAtiva | null; onRota(r: RotaAtiva | null): void; centro(): Coords; onOpen(id: string): void; onFit(cs: Coords[]): void;
+  desenho: RotaDesenho | null; pelasRuas: boolean; onPelasRuas(v: boolean): void;
   acheiSub: SubcategoryId | null; onAcheiSub(s: SubcategoryId | null): void; acheiPonto: Coords | null; onConfirmarAchei(): void;
   amigo: Amigo | null; soDoAmigo: boolean; onSoDoAmigo(v: boolean): void; onPararAmigo(): void; onMeuLink(): void;
+}
+/** Distância da rota e de que jeito ela foi traçada (pelas ruas, em parte reta, ou ainda carregando as ruas). */
+function InfoRota({ d }: { d: RotaDesenho }) {
+  const pelas = d.ruas === 'ok' && d.retos < d.trechos;
+  return (
+    <p className="m-0 mt-2 rounded-lg border border-[#FFB84D]/30 bg-[#FFB84D]/[.07] px-2.5 py-2 text-[13px] leading-snug text-[#C4C2E0]" data-rota-info={d.ruas} data-rota-retos={d.retos}>
+      <b className="text-[#F4F2FF]">≈ {textoDistancia(d.unidades)}</b>{pelas ? ' pelas ruas' : ' em linha reta'}
+      {pelas && d.retos > 0 && <> · {d.retos === 1 ? '1 trecho' : `${d.retos} trechos`} em linha reta (sem rua perto)</>}
+      {d.ruas === 'carregando' && <> · carregando as ruas…</>}
+      {d.ruas === 'erro' && <> · não deu para carregar as ruas agora</>}
+      {pelas && <span className="mt-0.5 block text-[12px] text-[#9A98BE]">Conta aproximada, pelas ruas do Open GTA 6 Map (CC BY 4.0).</span>}
+    </p>
+  );
 }
 function PainelFerramentas(p: FerramentasProps) {
   const [camada, setCamada] = useState<string>('todas');
@@ -4078,7 +4117,11 @@ function PainelFerramentas(p: FerramentasProps) {
           {p.ativa === 'rota' && (
             <>
               <h3 className="ff-display m-0 pr-10 text-[22px] tracking-[.04em]">ROTA DE COLETA</h3>
-              <p className="m-0 mt-1 pr-8 text-[13px] leading-snug text-[#C4C2E0]">O caminho mais curto entre o que falta {onde}{p.baseImportantes ? ' (o mapa está limpo)' : ''}. Em linha reta: não segue as ruas.</p>
+              <p className="m-0 mt-1 pr-8 text-[13px] leading-snug text-[#C4C2E0]">O caminho mais curto entre o que falta {onde}{p.baseImportantes ? ' (o mapa está limpo)' : ''}{p.pelasRuas ? ', seguindo as ruas.' : ', em linha reta.'}</p>
+              <label className="mt-2 flex cursor-pointer items-center gap-2 text-[13px] font-semibold" data-rota-ruas>
+                <input type="checkbox" checked={p.pelasRuas} onChange={e => p.onPelasRuas(e.target.checked)} className="h-4 w-4 accent-[#FFB84D]" />
+                Seguir as ruas
+              </label>
               <label className="mt-3 block text-[13px] font-semibold">O que coletar
                 <select value={camada} onChange={e => setCamada(e.target.value)} className={cx(FIELD, 'mt-1 h-11')}>
                   <option value="todas">Tudo que falta {onde} ({faltam.length})</option>
@@ -4095,6 +4138,7 @@ function PainelFerramentas(p: FerramentasProps) {
               {rotaPins.length > 0 && (
                 <>
                   <div className="mt-4 flex items-center justify-between"><b className="text-sm">{rotaPins.length} paradas</b><button onClick={() => p.onRota(null)} className={SMALL_BTN}>Limpar rota</button></div>
+                  {p.desenho && <InfoRota d={p.desenho} />}
                   <ol className={cx(lista, 'mt-2')} data-rota>
                     {rotaPins.map((m, i) => (
                       <li key={m.id}><button onClick={() => p.onOpen(m.id)} className={item}>
@@ -4549,7 +4593,7 @@ function Sidebar(p: SidebarProps) {
           <ContadorAcessos />
           <Apoio onPix={p.onPix} onQr={p.onQr} variante="rodape" />
           <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#9A98BE]">
-            {DATASET_SOURCE === 'editor' ? 'Mostrando a sua cópia de trabalho do modo editor. ' : markersData.every(m => m.status === 'exemplo') ? 'Marcações e troféus de demonstração, não verificados no jogo. ' : ''}Mapa oficial de Leonida © Rockstar Games. Mapa detalhado e prédios: gtadb.org e colaboradores (CC BY 4.0).{FONTES.filter(f => f.id !== 'gtadb').map(f => ` Pontos: ${f.credito}.`).join('')} Veículos, missões e troféus: GTA Wiki (CC BY-NC-SA 3.0). Os pontos vêm de bases abertas, atualizadas sozinhas, e cada um mostra de onde veio. Gratuito, sem cadastro obrigatório. Projeto de fã, sem afiliação com a Rockstar Games.
+            {DATASET_SOURCE === 'editor' ? 'Mostrando a sua cópia de trabalho do modo editor. ' : markersData.every(m => m.status === 'exemplo') ? 'Marcações e troféus de demonstração, não verificados no jogo. ' : ''}Mapa oficial de Leonida © Rockstar Games. Mapa detalhado e prédios: gtadb.org e colaboradores (CC BY 4.0).{FONTES.filter(f => f.id !== 'gtadb').map(f => ` Pontos: ${f.credito}.`).join('')} Bairros e ruas da rota: Open GTA 6 Map (fbritoferreira), CC BY 4.0. Veículos, missões e troféus: GTA Wiki (CC BY-NC-SA 3.0). Os pontos vêm de bases abertas, atualizadas sozinhas, e cada um mostra de onde veio. Gratuito, sem cadastro obrigatório. Projeto de fã, sem afiliação com a Rockstar Games.
           </p>
         </div>
       </div>
@@ -6689,6 +6733,11 @@ export default function App() {
   const [toque, setToque] = useState<'aqui' | 'achei' | null>(null);
   const [aqui, setAqui] = useState<Coords | null>(null);
   const [rota, setRota] = useState<RotaAtiva | null>(null);
+  // rota pelas ruas (3.19): o grafo só carrega na primeira rota (public/data/ruas.json, ~80 KB compactado)
+  const [ruas, setRuas] = useState<Ruas | 'carregando' | 'erro' | null>(null);
+  const [pelasRuas, setPelasRuasState] = useState(() => { try { return localStorage.getItem(RUAS_KEY) !== '0'; } catch { return true; } });
+  const setPelasRuas = useCallback((v: boolean) => { setPelasRuasState(v); try { localStorage.setItem(RUAS_KEY, v ? '1' : '0'); } catch { /* sem storage */ } }, []);
+  const [avisoRota, setAvisoRota] = useState<string | null>(null);
   const [acheiSub, setAcheiSub] = useState<SubcategoryId | null>(null);
   const [acheiPonto, setAcheiPonto] = useState<Coords | null>(null);
   const [amigo, setAmigo] = useState<Amigo | null>(null);
@@ -6719,6 +6768,26 @@ export default function App() {
     return () => { ro?.disconnect(); window.removeEventListener('resize', medir); };
   }, [isMobile]);
   const [toast, showToast] = useToast();
+  // rota pelas ruas (3.19): carrega o grafo na primeira rota e refaz o desenho quando a rota ou a opção mudam
+  useEffect(() => {
+    if (!rota || !pelasRuas || ruas !== null) return;
+    setRuas('carregando');
+    fetch('data/ruas.json').then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then(j => setRuas(lerRuas(j) ?? 'erro'), () => setRuas('erro'));
+  }, [rota, pelasRuas, ruas]);
+  const desenhoRota = useMemo<RotaDesenho | null>(() => {
+    if (!rota) return null;
+    const pts = [rota.inicio, ...rota.ids.map(id => MARKER[id]?.coordinates).filter((c): c is Coords => !!c)];
+    const grafo = pelasRuas && ruas && typeof ruas === 'object' ? ruas : null;
+    const r = rotaPelasRuas(grafo, pts);
+    return { ...r, ruas: !pelasRuas ? 'desligado' : grafo ? 'ok' : ruas === 'erro' ? 'erro' : 'carregando' };
+  }, [rota, ruas, pelasRuas, dataVersion]);
+  useEffect(() => {
+    if (!avisoRota || !desenhoRota || desenhoRota.ruas === 'carregando') return;
+    const pelas = desenhoRota.ruas === 'ok' && desenhoRota.retos < desenhoRota.trechos;
+    showToast(`Rota ${aqui ? 'de onde você está' : 'do centro do mapa'} até ${avisoRota}: ≈ ${textoDistancia(desenhoRota.unidades)} ${pelas ? 'pelas ruas' : 'em linha reta'}${aqui ? '' : '. Marque "Estou aqui" para sair de onde você está'}`);
+    setAvisoRota(null);
+  }, [avisoRota, desenhoRota, aqui, showToast]);
   // novos no mapa (3.18): o que entrou desde as visitas anteriores fica marcado por 7 dias ou até "Já vi"
   const [novos, setNovos] = useState<{ ids: string[]; quando: Record<string, string> }>({ ids: [], quando: {} });
   const [avisoNovos, setAvisoNovos] = useState(false);
@@ -7298,7 +7367,7 @@ export default function App() {
           customMarkers={meusOcultos ? [] : customMarkers} noteIds={noteIds} placing={placing} onMapClick={onMapClick} onCustomSelect={openCustom}
           crosshair={placing || editor || !!moving || !!toque} baseImage={baseImage} tiles={tiles} tilesDown={!officialBase || tilesStatus === 'falhou'}
           waitTiles={officialBase && layer !== 'poster' && tilesStatus === 'testando'} canvasMode={!pinsHidden && !clustering && visibleMarkers.length > 300}
-          rota={rota ? [rota.inicio, ...rota.ids.map(id => MARKER[id]?.coordinates).filter((c): c is Coords => !!c)] : null} aqui={aqui} calor={pontosCalor}
+          rota={desenhoRota?.pontos ?? null} aqui={aqui} calor={pontosCalor}
           empty={(pinsHidden || mapaVazio || (visibleMarkers.length === 0 && algumaLigada)) && !placing && !editor && !toque && (
             // centralizado no espaço livre entre os filtros e o dock; em tela baixa, encolhe e rola por dentro
             <div className="pointer-events-none absolute inset-x-0 z-10 flex items-center justify-center px-3"
@@ -7430,6 +7499,7 @@ export default function App() {
           <PainelFerramentas ativa={ferramenta} onAtiva={abrirFerramenta} isMobile={isMobile} topo={hud.filtros + 8} baixo={DOCK_BAIXO}
             base={baseFerramentas} baseImportantes={!algumaLigada} onLigar={ids => setSubsVisible(ids, true)} completed={completed} aqui={aqui} toque={toque} onToque={pedirToque}
             rota={rota} onRota={setRota} centro={() => mapRef.current?.center() ?? [500, 698]} onOpen={id => openMarker(id)} onFit={fitPontos}
+            desenho={desenhoRota} pelasRuas={pelasRuas} onPelasRuas={setPelasRuas}
             acheiSub={acheiSub} onAcheiSub={s => { setAcheiSub(s); setAcheiPonto(null); }} acheiPonto={acheiPonto} onConfirmarAchei={confirmarAchei}
             amigo={amigo} soDoAmigo={soDoAmigo} onPararAmigo={() => { setAmigo(null); setSoDoAmigo(false); }} onMeuLink={meuLink}
             onSoDoAmigo={v => {
@@ -7458,7 +7528,7 @@ export default function App() {
             if (!selected) return;
             const inicio = aqui ?? mapRef.current?.center() ?? [500, 698];
             setRota({ inicio, ids: [selected.id] }); fitPontos([inicio, selected.coordinates]);
-            showToast(aqui ? `Rota de onde você está até ${selected.title} (em linha reta)` : `Rota do centro do mapa até ${selected.title}. Marque "Estou aqui" para sair de onde você está.`);
+            setAvisoRota(selected.title); // o aviso sai quando a rota estiver traçada (com a distância)
           }}
           editor={editor && selected && MARKER[selected.id] ? {
             onEdit: () => setEditorTarget({ coordinates: selected.coordinates, id: selected.id }),
@@ -7480,7 +7550,7 @@ export default function App() {
       {modal === 'ajuda' && <HelpModal onClose={() => setModal(null)} onNovidades={abrirNovidades} onPix={copiarPix} onQr={() => setModal('pix')} onInstalar={onInstalar} />}
       {modal === 'pix' && <PixModal onClose={() => setModal(null)} toast={showToast} />}
       {modal === 'instalar' && <InstalarIphoneModal onClose={() => setModal(null)} />}
-      {modal === 'novidades' && <NovidadesModal onClose={() => setModal(null)} />}
+      {modal === 'novidades' && <NovidadesModal onClose={() => setModal(null)} onAbrir={id => openMarker(id)} />}
       {modal === 'dados' && (
         <DatasetModal count={soProprios(markersData).length} baseImage={baseImage} downloads={downloads} toast={showToast} getExport={exportDataset}
           veiculos={{ count: veiculosData.length, getExport: () => JSON.stringify(veiculosFile(veiculosData), null, 2), onImport: t => { importVeiculos(t); setModal(null); }, onRestore: () => { void restoreVeiculos(); setModal(null); } }}

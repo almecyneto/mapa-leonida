@@ -3,7 +3,9 @@
  *
  * Cada página do wiki que marca posições vira pins numa subcategoria do site. A regra é pela página
  * (ou pela categoria que o próprio wiki guarda com store=yes) e pelo contexto (seção, linha da tabela).
- * Página que não se encaixa em nenhuma regra fica de fora e aparece no relatório: nada de chute.
+ * Página que não se encaixa em nenhuma regra (3.20): o pin entra em "Outros pontos das bases", com o nome que o wiki dá
+ * e o link da página, e aparece no relatório (relatorio.semRegra) para ganhar uma regra depois. Assim nada novo do wiki
+ * fica de fora. Só ficam de fora as marcações de região (cidade, bairro, condado), que não são pontos.
  * Os textos dos editores do wiki não são copiados: entram nome, posição e o link da página.
  */
 import { lerPinsLeonida } from './wiki.mjs';
@@ -31,6 +33,7 @@ const POR_PAGINA = [
   [/^(Delmar|Reef Clipper II)$/, (p, pg) => ({ sub: 'atracao', titulo: `Navio ${pg.titulo}` })],
 ];
 /** Categoria guardada pelo wiki (store=yes) -> subcategoria. "town" e áreas ficam de fora (são regiões, não pontos). */
+const REGIOES_WIKI = /^(town|city|area|district|neighbou?rhood|region|county|island|zone)$/i;
 const POR_CATEGORIA = { gun_store: 'loja-armas', building: 'predio', gas_station: 'posto', hospital: 'hospital', police_station: 'policia', fire_station: 'bombeiros', airport: 'aeroporto', safehouse: 'esconderijo' };
 /** Páginas de um lugar só (o título diz o que é). */
 const POR_NOME = [
@@ -47,7 +50,7 @@ const POR_NOME = [
  * @param {{ missoes?: { nome: string, pagina?: string }[], veiculos?: { id: string, title: string }[] }} ctx
  */
 export function converterPinsWiki(paginas, ctx = {}) {
-  const rel = { paginas: paginas.length, pins: 0, convertidos: 0, porSub: {}, ignoradas: {}, foraDoMapa: 0 };
+  const rel = { paginas: paginas.length, pins: 0, convertidos: 0, porSub: {}, ignoradas: {}, semRegra: {}, foraDoMapa: 0 };
   const out = [], vistos = new Set(), lugares = new Set();
   const missaoPorSlug = new Map((ctx.missoes ?? []).map(m => [slug(m.nome), m]));
   // várias variantes têm o mesmo nome-base (Stanier G2, Stanier G2 (táxi)…): guarda todas e escolhe pela página
@@ -88,7 +91,14 @@ export function converterPinsWiki(paginas, ctx = {}) {
           if (porNome && pins.length <= 3) r = { sub: porNome, titulo: p.titulo || pg.titulo };
         }
       }
-      if (!r) { rel.ignoradas[pg.titulo] = (rel.ignoradas[pg.titulo] || 0) + 1; continue; }
+      if (!r) {
+        // sem regra: entra como "outro" (com o nome do wiki), menos marcação de região
+        if (REGIOES_WIKI.test(String(p.guardar?.categoria ?? ''))) { rel.ignoradas[pg.titulo] = (rel.ignoradas[pg.titulo] || 0) + 1; continue; }
+        const base = String(p.titulo || p.guardar?.nome || p.linha || '').trim() || pg.titulo;
+        const ctx = p.secao && !/^description$/i.test(p.secao) && p.secao !== base ? p.secao : '';
+        r = { sub: 'outro', titulo: `${base}${ctx ? ` · ${ctx}` : ''}`.slice(0, 120), semRegra: true };
+        rel.semRegra[pg.titulo] = (rel.semRegra[pg.titulo] || 0) + 1;
+      }
       const [wx, wy] = p.mundo;
       if (wx < 0 || wx > 1000 || wy < 0 || wy > 1396) { rel.foraDoMapa++; continue; }
       // o mesmo lugar em duas páginas (ex.: a loja e a página do fabricante) vira um pin só; missões no mesmo ponto continuam separadas

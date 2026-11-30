@@ -7,6 +7,8 @@ import { codigoValido, formatarCodigo, linkDoCodigo, mascararCodigo, mensagemDoC
 import { qrCaminhoSvg, qrMatriz } from '../qr';
 import { AUTOR, PIX_APOIO } from '../dados/autor';
 import { VERSAO, VERSAO_DATA, VERSAO_TITULO } from '../versao';
+import { diaCurto, mudancasValidas, pinsNa } from '../mudancas.js';
+import type { Mudancas } from '../mudancas.js';
 import { useEffect, useId, useRef, useState } from 'react';
 import { LuArrowDown as ArrowDown, LuArrowUp as ArrowUp, LuCheck as Check, LuChevronDown as ChevronDown, LuCircleHelp as CircleHelp, LuCloud as Cloud, LuCloudOff as CloudOff, LuCopy as Copy, LuDownload as Download, LuExternalLink as ExternalLink, LuFileJson as FileJson, LuImage as ImageIcon, LuImagePlus as ImagePlus, LuImageUp as ImageUp, LuKeyboard as Keyboard, LuKeyRound as KeyRound, LuLink as LinkIcon, LuListChecks as ListChecks, LuListTree as ListTree, LuMap as MapIcon, LuMegaphone as Megaphone, LuQrCode as QrCode, LuRefreshCw as RefreshCw, LuRotateCcw as RotateCcw, LuShare2 as Share2, LuSmartphone as Smartphone, LuTrash2 as Trash2, LuTriangleAlert as TriangleAlert, LuUpload as Upload, LuX as X } from 'react-icons/lu';
 import { ALL_SUBS, Apoio, BaseImage, CATEGORIES, CATEGORY, CHAPTERS, CHARACTER_LABEL, CLASSE_SUB, CUSTOM_COLORS, CodigoApi, CategoryId, Character, ContaResumo, ConviteConta, Coords, LIMITE_DICA, CustomMarker, DADOS_EM, DATASET_SOURCE, DownloadsApi, FICHAS, FIELD, FOCUS, FONTES, FichaRascunho, Foto, FotosLocaisSection, ICON_BTN, KEYS, LOCAL_IMG, Legenda, MARKER, MESCLA, MODAL_BTN, MODAL_H4, MODAL_TA, MapMarker, Midia, Modal, Novidade, OCULTOS, PIX_COPIA_E_COLA, PIX_QR, PRIMARY, ProgressBar, REGION, REGIONS, REPORT_ENDPOINT, REPORT_TYPES, REWARD_LABEL, RegionId, Requirements, Reward, SELECT, SMALL_BTN, SUB, SubcategoryId, TextoMd, VEICULO, VEIC_SOURCE, WEATHER_LABEL, Weather, blob, cat, clamp, classeIndex, compartilharProgresso, contaNoProgresso, copiarTexto, cx, dataCurta, downloadText, escondido, fichaCampos, fichaParaRascunho, hoje, juntar, markersData, norm, novidadesValidas, numBR, onde, pendentesData, pl, prepararFoto, progressoDe, rascunhoParaFicha, regionAt, safeImageSrc, saveLocalImage, slugify, StatusCodigo } from '../App';
@@ -580,6 +582,7 @@ export function DatasetModal({ count, baseImage, downloads, toast, getExport, on
           ))}
         </ul>
         <p className="m-0 mt-2 text-[13px] text-[#9A98BE]">Na última montagem: {MESCLA.adicionados} pontos novos e {MESCLA.juntados} juntados com outros iguais.{OCULTOS.size ? ` ${OCULTOS.size} escondidos pelo editor.` : ''}</p>
+        <p className="m-0 mt-1 text-[13px] text-[#9A98BE]">Os bairros dos pins e as ruas da rota de coleta também vêm do Open GTA 6 Map (CC BY 4.0), refeitos pelo robô todo dia.</p>
       </section>
       <section className="border-t border-[#272B4D] px-5 py-4">
         <h4 className={MODAL_H4}>Catálogo de veículos</h4>
@@ -669,18 +672,72 @@ export function PixModal({ onClose, toast }: { onClose(): void; toast(m: string)
   );
 }
 
-export function NovidadesModal({ onClose }: { onClose(): void }) {
+/** Nome curto de uma subcategoria no resumo dos dados (missões, troféus e veículos não são camadas do mapa). */
+const nomeMudanca = (sub: string, n: number) =>
+  sub === 'missao' ? (n > 1 ? 'missões' : 'missão') : sub === 'trofeu' ? (n > 1 ? 'troféus' : 'troféu') : sub === 'veiculo' ? (n > 1 ? 'veículos' : 'veículo')
+    : (SUB[sub as SubcategoryId]?.label ?? sub);
+/** Pin ou veículo que dá para abrir a partir do id do resumo (os do gtadb podem ter virado "-roubo"). */
+const abrivel = (id: string) => MARKER[id] ?? MARKER[`${id}-roubo`] ?? VEICULO[id] ?? null;
+
+/** "O que mudou nos dados" (3.19): o robô confere as bases todo dia; aqui ficam os últimos dias em que algo mudou. */
+function MudancasDados({ dados, onAbrir }: { dados: Mudancas; onAbrir?: (id: string) => void }) {
+  const dias = dados.dias.slice(0, 14);
+  return (
+    <details open className="mt-4 rounded-xl border border-[#4CC9F0]/30 bg-[#4CC9F0]/[.05] px-3.5 py-2.5" data-mudancas>
+      <summary className="cursor-pointer list-none font-bold text-[#7FE3F7] marker:hidden [&::-webkit-details-marker]:hidden">
+        <span className="flex items-center gap-2"><RefreshCw size={15} />Dados do mapa: o que mudou nos últimos dias<ChevronDown size={15} className="ml-auto" /></span>
+      </summary>
+      <p className="m-0 mt-1.5 text-[13px] text-[#9A98BE]">O robô confere as bases abertas todo dia{dados.desde ? ` (desde ${diaCurto(dados.desde)})` : ''} e conta o que entrou e o que saiu. Toque num item para abrir no mapa.</p>
+      <ul className="m-0 mt-2 grid list-none gap-2 p-0">
+        {dias.map(d => {
+          const ent = pinsNa(d.entraram), sai = pinsNa(d.sairam);
+          const extras = Object.entries(d.entraram).filter(([k]) => ['missao', 'trofeu', 'veiculo'].includes(k));
+          const porSub = Object.entries(d.entraram).filter(([k]) => !['missao', 'trofeu', 'veiculo'].includes(k)).sort((a, b) => b[1] - a[1]);
+          return (
+            <li key={d.dia} className="rounded-lg border border-white/10 bg-white/[.03] px-3 py-2" data-mudanca-dia={d.dia}>
+              <p className="m-0 text-[14px] text-[#F4F2FF]">
+                <b>{diaCurto(d.dia)}</b>
+                {ent > 0 && <> · <span className="font-semibold text-[#7CFFB2]">+{ent} {ent > 1 ? 'pontos' : 'ponto'}</span></>}
+                {sai > 0 && <> · <span className="text-[#FFB0C8]">{sai} {sai > 1 ? 'saíram' : 'saiu'}</span></>}
+                {extras.map(([k, n]) => <span key={k}> · +{n} {nomeMudanca(k, n)}</span>)}
+              </p>
+              {porSub.length > 0 && <p className="m-0 mt-0.5 text-[12.5px] text-[#9A98BE]">{porSub.slice(0, 6).map(([k, n]) => `${n} ${nomeMudanca(k, n)}`).join(' · ')}{porSub.length > 6 ? ` · e mais ${porSub.length - 6} tipos` : ''}</p>}
+              {d.novos.length > 0 && (
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {d.novos.slice(0, 8).map(x => {
+                    const m = abrivel(x.id);
+                    return m && onAbrir
+                      ? <button key={x.id} onClick={() => onAbrir(m.id)} className={cx(SMALL_BTN, 'h-auto min-h-8 py-1 text-left')} data-mudanca-item={m.id}>{m.title}</button>
+                      : <span key={x.id} className="rounded-lg border border-white/10 px-2 py-1 text-[12.5px] text-[#C4C2E0]">{x.titulo}</span>;
+                  })}
+                  {d.novos.length > 8 && <span className="self-center text-[12.5px] text-[#9A98BE]">e mais {ent + extras.reduce((a, [, n]) => a + n, 0) - 8}</span>}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </details>
+  );
+}
+
+export function NovidadesModal({ onClose, onAbrir }: { onClose(): void; onAbrir?: (id: string) => void }) {
   const [lista, setLista] = useState<Novidade[] | 'erro' | null>(null);
+  const [mudancas, setMudancas] = useState<Mudancas | null>(null);
   useEffect(() => {
     let vivo = true;
     fetch('data/novidades.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then(j => { if (vivo) setLista(novidadesValidas(j) ?? 'erro'); }, () => { if (vivo) setLista('erro'); });
+    // o resumo dos dados é opcional: sem o arquivo (ou com ele vazio), a parte só não aparece
+    fetch('data/mudancas.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null))
+      .then(j => { const m = mudancasValidas(j); if (vivo && m?.dias.length) setMudancas(m); }, () => { /* sem resumo */ });
     return () => { vivo = false; };
   }, []);
   return (
     <Modal title="Novidades" onClose={onClose} wide>
       <div className="px-5 pb-5 pt-2" data-novidades>
         <p className="m-0 text-[15px] text-[#C4C2E0]">Você está na versão <b className="text-[#FFB84D]">{VERSAO}</b> ({VERSAO_TITULO}). Cada versão inclui tudo o que veio antes.</p>
+        {mudancas && <MudancasDados dados={mudancas} onAbrir={onAbrir ? id => { onClose(); onAbrir(id); } : undefined} />}
         {lista === null ? <p className="m-0 mt-4 text-sm text-[#9A98BE]">Carregando as versões…</p>
           : lista === 'erro' || !lista.length ? (
             <p className="m-0 mt-4 rounded-xl border border-white/10 bg-white/[.03] p-3 text-sm text-[#C4C2E0]">Não deu para carregar a lista agora. Ela também fica em <a href="guia/novidades/" className="text-[#7FE3F7] underline">guia/novidades</a>.</p>
@@ -731,7 +788,9 @@ export function HelpModal({ onClose, onNovidades, onPix, onQr, onInstalar }: { o
     ['Por que uma revista ou carta aparece em vários lugares?', 'O mesmo título pode estar em mais de um ponto do mapa, e as cartas têm versões de cor e raridade. Por isso uma coleção pode ter mais pins que itens. A ficha avisa quando o título aparece em vários lugares e mostra todos.'],
     ['Onde vejo todos os roubos e colecionáveis?', 'Nas abas Roubos e Colecionáveis, no topo. Roubos lista tudo que dá para roubar, com quanto rende e a segurança (o que ainda não se sabe aparece como “a confirmar”). Colecionáveis mostra cada coleção com o seu progresso. Tocando num item, o mapa vai direto ao ponto, com o pin em destaque.'],
     ['O que quer dizer cada desenho de pin?', 'Cada tipo tem o seu: carro de luxo e carro comum, banco, joalheria, cofre, grana, relógio, meteorito, easter egg, cada animal, as lojas, os eventos… A “Legenda” (canto de baixo, ou no painel Camadas) mostra todos.'],
-    ['Como uso a rota de coleta?', 'No dock (a barra do lado; no celular, embaixo), abra “Rota de coleta”, escolha o que coletar e quantas paradas. A rota começa onde você marcou “Estou aqui” (ou no centro do mapa) e é em linha reta. Com o mapa limpo, ela usa os itens importantes. Na ficha de um pin, “Rota até aqui” traça a linha só até ele.'],
+    ['Como uso a rota de coleta?', 'No dock (a barra do lado; no celular, embaixo), abra “Rota de coleta”, escolha o que coletar e quantas paradas. A rota começa onde você marcou “Estou aqui” (ou no centro do mapa) e segue as ruas, com a distância aproximada em km. Onde não tem rua perto (mato, água, ilha), aquele trecho fica em linha reta; desmarque “Seguir as ruas” para ver tudo em linha reta. Com o mapa limpo, ela usa os itens importantes. Na ficha de um pin, “Rota até aqui” traça o caminho só até ele.'],
+    ['O que é o bairro que aparece nos pins?', 'É o bairro onde o ponto fica (Vice Beach, Port Gellhorn, Hamlet…), pelos contornos do Open GTA 6 Map. Dá para buscar por ele também: “posto port gellhorn”, “oficina vice beach”. Fora dos bairros conhecidos, aparece só o condado.'],
+    ['O que é “Dados do mapa” em Novidades?', 'O robô do site confere as bases abertas 4 vezes por dia (o GTA Wiki, uma vez). Quando entra ou sai algum ponto, missão, troféu ou veículo, o dia aparece lá, com o que mudou; toque num item para abrir no mapa. Veículo novo no wiki entra sozinho no catálogo, e foto nova de um lugar no gtadb aparece sozinha na ficha.'],
     ['Como comparo com um amigo?', 'Em “Comparar com amigo”, copie o seu link e mande. Quem abre vê o que só um ou só o outro achou. A lista vai dentro do próprio link, sem servidor.'],
     ['Por que alguns pins viram um círculo com número?', 'É o agrupamento: pins vizinhos se juntam quando o mapa está afastado. Toque no número para aproximar, ou desligue no painel Camadas, em “Ferramentas › Agrupar pins próximos”.'],
     ['Por que alguns pins não têm foto?', 'Só entra captura de verdade do jogo, nunca imagem inventada. Onde ainda não há, a ficha abre em “Onde fica no mapa” (um recorte aproximado do mapa com o pin no meio) e tem o botão para mandar uma foto.'],

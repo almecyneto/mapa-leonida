@@ -53,7 +53,7 @@ async function carregarApp() {
   const cache = join(RAIZ, '.cache'); mkdirSync(cache, { recursive: true });
   const saida = join(cache, 'seo-app.mjs');
   await esbuild.build({
-    stdin: { contents: "export { CATEGORIES, CHAPTERS, REGIONS, TOTAL_DO_JOGO, trophiesData, itensDaSub, subTemConteudo, montarConjunto, setVeiculos, sanitizeVeiculos, raridadeDoPin, GRUPOS_RAROS, fichaDoJogoDe, guiaComFichaDoJogo, CAMPOS_DO_JOGO, textoCampoJogo } from './src/App';\nexport { WIKI_FONTE, CAPITULOS_WIKI } from './src/wiki-base';", resolveDir: RAIZ, loader: 'ts' },
+    stdin: { contents: "export { CATEGORIES, CHAPTERS, REGIONS, TOTAL_DO_JOGO, trophiesData, itensDaSub, subTemConteudo, montarConjunto, setVeiculos, sanitizeVeiculos, raridadeDoPin, GRUPOS_RAROS, fichaDoJogoDe, guiaComFichaDoJogo, CAMPOS_DO_JOGO, textoCampoJogo, bairroDe, SUB } from './src/App';\nexport { WIKI_FONTE, CAPITULOS_WIKI } from './src/wiki-base';", resolveDir: RAIZ, loader: 'ts' },
     bundle: true, platform: 'node', format: 'esm', outfile: saida, jsx: 'automatic', logLevel: 'error',
     define: { 'process.env.NODE_ENV': '"production"', 'import.meta.env': '{"VITE_FONTES_REMOTAS":"0"}' },
     loader: { '.css': 'empty', '.png': 'empty', '.webp': 'empty', '.svg': 'empty' },
@@ -140,6 +140,8 @@ async function main() {
   }
   const { marcadores, pendentes } = app.montarConjunto(proprios?.marcadores ?? proprios ?? [], fontes);
   const regiao = Object.fromEntries(app.REGIONS.map(r => [r.id, r.label]));
+  // bairro + condado (3.19): "Vice Beach · Vice City", "Capri · Kelly County"; sem bairro, só o condado
+  const local = m => { const r = regiao[m.region] ?? '', b = app.bairroDe ? app.bairroDe(m) : ''; return b && !r.startsWith(b) ? (r ? `${b} · ${r}` : b) : r; };
   const veiculosJson = lerJson(join(DIST, 'data', 'veiculos.json'));
   const veiculos = veiculosJson?.veiculos ?? [];
   if (veiculosJson) app.setVeiculos(app.sanitizeVeiculos(veiculosJson)); // a ficha do jogo de cada carro vem do modelo do catálogo
@@ -183,7 +185,7 @@ async function main() {
   // easter eggs e eventos: título com o tipo, passo a passo e o que rende (tudo do guia do pin)
   const itemComGuia = m => {
     const g = m.guia, sub = g ? subtituloDe(g, m.subcategory) : '', rr = g?.recompensaOuReferencia ?? {};
-    const meta = [regiao[m.region], sub && `(${sub})`].filter(Boolean).join(' · ');
+    const meta = [local(m), sub && `(${sub})`].filter(Boolean).join(' · ');
     if (!g) return `<li class="guia-it"><a href="${linkMapa(2, m.id)}">${esc(m.title)}</a>${meta ? ` <span class="meta">· ${esc(meta)}</span>` : ''}</li>`;
     const pre = [g.acesso, g.prerequisitos.horario, g.prerequisitos.clima, g.prerequisitos.missao, g.prerequisitos.personagem && `só com ${g.prerequisitos.personagem}`, ...(g.prerequisitos.itens ?? []).map(x => `leve: ${x.toLowerCase()}`), ...(g.prerequisitos.outros ?? [])].filter(Boolean);
     const lugar = g.local?.lugar, onde = [g.local?.area, lugar && `${lugar.junto ? 'fica em' : 'perto de'} ${lugar.nome}${lugar.inspirado ? ` (inspirado em ${lugar.inspirado})` : ''}`].filter(Boolean).join(' · ');
@@ -226,7 +228,7 @@ async function main() {
         const mostra = pins.slice(0, comGuia ? 800 : 400);
         corpo += comGuia
           ? `<ul class="guias">${mostra.map(itemComGuia).join('')}</ul>\n<p class="meta">Passo a passo montado a partir do texto do Open GTA 6 Map (CC BY 4.0); o que a fonte não diz aparece como “a fonte ainda não diz”.</p>\n`
-          : `<ul class="itens">${mostra.map(m => `<li><a href="${linkMapa(2, m.id)}">${esc(m.title)}</a>${regiao[m.region] ? ` <span class="meta">· ${esc(regiao[m.region])}</span>` : ''}</li>`).join('')}</ul>\n`;
+          : `<ul class="itens">${mostra.map(m => `<li><a href="${linkMapa(2, m.id)}">${esc(m.title)}</a>${local(m) ? ` <span class="meta">· ${esc(local(m))}</span>` : ''}</li>`).join('')}</ul>\n`;
         if (pins.length > mostra.length) corpo += `<p>E mais ${num(pins.length - mostra.length)} pontos: veja todos no <a href="../../">mapa interativo</a>.</p>\n`;
       }
       if (pend[0]?.tags?.includes('missao')) {
@@ -255,7 +257,7 @@ async function main() {
     const subLabel = Object.fromEntries(app.CATEGORIES.flatMap(c => c.subs.map(x => [x.id, x.label])));
     const porId = new Map(marcadores.map(x => [x.id, x]));
     const linkPin = (prof, id) => (slugEE.get(id) ? `${'../'.repeat(prof - 2)}${slugEE.get(id)}/` : linkMapa(prof, id));
-    const onde = m => [m.ficha?.endereco, regiao[m.region]].filter(Boolean).filter((x, i, a) => !(i > 0 && String(a[0]).includes(x))).join(' · ');
+    const onde = m => (m.ficha?.endereco ? [m.ficha.endereco, regiao[m.region]].filter(Boolean).filter((x, i, a) => !(i > 0 && String(a[0]).includes(x))).join(' · ') : local(m));
     for (const m of ees) {
       const g = m.guia, sl = slugEE.get(m.id), caminho = `guia/easter-eggs/${sl}/`, P = 3, rr = g.recompensaOuReferencia ?? {};
       const sub = subtituloDe(g, m.subcategory), lugar = g.local?.lugar, temas = (g.temas ?? []).filter(t => TEMA[t]);
@@ -315,7 +317,7 @@ ${porTema.map(({ t, ms }) => `<h2 id="${esc(t.id)}">${esc(t.label)} <span class=
     const subLabel = Object.fromEntries(app.CATEGORIES.flatMap(c => c.subs.map(x => [x.id, x.label])));
     const porId = new Map(marcadores.map(x => [x.id, x]));
     const linkPin = (prof, id) => (slugRaro.get(id) ? `${'../'.repeat(prof - 2)}${slugRaro.get(id)}/` : slugEE.get(id) ? `${'../'.repeat(prof - 2)}../easter-eggs/${slugEE.get(id)}/` : linkMapa(prof, id));
-    const onde = m => [m.ficha?.endereco, regiao[m.region]].filter(Boolean).filter((x, i, a) => !(i > 0 && String(a[0]).includes(x))).join(' · ');
+    const onde = m => (m.ficha?.endereco ? [m.ficha.endereco, regiao[m.region]].filter(Boolean).filter((x, i, a) => !(i > 0 && String(a[0]).includes(x))).join(' · ') : local(m));
     const usadosG = new Set();
     const grupos = app.GRUPOS_RAROS.map(g => { const ms = raros.filter(m => !usadosG.has(m.id) && g.teste(m)); ms.forEach(m => usadosG.add(m.id)); return { g, ms: ms.sort((a, b) => a.title.localeCompare(b.title, 'pt-BR')) }; }).filter(x => x.ms.length);
     const resto = raros.filter(m => !usadosG.has(m.id));
@@ -377,7 +379,7 @@ ${grupos.map(({ g, ms }) => `<h2 id="${esc(g.id)}">${esc(g.label)} <span class="
   // eventos mais procurados (3.16): uma página por série ou por evento, e o índice
   if (evGrupos.length) {
     const subLabel = Object.fromEntries(app.CATEGORIES.flatMap(c => c.subs.map(x => [x.id, x.label])));
-    const onde = m => [m.ficha?.endereco, regiao[m.region]].filter(Boolean).filter((x, i, a) => !(i > 0 && String(a[0]).includes(x))).join(' · ');
+    const onde = m => (m.ficha?.endereco ? [m.ficha.endereco, regiao[m.region]].filter(Boolean).filter((x, i, a) => !(i > 0 && String(a[0]).includes(x))).join(' · ') : local(m));
     const lista = (itens, f) => `<ul>${itens.map(f).join('')}</ul>`;
     const unicos = arr => [...new Set(arr.filter(Boolean))];
     const ordemId = (a, b) => a.id.localeCompare(b.id, 'en', { numeric: true });
@@ -493,7 +495,21 @@ ${tr.map(t => `<tr><td><b>${esc(t.title)}</b></td><td>${esc(graus[t.tier] ?? t.t
   if (versoes.length) {
     mkdirSync(join(DIST, 'data'), { recursive: true });
     writeFileSync(join(DIST, 'data', 'novidades.json'), JSON.stringify({ gerado: HOJE, versoes }));
+    // o que mudou nos dados (3.19): resumo do robô, se existir (public/data/mudancas.json)
+    const mud = lerJson(join(DIST, 'data', 'mudancas.json'));
+    const EXTRA = { missao: ['missão', 'missões'], trofeu: ['troféu', 'troféus'], veiculo: ['veículo', 'veículos'] };
+    const nomeSub = (k, n) => (EXTRA[k] ? EXTRA[k][n > 1 ? 1 : 0] : app.SUB?.[k]?.label ?? k);
+    const diasMud = Array.isArray(mud?.dias) ? mud.dias.filter(d => typeof d?.dia === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.dia)).slice(0, 14) : [];
+    const blocoMud = diasMud.length ? `<h2 id="dados">Dados do mapa: o que mudou nos últimos dias</h2>
+<p>O robô do site confere as bases abertas todo dia e conta o que entrou e o que saiu.</p>
+<ul>${diasMud.map(d => {
+      const ent = Object.entries(d.entraram ?? {}).filter(([, n]) => Number.isInteger(n) && n > 0), sai = Object.entries(d.sairam ?? {}).filter(([, n]) => Number.isInteger(n) && n > 0);
+      const [a, m, dd] = d.dia.split('-');
+      const novos = (Array.isArray(d.novos) ? d.novos : []).filter(x => Array.isArray(x) && typeof x[1] === 'string').slice(0, 8);
+      return `<li><b>${dd}/${m}/${a}</b>: ${[ent.length ? `entraram ${ent.map(([k, n]) => `${n} ${esc(nomeSub(k, n))}`).join(', ')}` : '', sai.length ? `saíram ${sai.map(([k, n]) => `${n} ${esc(nomeSub(k, n))}`).join(', ')}` : ''].filter(Boolean).join('; ')}${novos.length ? `<br><span class="meta">${novos.map(x => esc(x[1])).join(' · ')}</span>` : ''}</li>`;
+    }).join('\n')}</ul>` : '';
     const corpo = `<p>Tudo o que mudou no O Corre, da versão mais nova à primeira. Cada versão inclui tudo o que veio antes; o seu progresso salvo continua valendo em todas.</p>
+${blocoMud}
 <p>${versoes.map(v => `<a href="#v${v.versao.replace(/\./g, '-')}">${esc(v.versao)}</a>`).join(' · ')}</p>
 ${versoes.map(v => `<h2 id="v${v.versao.replace(/\./g, '-')}">${esc(v.versao)}${v.titulo ? ` · ${esc(v.titulo)}` : ''}</h2>
 <p class="meta">${esc(v.data)}${v.nota ? ` · ${mdParaHtml(v.nota)}` : ''}</p>

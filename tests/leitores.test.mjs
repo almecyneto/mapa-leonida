@@ -82,7 +82,12 @@ test('mapa do wiki: pins com contexto e conversão por página', () => {
   assert.equal(marcadores.find(m => m.subcategory === 'loja-armas').title, 'Iron & Oak');
   assert.equal(marcadores.find(m => m.subcategory === 'spawn').title, 'Onde achar: Hauler');
   assert.ok(!marcadores.some(m => /Millport/.test(m.title)), 'polígono de cidade fica de fora');
-  assert.equal(relatorio.ignoradas['Some Random Page'], 1, 'página sem regra fica de fora e vai para o relatório');
+  // 3.20: página sem regra não some mais: entra em "Outros pontos das bases", com o link, e vai para o relatório
+  assert.equal(relatorio.semRegra['Some Random Page'], 1, 'página sem regra vai para o relatório');
+  const outro = marcadores.find(m => m.subcategory === 'outro' && /Some_Random_Page$/.test(m.fonteUrl));
+  assert.equal(outro.title, 'Some Random Page');
+  assert.ok(marcadores.some(m => m.subcategory === 'outro' && /^Search for Tree Effigies/.test(m.title)), 'os outros pontos da missão (efígies) também entram');
+  assert.equal(relatorio.ignoradas['Some Random Page'], undefined);
   assert.ok(marcadores.every(m => m.fonteUrl.startsWith('https://gta.wiki/w/') && m.tags.includes('gtawiki')));
 });
 
@@ -1052,4 +1057,175 @@ test('busca que entende apelido (3.18): ordem, plural, acento, nomes em inglês 
   assert.match(app, /export function consultaDe\(texto: string\)/);
   assert.match(app, /bateBusca\(consulta, SEARCH_INDEX\.get\(m\.id\)/, 'a lista e o mapa usam a mesma busca');
   assert.match(app, /data-busca-parecida/, 'avisa quando mostra resultado parecido');
+});
+
+test('bairros (3.19): conversão do Open GTA 6 Map, contorno simplificado e o bairro de cada ponto', async () => {
+  const { compilarBairros, ogParaMapa, simplificar } = await import('../scripts/lib/og-geo.mjs');
+  const { bairroEm, dentroDoAnel } = await import('../src/bairros.js');
+  // quadrado na base: (300..340, 400..440) com um ponto a mais no meio de um lado (sai na simplificação)
+  const q = [[300, 400], [320, 400.01], [340, 400], [340, 440], [300, 440], [300, 400]];
+  const peq = [[310, 410], [320, 410], [320, 420], [310, 420]];
+  const { bairros } = compilarBairros([{ name: ' Grande  Bairro ', x: 320, y: 420, rings: [q] }, { name: 'Pequeno', x: 315, y: 415, rings: [peq] }, { name: '', rings: [q] }, { name: 'Sem anel', rings: [] }]);
+  assert.deepEqual(bairros.map(b => b[0]), ['Pequeno', 'Grande Bairro'], 'nome limpo, sem os vazios, do menor para o maior');
+  const [, rotulo, aneis] = bairros[1];
+  assert.equal(aneis[0].length, 8, '4 cantos, sem repetir o primeiro e sem o ponto que não muda o desenho');
+  assert.deepEqual(rotulo, ogParaMapa([320, 420]).map(v => Math.round(v * 10) / 10));
+  const dentro = ogParaMapa([330, 430]), noPequeno = ogParaMapa([315, 415]), fora = ogParaMapa([350, 430]);
+  assert.equal(bairroEm(bairros, dentro), 'Grande Bairro');
+  assert.equal(bairroEm(bairros, noPequeno), 'Pequeno', 'onde se sobrepõem, vale o menor');
+  assert.equal(bairroEm(bairros, fora), '');
+  assert.equal(bairroEm(bairros, [NaN, 1]), '');
+  assert.ok(dentroDoAnel([0, 0, 10, 0, 10, 10, 0, 10], 5, 5)); assert.ok(!dentroDoAnel([0, 0, 10, 0, 10, 10, 0, 10], 15, 5));
+  assert.deepEqual(simplificar([[0, 0], [1, 0.01], [2, 0]], 0.1), [[0, 0], [2, 0]]);
+  assert.throws(() => compilarBairros({}), /lista/);
+  // o arquivo gerado no repositório tem o formato que o app espera
+  const ts = readFileSync(new URL('../src/bairros-base.ts', import.meta.url), 'utf8');
+  assert.match(ts, /export const BAIRROS: BairroLinha\[\] = \[/);
+  const linhas = ts.split('\n').filter(l => /^ {2}\["/.test(l)).map(l => JSON.parse(l.trim().replace(/,$/, '')));
+  assert.ok(linhas.length >= 3);
+  for (const [nome, r, an] of linhas) { assert.equal(typeof nome, 'string'); assert.equal(r.length, 2); assert.ok(an.every(a => a.length >= 6 && a.length % 2 === 0)); }
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /REGION\[m\.region\]\.label, bairroDe\(m\)/, 'o bairro entra na busca');
+  assert.match(app, /const b = bairroDe\(m\);/, 'e no "onde fica"');
+});
+
+test('ruas (3.19): cruzamento vira esquina, ponta solta se liga, pedaço perto ganha ponte e a rota segue as ruas', async () => {
+  const { compilarRuas, ogParaMapa } = await import('../scripts/lib/og-geo.mjs');
+  const R = await import('../src/ruas.js');
+  // coordenadas da base: x do mapa = (x − 175,47) / 0,447 → 400 na base ≈ 502 no mapa
+  const L = (kind, ...pts) => ({ type: 'Feature', properties: { kind }, geometry: { type: 'LineString', coordinates: pts } });
+  const ruas = { type: 'FeatureCollection', features: [
+    L('street', [400, 400], [440, 400]),                // A: horizontal
+    L('street', [420, 380], [420, 420]),                // B: cruza A no meio, sem ponto em comum
+    L('minor', [440.5, 400], [440.5, 380]),             // C: começa a 0,5 da ponta de A (≈ 1,1 unidade): se liga
+    L('highway', [380, 390], [460, 390]),               // D: rodovia passa por cima de B: não vira esquina
+    L('street', [442.5, 380], [470, 380]),              // E: começa ~5 unidades depois de C: vira ponte
+    L('street', [600, 600], [601, 600]),                // F: pedacinho isolado e pequeno: sai
+  ] };
+  const { grafo, relatorio } = compilarRuas(ruas, { minimo: 2 });
+  assert.equal(relatorio.cruzamentos, 2, 'A×B (os dois lados), e a rodovia não');
+  assert.ok(relatorio.pontasLigadas >= 1, 'a ponta de C se liga em A');
+  assert.equal(relatorio.pedacos, 3, 'rede de ruas + rodovia sozinha + o pedacinho F');
+  const g = R.lerRuas(JSON.parse(JSON.stringify(grafo)));
+  assert.ok(g && g.nos === relatorio.nos && g.ligacoes === relatorio.ligacoes);
+  // da ponta oeste de A até a ponta de E: precisa passar pela esquina de C e pela ponte
+  const a = ogParaMapa([400, 400]), e = ogParaMapa([470, 380]), b = ogParaMapa([420, 380]);
+  const r1 = R.rotaPelasRuas(g, [a, e]);
+  assert.equal(r1.retos, 0, 'achou caminho pelas ruas');
+  assert.ok(r1.unidades > r1.reta, 'pelas ruas é mais longo que a reta');
+  assert.deepEqual(r1.pontos[0], a); assert.deepEqual(r1.pontos.at(-1), e);
+  const r2 = R.rotaPelasRuas(g, [a, b]);
+  assert.equal(r2.retos, 0); assert.ok(Math.abs(r2.unidades - (Math.hypot(b[0] - ogParaMapa([420, 400])[0], b[1] - ogParaMapa([420, 400])[1]) + Math.hypot(a[0] - ogParaMapa([420, 400])[0], a[1] - ogParaMapa([420, 400])[1]))) < 0.5, 'vira na esquina A×B');
+  const r3 = R.rotaPelasRuas(g, [a, [5, 5]]);
+  assert.equal(r3.retos, 1, 'longe de qualquer rua: linha reta');
+  assert.deepEqual(r3.pontos, [a, [5, 5]]);
+  assert.equal(R.rotaPelasRuas(null, [a, e]).retos, 1, 'sem o grafo: reta');
+  assert.equal(R.lerRuas({ n: [1, 2, 3], e: [] }), null); assert.equal(R.lerRuas({ n: [0, 0, 10, 0], e: [0, 5] }), null, 'nó fora do grafo');
+  assert.equal(R.lerRuas(null), null);
+  assert.equal(R.textoDistancia(50), '720 m'); assert.equal(R.textoDistancia(300), '4,3 km'); assert.equal(R.textoDistancia(1000), '14 km');
+  assert.throws(() => compilarRuas({}), /features/);
+  // o arquivo gerado no repositório: formato certo e quase tudo numa rede só
+  const arq = JSON.parse(readFileSync(new URL('../public/data/ruas.json', import.meta.url), 'utf8'));
+  assert.equal(arq.tipo, 'ruas'); assert.match(arq.fonte.credito, /Open GTA 6 Map/);
+  const G = R.lerRuas(arq);
+  assert.ok(G && G.nos > 5000, 'grafo lido');
+  assert.ok(G.tamanho[G.maior] / G.nos > 0.85, 'a rede principal tem quase todos os nós');
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /fetch\('data\/ruas\.json'\)/, 'o grafo só carrega quando precisa (na primeira rota)');
+  assert.match(app, /rota=\{desenhoRota\?\.pontos \?\? null\}/);
+});
+
+test('o que mudou nos dados (3.19): compara com a última leitura, junta o dia e ignora leitura quebrada', async () => {
+  const M = await import('../scripts/lib/mudancas.mjs');
+  const V = await import('../src/mudancas.js');
+  const pins = n => Array.from({ length: n }, (_, i) => ({ id: `p${i}`, subcategory: i % 2 ? 'bar' : 'evento', title: `Ponto ${i}` }));
+  const gtadbTs = 'export const GTADB_BASE: GtadbLinha[] = [\n  ["L1","academia","Ajax Gym",1,2,"","",1,-1,""],\n  ["L2","bar","Bar \\"Zé\\"",1,2,"","",1,-1,""],\n];\nexport const GTADB_INSPIRA = {};';
+  const wikiTs = 'export const MISSOES: WikiMissao[] = [\n  ["Prologue", 0, "", "", 0],\n  ["Gone Fishing", 1, "Cal", "", 0],\n];\nexport const TROFEUS_WIKI: WikiTrofeu[] = [\n  ["Vice Got a Price!", "platinum", 0, "x", ""],\n];';
+  const d0 = M.coletar({ opengta6: { marcadores: pins(40) }, gtadbTs, wikiTs, veiculos: { veiculos: [{ id: 'v-1', title: 'Infernus' }] } });
+  assert.equal(d0.opengta6.length, 40); assert.deepEqual(d0.gtadb.map(x => [x.id, x.sub, x.t]), [['gd-l1', 'academia', 'Ajax Gym'], ['gd-l2', 'bar', 'Bar "Zé"']]);
+  assert.deepEqual(d0.missoes.map(x => x.id), ['missao:Prologue', 'missao:Gone Fishing']); assert.equal(d0.trofeus.length, 1); assert.equal(d0.veiculos[0].sub, 'veiculo');
+  const antes = M.retrato(d0.opengta6);
+  assert.deepEqual(Object.keys(antes), ['bar', 'evento']);
+  // hoje: saíram p0 e p1, entraram p40 e p41
+  const hoje = M.coletar({ opengta6: { marcadores: pins(42).slice(2) } }).opengta6;
+  const r = M.compararFonte(antes, hoje);
+  assert.deepEqual(r.entraram.map(x => x.id), ['p40', 'p41']); assert.deepEqual(r.sairam, { evento: 1, bar: 1 }); assert.equal(r.suspeito, '');
+  assert.match(M.compararFonte(antes, M.coletar({ opengta6: { marcadores: pins(10) } }).opengta6).suspeito, /sumiram/, 'leitura quebrada não vira notícia');
+  const resumo1 = M.registrar(null, { dia: '2026-11-30', entraram: r.entraram, sairam: r.sairam, total: 40 });
+  assert.equal(resumo1.dias.length, 1); assert.deepEqual(resumo1.dias[0].entraram, { evento: 1, bar: 1 });
+  const resumo2 = M.registrar(resumo1, { dia: '2026-11-30', entraram: [{ id: 'missao:X', sub: 'missao', t: 'X' }], sairam: {}, total: 40 });
+  assert.equal(resumo2.dias.length, 1, 'mesmo dia: soma'); assert.equal(resumo2.dias[0].entraram.missao, 1); assert.equal(resumo2.dias[0].novos.length, 3);
+  assert.equal(resumo1.dias[0].entraram.missao, undefined, 'não mexe no resumo antigo');
+  const resumo3 = M.registrar(resumo2, { dia: '2026-12-01', entraram: [], sairam: {}, total: 40 });
+  assert.equal(resumo3.dias.length, 1, 'dia sem mudança não entra');
+  assert.equal(M.frase(r.entraram, r.sairam), '+2 pontos, 2 saíram'); assert.equal(M.frase([{ id: 'a', sub: 'missao' }], { bar: 1 }), '1 saiu · +1 missão'); assert.equal(M.frase([], {}), '');
+  // leitura no app
+  const lido = V.mudancasValidas(resumo2);
+  assert.equal(lido.dias[0].novos[0].titulo, 'Ponto 40'); assert.equal(V.pinsNa(lido.dias[0].entraram), 2);
+  assert.equal(V.mudancasValidas({ tipo: 'outro', dias: [] }), null); assert.equal(V.mudancasValidas(null), null);
+  assert.deepEqual(V.mudancasValidas({ tipo: 'mudancas', dias: [{ dia: 'ontem', entraram: { a: 1 } }, { dia: '2026-01-01', entraram: { 'X Y': 1 } }] }).dias, [], 'dia ou subcategoria estranhos saem');
+  assert.equal(V.diaCurto('2026-11-30', new Date(2026, 10, 30)), '30/11'); assert.equal(V.diaCurto('2025-11-30', new Date(2026, 10, 30)), '30/11/2025');
+  // o robô roda o resumo e grava estado e resumo; os dois ficam fora do zip do projeto
+  const wf = readFileSync(new URL('../.github/workflows/atualizar-dados.yml', import.meta.url), 'utf8');
+  assert.match(wf, /node scripts\/resumir-mudancas\.mjs/); assert.match(wf, /git add scripts\/estado/); assert.match(wf, /git add public\/data\/mudancas\.json/); assert.match(wf, /resumo-mudancas\.txt/);
+  const jan = readFileSync(new URL('../src/telas/janelas.tsx', import.meta.url), 'utf8');
+  assert.match(jan, /fetch\('data\/mudancas\.json'/); assert.match(jan, /data-mudancas/);
+});
+
+test('veículos novos do wiki (3.20): entram no catálogo com nome e classe, sem duplicar e sem enxurrada', async () => {
+  const { incluirNovosVeiculos } = await import('../scripts/lib/veiculos-novos.mjs');
+  const classes = ['Esportivos e supercarros', 'Musculosos e de luxo'];
+  const arq = { veiculos: [{ id: 'v-kit-car', title: 'Kit Car', ficha: { classe: 'Esportivos e supercarros' } }], fonteDaLista: { data: '2026-11-27' } };
+  const novos = [
+    { id: 'v-vapid-dominator', titulo: 'Vapid Dominator', href: '/w/Dominator', classe: 1, novo: 1 },
+    { id: 'v-kit-car', titulo: 'Kit Car', classe: 0, novo: 1 },                  // já está
+    { id: 'v-kit-car-2', titulo: 'Kit Car', classe: 0, novo: 1 },                // mesmo nome e classe com outro id: não duplica
+    { id: 'v-classe-estranha', titulo: 'X', classe: -1, novo: 0 },               // classe desconhecida
+    { id: 'V Errado', titulo: 'Y', classe: 0, novo: 0 },                         // id fora do padrão
+    { id: 'v-vapid-dominator', titulo: 'Vapid Dominator', classe: 1, novo: 1 },  // repetido na tabela
+    { id: 'v-pegassi-reaper', titulo: 'Pegassi Reaper', href: "/w/Reaper's_Car", classe: 0, novo: 0 },
+  ];
+  const r = incluirNovosVeiculos(arq, novos, classes, { hoje: '2026-11-30' });
+  assert.equal(r.motivo, '');
+  assert.deepEqual(r.adicionados.map(v => v.id), ['v-vapid-dominator', 'v-pegassi-reaper']);
+  assert.deepEqual(arq.veiculos[1], { id: 'v-vapid-dominator', title: 'Vapid Dominator', estreia: 'novo', status: 'nao-verificado', ficha: { classe: 'Musculosos e de luxo' }, fonte: 'Nome e classe: GTA Wiki (CC BY-NC-SA 3.0)', fonteUrl: 'https://gta.wiki/w/Dominator', atualizadoEm: '2026-11-30' });
+  assert.equal(arq.veiculos[2].estreia, 'retorno'); assert.equal(arq.veiculos[2].fonteUrl, 'https://gta.wiki/w/Reaper%27s_Car');
+  assert.equal(arq.fonteDaLista.data, '2026-11-30');
+  const muitos = Array.from({ length: 41 }, (_, i) => ({ id: `v-carro-${i}`, titulo: `Carro ${i}`, classe: 0, novo: 1 }));
+  const r2 = incluirNovosVeiculos(arq, muitos, classes);
+  assert.equal(r2.adicionados.length, 0); assert.match(r2.motivo, /41 de uma vez/);
+  assert.equal(arq.veiculos.length, 3, 'nada entrou');
+  const script = readFileSync(new URL('../scripts/baixar-imagens-veiculos.mjs', import.meta.url), 'utf8');
+  assert.match(script, /incluirNovosVeiculos\(arq, novosNoWiki, classes\)/, 'o modo --fichas (robô) inclui os novos antes de ler as fichas');
+});
+
+test('fotos do jogo do gtadb (3.20): marca 64 no arquivo gerado e a foto vem do GitHub do gtadb', () => {
+  const py = readFileSync(new URL('../scripts/gerar_gtadb.py', import.meta.url), 'utf8');
+  assert.match(py, /flags \|= 64/);
+  const ts = readFileSync(new URL('../src/gtadb-base.ts', import.meta.url), 'utf8');
+  const linhas = ts.split('\n').filter(l => /^ {2}\["L/.test(l)).map(l => JSON.parse(l.trim().replace(/,$/, '')));
+  assert.ok(linhas.some(l => l[7] & 64), 'tem pin com foto');
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /GTADB_FOTOS = 'https:\/\/raw\.githubusercontent\.com\/rolux\/gtadb\.org\/main\/map\/photos\/6\/'/);
+  assert.match(app, /flags & 64 && \/\^L\\d\{1,6\}\$\/\.test\(chave\)/, 'só chave do gtadb vira endereço de foto');
+  assert.ok(!/,rl\.jpg/.test(app), 'a foto da vida real fica de fora');
+});
+
+test('notas do robô (3.20): última mudança e o que falta classificar, para a release', async () => {
+  const { notasRobo } = await import('../scripts/lib/notas-robo.mjs');
+  assert.equal(notasRobo({}), '');
+  const t = notasRobo({
+    mudancas: { dias: [{ dia: '2026-11-30', entraram: { evento: 3, veiculo: 2 }, sairam: { bar: 1 } }] },
+    opengta6: { ignorados: { 'other:wyman-part': 4 }, traduzidos: { descricoesEmIngles: 12 } },
+    gtawiki: { semRegra: { Ilayda: 1, 'Still Waters': 2 } },
+  });
+  assert.match(t, /\*\*Última mudança nos dados \(30\/11\/2026\):\*\* \+3 pontos, 1 saiu, \+2 veículos\./);
+  assert.match(t, /tipos novos sem regra.*other:wyman-part \(4\)/);
+  assert.match(t, /12 descrições ainda em inglês/);
+  assert.match(t, /páginas sem regra.*Still Waters \(2\), Ilayda \(1\)/);
+  const wf = readFileSync(new URL('../.github/workflows/gerar-site.yml', import.meta.url), 'utf8');
+  assert.match(wf, /NOTAS_ROBO=\$\(node scripts\/notas-robo\.mjs/);
+  const dados = readFileSync(new URL('../.github/workflows/atualizar-dados.yml', import.meta.url), 'utf8');
+  assert.match(dados, /cron: '17 3,15,21 \* \* \*'/, 'bases do GitHub 4 vezes por dia');
+  assert.equal((dados.match(/github\.event\.schedule == '17 9 \* \* \*'/g) ?? []).length, 2, 'o wiki, uma vez por dia');
 });

@@ -160,8 +160,10 @@ async function pinsDoWiki(missoes) {
   writeFileSync(idxPath, JSON.stringify({ app: 'gta6-leonida-mapa', tipo: 'indice-fontes', atualizadoEm: new Date().toISOString(), fontes: [...porId.values()] }, null, 2));
   console.log(`  pins do mapa do wiki: ${relatorio.convertidos} de ${relatorio.pins} em ${relatorio.paginas} páginas`);
   console.log(`    por subcategoria: ${Object.entries(relatorio.porSub).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(' · ') || '—'}`);
+  const sem = Object.entries(relatorio.semRegra ?? {});
+  if (sem.length) console.log(`    páginas sem regra (entraram em "Outros pontos das bases"; vale criar regra em scripts/lib/wiki-pins.mjs): ${sem.map(([k, n]) => `${k} (${n})`).join(', ')}`);
   const ign = Object.entries(relatorio.ignoradas);
-  if (ign.length) console.log(`    páginas sem regra (ficaram de fora): ${ign.map(([k, n]) => `${k} (${n})`).join(', ')}`);
+  if (ign.length) console.log(`    marcações de região (ficaram de fora): ${ign.map(([k, n]) => `${k} (${n})`).join(', ')}`);
 }
 
 /** Quantidades do arquivo atual (para a proteção contra leituras ruins). */
@@ -203,6 +205,10 @@ ${(totais ?? []).map(t => `  [${j(t.pagina)}, ${t.total}, ${t.para100 ?? 0}, ${t
 `;
 }
 
+/** Marca que a leitura deu certo hoje (scripts/resumir-mudancas.mjs só compara o que foi lido). */
+function marcarOk(nome) {
+  try { const d = join(RAIZ, '.cache', 'ok'); mkdirSync(d, { recursive: true }); writeFileSync(join(d, nome), new Date().toISOString()); } catch { /* segue */ }
+}
 async function main() {
   console.log('Missões e troféus do GTA VI (GTA Wiki)');
   const antes = atual();
@@ -256,9 +262,10 @@ async function main() {
   let texto = gerar({ missoes, capitulos, trofeus, totais, geradoEm: new Date().toISOString().slice(0, 10) });
   if (antes.texto && semData(antes.texto) === semData(texto)) console.log('  missões, troféus e totais: nada mudou.');
   else { writeFileSync(SAIDA, texto); console.log(`  gravado em ${SAIDA.replace(RAIZ + '/', '')}`); }
+  marcarOk('wiki');
 
   if (!arg('sem-pins', false) && !arg('arquivo-missoes', '')) {
-    try { await pinsDoWiki(missoes); } catch (e) { aviso(`pins do mapa do wiki: ${e.message}. Mantive o arquivo atual.`); }
+    try { await pinsDoWiki(missoes); marcarOk('gtawiki'); } catch (e) { aviso(`pins do mapa do wiki: ${e.message}. Mantive o arquivo atual.`); }
   }
 }
 main().catch(e => { console.error('Erro:', e.message); process.exit(1); });

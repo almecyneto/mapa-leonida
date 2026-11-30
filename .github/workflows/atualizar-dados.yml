@@ -1,9 +1,18 @@
-# Atualiza sozinho os dados do mapa (todo dia, quando você clicar em "Run workflow" e quando um envio para a main
-# mexe nos dados ou nos conversores, por exemplo ao extrair o zip de uma versão nova: assim os dados nunca voltam no tempo):
-#   • pontos das bases abertas (Open GTA 6 Map e gtadb.org);
-#   • missões e troféus do GTA Wiki (src/wiki-base.ts);
-#   • fichas dos veículos do GTA Wiki (public/data/veiculos.json: fabricante, lugares, carroceria, preço).
-# Se algo mudou, faz commit. Logo depois, a ação "Gerar site" (gerar-site.yml) monta o site completo com esses dados
+# Atualiza sozinho os dados do mapa: 4 vezes por dia (0h17, 6h17, 12h17 e 18h17 em Brasília), quando você clicar em
+# "Run workflow" e quando um envio para a main mexe nos dados ou nos conversores (por exemplo, ao extrair o zip de uma
+# versão nova: assim os dados nunca voltam no tempo). As bases que ficam no GitHub (Open GTA 6 Map e gtadb) são lidas
+# toda vez; o GTA Wiki, uma vez por dia (6h17), para não pesar no servidor deles.
+#   • pontos das bases abertas (Open GTA 6 Map e gtadb.org), com as capturas dos lugares no jogo que o gtadb publica;
+#   • bairros (src/bairros-base.ts: o "onde fica" de cada ponto e a busca por bairro) e ruas
+#     (public/data/ruas.json: a rota de coleta pelas ruas), do Open GTA 6 Map;
+#   • missões, troféus, totais dos colecionáveis e os pins do mapa do GTA Wiki (src/wiki-base.ts e
+#     public/data/fontes/gtawiki.json); pin de página que o robô ainda não conhece entra em "Outros pontos das bases";
+#   • veículos do GTA Wiki (public/data/veiculos.json): veículo novo na lista do wiki entra sozinho no catálogo, e a
+#     ficha (fabricante, lugares, carroceria, preço) é preenchida;
+#   • o resumo "o que mudou nos dados" (public/data/mudancas.json, na janela Novidades), comparando com
+#     o que o robô viu da última vez (scripts/estado/pontos-vistos.json). Esses dois arquivos não vão no zip do
+#     projeto: extrair uma versão nova não apaga o histórico.
+# Se algo mudou, faz commit (a mensagem diz quantos pontos entraram e saíram). Logo depois, a ação "Gerar site" (gerar-site.yml) monta o site completo com esses dados
 # e deixa o zip pronto para baixar na release "site-pronto" (a publicação no seu site continua manual).
 # Opcional: crie a variável CONTATO_WIKI (Settings › Secrets and variables › Actions › Variables) com um
 # contato seu (site ou e-mail); ele vai na identificação das leituras do GTA Wiki, como o wiki recomenda.
@@ -12,20 +21,24 @@ name: Atualizar dados das bases abertas
 
 on:
   schedule:
-    - cron: '17 9 * * *' # todo dia, 6h17 em Brasília
+    - cron: '17 9 * * *'        # 6h17 em Brasília: tudo (bases do GitHub + GTA Wiki)
+    - cron: '17 3,15,21 * * *'  # 0h17, 12h17 e 18h17: só as bases do GitHub (Open GTA 6 Map e gtadb)
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - 'public/data/fontes/**'
       - 'public/data/veiculos.json'
+      - 'public/data/ruas.json'
       - 'src/gtadb-base.ts'
       - 'src/wiki-base.ts'
+      - 'src/bairros-base.ts'
       - 'src/fontes/**'
       - 'scripts/importar-fontes.mjs'
       - 'scripts/importar-wiki.mjs'
       - 'scripts/baixar-imagens-veiculos.mjs'
       - 'scripts/gerar_gtadb.py'
+      - 'scripts/resumir-mudancas.mjs'
       - 'scripts/lib/**'
 
 permissions:
@@ -50,21 +63,28 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Baixar e converter as bases
+      - name: Baixar e converter as bases (pontos, bairros e ruas)
         continue-on-error: true
         run: node scripts/importar-fontes.mjs --gtadb
 
-      - name: Missões e troféus (GTA Wiki)
+      - name: Missões, troféus e pins do mapa (GTA Wiki)
+        # o wiki é lido uma vez por dia (e quando você roda na mão ou sobe uma versão)
+        if: github.event_name != 'schedule' || github.event.schedule == '17 9 * * *'
         continue-on-error: true
         env:
           CONTATO_WIKI: ${{ vars.CONTATO_WIKI }}
         run: node scripts/importar-wiki.mjs
 
-      - name: Fichas dos veículos (GTA Wiki)
+      - name: Veículos novos e fichas (GTA Wiki)
+        if: github.event_name != 'schedule' || github.event.schedule == '17 9 * * *'
         continue-on-error: true
         env:
           CONTATO_WIKI: ${{ vars.CONTATO_WIKI }}
         run: node scripts/baixar-imagens-veiculos.mjs --fichas
+
+      - name: O que mudou nos dados
+        continue-on-error: true
+        run: node scripts/resumir-mudancas.mjs
 
       - name: Conferir os dados
         run: node scripts/validar-dados.mjs
@@ -73,10 +93,14 @@ jobs:
         run: |
           git config user.name "mapa-leonida-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/fontes src/gtadb-base.ts src/wiki-base.ts public/data/veiculos.json
+          git add public/data/fontes src/gtadb-base.ts src/wiki-base.ts src/bairros-base.ts public/data/veiculos.json public/data/ruas.json
+          if [ -f public/data/mudancas.json ]; then git add public/data/mudancas.json; fi
+          if [ -d scripts/estado ]; then git add scripts/estado; fi
           if git diff --cached --quiet; then
             echo "Nada mudou nas bases."
           else
-            git commit -m "Dados: atualiza bases abertas, missões, troféus e fichas"
+            RESUMO=$(cat .cache/resumo-mudancas.txt 2>/dev/null || true)
+            if [ -n "$RESUMO" ]; then MSG="Dados: $RESUMO"; else MSG="Dados: atualiza bases abertas, fotos, bairros, ruas, missões, troféus e veículos"; fi
+            git commit -m "$MSG"
             git push
           fi

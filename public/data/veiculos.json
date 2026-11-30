@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-11-30T16:27:21.846Z",
+  "atualizadoEm": "2026-11-28T22:05:19.767Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -280,8 +280,7 @@
       "ficha": {
         "classe": "Sedãs e peruas",
         "fabricante": "Obey",
-        "estilo": "saloon de 4 portas",
-        "era": "2020"
+        "estilo": "saloon de 4 portas"
       },
       "midia": [
         {
@@ -400,8 +399,7 @@
       "ficha": {
         "classe": "Sedãs e peruas",
         "fabricante": "Vapid",
-        "estilo": "sedã de 4 portas",
-        "era": "2017"
+        "estilo": "sedã de 4 portas"
       },
       "midia": [
         {
@@ -495,8 +493,7 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Vapid",
         "lugares": 4,
-        "estilo": "sedã de 4 portas",
-        "era": "2000s"
+        "estilo": "sedã de 4 portas"
       },
       "midia": [
         {
@@ -516,8 +513,7 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Vapid",
         "lugares": 4,
-        "estilo": "sedã de 4 portas",
-        "era": "2000s"
+        "estilo": "sedã de 4 portas"
       },
       "midia": [
         {
@@ -626,8 +622,7 @@
       "ficha": {
         "classe": "SUVs",
         "fabricante": "Vapid",
-        "estilo": "SUV de 4 portas",
-        "era": "2010s"
+        "estilo": "SUV de 4 portas"
       },
       "midia": [
         {
@@ -764,8 +759,7 @@
       "ficha": {
         "classe": "Picapes e off-road",
         "fabricante": "Bravado",
-        "estilo": "picape de 4 portas",
-        "era": "2010s"
+        "estilo": "picape de 4 portas"
       },
       "midia": [
         {
@@ -1226,8 +1220,7 @@
       "status": "nao-verificado",
       "ficha": {
         "classe": "Reboques",
-        "estilo": "car transporter trailer",
-        "fabricante": "Stolly"
+        "estilo": "car transporter trailer"
       },
       "midia": [
         {
@@ -1598,8 +1591,7 @@
       "ficha": {
         "classe": "Emergência, resgate e governo",
         "fabricante": "Vapid",
-        "estilo": "SUV de 4 portas",
-        "era": "2010s"
+        "estilo": "SUV de 4 portas"
       },
       "midia": [
         {
@@ -1619,8 +1611,7 @@
         "classe": "Emergência, resgate e governo",
         "fabricante": "Vapid",
         "lugares": 4,
-        "estilo": "sedã de 4 portas",
-        "era": "2000s"
+        "estilo": "sedã de 4 portas"
       },
       "midia": [
         {
@@ -2643,8 +2634,7 @@
       "ficha": {
         "classe": "Esportivos e supercarros",
         "fabricante": "Invetero",
-        "estilo": "cupê de 2 portas",
-        "era": "2010s"
+        "estilo": "cupê de 2 portas"
       },
       "midia": [
         {
@@ -2685,8 +2675,7 @@
         "classe": "Esportivos e supercarros",
         "fabricante": "Invetero",
         "lugares": 2,
-        "estilo": "cupê de 2 portas",
-        "era": "2020s"
+        "estilo": "cupê de 2 portas"
       },
       "midia": [
         {
@@ -2865,8 +2854,7 @@
         "classe": "Esportivos e supercarros",
         "fabricante": "Pegassi",
         "lugares": 2,
-        "estilo": "coupé de 2 portas",
-        "era": "2010s"
+        "estilo": "coupé de 2 portas"
       },
       "midia": [
         {
@@ -3088,8 +3076,7 @@
         "classe": "Musculosos e de luxo",
         "fabricante": "Bravado",
         "lugares": 2,
-        "estilo": "cupê de 2 portas",
-        "era": "2010s"
+        "estilo": "cupê de 2 portas"
       },
       "midia": [
         {
@@ -4262,8 +4249,7 @@
         "classe": "Picapes e off-road",
         "fabricante": "Vapid",
         "lugares": 4,
-        "estilo": "crew cab de 4 portas",
-        "era": "2010s"
+        "estilo": "crew cab de 4 portas"
       },
       "midia": [
         {

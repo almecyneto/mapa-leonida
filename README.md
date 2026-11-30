@@ -389,15 +389,40 @@ Nada de cadastro manual. O site junta, por cima dos seus dados, os pontos de bas
 |---|---|---|---|
 | [gtadb.org](https://gtadb.org) | CC BY 4.0 | prédios, endereços, serviços, lugares para assaltar | embutido em `src/gtadb-base.ts` |
 | [Open GTA 6 Map](https://github.com/fbritoferreira/gta6) (fbritoferreira) | CC BY 4.0 | colecionáveis, cofres (com código), caixas amarelas, contêineres SCOOP, saltos, pontes, eventos, armas, bancos com valor por agência, lojas, transporte… | `public/data/fontes/opengta6.json` |
+| [Open GTA 6 Map](https://github.com/fbritoferreira/gta6) (bairros e ruas) | CC BY 4.0 | contornos dos bairros (o "onde fica" e a busca por bairro) e as ruas, montadas como grafo para a rota de coleta | `src/bairros-base.ts` e `public/data/ruas.json` |
 | [GTA Wiki](https://gta.wiki) e colaboradores | CC BY-NC-SA 3.0 | pins que o próprio wiki marca nas páginas (`{{LeonidaDayMap}}`): início das missões secundárias, lojas de armas, pôsteres de playlist, onde achar veículos, quartéis, delegacias, hospitais… | `public/data/fontes/gtawiki.json` |
 
 **Atualização automática (configure uma vez):** suba o projeto para o GitHub e, em *Settings › Actions › General › Workflow permissions*,
-marque **Read and write permissions**. O workflow `.github/workflows/atualizar-dados.yml` roda todo dia às 6h17 (Brasília): baixa as
+marque **Read and write permissions**. O workflow `.github/workflows/atualizar-dados.yml` roda 4 vezes por dia (0h17, 6h17, 12h17 e 18h17, Brasília; o GTA Wiki só às 6h17): baixa as
 bases, converte, confere e faz commit se algo mudou; logo depois a ação "Gerar site" deixa o zip completo na release site-pronto
 (veja "Publicar no seu site"). Ele também roda quando um envio para a `main` mexe nos dados ou nos conversores (ex.: ao extrair o zip de uma
 versão por cima), para os dados nunca ficarem mais velhos que os da fonte. Dá para rodar na hora em *Actions › Atualizar dados › Run workflow*.
 
 - `npm run importar-fontes` faz a mesma coisa no seu computador (`--gtadb` inclui o gtadb; `--arquivo=locations.json --lugares=places.json` converte arquivos já baixados).
+- `npm run importar-fontes -- --so-mapa` refaz só os bairros e as ruas (`--bairros=districts.json --ruas=roads.json` para arquivos já baixados).
+
+**O que mais o robô traz sozinho (3.20):**
+- **Fotos do jogo do gtadb:** quando o gtadb publica a captura de um lugar (`map/photos/6/<chave>,ig.jpg` no GitHub dele, que
+  convida a usar), o pin ganha a aba "Foto do jogo", com crédito à Rockstar via gtadb. A foto da vida real fica de fora.
+- **Veículos novos:** veículo que entra na lista do GTA Wiki e ainda não está no catálogo vira item do catálogo (nome, variante,
+  classe, novo ou de volta), e a ficha vem na mesma rodada (`scripts/lib/veiculos-novos.mjs`). Mais de 40 de uma vez fica para
+  conferir (tabela do wiki mudou de formato). Foto do veículo não entra sozinha (é da Rockstar).
+- **Pins do wiki sem regra:** página nova do wiki que marca pontos e que o robô ainda não conhece entra em "Outros pontos das bases",
+  com o nome e o link da página (só marcação de região fica de fora). O mesmo já valia para tipos novos da Open GTA 6 Map.
+- **O que falta classificar** (tipos novos, páginas sem regra, frases em inglês) aparece nas notas da release site-pronto
+  (`scripts/notas-robo.mjs`): é a lista do que vale pedir uma regra ou tradução.
+
+**O que mudou nos dados (3.19):** depois de baixar tudo, o robô roda `scripts/resumir-mudancas.mjs`. Ele compara os pontos, missões,
+troféus e veículos com o que viu da última vez (`scripts/estado/pontos-vistos.json`, só códigos curtos dos ids) e grava os últimos 30
+dias com mudança em `public/data/mudancas.json`. O mapa mostra isso em Novidades ("Dados do mapa"), a página guia/novidades também, a
+mensagem do commit do robô diz o resumo ("Dados: +12 pontos, 3 saíram · +1 missão") e a release site-pronto conta a última mudança.
+Fonte que falhou no dia não entra na conta (fica como estava), e leitura quebrada (metade dos pontos sumindo) não vira notícia.
+Esses dois arquivos são do robô e **não vão no zip do projeto**: extrair uma versão nova por cima não apaga o histórico.
+
+**Rota pelas ruas (3.19):** `scripts/lib/og-geo.mjs` converte as ruas do Open GTA 6 Map para o mapa do site e monta o grafo: cruzamento
+sem ponto em comum vira esquina (menos rodovia, que costuma passar por cima), ponta solta a até ~30 m de outra rua se liga a ela e pedaço
+que para a até ~85 m de outro ganha uma ligação. Fica cerca de 96% das ruas numa rede só. O app (`src/ruas.js`) só baixa o grafo na
+primeira rota e acha o caminho mais curto (A*); trecho sem rua perto fica reto. A distância é aproximada (1 unidade do mapa ≈ 14,3 m).
 - Sem o arquivo local (antes do primeiro Action), o site baixa a base direto da fonte e converte no navegador. Para desligar isso: `VITE_FONTES_REMOTAS=0`.
 - **Sem duplicar:** mesmo lugar nas duas bases (mesma subcategoria, quase no mesmo ponto) vira um pin só, com as informações das duas.
   Ex.: a agência do gtadb que a outra base diz ter caixa-forte sobe para "Bancos com cofre-forte" e ganha o valor daquela agência.

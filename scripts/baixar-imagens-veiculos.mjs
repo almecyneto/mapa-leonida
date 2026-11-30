@@ -29,12 +29,15 @@
  *     para o GTA VI: fabricante, lugares, carroceria (estilo), era e preço de compra. Campo que
  *     já tem valor (preenchido no editor ou por você) não é trocado; --forcar-fichas troca.
  *     Desempenho fica de fora: o wiki só tem números do GTA Online/GTA V, não do GTA VI.
+ *     Veículo que aparece na lista do wiki e ainda não está no catálogo entra sozinho (3.20): nome, variante,
+ *     classe e se é novo ou volta de outro jogo; a ficha vem na mesma rodada. Foto não (é da Rockstar).
  *     O GitHub Action roda este modo todo dia. Texto do wiki: CC BY-NC-SA 3.0, com crédito.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fichaDoInfobox } from './lib/wiki.mjs';
+import { incluirNovosVeiculos } from './lib/veiculos-novos.mjs';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (nome, padrao) => {
@@ -187,7 +190,7 @@ async function main() {
   const novosNoWiki = tabela.lista.filter(t => !porId.has(t.id));
   console.log(`  ${tabela.lista.length} itens na tabela${novosNoWiki.length ? ` (${novosNoWiki.length} ainda fora do catálogo: veja relatorio.json)` : ', todos no catálogo'}.`);
   await espera(PAUSA);
-  if (FICHAS) return fichas(tabela, porId);
+  if (FICHAS) return fichas(tabela, porId, classes, novosNoWiki);
   console.log('Lendo a galeria de imagens…');
   const galeria = lerGaleria(await htmlDe('Vehicles_in_GTA_VI/images'));
   console.log(`  ${galeria.length} imagens na galeria.\n`);
@@ -296,10 +299,15 @@ function aplicar(manifesto, porId, classes) {
 }
 
 /* ---------- 4. --fichas: infobox de cada veículo -> public/data/veiculos.json ---------- */
-async function fichas(tabela, porId) {
+async function fichas(tabela, porId, classes = [], novosNoWiki = []) {
   const jsonPath = join(RAIZ, 'public', 'data', 'veiculos.json');
   if (!existsSync(jsonPath)) throw new Error('public/data/veiculos.json não existe ainda.');
   const arq = JSON.parse(readFileSync(jsonPath, 'utf8'));
+  // veículos novos na lista do wiki: entram no catálogo antes de ler as fichas (assim já saem com fabricante, lugares…)
+  const { adicionados, motivo } = incluirNovosVeiculos(arq, novosNoWiki, classes);
+  if (motivo) console.log(process.env.GITHUB_ACTIONS ? `::warning::veículos novos do wiki: ${motivo}` : `  ! veículos novos do wiki: ${motivo}`);
+  for (const v of adicionados) porId.set(v.id, { id: v.id, title: v.title, classe: v.ficha.classe, estreia: v.estreia });
+  if (adicionados.length) console.log(`  ${adicionados.length} veículo(s) novo(s) no catálogo: ${adicionados.map(v => v.title).join(', ')}`);
   const porId2 = new Map((arq.veiculos ?? []).map(v => [v.id, v]));
   // página do wiki -> ids do catálogo (variantes podem dividir a mesma página; a ficha só vale quando a página é de um veículo só)
   const porPagina = new Map();
@@ -339,7 +347,7 @@ async function fichas(tabela, porId) {
     await espera(PAUSA);
   }
   console.log(`  ${lidas} páginas lidas · ${preenchidos} campos preenchidos em ${veiculosMudados} veículos.`);
-  if (!preenchidos) { console.log('  nada novo.'); return; }
+  if (!preenchidos && !adicionados.length) { console.log('  nada novo.'); return; }
   arq.atualizadoEm = new Date().toISOString();
   writeFileSync(jsonPath, JSON.stringify(arq, null, 2));
   console.log('  public/data/veiculos.json atualizado.');

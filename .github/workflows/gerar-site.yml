@@ -1,7 +1,7 @@
 # Monta o site COMPLETO (todas as versões + os dados do dia) e deixa o zip pronto para baixar em Releases.
 #
 # Roda sozinho:
-#   • depois do robô de dados (atualizar-dados.yml, todo dia às 6h17), se ele terminou bem;
+#   • depois do robô de dados (atualizar-dados.yml, 4 vezes por dia), se ele terminou bem e algo mudou;
 #   • a cada envio para a main (por exemplo, quando você sobe uma versão nova);
 #   • quando você clicar em Actions › Gerar site › Run workflow (aí monta de novo mesmo sem mudança).
 #
@@ -79,7 +79,7 @@ jobs:
       - name: Conferir o site montado
         if: steps.mudou.outputs.pular != '1'
         run: |
-          for f in index.html sw.js robots.txt sitemap.xml privacidade.html guia/index.html guia/novidades/index.html data/novidades.json data/fontes/index.json; do
+          for f in index.html sw.js robots.txt sitemap.xml privacidade.html guia/index.html guia/novidades/index.html data/novidades.json data/fontes/index.json data/ruas.json; do
             test -s "dist/$f" || { echo "Faltou dist/$f"; exit 1; }
           done
           ls dist/assets/*.js dist/assets/*.css > /dev/null
@@ -110,9 +110,12 @@ jobs:
         run: |
           git tag -f site-pronto HEAD
           git push -f origin refs/tags/site-pronto
+          NOTAS_ROBO=$(node scripts/notas-robo.mjs || true)
           cat > notas.md <<EOF
           Site completo do **O Corre**, pronto para subir: versão **${VERSAO}**, com os dados das bases de **${DADOS}** (horário de Brasília).
           Inclui tudo das versões anteriores. Gerado automaticamente a partir do commit ${COMMIT}.
+
+          ${NOTAS_ROBO}
 
           **Como publicar**
           1. Baixe **${ARQUIVO}** (o **o-corre-site.zip** é o mesmo arquivo, com endereço fixo).
