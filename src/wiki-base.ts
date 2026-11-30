@@ -4,7 +4,7 @@
  * quem passa a missão, grau do troféu, gamerscore e requisito curto. Este arquivo segue a mesma licença.
  */
 export interface WikiFonte { nome: string; url: string; licenca: string; credito: string; geradoEm: string; paginas: string[] }
-export const WIKI_FONTE: WikiFonte = {"nome":"GTA Wiki","url":"https://gta.wiki","licenca":"CC BY-NC-SA 3.0","credito":"GTA Wiki e colaboradores (CC BY-NC-SA 3.0)","geradoEm":"2026-11-29","paginas":["https://gta.wiki/w/Missions_in_GTA_VI","https://gta.wiki/w/Achievements_and_Trophies_in_GTA_VI"]};
+export const WIKI_FONTE: WikiFonte = {"nome":"GTA Wiki","url":"https://gta.wiki","licenca":"CC BY-NC-SA 3.0","credito":"GTA Wiki e colaboradores (CC BY-NC-SA 3.0)","geradoEm":"2026-11-30","paginas":["https://gta.wiki/w/Missions_in_GTA_VI","https://gta.wiki/w/Achievements_and_Trophies_in_GTA_VI"]};
 /** Nomes dos capítulos da história (0 = prólogo). */
 export const CAPITULOS_WIKI: Record<number, string> = {"0":"Prologue","1":"Just Like Paradise","2":"Paradise Lost","3":"Tits Ass Drug Money","4":"Vice City, Baby","5":"Top of the World, Ma"};
 /** [nome, capítulo (0 = prólogo, 1–5; -1 = missão secundária), quem passa, página no wiki ('' = o próprio nome), opcional (1/0), onde acontece ("Lugar|Bairro|Condado", do infobox)] */
@@ -29,7 +29,7 @@ export const MISSOES: WikiMissao[] = [
   ["Clear Skies", 1, "Donnie Carter", "", 0, "Sherwin Boatworks|Southwind|Goose Key"],
   ["Swamped", 1, "Brian Heder", "", 0, "Brian's Boat Works & Marina|Key Lento"],
   ["Don Gone", 1, "Brian Heder", "", 0, "Donnie's Trailer|Key Lento"],
-  ["Recalibration", 1, "Lucia Caminos", "", 0, "Jason's Safehouse|Key Lento"],
+  ["Recalibration", 1, "Lucia Caminos", "", 0, "Jason's House"],
   ["Tourist Trap", 1, "Lucia Caminos", "", 0, "Jason's House|Key Lento|Leonida Keys"],
   ["Home Sweet Home", 1, "Lucia Caminos", "Home Sweet Home (GTA VI)", 0, "Jason's House|Key Lento|Leonida Keys"],
   ["Discharge Time", 1, "Lucia Caminos", "", 0, "Vice City Hospital|Rockridge"],
@@ -107,8 +107,8 @@ export const MISSOES: WikiMissao[] = [
   ["Manhunt", -1, "", "Manhunt (mission)", 0],
   ["Mushroom Trip", -1, "", "", 0],
   ["UFO Abduction", -1, "", "", 0],
-  ["Gellhorn’s Missing Tourists", -1, "Alvan West", "", 0],
-  ["Missing Person", -1, "Alvan West", "", 0],
+  ["Gellhorn's Missing Tourists", -1, "Alvan West", "", 0, "Port Gellhorn|Kelly County"],
+  ["Missing Person", -1, "Alvan West", "", 0, "Creepy Building|Port Gellhorn|Kelly County"],
   ["Climbing the Cellerichain", -1, "Andy Lee-Scott", "", 0],
   ["Pay the Cellerica Fee", -1, "Andy Lee-Scott", "", 0],
   ["Peach!", -1, "Andy Lee-Scott", "", 0],
