@@ -1,0 +1,11 @@
+export declare const ALFABETO: string;
+export declare const TAMANHO_CODIGO: number;
+export declare const CODIGO_KEY: string;
+export declare function gerarCodigo(sortear?: (n: number) => Uint8Array): string;
+export declare function normalizarCodigo(s: unknown): string;
+export declare function codigoValido(s: unknown): boolean;
+export declare function formatarCodigo(s: unknown): string;
+export declare function mascararCodigo(s: unknown): string;
+export declare function linkDoCodigo(base: string, codigo: string): string;
+export declare function codigoDoLink(hash: unknown): string | null;
+export declare function mensagemDoCodigo(erro: string): string;

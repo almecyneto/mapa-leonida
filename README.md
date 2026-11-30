@@ -75,8 +75,7 @@ O build transforma o CHANGELOG na página `guia/novidades/` e no `data/novidades
   primeira visita (não vem no zip, então subir uma versão nova não zera; não apague essa pasta). Começa em 200. O app (`useVisitas`,
   regra em `src/visitas.js`) pede "somar" uma vez por sessão e não antes de 30 min; robôs não contam. Para conferir depois de subir:
   abra `https://SEU-SITE/mapa-gta6/contador.php?acao=ler` — deve aparecer `{"total":200}` (ou mais). Se aparecer o código do arquivo
-  ou ele baixar, a hospedagem não roda PHP: rode o trecho "Contador de acessos" do `supabase/schema.sql` e configure o `data/nuvem.json`
-  (o site usa a função `contar_visita`). Sem nenhum dos dois, o contador fica escondido (nunca mostra número inventado).
+  ou ele baixar, a hospedagem não roda PHP e o contador fica escondido (nunca mostra número inventado).
 - **Base compacta** (`src/fontes/compactar.js`): o `opengta6.json` guarda uma vez só, no cabeçalho `padrao`, o que se repete em
   todos os pontos; o site e os scripts expandem de volta ao ler (arquivos antigos, sem `padrao`, continuam valendo).
 - **Perto daqui e Próximo** (`faltandoPerto`): na ficha, o que falta em volta do ponto (raio `RAIO_PERTO`) e, depois de marcar,
@@ -104,22 +103,27 @@ O build transforma o CHANGELOG na página `guia/novidades/` e no `data/novidades
   `src/dados/temas-easter.js`. `public/.htaccess` liga compressão e cache (Apache/LiteSpeed; apague se a hospedagem der erro 500). Cada
   carro raro tem página em `guia/carros-raros/<nome>/`, com a ficha do jogo.
 - **Eu sei como faz, eventos e acessos por dia (3.16)**:
-  - as janelas pouco usadas (ajuda, conta, dados, editor de pontos, progresso, salvar, Pix, novidades, reportar e as do "Eu sei como faz")
+  - as janelas pouco usadas (ajuda, salvar com código, dados, editor de pontos, progresso, salvar em arquivo, Pix, novidades, reportar e a do "Eu sei como faz")
     moram em `src/telas/janelas.tsx` e entram por `React.lazy` (o pedaço vem em segundo plano depois que o mapa abre; sem internet, a
     janela mostra "Recarregar" em vez de quebrar a tela);
-  - **"Eu sei como faz"**: onde a ficha diz "a fonte ainda não diz", o botão abre a janela de dica (`ContribuirModal`). Com o Supabase, a
-    dica vai pela função `enviar_contribuicao` e entra como pendente; só aparece em "A comunidade conta" (`ComunidadeConta`) depois que um
-    moderador aprova (`ModerarModal`, em Sua conta › Moderar dicas). Sem o Supabase, a janela copia o texto e abre o Instagram;
+  - **"Eu sei como faz"**: onde a ficha diz "a fonte ainda não diz", o botão abre a janela de dica (`ContribuirModal`), que copia o texto
+    pronto e abre o Instagram para mandar por mensagem (desde a 3.17, sem login nem moderação no site);
   - **páginas dos eventos** em `guia/eventos/<nome>/`: séries numa página só (Mistério dos OVNIs, Skunk Ape…) e eventos com recompensa,
     referência ou revisados à mão (o mesmo evento em vários lugares divide uma página);
   - **acessos por dia**: o `contador.php` também soma por dia (horário de Brasília, até 400 dias; `?acao=dias`) e a página
-    `estatisticas.html` (sem link no mapa, fora do Google) mostra o gráfico. Sem PHP, a função `acessos_por_dia` do Supabase.
+    `estatisticas.html` (sem link no mapa, fora do Google) mostra o gráfico.
+- **Salvar com código (3.17)**: sem cadastro, sem e-mail e sem configuração. O botão **Salvar** (a nuvem no topo) cria um código de 16 letras e
+  números (sem 0, O, 1, I e L; `src/codigo-salvo.js`) e o progresso vai para o `public/progresso.php` do próprio site, que guarda cada código em
+  `progresso-dados/<sha256 do código>.json` (a pasta é criada sozinha e fechada para a web; não vem no zip, então não apague ao subir uma versão
+  nova). Em outro aparelho: **Salvar › Já tenho um código**, ou o link/QR (`#codigo=…`), que pergunta antes de usar. O progresso junta sem perder
+  nada e grava sozinho a cada mudança (`useCodigoSync`). Limites: 300 KB por código, 120 pedidos por hora do mesmo endereço (resumo do IP que
+  troca a cada hora), teto de 50 mil códigos. Sem PHP, a janela avisa e oferece o arquivo.
 - **Ferramentas no dock** (com o mapa limpo, a rota e o "Estou aqui" usam os itens importantes):
   - **Rota de coleta**: o caminho mais curto entre o que falta (vizinho mais próximo + 2-opt, 10, 20 ou 30 paradas), desenhado no mapa e
     listado em ordem. Em linha reta, não segue as ruas.
   - **Estou aqui**: você toca onde está no jogo e vê os 12 itens que faltam mais perto, com a direção (a nordeste, a sul…).
   - **Achei aqui**: achou um item que ainda não tem local? Marca no mapa: entra no progresso, vira marcador seu e vai para a comunidade
-    conferir pelo mesmo canal do "Reportar problema" (Supabase ou `REPORT_ENDPOINT`; sem nenhum, o texto é copiado).
+    conferir pelo mesmo canal do "Reportar problema" (o texto é copiado para mandar por mensagem; com `REPORT_ENDPOINT`, vai direto).
   - **Comparar com amigo**: o link leva a lista do que você achou (compactada, dentro do próprio endereço `#amigo=…`, sem servidor). Quem abre vê
     o que só um ou só o outro achou e pode mostrar no mapa só o que o amigo achou.
   - **Segunda tela**: a tela fica acesa (Wake Lock, quando o navegador deixa), o painel fecha e os pins ficam maiores.
@@ -145,7 +149,7 @@ O build transforma o CHANGELOG na página `guia/novidades/` e no `data/novidades
 - Progresso salvo no navegador, notas, marcadores pessoais, progresso exportável (JSON) para levar a outro aparelho.
 - **Modo editor**: clique no mapa para criar, edite/mova/exclua, troque o mapa-base por uma imagem sua e exporte `markers.json`.
 - Mapa fluido com milhares de pins, também no celular: agrupamento até perto do chão + janela de pins (só os da área em volta da vista viram elementos).
-- Opcional: **login com e-mail (sem senha) + sincronização entre aparelhos**, Google opcional, **apagar conta** e **relatórios de erro** (Supabase, plano gratuito).
+- Opcional: **salvar com código** (sem cadastro) e sincronização entre aparelhos, no próprio servidor do site (PHP).
 - SEO (Open Graph, sitemap, robots), PWA com modo offline, página de privacidade (LGPD) e aviso de fã.
 
 ## Bancos de informação
@@ -186,7 +190,7 @@ O site é publicado à mão, na pasta `mapa-gta6` do onzeinicial.com.br.
   a cada envio para a `main` e quando você clica em *Actions › Gerar site › Run workflow*. Baixe o `o-corre-vX.Y.Z-dados-AAAA-MM-DD-site.zip`
   (ou o `o-corre-site.zip`, mesmo arquivo com endereço fixo; a versão só muda com funções novas, a data dos dados muda todo dia), extraia e suba **o conteúdo** para a pasta `mapa-gta6`.
   O endereço do site vem da variável `SITE_URL` (*Settings › Secrets and variables › Actions › Variables*); sem ela, usa
-  `https://www.onzeinicial.com.br/mapa-gta6`. Se já configurou o login, não apague o `data/nuvem.json` do servidor.
+  `https://www.onzeinicial.com.br/mapa-gta6`. Não apague as pastas `contador-dados` e `progresso-dados` do servidor.
 - **Zip da entrega:** o `o-corre-vX.Y.Z-site.zip` que vem junto de cada versão também serve (extraia e suba o conteúdo),
   mas leva os dados do dia em que foi montado; o da release site-pronto está sempre com os dados mais novos.
 - **Gerando você mesmo:** crie uma vez o arquivo `.env` com `VITE_SITE_URL=https://www.onzeinicial.com.br/mapa-gta6`,
@@ -495,61 +499,21 @@ De onde vêm os blocos:
 Em **Dados e mapa-base › Enviar imagem** dá para testar outra imagem (nesse caso os blocos ficam desligados, porque não se alinham a ela);
 o botão "Voltar ao mapa oficial" desfaz.
 
-## Login com e-mail e sincronização (opcional, gratuito)
+## Salvar com código (sem configuração)
 
-O jogador entra **só com o e-mail, sem senha**: o site manda um código de 6 números (e um link que também entra).
-O progresso (achados, notas, marcadores, atalhos) fica guardado na conta e junta sozinho entre PC, celular e segunda tela,
-inclusive quando a pessoa volta para a aba. Sem conta configurada, o botão nem aparece e tudo continua funcionando no navegador.
+O jogador toca em **Salvar** (a nuvem no topo) e **Criar meu código**: o mapa mostra um código como `K7QM-4XPA-9RTD-2HWE` e o QR.
+Em outro aparelho, **Salvar › Já tenho um código** (ou lendo o QR) junta o progresso dos dois, sem perder nada; depois disso, cada mudança
+grava sozinha e, ao voltar para a aba, o mapa busca o que mudou no outro aparelho. Não tem e-mail nem senha: quem tiver o código vê e muda
+aquele progresso, e quem perder o código não tem como recuperar (a janela avisa para anotar). **Apagar do servidor** apaga o arquivo na hora.
 
-**1. Banco e login (Supabase, plano Free)**
-1. Crie um projeto em supabase.com.
-2. Em **SQL Editor**, rode `supabase/schema.sql` (tabelas `progresso` e `relatorios` com RLS, a função `apagar_minha_conta`, o contador e as dicas do "Eu sei como faz"). Pode rodar de novo quando o arquivo mudar.
-3. Em **Authentication › Sign In / Providers**, deixe **Email** ligado.
-4. Em **Authentication › URL Configuration**: *Site URL* = `https://www.onzeinicial.com.br/mapa-gta6/` e, em *Redirect URLs*, o mesmo endereço
-   (e `http://localhost:5173/` para testar no computador).
+Não precisa configurar nada: o `progresso.php` vai no zip do site e cria a pasta `progresso-dados` na primeira vez. Para conferir depois de
+subir, crie um código no site; se a janela disser que o servidor não respondeu, a hospedagem não está rodando PHP (o contador também some).
 
-**2. Envio dos e-mails (obrigatório para o público)**
-O e-mail que vem com o Supabase só entrega para os membros do seu time no Supabase e manda pouquíssimos por hora: serve só para testar.
-Para qualquer jogador receber o código, ligue um **SMTP próprio** em **Authentication › Emails › SMTP Settings**. Um caminho gratuito é o
-Brevo (plano Free com 300 e-mails por dia): crie a conta, confirme o domínio `onzeinicial.com.br` (para não cair no spam), gere uma chave SMTP
-e preencha host, porta, usuário e a chave **direto no painel do Supabase** (nunca no código nem no site). Depois, em **Rate Limits**, ajuste
-quantos e-mails por hora o login pode mandar.
-
-**3. Modelo do e-mail com o código**
-Em **Authentication › Emails › Templates**, nos modelos **Magic Link** e **Confirm signup**, cole o conteúdo de `supabase/email-codigo.html`
-(assunto: "Seu código para entrar no O Corre"). É o `{{ .Token }}` que faz o código aparecer no e-mail. Se mudar a validade do código
-(padrão: 1 hora), ajuste a frase no fim do modelo.
-
-**4. Ligar no site** (escolha um)
-- **Sem montar de novo** (bom para quem sobe o zip do site): no servidor, crie `data/nuvem.json` (ao lado de `markers.json`) copiando
-  `data/nuvem.exemplo.json`, com a URL do projeto e a **chave pública** (Project Settings › API Keys: `sb_publishable_…`, ou a antiga `anon`).
-  Esse arquivo não vem nos zips, então não some quando você sobe uma versão nova.
-- **No build**: `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no `.env` (o build vence o `nuvem.json`).
-
-A chave pública é feita para ficar no site; quem protege os dados são as regras RLS do `schema.sql`. **Nunca use a chave secreta**
-(`sb_secret_…` ou a antiga `service_role`): o site recusa essa chave e não liga a conta.
-
-**Google (opcional)**: em **Authentication › Providers › Google**, ative com o Client ID e o Secret do Google Cloud Console (URI de
-redirecionamento `https://SEU-PROJETO.supabase.co/auth/v1/callback`) e ponha `"google": true` no `nuvem.json` (ou `VITE_LOGIN_GOOGLE=sim`).
-
-**Moderar as dicas do "Eu sei como faz" (3.16)**: entre no site com o seu e-mail uma vez (para a conta existir). Depois, no **SQL Editor**,
-rode uma vez a linha abaixo trocando `SEU_EMAIL_AQUI` pelo e-mail com que você entrou (é no painel do Supabase, não no site):
-
-```sql
-insert into public.moderadores (user_id) select id from auth.users where email = 'SEU_EMAIL_AQUI';
-```
-
-No site, em **Sua conta**, aparece **Moderar dicas**: a fila do que chegou (dá para corrigir o texto antes de aprovar), o que está no ar
-(para tirar) e o link para **Acessos por dia**. Uma dica só aparece para todo mundo depois de aprovada. A mesma pessoa manda no máximo 6
-dicas por hora e 20 por dia, sem links; o banco não guarda o IP (só um código embaralhado que muda todo dia).
-
-**Apagar conta (LGPD)**: o jogador apaga a conta pelo próprio site (Sua conta › Apagar minha conta). Os relatórios enviados pelos jogadores
-aparecem na tabela `relatorios` (Table Editor) para moderação. Antes de divulgar o login, preencha o nome e o contato do responsável em
-`public/privacidade.html`.
+Quem configurou o login da 3.16 pode apagar o `data/nuvem.json` do servidor e o projeto no Supabase: o site não usa mais.
 
 ## Estatísticas de acesso (opcional)
 
-**Acessos por dia (3.16)**: abra `https://SEU-SITE/mapa-gta6/estatisticas.html`. A página não tem link no mapa (só em Moderar dicas) e não
+**Acessos por dia (3.16)**: abra `https://SEU-SITE/mapa-gta6/estatisticas.html`. A página não tem link no mapa e não
 aparece no Google; mostra hoje, ontem, a média dos últimos 7 dias, o melhor dia e o gráfico de 7, 30 ou 90 dias. Os dias começam a contar
 a partir da 3.16 (o total de antes continua). Quem souber o endereço vê os números: são só contagens do dia, sem nada sobre quem acessou.
 
@@ -561,15 +525,15 @@ Defina `VITE_PLAUSIBLE_DOMAIN` com o seu domínio para contar visitas sem cookie
 - [ ] Preencher nome e contato em `public/privacidade.html`.
 - [ ] Definir `VITE_SITE_URL` (corrige canonical, Open Graph, sitemap e as páginas do guia).
 - [ ] Ligar as permissões do Action (Read and write) e, se quiser, a variável `CONTATO_WIKI`.
-- [ ] Se usar login: testar entrar, marcar um achado em um aparelho e conferir no outro.
+- [ ] Testar o código: criar no computador, abrir no celular pelo QR, marcar um achado e conferir no outro.
 - [ ] Se trocar o mapa-base: confirmar os direitos de uso da imagem.
 
 ## Estrutura
 
 ```
 index.html                SEO, Open Graph, fontes
-src/main.tsx              carrega dados e login, registra o service worker
-src/App.tsx               o app inteiro (tipos, catálogo, mapa, HUD, painéis, editor, nuvem) + nota técnica no fim
+src/main.tsx              carrega os dados, registra o service worker
+src/App.tsx               o app inteiro (tipos, catálogo, mapa, HUD, painéis, editor, salvar com código) + nota técnica no fim
 src/dados/tipos-de-pin.tsx  desenho de cada tipo de pin e a legenda (pinTypesConfig)
 src/dados/guias-curadas.js  guias revisados à mão dos eventos e veículos (easterEggsGuides), mais os easter eggs abaixo
 src/dados/easter-eggs.js  os 71 easter eggs revisados à mão: tema, passos, foto descrita, contexto, como chegar, +18
@@ -583,14 +547,11 @@ public/data/veiculos.json catálogo de veículos com as fotos
 public/imagens/veiculos/  fotos dos veículos (WebP) + creditos.json
 public/sw.js              modo offline
 public/privacidade.html   privacidade (LGPD) e aviso de fã
-supabase/schema.sql       banco opcional (progresso + relatórios + apagar conta + contador sem PHP + dicas "Eu sei como faz" e moderação)
-src/telas/janelas.tsx     janelas pouco usadas (carregam só quando abrem): ajuda, conta, editor, salvar, Pix, novidades, dicas, moderação
-public/estatisticas.html  acessos por dia (gráfico) · public/estatisticas.js: lê o contador.php ou o Supabase
+src/telas/janelas.tsx     janelas pouco usadas (carregam só quando abrem): ajuda, salvar com código, editor, arquivo, Pix, novidades, dicas
+public/progresso.php      progresso salvo por código (PHP, sem serviço de fora) · src/codigo-salvo.js: o código, o link e as mensagens
+public/estatisticas.html  acessos por dia (gráfico) · public/estatisticas.js: lê o contador.php
 src/dados/conferido-no-jogo.js  fichas tiradas do jogo (por modelo) e correções de pins
 public/contador.php       contador de acessos (PHP, sem serviço de fora) · src/visitas.js: a regra de quando contar
-supabase/email-codigo.html  modelo do e-mail com o código de entrada
-src/conta.ts              login com e-mail: configuração (data/nuvem.json), chave secreta recusada, mensagens de erro
-public/data/nuvem.exemplo.json  modelo do data/nuvem.json que liga o login no site
 scripts/validar-dados.mjs checagem do markers.json e das bases
 scripts/importar-fontes.mjs baixa e converte as bases abertas
 scripts/importar-wiki.mjs   missões e troféus do GTA Wiki

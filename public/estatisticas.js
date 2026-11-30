@@ -1,7 +1,6 @@
 /*
  * Acessos por dia (3.16) — página estatisticas.html.
- * Lê contador.php?acao=dias (hospedagem com PHP); sem PHP, a função acessos_por_dia do Supabase
- * (com a chave PÚBLICA de data/nuvem.json). Só números do dia: nada sobre quem acessou.
+ * Lê contador.php?acao=dias, do próprio servidor do site. Só números do dia: nada sobre quem acessou.
  * As funções de cálculo são exportadas para os testes (tests/leitores.test.mjs).
  */
 export const FUSO = 'America/Sao_Paulo';
@@ -32,18 +31,6 @@ export function resumo(serie) {
   const ult7 = serie.slice(-7);
   const media7 = ult7.length ? Math.round((ult7.reduce((s, d) => s + d.visitas, 0) / ult7.length) * 10) / 10 : 0;
   return { soma, melhor, media7, hoje: serie.at(-1)?.visitas ?? 0, ontem: serie.at(-2)?.visitas ?? 0, comAcesso: serie.filter(d => d.visitas > 0).length };
-}
-/** Linhas do Supabase [{dia, visitas}] → {dia: visitas}. */
-export function deLinhas(linhas) {
-  const m = {};
-  if (Array.isArray(linhas)) for (const l of linhas) if (l && /^\d{4}-\d{2}-\d{2}$/.test(String(l.dia))) m[String(l.dia)] = Number(l.visitas) || 0;
-  return m;
-}
-/** Chave secreta do Supabase nunca vai no navegador (sb_secret_ ou JWT service_role). */
-export function chaveSecreta(k) {
-  if (/^sb_secret_/i.test(k)) return true;
-  if (k.startsWith('eyJ')) { try { return /service_role/.test(atob(k.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch { return false; } }
-  return false;
 }
 const num = n => Number(n).toLocaleString('pt-BR');
 const dm = iso => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
@@ -76,23 +63,9 @@ async function doServidor(n) {
   const j = await r.json();
   return j && j.dias && typeof j.dias === 'object' ? { fonte: 'servidor', total: j.total, dias: j.dias, desde: j.desde } : null;
 }
-async function doSupabase(n) {
-  const r = await fetch('data/nuvem.json', { cache: 'no-cache' });
-  if (!r.ok) return null;
-  const c = await r.json();
-  const url = String(c.supabaseUrl || '').trim().replace(/\/+$/, ''), chave = String(c.chavePublica || c.supabaseAnonKey || c.anonKey || '').trim();
-  if (!/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?$/i.test(url) || !chave || chaveSecreta(chave)) return null;
-  const h = { apikey: chave, 'Content-Type': 'application/json' };
-  if (chave.startsWith('eyJ')) h.Authorization = `Bearer ${chave}`;
-  const rpc = (fn, corpo) => fetch(`${url}/rest/v1/rpc/${fn}`, { method: 'POST', headers: h, body: JSON.stringify(corpo) }).then(x => (x.ok ? x.json() : null));
-  const [linhas, total] = await Promise.all([rpc('acessos_por_dia', { p_dias: n }), rpc('contar_visita', { somar: false })]);
-  return Array.isArray(linhas) ? { fonte: 'supabase', total, dias: deLinhas(linhas), desde: null } : null;
-}
-/** Tenta o contador.php; sem PHP, o Supabase. */
+/** Lê os dias no contador.php (sem PHP no servidor, devolve null). */
 export async function carregar(n) {
-  try { const a = await doServidor(n); if (a) return a; } catch { /* sem PHP */ }
-  try { const b = await doSupabase(n); if (b) return b; } catch { /* sem nuvem */ }
-  return null;
+  try { return await doServidor(n); } catch { return null; }
 }
 
 function cartao(rotulo, valor, extra = '') {
@@ -104,7 +77,7 @@ async function montar(n) {
   const d = await carregar(n);
   alvo.removeAttribute('aria-busy');
   if (!d) {
-    alvo.innerHTML = `<p class="aviso">Não deu para ler os acessos. Confira se o <b>contador.php</b> está no servidor (hospedagem com PHP) ou, sem PHP, se o <b>data/nuvem.json</b> está preenchido e o <b>supabase/schema.sql</b> da versão 3.16 foi rodado.</p>`;
+    alvo.innerHTML = `<p class="aviso">Não deu para ler os acessos. Confira se o <b>contador.php</b> está na pasta do site e se a hospedagem roda PHP.</p>`;
     return;
   }
   const hoje = hojeEm(), serie = serieDeDias(d.dias, n, hoje), r = resumo(serie);
@@ -122,7 +95,7 @@ async function montar(n) {
     <details><summary>Ver dia a dia</summary><table><tr><th>Dia</th><th>Acessos</th></tr>
       ${serie.slice().reverse().map(x => `<tr><td>${diaSemana(x.dia)} ${dm(x.dia)}/${x.dia.slice(0, 4)}</td><td>${num(x.visitas)}</td></tr>`).join('')}
     </table></details>
-    <p class="muted">Fonte: ${d.fonte === 'servidor' ? 'contador.php (servidor do site)' : 'Supabase'} · dias no horário de Brasília · atualizado às ${new Date().toLocaleTimeString('pt-BR', { timeZone: FUSO, hour: '2-digit', minute: '2-digit' })}.</p>`;
+    <p class="muted">Fonte: contador.php (servidor do site) · dias no horário de Brasília · atualizado às ${new Date().toLocaleTimeString('pt-BR', { timeZone: FUSO, hour: '2-digit', minute: '2-digit' })}.</p>`;
   const fig = alvo.querySelector('[data-grafico]');
   if (fig) fig.scrollLeft = fig.scrollWidth; // no celular, começa mostrando os dias mais recentes
 }

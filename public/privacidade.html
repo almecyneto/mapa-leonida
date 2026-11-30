@@ -25,12 +25,12 @@
 <main>
   <p class="muted"><a href="./">← Voltar ao mapa</a></p>
   <h1>Privacidade e avisos · O Corre</h1>
-  <p class="muted">Última atualização: 29 de novembro de 2026</p>
+  <p class="muted">Última atualização: 30 de novembro de 2026</p>
 
   <div class="box">
-    <strong>Resumo:</strong> o mapa é gratuito e funciona sem cadastro. Sem login, nada sobre você sai do seu navegador.
-    Se você escolher entrar (com o seu e-mail, sem senha, ou com Google) para salvar o progresso na nuvem, guardamos seu e-mail e o seu progresso no mapa, e só isso.
-    Você pode apagar a conta pelo próprio site, a qualquer momento.
+    <strong>Resumo:</strong> o mapa é gratuito e funciona sem cadastro, sem login e sem e-mail. O seu progresso fica no seu navegador.
+    Se você criar um código de salvamento, o progresso (e só ele) fica guardado no servidor do site, preso a esse código, sem nada que identifique você.
+    Você pode apagar o código do servidor pelo próprio site, a qualquer momento.
   </div>
 
   <h2>Quem somos</h2>
@@ -42,30 +42,21 @@
   <h2>O que fica no seu aparelho</h2>
   <p>Achados marcados, notas, marcadores pessoais, atalhos, filtros e, se você usar o modo editor, a cópia de trabalho das marcações e a imagem do mapa enviada.
   Tudo isso fica no armazenamento local do navegador (localStorage e IndexedDB) e pode ser apagado a qualquer momento limpando os dados do site.
-  Se você entrar na conta, o navegador também guarda a sua sessão de login (um código que mantém você conectado), que sai quando você toca em “Sair”.
+  Se você criar ou usar um código de salvamento, o navegador também guarda esse código, até você tocar em “Esquecer o código neste aparelho”.
   Não usamos cookies de rastreamento nem publicidade.</p>
 
-  <h2>Se você entrar na conta (opcional)</h2>
-  <p>O login é feito com o seu e-mail: o site manda um código de entrada (sem senha). Também pode haver a opção de entrar com Google.</p>
-  <table>
-    <tr><th>Dado</th><th>Para quê</th><th>Base legal (LGPD)</th></tr>
-    <tr><td>E-mail e identificador da conta</td><td>Identificar sua conta para sincronizar</td><td>Execução do serviço que você pediu (art. 7º, V)</td></tr>
-    <tr><td>Progresso no mapa (achados, notas, marcadores, atalhos)</td><td>Levar seu progresso para outros aparelhos</td><td>Execução do serviço (art. 7º, V)</td></tr>
-    <tr><td>Relatórios de erro que você enviar</td><td>Corrigir pontos do mapa</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
-    <tr><td>Registros técnicos do login (como data e endereço IP)</td><td>Segurança da conta e contra abuso</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
-  </table>
-  <p>Os dados ficam no Supabase (provedor de banco de dados e de login), protegidos por regras que só deixam cada conta ler e alterar a própria linha.
-  Para mandar o código de entrada, o seu e-mail passa pelo serviço de envio de e-mails configurado pelo responsável pelo site, só para isso.
-  Não vendemos nem compartilhamos dados com terceiros para publicidade, e não mandamos e-mails de propaganda.</p>
-  <p><strong>Apagar a conta:</strong> entre no site, toque na sua conta e use “Apagar minha conta”. O seu e-mail e o progresso guardado na nuvem são apagados; o progresso que está no seu navegador continua lá.</p>
+  <h2>Código de salvamento (opcional)</h2>
+  <p>Para abrir o mesmo progresso em outro aparelho, o site pode criar um código de 16 letras e números. O progresso (achados, notas, marcadores pessoais,
+  troféus e atalhos) fica guardado no próprio servidor do site, num arquivo com o nome embaralhado a partir do código: o código em si não fica salvo.
+  Não pedimos nome, e-mail, telefone nem senha, e o arquivo não tem nada que identifique você. Quem tiver o código pode ver e mudar esse progresso:
+  guarde o seu como guardaria uma senha. Para segurar abuso, o servidor conta quantos pedidos chegam do mesmo lugar por hora, usando um resumo (hash)
+  do endereço IP que troca a cada hora e é descartado: não dá para voltar ao IP. Base legal: execução do serviço que você pediu (art. 7º, V).</p>
+  <p><strong>Apagar:</strong> abra “Salvar com código” no mapa e use “Apagar do servidor”. O arquivo do código é apagado na hora; o progresso que está no seu navegador continua lá.</p>
 
-  <h2>Dicas que você mandar (“Eu sei como faz”)</h2>
-  <p>Em alguns pontos do mapa dá para mandar uma dica sobre o que a fonte ainda não diz. Guardamos o texto da dica, o ponto, o assunto escolhido,
-  o apelido que você digitar (se digitar) e, se você estiver na conta, o identificador da conta. Para segurar spam, guardamos também um código embaralhado
-  que muda todo dia, feito a partir do endereço IP (ou da conta): ele só serve para contar quantas dicas chegaram do mesmo lugar e não permite descobrir o IP.
-  Toda dica é lida por um moderador antes de aparecer; o texto aprovado e o apelido ficam públicos no ponto. Não ponha nome completo, e-mail nem telefone na dica.
-  Base legal: legítimo interesse em melhorar o guia com a ajuda dos jogadores (art. 7º, IX). Para tirar uma dica sua do ar, mande mensagem para o contato acima.
-  Se o site ainda não recebe dicas direto, o botão só copia o texto para você mandar por mensagem no Instagram, e nada é enviado pelo site.</p>
+  <h2>Dicas e problemas que você mandar</h2>
+  <p>O botão “Eu sei como faz” e o “Reportar problema” não enviam nada pelo site: eles copiam um texto pronto e abrem o Instagram do
+  <a href="https://www.instagram.com/eunetomachado/" rel="noopener">@eunetomachado</a>, para você mandar por mensagem, se quiser. A conversa segue as regras do Instagram.
+  O que conferir no jogo entra no mapa com as nossas palavras, sem o seu nome. Não ponha nome completo, e-mail nem telefone na mensagem.</p>
 
   <h2>Contador de acessos</h2>
   <p>O número de acessos que aparece no mapa é contado no nosso próprio servidor, sem cookies, sem publicidade e sem ferramenta de terceiros.
@@ -74,8 +65,8 @@
   contagem e o último total visto (para mostrar o número na hora). O servidor também soma quantos acessos houve em cada dia (só o número do dia, sem nada sobre quem acessou).</p>
 
   <h2>Seus direitos</h2>
-  <p>Você pode pedir acesso, correção, portabilidade ou exclusão dos seus dados mandando mensagem para o contato acima (Instagram), ou apagar a conta você mesmo pelo site.
-  Também pode sair da conta a qualquer momento: o progresso continua no seu navegador. Para levar uma cópia, use “Exportar progresso” (arquivo JSON). Respondemos em até 15 dias.</p>
+  <p>Você pode apagar o seu código do servidor pelo próprio site, a qualquer momento, ou pedir ajuda mandando mensagem para o contato acima (Instagram).
+  Para levar uma cópia do progresso, use “Exportar progresso” (arquivo JSON). Respondemos em até 15 dias.</p>
 
   <h2>Aviso de fã</h2>
   <p>Este site não é afiliado, patrocinado nem aprovado pela Rockstar Games ou pela Take-Two Interactive.

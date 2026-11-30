@@ -1,14 +1,15 @@
 /*
- * Janelas pouco usadas (3.16): ajuda, conta, dados, editor de pontos, progresso, salvar, Pix, novidades,
- * reportar e as do "Eu sei como faz". Saem do código principal e só carregam quando a pessoa abre uma delas
+ * Janelas pouco usadas (3.16): ajuda, salvar com código (3.17), dados, editor de pontos, progresso, salvar em arquivo,
+ * Pix, novidades, reportar e a do "Eu sei como faz". Saem do código principal e só carregam quando a pessoa abre uma delas
  * (o App.tsx usa React.lazy). Tudo o que elas usam do mapa vem do App.tsx.
  */
-import { type ErroConta, codigoLimpo, emailValido, mensagemDeErroConta } from '../conta';
+import { codigoValido, formatarCodigo, linkDoCodigo, mascararCodigo, mensagemDoCodigo } from '../codigo-salvo.js';
+import { qrCaminhoSvg, qrMatriz } from '../qr';
 import { AUTOR, PIX_APOIO } from '../dados/autor';
 import { VERSAO, VERSAO_DATA, VERSAO_TITULO } from '../versao';
 import { useEffect, useId, useRef, useState } from 'react';
-import { LuArrowDown as ArrowDown, LuArrowUp as ArrowUp, LuCheck as Check, LuChevronDown as ChevronDown, LuCircleHelp as CircleHelp, LuCloud as Cloud, LuCloudOff as CloudOff, LuCopy as Copy, LuDownload as Download, LuExternalLink as ExternalLink, LuFileJson as FileJson, LuImage as ImageIcon, LuImagePlus as ImagePlus, LuImageUp as ImageUp, LuKeyboard as Keyboard, LuListChecks as ListChecks, LuListTree as ListTree, LuLogIn as LogIn, LuLogOut as LogOut, LuMap as MapIcon, LuMegaphone as Megaphone, LuRefreshCw as RefreshCw, LuRotateCcw as RotateCcw, LuSend as Send, LuShare2 as Share2, LuSmartphone as Smartphone, LuTrash2 as Trash2, LuTriangleAlert as TriangleAlert, LuUpload as Upload, LuX as X } from 'react-icons/lu';
-import { ALL_SUBS, Apoio, BaseImage, CATEGORIES, CATEGORY, CHAPTERS, CHARACTER_LABEL, CLASSE_SUB, CLOUD_ENABLED, CUSTOM_COLORS, CategoryId, Character, ContaResumo, ConviteConta, Coords, DicaPendente, LIMITE_DICA, CustomMarker, DADOS_EM, DATASET_SOURCE, DownloadsApi, FICHAS, FIELD, FOCUS, FONTES, FichaRascunho, Foto, FotosLocaisSection, ICON_BTN, KEYS, LOCAL_IMG, Legenda, MARKER, MESCLA, MODAL_BTN, MODAL_H4, MODAL_TA, MapMarker, Midia, Modal, Novidade, OCULTOS, PIX_COPIA_E_COLA, PIX_QR, PRIMARY, ProgressBar, REGION, REGIONS, REPORT_ENDPOINT, REPORT_TYPES, REWARD_LABEL, RegionId, Requirements, Reward, SELECT, SMALL_BTN, SUB, SubcategoryId, TextoMd, VEICULO, VEIC_SOURCE, WEATHER_LABEL, Weather, blob, cat, clamp, classeIndex, compartilharProgresso, contaNoProgresso, copiarTexto, cx, dataCurta, downloadText, enviarDica, escondido, fichaCampos, fichaParaRascunho, hoje, juntar, markersData, mensagemDeErroDica, norm, novidadesValidas, numBR, onde, pendentesData, pl, prepararFoto, progressoDe, rascunhoParaFicha, regionAt, rpcModerador, safeImageSrc, saveLocalImage, sendCloudReport, slugify, useCloudSync } from '../App';
+import { LuArrowDown as ArrowDown, LuArrowUp as ArrowUp, LuCheck as Check, LuChevronDown as ChevronDown, LuCircleHelp as CircleHelp, LuCloud as Cloud, LuCloudOff as CloudOff, LuCopy as Copy, LuDownload as Download, LuExternalLink as ExternalLink, LuFileJson as FileJson, LuImage as ImageIcon, LuImagePlus as ImagePlus, LuImageUp as ImageUp, LuKeyboard as Keyboard, LuKeyRound as KeyRound, LuLink as LinkIcon, LuListChecks as ListChecks, LuListTree as ListTree, LuMap as MapIcon, LuMegaphone as Megaphone, LuQrCode as QrCode, LuRefreshCw as RefreshCw, LuRotateCcw as RotateCcw, LuShare2 as Share2, LuSmartphone as Smartphone, LuTrash2 as Trash2, LuTriangleAlert as TriangleAlert, LuUpload as Upload, LuX as X } from 'react-icons/lu';
+import { ALL_SUBS, Apoio, BaseImage, CATEGORIES, CATEGORY, CHAPTERS, CHARACTER_LABEL, CLASSE_SUB, CUSTOM_COLORS, CodigoApi, CategoryId, Character, ContaResumo, ConviteConta, Coords, LIMITE_DICA, CustomMarker, DADOS_EM, DATASET_SOURCE, DownloadsApi, FICHAS, FIELD, FOCUS, FONTES, FichaRascunho, Foto, FotosLocaisSection, ICON_BTN, KEYS, LOCAL_IMG, Legenda, MARKER, MESCLA, MODAL_BTN, MODAL_H4, MODAL_TA, MapMarker, Midia, Modal, Novidade, OCULTOS, PIX_COPIA_E_COLA, PIX_QR, PRIMARY, ProgressBar, REGION, REGIONS, REPORT_ENDPOINT, REPORT_TYPES, REWARD_LABEL, RegionId, Requirements, Reward, SELECT, SMALL_BTN, SUB, SubcategoryId, TextoMd, VEICULO, VEIC_SOURCE, WEATHER_LABEL, Weather, blob, cat, clamp, classeIndex, compartilharProgresso, contaNoProgresso, copiarTexto, cx, dataCurta, downloadText, escondido, fichaCampos, fichaParaRascunho, hoje, juntar, markersData, norm, novidadesValidas, numBR, onde, pendentesData, pl, prepararFoto, progressoDe, rascunhoParaFicha, regionAt, safeImageSrc, saveLocalImage, slugify, StatusCodigo } from '../App';
 
 export function ProgressModal({ completed, onClose, onOpen, conta, toast }: { completed: Set<string>; onClose(): void; onOpen(id: string): void; conta?: ContaResumo; toast(m: string): void }) {
   const { done, total, pct } = progressoDe(ALL_SUBS, completed);
@@ -128,8 +129,8 @@ export function SaveModal({ exportText, completedCount, onImport, onReset, onClo
   );
 }
 
-/* Relatórios de erro: sem servidor, o relatório é copiado. Para enviar direto,
-   defina REPORT_ENDPOINT (POST com JSON) — ex.: uma Edge Function do Supabase. */
+/* Relatórios de erro: o texto é copiado e o Instagram abre para mandar por mensagem.
+   Para enviar direto a um servidor, defina REPORT_ENDPOINT (POST com JSON). */
 
 export function ReportModal({ marker, onClose, toast }: { marker: MapMarker; onClose(): void; toast(msg: string): void }) {
   const [type, setType] = useState(REPORT_TYPES[0]);
@@ -138,13 +139,6 @@ export function ReportModal({ marker, onClose, toast }: { marker: MapMarker; onC
   const submit = () => {
     const body = JSON.stringify({ markerId: marker.id, titulo: marker.title, regiao: marker.region, coordenadas: marker.coordinates,
       tipo: type, descricao: text.trim(), criadoEm: new Date().toISOString() }, null, 2);
-    if (CLOUD_ENABLED) {
-      setSending(true);
-      sendCloudReport({ marker_id: marker.id, tipo: type, descricao: text.trim().slice(0, 1500), dados: JSON.parse(body) })
-        .then(() => { toast('Relatório enviado. Obrigado!'); onClose(); }, () => toast('Não foi possível enviar agora. Tente de novo.'))
-        .finally(() => setSending(false));
-      return;
-    }
     if (REPORT_ENDPOINT) {
       setSending(true);
       fetch(REPORT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body })
@@ -153,8 +147,12 @@ export function ReportModal({ marker, onClose, toast }: { marker: MapMarker; onC
         .finally(() => setSending(false));
       return;
     }
-    try { navigator.clipboard.writeText(body).then(() => { toast('Relatório copiado: cole e envie para a equipe'); onClose(); }, () => toast('Não foi possível copiar')); }
-    catch { toast('Não foi possível copiar'); }
+    const texto = [`Problema no O Corre (mapa do GTA VI)`, `Ponto: ${marker.title} (${marker.id})`, `O que está errado: ${type}`, text.trim() ? `\n${text.trim()}` : ''].filter(Boolean).join('\n');
+    void copiarTexto(texto).then(ok => {
+      window.open(AUTOR.instagram, '_blank', 'noopener');
+      toast(ok ? `Relatório copiado: cole na mensagem para o ${AUTOR.nome}` : 'Não deu para copiar: escreva o problema na mensagem');
+      onClose();
+    });
   };
   return (
     <Modal title="Reportar problema" onClose={onClose}>
@@ -173,8 +171,8 @@ export function ReportModal({ marker, onClose, toast }: { marker: MapMarker; onC
           <textarea value={text} onChange={e => setText(e.target.value)} rows={4} maxLength={1500} placeholder="Ex.: o pacote fica no telhado do prédio ao lado, não no silo."
             className={cx(FIELD, 'resize-y py-2.5')} />
         </label>
-        {!REPORT_ENDPOINT && !CLOUD_ENABLED && <p className="m-0 mt-2 text-[13px] text-[#9A98BE]">Ainda não há servidor de relatórios: o texto é copiado para você enviar à equipe.</p>}
-        <button type="submit" disabled={sending} className={cx(PRIMARY, 'mt-4 w-full')}><TriangleAlert size={18} />{REPORT_ENDPOINT || CLOUD_ENABLED ? (sending ? 'Enviando…' : 'Enviar relatório') : 'Copiar relatório'}</button>
+        {!REPORT_ENDPOINT && <p className="m-0 mt-2 text-[13px] text-[#9A98BE]">O texto é copiado e o Instagram do {AUTOR.nome} abre: é só colar na mensagem.</p>}
+        <button type="submit" disabled={sending} className={cx(PRIMARY, 'mt-4 w-full')}><TriangleAlert size={18} />{REPORT_ENDPOINT ? (sending ? 'Enviando…' : 'Enviar relatório') : 'Copiar e abrir o Instagram'}</button>
       </form>
     </Modal>
   );
@@ -628,110 +626,6 @@ export function DatasetModal({ count, baseImage, downloads, toast, getExport, on
   );
 }
 
-/* ---------- 7.7d Conta (login Google + sincronização) ---------- */
-export function CloudModal({ cloud, onClose, toast, onModerar }: { cloud: ReturnType<typeof useCloudSync>; onClose(): void; toast(msg: string): void; onModerar?(): void }) {
-  const [moderador, setModerador] = useState(false);
-  useEffect(() => {
-    if (!cloud.session || !onModerar) return;
-    let vivo = true;
-    rpcModerador<boolean>('sou_moderador').then(r => { if (vivo) setModerador(r === true); }, () => undefined);
-    return () => { vivo = false; };
-  }, [cloud.session, onModerar]);
-  const st = { desligado: 'Desligada', sincronizando: 'Sincronizando…', sincronizado: 'Tudo salvo na nuvem', erro: 'Falha ao sincronizar (tentamos de novo na próxima mudança)' }[cloud.status];
-  const [etapa, setEtapa] = useState<'email' | 'codigo'>('email');
-  const [email, setEmail] = useState('');
-  const [codigo, setCodigo] = useState('');
-  const [erro, setErro] = useState('');
-  const [enviando, setEnviando] = useState(false);
-  const [espera, setEspera] = useState(0);
-  const [armado, setArmado] = useState(false);
-  const codigoRef = useRef<HTMLInputElement>(null);
-  useEffect(() => { if (espera <= 0) return; const t = setTimeout(() => setEspera(x => x - 1), 1000); return () => clearTimeout(t); }, [espera]);
-  useEffect(() => { if (etapa === 'codigo') codigoRef.current?.focus(); }, [etapa]);
-  const pedir = async () => {
-    if (!emailValido(email)) { setErro('Digite um e-mail válido, como nome@exemplo.com.'); return; }
-    setErro(''); setEnviando(true);
-    try { await cloud.pedirCodigo(email); setEtapa('codigo'); setCodigo(''); setEspera(60); }
-    catch (e) { setErro(mensagemDeErroConta(e)); }
-    finally { setEnviando(false); }
-  };
-  const entrar = async () => {
-    if (codigoLimpo(codigo).length < 6) { setErro('O código tem 6 números (ou mais). Confira no e-mail.'); return; }
-    setErro(''); setEnviando(true);
-    try { await cloud.entrarComCodigo(email, codigo); toast(`Pronto! Seu progresso agora fica salvo na conta ${email.trim().toLowerCase()}`); onClose(); }
-    catch (e) { setErro(mensagemDeErroConta(e)); }
-    finally { setEnviando(false); }
-  };
-  const apagar = async () => {
-    if (!armado) { setArmado(true); return; }
-    setEnviando(true); setErro('');
-    try { await cloud.apagarConta(); toast('Conta apagada. O progresso deste navegador continua aqui.'); onClose(); }
-    catch (e) { setErro((e as Partial<ErroConta>).status === 404 ? 'O servidor ainda não tem a função de apagar conta (falta rodar o supabase/schema.sql atualizado). Peça ao responsável pelo site.' : mensagemDeErroConta(e)); }
-    finally { setEnviando(false); setArmado(false); }
-  };
-  const ERRO = erro && <p role="alert" className="m-0 mt-3 rounded-xl border border-[#FF4D6D]/45 bg-[#FF4D6D]/10 px-3 py-2.5 text-sm" data-erro-conta>{erro}</p>;
-  return (
-    <Modal title={cloud.session ? 'Sua conta' : 'Entrar com e-mail'} onClose={onClose}>
-      <div className="px-5 pb-5 pt-2">
-        {cloud.session ? (
-          <>
-            <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[.03] px-3 py-3" data-conta-logada>
-              <span className="ff-display grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#FF5E62] to-[#FF2A85] text-[20px] text-white">{(cloud.session.user.email[0] ?? '?').toUpperCase()}</span>
-              <span className="min-w-0 flex-1"><b className="block truncate">{cloud.session.user.email}</b>
-                <small className={cx('flex items-center gap-1.5 text-[13px]', cloud.status === 'erro' ? 'text-[#FF7B00]' : 'text-[#C4C2E0]')}>
-                  {cloud.status === 'sincronizando' ? <RefreshCw size={13} className="animate-spin" /> : cloud.status === 'erro' ? <CloudOff size={13} /> : <Cloud size={13} />}{st}</small></span>
-            </div>
-            <p className="m-0 mt-3 text-sm leading-relaxed text-[#C4C2E0]">Achados, notas, marcadores pessoais e atalhos ficam guardados na sua conta. Entre com o mesmo e-mail no celular, no PC ou na segunda tela: o progresso junta sozinho.</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <button onClick={() => void cloud.sincronizar()} className={MODAL_BTN} disabled={cloud.status === 'sincronizando'}><RefreshCw size={17} />Sincronizar agora</button>
-              <button onClick={() => { cloud.logout(); toast('Você saiu. O progresso continua neste navegador.'); onClose(); }} className={MODAL_BTN}><LogOut size={17} />Sair</button>
-              {moderador && onModerar && <button onClick={onModerar} className={MODAL_BTN} data-abrir-moderar><ListChecks size={17} />Moderar dicas</button>}
-            </div>
-            {ERRO}
-            <details className="mt-5 rounded-xl border border-white/10 px-3.5 py-2.5">
-              <summary className="cursor-pointer text-sm font-semibold text-[#C4C2E0]">Apagar minha conta</summary>
-              <p className="m-0 mt-2 text-sm leading-relaxed text-[#C4C2E0]">Apaga o seu e-mail e o progresso guardado na nuvem, de vez. O progresso deste navegador continua aqui.</p>
-              <button onClick={() => void apagar()} disabled={enviando} data-apagar-conta
-                className={cx(MODAL_BTN, 'mt-2.5', armado && 'border-[#FF4D6D] bg-[#FF4D6D] text-white hover:bg-[#FF4D6D]')}><Trash2 size={17} />{armado ? 'Confirmar: apagar a conta' : 'Apagar conta'}</button>
-            </details>
-          </>
-        ) : etapa === 'email' ? (
-          <form onSubmit={e => { e.preventDefault(); void pedir(); }} data-etapa="email">
-            <p className="m-0 text-sm leading-relaxed text-[#C4C2E0]">O mapa funciona sem conta: seu progresso já fica salvo neste navegador. Entrando, ele fica guardado na nuvem e aparece em qualquer aparelho. <b className="text-[#F4F2FF]">Sem senha:</b> mandamos um código para o seu e-mail.</p>
-            <label className="mt-4 block text-sm font-semibold">Seu e-mail
-              <input type="email" inputMode="email" autoComplete="email" required maxLength={254} value={email} onChange={e => setEmail(e.target.value)} placeholder="nome@exemplo.com" className={cx(FIELD, 'h-12')} autoFocus />
-            </label>
-            {ERRO}
-            <button type="submit" disabled={enviando} className={cx(PRIMARY, 'mt-4 h-12 w-full text-[15px]')}>{enviando ? <RefreshCw size={18} className="animate-spin" /> : <LogIn size={18} />}Receber código de entrada</button>
-            {cloud.google && (
-              <>
-                <p className="my-3 flex items-center gap-3 text-[13px] text-[#9A98BE]"><span className="h-px flex-1 bg-white/10" />ou<span className="h-px flex-1 bg-white/10" /></p>
-                <button type="button" onClick={cloud.loginGoogle} className={cx(MODAL_BTN, 'w-full justify-center')}>Entrar com Google</button>
-              </>
-            )}
-          </form>
-        ) : (
-          <form onSubmit={e => { e.preventDefault(); void entrar(); }} data-etapa="codigo">
-            <p className="m-0 text-sm leading-relaxed text-[#C4C2E0]">Mandamos um código para <b className="break-all text-[#F4F2FF]">{email.trim().toLowerCase()}</b>. Digite aqui, ou toque no link do e-mail neste aparelho.</p>
-            <label className="mt-4 block text-sm font-semibold">Código do e-mail
-              <input ref={codigoRef} type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]*" maxLength={10} value={codigo} onChange={e => setCodigo(codigoLimpo(e.target.value))}
-                placeholder="000000" className={cx(FIELD, 'h-14 text-center font-mono text-[26px] tracking-[.35em]')} aria-describedby="dica-codigo" />
-            </label>
-            {ERRO}
-            <button type="submit" disabled={enviando} className={cx(PRIMARY, 'mt-4 h-12 w-full text-[15px]')}>{enviando ? <RefreshCw size={18} className="animate-spin" /> : <Check size={18} />}Entrar</button>
-            <div className="mt-3 flex flex-wrap justify-between gap-2">
-              <button type="button" onClick={() => void pedir()} disabled={espera > 0 || enviando} className={cx(SMALL_BTN, 'disabled:opacity-50')}>{espera > 0 ? `Reenviar em ${espera} s` : 'Reenviar código'}</button>
-              <button type="button" onClick={() => { setEtapa('email'); setErro(''); }} className={SMALL_BTN}>Usar outro e-mail</button>
-            </div>
-            <p id="dica-codigo" className="m-0 mt-3 text-[13px] text-[#9A98BE]">Não chegou em 1 minuto? Olhe o spam ou a aba Promoções.</p>
-          </form>
-        )}
-        <p className="m-0 mt-5 text-[13px] text-[#9A98BE]">Guardamos só o seu e-mail e o seu progresso no mapa. Veja a <a className="underline underline-offset-4 hover:text-[#F4F2FF]" href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</p>
-      </div>
-    </Modal>
-  );
-}
-
 export function InstalarIphoneModal({ onClose }: { onClose(): void }) {
   return (
     <Modal title="Instalar no iPhone" onClose={onClose}>
@@ -825,8 +719,8 @@ export function HelpModal({ onClose, onNovidades, onPix, onQr, onInstalar }: { o
     ['Duplo clique', 'Aproximar no ponto'], ['Roda do mouse', 'Zoom'], ['Arrastar', 'Mover o mapa'], ['Pinça', 'Zoom no celular'],
   ];
   const FAQ: [string, string][] = [
-    ['Onde meu progresso fica salvo?', 'Neste navegador, automaticamente. Para não perder e ter em qualquer aparelho, toque em “Entrar” e use o seu e-mail: o progresso fica na nuvem. Sem conta, dá para levar com “Exportar / Importar progresso”.'],
-    ['Como funciona o login?', 'Só com o e-mail, sem senha: você digita o e-mail, recebe um código de 6 números e digita no mapa (ou toca no link do e-mail no mesmo aparelho). No outro aparelho, entre com o mesmo e-mail e o progresso junta sozinho. Dá para apagar a conta em “Sua conta”.'],
+    ['Onde meu progresso fica salvo?', 'Neste navegador, automaticamente. Para não perder e ter em qualquer aparelho, toque em “Salvar” (a nuvem no topo) e crie um código: o progresso fica guardado nele. Também dá para levar com “Exportar / Importar progresso”.'],
+    ['Como funciona o código?', 'Sem cadastro e sem e-mail: o mapa cria um código de 16 letras e números. No outro aparelho, toque em “Salvar”, depois em “Já tenho um código” e digite (ou leia o QR). O progresso junta sozinho, sem perder nada. Guarde o código: quem tiver ele vê e muda o progresso, e se perder não tem como recuperar.'],
     ['Como marco um achado?', 'Abra o pin e toque em “Marcar como visitado”, ou toque no círculo ao lado do item na lista da subcategoria (painel Camadas).'],
     ['O que são marcadores pessoais?', 'Pins que só você vê, com nome, cor e nota. Use a estrela no dock (a barra de ferramentas do lado) ou “Novo” no painel Camadas.'],
     ['Achei um ponto errado. E agora?', 'Abra o pin e use “Reportar problema neste ponto”.'],
@@ -857,7 +751,7 @@ export function HelpModal({ onClose, onNovidades, onPix, onQr, onInstalar }: { o
     ['Como funciona a ficha no celular?', 'Ela abre baixa, só com o nome e os botões (Visitado, Próximo, rota), para o mapa continuar à vista. Toque no nome ou arraste a alça para cima para ver tudo; arraste para baixo para baixar ou fechar.'],
     ['O que é “Aproveite: falta perto daqui”?', 'Na ficha de um ponto, a lista do que ainda falta para os 100% em volta dele, do mais perto ao mais longe, de qualquer categoria. Assim você pega tudo de uma vez quando passa pela área.'],
     ['Para que serve o botão “Próximo”?', 'Depois de marcar um ponto como visitado, ele aparece no rodapé da ficha e leva ao que falta da mesma camada mais perto dali (o próximo meteorito, o próximo relógio…). No computador, a tecla N faz o mesmo.'],
-    ['Preciso pagar ou criar conta?', 'Não. Tudo é gratuito e funciona sem cadastro. A conta (com e-mail, sem senha) é opcional e só serve para guardar o progresso na nuvem e levar para outros aparelhos.'],
+    ['Preciso pagar ou criar conta?', 'Não. Tudo é gratuito e funciona sem cadastro. O código de salvamento é opcional e só serve para levar o progresso para outros aparelhos.'],
     ['Como cadastro pontos reais?', 'No painel Camadas, ligue “Ferramentas › Modo editor”. Clique no mapa para criar, use Editar/Mover/Excluir no painel do pin e exporte o JSON em “Dados e mapa-base”. Publique o arquivo como data/markers.json.'],
   ];
   return (
@@ -895,7 +789,7 @@ export function HelpModal({ onClose, onNovidades, onPix, onQr, onInstalar }: { o
 
 /* ---------- "Eu sei como faz" (3.16) ---------- */
 const TEM_LINK = /(https?:\/\/|www\.|\.com(\.br)?\b|@\S+\.\S+)/i;
-/** Texto que vai para a DM quando o site não tem a nuvem ligada. */
+/** Texto que vai para a DM do Instagram. */
 export function textoDaDica(m: Pick<MapMarker, 'id' | 'title'>, pergunta: string | null, texto: string, apelido: string) {
   return [`Dica para o O Corre (mapa do GTA VI)`, `Ponto: ${m.title} (${m.id})`, pergunta ? `Sobre: ${pergunta}` : '', '', texto.trim(), apelido.trim() ? `\n— ${apelido.trim()}` : ''].filter((l, i) => l || i === 3).join('\n');
 }
@@ -905,8 +799,7 @@ export function ContribuirModal({ marker, perguntas, onClose, toast }: { marker:
   const [apelido, setApelido] = useState('');
   const [proprias, setProprias] = useState(false);
   const [erro, setErro] = useState('');
-  const [enviando, setEnviando] = useState(false);
-  const [feito, setFeito] = useState<'' | 'enviada' | 'copiada'>('');
+  const [feito, setFeito] = useState<'' | 'copiada'>('');
   const id = useId();
   const limpo = texto.replace(/\s+/g, ' ').trim();
   const validar = () => {
@@ -919,24 +812,14 @@ export function ContribuirModal({ marker, perguntas, onClose, toast }: { marker:
   };
   const enviar = async () => {
     const e = validar(); setErro(e); if (e) return;
-    const pergunta = sobre || null;
-    if (!CLOUD_ENABLED) {
-      const ok = await copiarTexto(textoDaDica(marker, pergunta, limpo, apelido));
-      window.open(AUTOR.instagram, '_blank', 'noopener');
-      setFeito('copiada'); if (!ok) toast('Não deu para copiar: selecione o texto e copie à mão.');
-      return;
-    }
-    setEnviando(true);
-    try { await enviarDica({ pin: marker.id, texto: limpo, pergunta, apelido: apelido.trim() || null }); setFeito('enviada'); }
-    catch (x) { setErro(mensagemDeErroDica(x)); }
-    finally { setEnviando(false); }
+    const ok = await copiarTexto(textoDaDica(marker, sobre || null, limpo, apelido));
+    window.open(AUTOR.instagram, '_blank', 'noopener');
+    setFeito('copiada'); if (!ok) toast('Não deu para copiar: selecione o texto e copie à mão.');
   };
   if (feito) return (
     <Modal title="Valeu!" onClose={onClose}>
       <div className="px-5 pb-5 pt-2 text-[15px] leading-relaxed text-[#C4C2E0]" data-dica-feita={feito}>
-        {feito === 'enviada'
-          ? <p className="m-0">Recebemos a sua dica para <b className="text-[#F4F2FF]">{marker.title}</b>. Ela aparece em “A comunidade conta” depois que um moderador ler.</p>
-          : <p className="m-0">O texto da dica foi copiado. No Instagram que abriu, mande uma mensagem para <b className="text-[#F4F2FF]">{AUTOR.nome}</b> e cole. Se a dica conferir, ela entra no mapa.</p>}
+        <p className="m-0">O texto da dica foi copiado. No Instagram que abriu, mande uma mensagem para <b className="text-[#F4F2FF]">{AUTOR.nome}</b> e cole. Se a dica conferir, ela entra no mapa.</p>
         <button className={cx(MODAL_BTN, 'mt-4')} onClick={onClose}><Check size={17} />Fechar</button>
       </div>
     </Modal>
@@ -944,7 +827,7 @@ export function ContribuirModal({ marker, perguntas, onClose, toast }: { marker:
   return (
     <Modal title="Eu sei como faz" onClose={onClose}>
       <form className="px-5 pb-5 pt-2" onSubmit={e => { e.preventDefault(); void enviar(); }} data-contribuir>
-        <p className="m-0 text-sm text-[#C4C2E0]">Conte o que a gente ainda não sabe sobre <b className="text-[#F4F2FF]">{marker.title}</b>. Um moderador lê antes de a dica aparecer para todo mundo.</p>
+        <p className="m-0 text-sm text-[#C4C2E0]">Conte o que a gente ainda não sabe sobre <b className="text-[#F4F2FF]">{marker.title}</b>. A dica vai por mensagem para o {AUTOR.nome} e entra no mapa depois de conferida, para todo mundo.</p>
         {perguntas.length > 0 && (
           <fieldset className="m-0 mt-4 border-0 p-0">
             <legend className="text-sm font-semibold">Sobre o quê?</legend>
@@ -963,80 +846,121 @@ export function ContribuirModal({ marker, perguntas, onClose, toast }: { marker:
         <label className="mt-2 block text-sm font-semibold">Como quer aparecer <span className="font-normal text-[#9A98BE]">(opcional)</span>
           <input value={apelido} onChange={e => setApelido(e.target.value)} maxLength={LIMITE_DICA.apelido} placeholder="@seu_insta ou um apelido" className={cx(FIELD, 'h-11')} autoComplete="nickname" />
         </label>
-        <p className="m-0 mt-1 text-[12px] text-[#9A98BE]">Não ponha nome completo, e-mail nem telefone. Em branco, aparece “por um jogador”.</p>
+        <p className="m-0 mt-1 text-[12px] text-[#9A98BE]">Não ponha nome completo, e-mail nem telefone. Em branco, a dica vai sem nome.</p>
         <label className="mt-3 flex items-start gap-2.5 text-[14px] text-[#C4C2E0]">
           <input type="checkbox" checked={proprias} onChange={e => setProprias(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#A3E635]" data-proprias />
           <span>Escrevi com as minhas palavras, pelo que vi no jogo. Não copiei de outro site, guia ou vídeo.</span>
         </label>
         {erro && <p role="alert" className="m-0 mt-3 rounded-xl border border-[#FF4D6D]/45 bg-[#FF4D6D]/10 px-3 py-2.5 text-sm" data-erro-dica>{erro}</p>}
-        <button type="submit" disabled={enviando} className={cx(PRIMARY, 'mt-4 w-full')}>
-          {enviando ? <RefreshCw size={18} className="animate-spin" /> : CLOUD_ENABLED ? <Send size={18} /> : <Copy size={18} />}
-          {CLOUD_ENABLED ? (enviando ? 'Enviando…' : 'Enviar dica') : `Copiar e abrir o Instagram (${AUTOR.nome})`}
+        <button type="submit" className={cx(PRIMARY, 'mt-4 w-full')}>
+          <Copy size={18} />{`Copiar e abrir o Instagram (${AUTOR.nome})`}
         </button>
-        {!CLOUD_ENABLED && <p className="m-0 mt-2 text-[13px] text-[#9A98BE]">Este site ainda não recebe dicas direto: o texto é copiado para você mandar por mensagem.</p>}
+        <p className="m-0 mt-2 text-[13px] text-[#9A98BE]">O texto é copiado pronto: é só colar na mensagem.</p>
       </form>
     </Modal>
   );
 }
 
-/** Fila de moderação: só aparece para quem está na tabela moderadores (supabase/schema.sql). */
-export function ModerarModal({ onClose, onOpen, toast }: { onClose(): void; onOpen(id: string): void; toast(m: string): void }) {
-  const [aba, setAba] = useState<'pendente' | 'aprovado'>('pendente');
-  const [lista, setLista] = useState<DicaPendente[] | null>(null);
-  const [edicao, setEdicao] = useState<Record<number, string>>({});
+/* ---------- Salvar com código (3.17): sem conta e sem e-mail ---------- */
+const STATUS_CODIGO: Record<StatusCodigo, string> = { desligado: '', salvando: 'Salvando…', salvo: 'Tudo salvo', erro: '', 'sem-servidor': '' };
+export function CodigoModal({ salvo, pedido, onClose, onArquivo, toast }: { salvo: CodigoApi; pedido: string | null; onClose(): void; onArquivo(): void; toast(m: string): void }) {
+  const [digitado, setDigitado] = useState('');
   const [erro, setErro] = useState('');
-  const [ocupado, setOcupado] = useState<number | null>(null);
-  useEffect(() => {
-    let vivo = true; setLista(null); setErro('');
-    rpcModerador<DicaPendente[]>('listar_contribuicoes', { p_status: aba, p_limite: 100 })
-      .then(r => { if (vivo) setLista(Array.isArray(r) ? r : []); })
-      .catch(e => { if (vivo) { setLista([]); setErro(mensagemDeErroDica(e)); } });
-    return () => { vivo = false; };
-  }, [aba]);
-  const decidir = async (d: DicaPendente, status: 'aprovado' | 'recusado') => {
-    setOcupado(d.id); setErro('');
-    const novo = (edicao[d.id] ?? d.texto).replace(/\s+/g, ' ').trim();
-    try {
-      await rpcModerador('moderar_contribuicao', { p_id: d.id, p_status: status, p_texto: novo !== d.texto ? novo : null });
-      setLista(l => (l ?? []).filter(x => x.id !== d.id));
-      toast(status === 'aprovado' ? 'Dica aprovada: já aparece no ponto.' : aba === 'aprovado' ? 'Dica tirada do ar.' : 'Dica recusada.');
-    } catch (e) { setErro(mensagemDeErroDica(e)); }
-    finally { setOcupado(null); }
+  const [ocupado, setOcupado] = useState<'' | 'criar' | 'usar' | 'apagar'>('');
+  const [armado, setArmado] = useState(false);
+  const [verQr, setVerQr] = useState(false);
+  const [pedidoAberto, setPedidoAberto] = useState(!!pedido && pedido !== salvo.codigo);
+  const id = useId();
+  useEffect(() => { if (!armado) return; const t = setTimeout(() => setArmado(false), 4000); return () => clearTimeout(t); }, [armado]);
+  const link = salvo.codigo ? linkDoCodigo(location.href, salvo.codigo) : '';
+  const qr = (() => { if (!link || !verQr) return null; try { return qrCaminhoSvg(qrMatriz(link)); } catch { return null; } })();
+  const falha = (e: unknown) => setErro(mensagemDoCodigo(typeof e === 'string' ? e : 'outro'));
+  const criar = async () => {
+    setOcupado('criar'); setErro('');
+    try { await salvo.criar(); toast('Código criado: anote ou tire um print dele'); } catch (e) { falha(e); } finally { setOcupado(''); }
   };
-  const nomeDe = (pin: string) => markersData.find(x => x.id === pin)?.title ?? pin;
+  const usar = async (texto: string) => {
+    setOcupado('usar'); setErro('');
+    try { await salvo.usar(texto); setPedidoAberto(false); setDigitado(''); toast('Pronto! O progresso do código foi somado ao deste aparelho'); } catch (e) { falha(e); } finally { setOcupado(''); }
+  };
+  const apagar = async () => {
+    if (!armado) { setArmado(true); return; }
+    setArmado(false); setOcupado('apagar'); setErro('');
+    try { await salvo.apagar(); toast('Código apagado do servidor. O progresso deste aparelho continua aqui.'); } catch (e) { falha(e); } finally { setOcupado(''); }
+  };
+  const hora = salvo.salvoEm ? new Date(salvo.salvoEm).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+  const ruim = salvo.status === 'erro' || salvo.status === 'sem-servidor';
   return (
-    <Modal title="Moderar dicas" onClose={onClose} wide>
-      <div className="px-5 pb-5 pt-2" data-moderar>
-        <div className="flex flex-wrap items-center gap-1.5" role="tablist">
-          {(['pendente', 'aprovado'] as const).map(a => (
-            <button key={a} role="tab" aria-selected={aba === a} onClick={() => setAba(a)} data-aba-moderar={a}
-              className={cx('h-9 rounded-full border px-3 text-sm font-semibold', FOCUS, aba === a ? 'border-[#A3E635]/70 bg-[#A3E635]/15 text-[#F4F2FF]' : 'border-[#272B4D] text-[#C4C2E0]')}>{a === 'pendente' ? 'Esperando' : 'No ar'}</button>
-          ))}
-          <a href="estatisticas.html" target="_blank" rel="noopener" className={cx(SMALL_BTN, 'ml-auto')}><ExternalLink size={14} />Acessos por dia</a>
-        </div>
-        {erro && <p role="alert" className="m-0 mt-3 rounded-xl border border-[#FF4D6D]/45 bg-[#FF4D6D]/10 px-3 py-2.5 text-sm">{erro}</p>}
-        {lista === null ? <p className="m-0 mt-4 flex items-center gap-2 text-sm text-[#9A98BE]"><RefreshCw size={15} className="animate-spin" />Carregando…</p>
-          : !lista.length ? <p className="m-0 mt-4 text-sm text-[#9A98BE]" data-fila-vazia>{aba === 'pendente' ? 'Nenhuma dica esperando. Tudo em dia.' : 'Nenhuma dica no ar ainda.'}</p>
-          : (
-            <ul className="m-0 mt-3 grid list-none gap-3 p-0">
-              {lista.map(d => (
-                <li key={d.id} className="rounded-xl border border-white/10 bg-white/[.03] p-3" data-dica-pendente={d.id}>
-                  <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-[#9A98BE]">
-                    <button className="font-bold text-[#7FE3F7] underline-offset-4 hover:underline" onClick={() => { onOpen(d.pin_id); onClose(); }}>{nomeDe(d.pin_id)}</button>
-                    <span>· {dataCurta(d.criado_em)}</span><span>· {d.apelido || 'sem apelido'}</span>{d.logado && <span className="text-[#A3E635]">· com conta</span>}
-                  </p>
-                  {d.pergunta && <p className="m-0 mt-1 text-[13px] text-[#C4C2E0]">Sobre: <b>{d.pergunta}</b></p>}
-                  <textarea value={edicao[d.id] ?? d.texto} onChange={e => setEdicao(x => ({ ...x, [d.id]: e.target.value }))} rows={3} maxLength={LIMITE_DICA.max}
-                    className={cx(FIELD, 'resize-y py-2 text-[14px]')} aria-label="Texto da dica (dá para corrigir antes de aprovar)" />
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {aba === 'pendente' && <button className={cx(SMALL_BTN, 'border-[#A3E635]/50 text-[#D9F99D]')} disabled={ocupado === d.id} onClick={() => void decidir(d, 'aprovado')} data-aprovar><Check size={14} />Aprovar</button>}
-                    <button className={SMALL_BTN} disabled={ocupado === d.id} onClick={() => void decidir(d, 'recusado')} data-recusar><X size={14} />{aba === 'pendente' ? 'Recusar' : 'Tirar do ar'}</button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        <p className="m-0 mt-4 text-[12px] leading-snug text-[#9A98BE]">Antes de aprovar: a dica é de quem jogou (não copiada de outro guia), não tem dado pessoal nem ofensa e não contradiz o que o mapa já mostra sem motivo.</p>
+    <Modal title="Salvar com código" onClose={onClose}>
+      <div className="px-5 pb-5 pt-2" data-codigo-janela>
+        {pedido && pedidoAberto && (
+          <section className="mb-4 rounded-xl border border-[#00F0FF]/40 bg-[#00F0FF]/[.07] p-3.5" data-codigo-pedido>
+            <p className="m-0 text-[15px] leading-relaxed">Abrir o progresso salvo no código <b className="tabular-nums tracking-wide">{formatarCodigo(pedido)}</b>?</p>
+            <p className="m-0 mt-1.5 text-sm text-[#C4C2E0]">O que você já marcou neste aparelho é somado ao de lá, sem perder nada.{salvo.codigo ? ` Este aparelho deixa de usar o código ${mascararCodigo(salvo.codigo)}.` : ''}</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button className={PRIMARY} disabled={ocupado !== ''} onClick={() => void usar(pedido)} data-usar-pedido>
+                {ocupado === 'usar' ? <RefreshCw size={17} className="animate-spin" /> : <Check size={17} />}Usar este código
+              </button>
+              <button className={MODAL_BTN} onClick={() => setPedidoAberto(false)}>Agora não</button>
+            </div>
+          </section>
+        )}
+        {pedido && pedidoAberto ? null : salvo.codigo ? (
+          <>
+            <p className="m-0 text-sm text-[#C4C2E0]">Seu progresso fica salvo neste código. Em outro aparelho, abra o mapa e use o mesmo código (ou leia o QR).</p>
+            <p className="ff-display m-0 mt-3 select-all rounded-xl border border-[#272B4D] bg-white/[.04] px-3 py-3 text-center text-[30px] leading-none tracking-[.12em] text-[#F4F2FF] tabular-nums" data-codigo-mostrado>{formatarCodigo(salvo.codigo)}</p>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              <button className={MODAL_BTN} onClick={() => void copiarTexto(formatarCodigo(salvo.codigo ?? '')).then(ok => toast(ok ? 'Código copiado' : 'Não deu para copiar: anote o código'))}><Copy size={17} />Copiar código</button>
+              <button className={MODAL_BTN} aria-pressed={verQr} onClick={() => setVerQr(v => !v)} data-ver-qr><QrCode size={17} />{verQr ? 'Esconder QR' : 'Mostrar QR'}</button>
+              <button className={MODAL_BTN} onClick={() => void copiarTexto(link).then(ok => toast(ok ? 'Link copiado: abra no outro aparelho' : 'Não deu para copiar o link'))}><LinkIcon size={17} />Copiar link</button>
+            </div>
+            {verQr && qr && (
+              <figure className="m-0 mt-3 grid justify-items-center gap-2" data-qr-codigo>
+                <svg viewBox={`0 0 ${qr.lado} ${qr.lado}`} className="h-48 w-48 rounded-lg bg-white" role="img" aria-label="QR com o link do código">
+                  <path d={qr.caminho} fill="#070913" />
+                </svg>
+                <figcaption className="text-center text-[13px] text-[#9A98BE]">No outro aparelho, aponte a câmera para o QR: o mapa abre e pergunta se quer usar este código.</figcaption>
+              </figure>
+            )}
+            <p className={cx('m-0 mt-3 flex items-center gap-1.5 text-sm', ruim ? 'text-[#FF9F43]' : 'text-[#C4C2E0]')} data-codigo-status={salvo.status}>
+              {salvo.status === 'salvando' ? <RefreshCw size={15} className="animate-spin" /> : ruim ? <CloudOff size={15} /> : <Cloud size={15} className="text-[#00F0FF]" />}
+              {ruim ? mensagemDoCodigo(salvo.erro ?? (salvo.status === 'sem-servidor' ? 'sem-servidor' : 'outro')) : `${STATUS_CODIGO[salvo.status]}${salvo.status === 'salvo' && hora ? ` às ${hora}` : ''}`}
+            </p>
+            <button className={cx(SMALL_BTN, 'mt-2')} disabled={salvo.status === 'salvando'} onClick={() => void salvo.sincronizar()}><RefreshCw size={14} />Salvar agora</button>
+            <p className="m-0 mt-4 rounded-xl border border-[#FFB84D]/40 bg-[#FFB84D]/[.08] px-3 py-2.5 text-[13.5px] leading-relaxed text-[#E4E2F5]">
+              <b>Guarde este código</b> (anote ou tire um print). Quem tiver o código vê e muda este progresso. Se perder, não tem como recuperar: não tem e-mail nem senha.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2 border-t border-[#272B4D] pt-4">
+              <button className={SMALL_BTN} onClick={() => { salvo.esquecer(); toast('Este aparelho não usa mais o código. O progresso continua aqui.'); }} data-esquecer-codigo><X size={14} />Esquecer o código neste aparelho</button>
+              <button onClick={() => void apagar()} disabled={ocupado !== ''} data-apagar-codigo
+                className={cx('inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-[13px] font-semibold transition', FOCUS, armado ? 'bg-[#FF2A85] text-white' : 'border border-[#FF2A85]/45 bg-[#FF2A85]/10 text-[#FF7AB8]')}>
+                <Trash2 size={14} />{armado ? 'Confirmar: apagar do servidor' : 'Apagar do servidor'}
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            <p className="m-0 text-[15px] leading-relaxed text-[#C4C2E0]">Crie um código para guardar seu progresso e abrir o mapa em outro aparelho. <b className="text-[#F4F2FF]">Sem cadastro e sem e-mail.</b></p>
+            <button className={cx(PRIMARY, 'mt-4 h-12 w-full text-[15px]')} disabled={ocupado !== ''} onClick={() => void criar()} data-criar-codigo>
+              {ocupado === 'criar' ? <RefreshCw size={18} className="animate-spin" /> : <KeyRound size={18} />}Criar meu código
+            </button>
+            <form className="mt-5 border-t border-[#272B4D] pt-4" onSubmit={e => { e.preventDefault(); void usar(digitado); }} data-usar-codigo>
+              <label htmlFor={`${id}-c`} className="text-sm font-semibold">Já tenho um código</label>
+              <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+                <input id={`${id}-c`} value={formatarCodigo(digitado)} onChange={e => setDigitado(e.target.value)} placeholder="XXXX-XXXX-XXXX-XXXX" maxLength={19}
+                  autoComplete="off" autoCapitalize="characters" spellCheck={false} inputMode="text" className={cx(FIELD, 'mt-0 h-11 min-w-0 flex-1 text-center font-semibold tracking-[.1em] tabular-nums')} />
+                <button type="submit" className={MODAL_BTN} disabled={ocupado !== '' || !codigoValido(digitado)}>
+                  {ocupado === 'usar' ? <RefreshCw size={17} className="animate-spin" /> : <Check size={17} />}Usar
+                </button>
+              </div>
+            </form>
+          </>
+        )}
+        {erro && <p role="alert" className="m-0 mt-3 rounded-xl border border-[#FF4D6D]/45 bg-[#FF4D6D]/10 px-3 py-2.5 text-sm" data-erro-codigo>{erro}</p>}
+        <p className="m-0 mt-4 text-[12.5px] leading-snug text-[#9A98BE]">
+          Vai junto: achados, notas, marcadores pessoais, troféus e atalhos. Fica guardado no servidor do O Corre, sem nada sobre você.{' '}
+          <button className="font-semibold text-[#7FE3F7] underline-offset-4 hover:underline" onClick={onArquivo}>Prefere um arquivo?</button>
+        </p>
       </div>
     </Modal>
   );

@@ -7,6 +7,28 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.17.0 — 30/11/2026 · Salvar com código, sem cadastro
+
+Inclui tudo da 3.16.0 (e, com ela, das anteriores).
+
+- **Saiu o login por e-mail.** No lugar dele entrou o **código de salvamento**, sem cadastro, sem e-mail e sem nada para configurar:
+  - o botão **Salvar** (a nuvem no topo) cria um código como `K7QM-4XPA-9RTD-2HWE`, com QR e link;
+  - o progresso (achados, notas, marcadores pessoais, troféus e atalhos) fica guardado no próprio servidor do site, pelo novo
+    `progresso.php`, e grava sozinho a cada mudança;
+  - no outro aparelho, é só tocar em **Salvar › Já tenho um código** ou ler o QR: o mapa pergunta antes e junta os dois progressos sem
+    perder nada. Ao voltar para a aba, ele busca o que mudou no outro aparelho;
+  - dá para **esquecer o código** num aparelho ou **apagar do servidor** na hora. A janela avisa para anotar o código: quem tiver ele vê e
+    muda aquele progresso, e se perder não tem como recuperar;
+  - o código não fica salvo no servidor (o arquivo leva um nome embaralhado), nem o IP. Limites contra abuso: 300 KB por código e
+    120 pedidos por hora do mesmo lugar;
+  - sem PHP na hospedagem, a janela avisa e oferece o arquivo (exportar e importar continuam iguais).
+- **"Eu sei como faz" e "Reportar problema"** agora copiam o texto pronto e abrem o Instagram do @eunetomachado para mandar por mensagem.
+  Sem login, a moderação no site saiu.
+- **Saiu tudo do Supabase** (login, banco, `data/nuvem.json`, modelo de e-mail). O contador e os acessos por dia continuam no `contador.php`.
+- A política de privacidade e a ajuda explicam o código.
+- **Não apague a pasta `progresso-dados`** no servidor ao subir uma versão nova: é onde ficam os códigos salvos. O `data/nuvem.json` e o
+  projeto no Supabase podem ser apagados.
+
 ## 3.16.0 — 29/11/2026 · Eu sei como faz, páginas dos eventos e acessos por dia
 
 Inclui tudo da 3.15.0 (e, com ela, das anteriores).

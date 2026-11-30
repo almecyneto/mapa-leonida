@@ -28,8 +28,8 @@
   <FilesMatch "\.(html|json|webmanifest)$|^sw\.js$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  # contador de acessos: nunca do cache
-  <FilesMatch "^contador\.php$">
+  # contador de acessos e códigos salvos: nunca do cache
+  <FilesMatch "^(contador|progresso)\.php$">
     Header set Cache-Control "no-store"
   </FilesMatch>
 </IfModule>

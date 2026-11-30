@@ -117,7 +117,7 @@ jobs:
           **Como publicar**
           1. Baixe **${ARQUIVO}** (o **o-corre-site.zip** é o mesmo arquivo, com endereço fixo).
           2. Extraia e envie **o conteúdo** para a pasta \`mapa-gta6\` do site, substituindo o que estiver lá.
-             Se já configurou o login, não apague o \`data/nuvem.json\` que está no servidor.
+             Não apague as pastas \`contador-dados\` e \`progresso-dados\` que já estão no servidor (acessos e códigos salvos).
           3. Confira a versão no rodapé do painel Camadas.
           EOF
           TITULO="Site pronto · versão ${VERSAO} · dados de ${DADOS}"

@@ -4,14 +4,14 @@
  *
  * Arquivo único, na ordem:
  *   1. Tipos            2. Catálogos (seções, categorias, destaques)   3. Dados de exemplo
- *   4. Utilidades, dataset dinâmico, IndexedDB e nuvem (Supabase REST)
+ *   4. Utilidades, dataset dinâmico, IndexedDB e salvar com código (progresso.php)
  *   5. Geometria do mapa SVG   6. Estilos   7. Componentes   8. App   9. Nota técnica
  *
  * Recursos: mapa em tela cheia com HUD flutuante (barra do topo, filtros, dock, legenda); o mapa abre
  * limpo e o jogador liga o que quer ver; um desenho por tipo de pin (src/dados/tipos-de-pin.tsx);
  * ficha com foto real, passo a passo dos easter eggs, "Marcar como visitado" e "Rota até aqui";
  * abas Mapa/Veículos/Easter eggs; notas e marcadores pessoais; save JSON; modo editor; agrupamento
- * de pins e camada canvas; login com e-mail (sem senha) e sincronização entre aparelhos, opcionais.
+ * de pins e camada canvas; salvar com código (sem cadastro) e sincronização entre aparelhos, opcionais.
  *
  * Gratuito e sem bloqueios. Projeto de fã, sem afiliação com a Rockstar Games.
  * Mapa-base: blocos do gtadb.org (CC BY 4.0) ou o pôster oficial; pontos das bases abertas, com crédito.
@@ -31,13 +31,13 @@ import { REGIOES } from './dados/regioes';
 import { ICONE_DA_CAMADA, CAMADAS_DE_CARRO, IconeTipo, LEGENDA, type TipoIcone } from './dados/tipos-de-pin';
 import { ORDEM_TIPOS, TIPOS_ATIVACAO, ehVeiculo, rotuloTipo, subtituloDe } from './fontes/guias-rotulos.js';
 import type { GuiaInteracao, TipoAtivacao } from './fontes/guias';
-import { chaveSecreta, codigoLimpo, lerConfigNuvem, type ErroConta } from './conta';
+import { CODIGO_KEY, codigoDoLink, codigoValido, gerarCodigo, mascararCodigo, normalizarCodigo } from './codigo-salvo.js';
 import { createPortal } from 'react-dom';
 import type { ComponentType, CSSProperties, HTMLAttributes, MouseEvent as RMouseEvent, PointerEvent as RPointerEvent, ReactNode, Ref, RefObject } from 'react';
 // Ícones Lucide. No seu projeto use o pacote oficial:
 //   import { Search, Eye, EyeOff, ... } from 'lucide-react'   (type Icon = LucideIcon)
 import {
-  LuSearch as Search, LuEye as Eye, LuEyeOff as EyeOff, LuTrophy as Trophy, LuFileJson as FileJson, LuDownload as Download, LuX as X, LuCheck as Check, LuPlus as Plus, LuMinus as Minus, LuRotateCcw as RotateCcw, LuChevronDown as ChevronDown, LuMapPin as MapPin, LuClock as Clock, LuCloudSun as CloudSun, LuUser as User, LuGift as Gift, LuFlag as Flag, LuShuffle as Shuffle, LuBanknote as Banknote, LuGem as Gem, LuPlane as Plane, LuSprayCan as SprayCan, LuPackage as Package, LuBird as Bird, LuCar as Car, LuSailboat as Sailboat, LuRadar as Radar, LuCassetteTape as CassetteTape, LuFootprints as Footprints, LuHouse as House, LuCrosshair as Crosshair, LuWrench as Wrench, LuSparkles as Sparkles, LuDrama as Drama, LuWalletCards as WalletCards, LuBriefcase as Briefcase, LuMic as Mic, LuSpline as Spline, LuWind as Wind, LuGauge as Gauge, LuTimer as Timer, LuBike as Bike, LuContainer as Container, LuFlagTriangleRight as FlagTriangleRight, LuWaves as Waves, LuSwords as Swords, LuTarget as Target, LuVolleyball as Volleyball, LuStore as Store, LuPawPrint as PawPrint, LuClapperboard as Clapperboard, LuPuzzle as Puzzle, LuFish as Fish, LuGhost as Ghost, LuAnchor as Anchor, LuBuilding2 as Building2, LuShirt as Shirt, LuBoxes as Boxes, LuActivity as Activity, LuFilterX as FilterX, LuZap as Zap, LuGamepad2 as Gamepad2, LuSiren as Siren, LuHandshake as Handshake, LuUserX as UserX, LuSandwich as Sandwich, LuWine as Wine, LuScale as Scale, LuLandmark as Landmark, LuHandCoins as HandCoins, LuTruck as Truck, LuVault as Vault, LuMonitor as Monitor, LuDoorClosed as DoorClosed, LuFlaskConical as FlaskConical, LuCoins as Coins, LuSword as Sword, LuShield as Shield, LuWatch as Watch, LuOrbit as Orbit, LuNewspaper as Newspaper, LuBookOpen as BookOpen, LuMusic as Music, LuCompass as Compass, LuShip as Ship, LuShovel as Shovel, LuCamera as Camera, LuShapes as Shapes, LuSignpost as Signpost, LuSparkle as Sparkle, LuRabbit as Rabbit, LuDog as Dog, LuTurtle as Turtle, LuBug as Bug, LuCarFront as CarFront, LuClipboardList as ClipboardList, LuPaintBucket as PaintBucket, LuFuel as Fuel, LuDroplets as Droplets, LuPlugZap as PlugZap, LuWarehouse as Warehouse, LuKeyRound as KeyRound, LuBus as Bus, LuTrainFront as TrainFront, LuCreditCard as CreditCard, LuDumbbell as Dumbbell, LuPartyPopper as PartyPopper, LuTreePalm as TreePalm, LuRecycle as Recycle, LuScissors as Scissors, LuPenTool as PenTool, LuSmartphone as Smartphone, LuUtensilsCrossed as UtensilsCrossed, LuCoffee as Coffee, LuBeer as Beer, LuPizza as Pizza, LuCircleDot as CircleDot, LuGoal as Goal, LuDices as Dices, LuFlower2 as Flower2, LuUmbrella as Umbrella, LuFan as Fan, LuHourglass as Hourglass, LuRocket as Rocket, LuFocus as Focus, LuMove as Move, LuDatabase as Database, LuImage as ImageIcon, LuLogIn as LogIn, LuCloud as Cloud, LuRefreshCw as RefreshCw, LuPencilLine as PencilLine, LuTrendingUp as TrendingUp, LuLocateFixed as LocateFixed, LuMap as MapIcon, LuTrash2 as Trash2, LuLock as Lock, LuListChecks as ListChecks, LuMousePointer2 as MousePointer2, LuInfo as Info, LuArrowRight as ArrowRight, LuMegaphone as Megaphone, LuHeart as Heart, LuQrCode as QrCode, LuLayoutGrid as LayoutGrid, LuEgg as Egg, LuZoomIn as ZoomIn, LuZoomOut as ZoomOut, LuLayers as Layers, LuChevronUp as ChevronUp, LuImageOff as ImageOff, LuListOrdered as ListOrdered, LuEraser as Eraser, LuNotebookPen as NotebookPen, LuMapPinPlus as MapPinPlus, LuRoute as Route, LuUsers as Users, LuMonitorSmartphone as MonitorSmartphone, LuStar as Star, LuLightbulb as Lightbulb, LuCircleHelp as CircleHelp, LuLink as LinkIcon, LuTriangleAlert as TriangleAlert, LuMedal as Medal, LuAward as Award, LuCircle as CircleIcon, LuCircleCheck as CircleCheck, LuPencil as Pencil, LuChevronRight as ChevronRight, LuCrown as Crown, LuChevronLeft as ChevronLeft, LuMaximize2 as Maximize2, LuArrowUp as ArrowUp, LuArrowDown as ArrowDown, LuScanLine as ScanLine, LuCalendar as Calendar, LuBookMarked as BookMarked, LuMapPinned as MapPinned, LuCircleX as CircleX, LuClipboardPen as ClipboardPen, LuListTree as ListTree, LuBuilding as Building, LuSkull as Skull, LuHospital as Hospital, LuShieldAlert as ShieldAlert, LuChefHat as ChefHat, LuShieldEllipsis as ShieldEllipsis, LuBriefcaseBusiness as BriefcaseBusiness, LuMailOpen as MailOpen, LuFlame as Flame, LuExternalLink as ExternalLink, LuLanguages as Languages,
+  LuSearch as Search, LuEye as Eye, LuEyeOff as EyeOff, LuTrophy as Trophy, LuFileJson as FileJson, LuDownload as Download, LuX as X, LuCheck as Check, LuPlus as Plus, LuMinus as Minus, LuRotateCcw as RotateCcw, LuChevronDown as ChevronDown, LuMapPin as MapPin, LuClock as Clock, LuCloudSun as CloudSun, LuUser as User, LuGift as Gift, LuFlag as Flag, LuShuffle as Shuffle, LuBanknote as Banknote, LuGem as Gem, LuPlane as Plane, LuSprayCan as SprayCan, LuPackage as Package, LuBird as Bird, LuCar as Car, LuSailboat as Sailboat, LuRadar as Radar, LuCassetteTape as CassetteTape, LuFootprints as Footprints, LuHouse as House, LuCrosshair as Crosshair, LuWrench as Wrench, LuSparkles as Sparkles, LuDrama as Drama, LuWalletCards as WalletCards, LuBriefcase as Briefcase, LuMic as Mic, LuSpline as Spline, LuWind as Wind, LuGauge as Gauge, LuTimer as Timer, LuBike as Bike, LuContainer as Container, LuFlagTriangleRight as FlagTriangleRight, LuWaves as Waves, LuSwords as Swords, LuTarget as Target, LuVolleyball as Volleyball, LuStore as Store, LuPawPrint as PawPrint, LuClapperboard as Clapperboard, LuPuzzle as Puzzle, LuFish as Fish, LuGhost as Ghost, LuAnchor as Anchor, LuBuilding2 as Building2, LuShirt as Shirt, LuBoxes as Boxes, LuActivity as Activity, LuFilterX as FilterX, LuZap as Zap, LuGamepad2 as Gamepad2, LuSiren as Siren, LuHandshake as Handshake, LuUserX as UserX, LuSandwich as Sandwich, LuWine as Wine, LuScale as Scale, LuLandmark as Landmark, LuHandCoins as HandCoins, LuTruck as Truck, LuVault as Vault, LuMonitor as Monitor, LuDoorClosed as DoorClosed, LuFlaskConical as FlaskConical, LuCoins as Coins, LuSword as Sword, LuShield as Shield, LuWatch as Watch, LuOrbit as Orbit, LuNewspaper as Newspaper, LuBookOpen as BookOpen, LuMusic as Music, LuCompass as Compass, LuShip as Ship, LuShovel as Shovel, LuCamera as Camera, LuShapes as Shapes, LuSignpost as Signpost, LuSparkle as Sparkle, LuRabbit as Rabbit, LuDog as Dog, LuTurtle as Turtle, LuBug as Bug, LuCarFront as CarFront, LuClipboardList as ClipboardList, LuPaintBucket as PaintBucket, LuFuel as Fuel, LuDroplets as Droplets, LuPlugZap as PlugZap, LuWarehouse as Warehouse, LuKeyRound as KeyRound, LuBus as Bus, LuTrainFront as TrainFront, LuCreditCard as CreditCard, LuDumbbell as Dumbbell, LuPartyPopper as PartyPopper, LuTreePalm as TreePalm, LuRecycle as Recycle, LuScissors as Scissors, LuPenTool as PenTool, LuSmartphone as Smartphone, LuUtensilsCrossed as UtensilsCrossed, LuCoffee as Coffee, LuBeer as Beer, LuPizza as Pizza, LuCircleDot as CircleDot, LuGoal as Goal, LuDices as Dices, LuFlower2 as Flower2, LuUmbrella as Umbrella, LuFan as Fan, LuHourglass as Hourglass, LuRocket as Rocket, LuFocus as Focus, LuMove as Move, LuDatabase as Database, LuImage as ImageIcon, LuCloudOff as CloudOff, LuCloud as Cloud, LuRefreshCw as RefreshCw, LuPencilLine as PencilLine, LuTrendingUp as TrendingUp, LuLocateFixed as LocateFixed, LuMap as MapIcon, LuTrash2 as Trash2, LuLock as Lock, LuListChecks as ListChecks, LuMousePointer2 as MousePointer2, LuInfo as Info, LuArrowRight as ArrowRight, LuMegaphone as Megaphone, LuHeart as Heart, LuQrCode as QrCode, LuLayoutGrid as LayoutGrid, LuEgg as Egg, LuZoomIn as ZoomIn, LuZoomOut as ZoomOut, LuLayers as Layers, LuChevronUp as ChevronUp, LuImageOff as ImageOff, LuListOrdered as ListOrdered, LuEraser as Eraser, LuNotebookPen as NotebookPen, LuMapPinPlus as MapPinPlus, LuRoute as Route, LuUsers as Users, LuMonitorSmartphone as MonitorSmartphone, LuStar as Star, LuLightbulb as Lightbulb, LuCircleHelp as CircleHelp, LuLink as LinkIcon, LuTriangleAlert as TriangleAlert, LuMedal as Medal, LuAward as Award, LuCircle as CircleIcon, LuCircleCheck as CircleCheck, LuPencil as Pencil, LuChevronRight as ChevronRight, LuCrown as Crown, LuChevronLeft as ChevronLeft, LuMaximize2 as Maximize2, LuArrowUp as ArrowUp, LuArrowDown as ArrowDown, LuScanLine as ScanLine, LuCalendar as Calendar, LuBookMarked as BookMarked, LuMapPinned as MapPinned, LuCircleX as CircleX, LuClipboardPen as ClipboardPen, LuListTree as ListTree, LuBuilding as Building, LuSkull as Skull, LuHospital as Hospital, LuShieldAlert as ShieldAlert, LuChefHat as ChefHat, LuShieldEllipsis as ShieldEllipsis, LuBriefcaseBusiness as BriefcaseBusiness, LuMailOpen as MailOpen, LuFlame as Flame, LuExternalLink as ExternalLink, LuLanguages as Languages,
 } from 'react-icons/lu';
 import type { IconType } from 'react-icons';
 import { CLASSES_VEICULO, VEICULOS_BASE, VEICULOS_FONTE } from './veiculos-base';
@@ -3904,21 +3904,22 @@ function BarraFiltros(p: BarraFiltrosProps) {
   );
 }
 
-/** Botão de conta no topo: "Entrar" sem login; com login, a inicial do e-mail e o estado da sincronização. */
-function BotaoConta({ cloud, compacto, onClick }: { cloud: ReturnType<typeof useCloudSync>; compacto?: boolean; onClick(): void }) {
-  const s = cloud.session;
-  if (!s) return (
-    <button onClick={onClick} data-botao-conta title="Entrar com e-mail para salvar o progresso na nuvem" aria-label="Entrar com e-mail para salvar o progresso"
+/** Botão de salvar no topo: "Salvar" sem código; com código, a nuvem com o estado (salvo, salvando, falhou). */
+function BotaoCodigo({ salvo, compacto, onClick }: { salvo: CodigoApi; compacto?: boolean; onClick(): void }) {
+  if (!salvo.codigo) return (
+    <button onClick={onClick} data-botao-codigo title="Salvar o progresso com um código, para abrir em outro aparelho" aria-label="Salvar o progresso com um código"
       className={cx('inline-flex h-11 shrink-0 items-center gap-2 rounded-xl border border-[#FFB84D]/55 bg-[#FFB84D]/10 font-bold text-[#FFB84D] transition hover:bg-[#FFB84D]/20', FOCUS, compacto ? 'w-11 justify-center' : 'px-3.5 text-sm')}>
-      <LogIn size={18} />{!compacto && 'Entrar'}
+      <Cloud size={18} />{!compacto && 'Salvar'}
     </button>
   );
-  const cor = cloud.status === 'erro' ? '#FF7B00' : cloud.status === 'sincronizando' ? '#FFB84D' : '#00F0FF';
+  const ruim = salvo.status === 'erro' || salvo.status === 'sem-servidor';
+  const cor = ruim ? '#FF7B00' : salvo.status === 'salvando' ? '#FFB84D' : '#00F0FF';
+  const rotulo = ruim ? 'não salvou agora' : salvo.status === 'salvando' ? 'salvando' : 'salvo';
   return (
-    <button onClick={onClick} data-botao-conta title={`Conta: ${s.user.email}`} aria-label={`Sua conta (${s.user.email})`}
-      className={cx('relative grid h-11 w-11 shrink-0 place-items-center rounded-xl transition hover:bg-white/5', FOCUS)}>
-      <span className="ff-display grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-[#FF5E62] to-[#FF2A85] text-[18px] text-white">{(s.user.email[0] ?? '?').toUpperCase()}</span>
-      <span className="absolute bottom-1.5 right-1.5 h-3 w-3 rounded-full border-2 border-[#0D0F20]" style={{ background: cor }} />
+    <button onClick={onClick} data-botao-codigo data-status={salvo.status} title={`Progresso ${rotulo} no código`} aria-label={`Código de salvamento: ${rotulo}`}
+      className={cx('relative grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#00F0FF]/35 transition hover:bg-white/5', FOCUS)}>
+      {ruim ? <CloudOff size={19} className="text-[#FF7B00]" /> : <Cloud size={19} className="text-[#00F0FF]" />}
+      <span className="absolute bottom-1.5 right-1.5 h-2.5 w-2.5 rounded-full border-2 border-[#0D0F20]" style={{ background: cor }} />
     </button>
   );
 }
@@ -4150,7 +4151,7 @@ function PainelFerramentas(p: FerramentasProps) {
                       <div className="mt-2 flex gap-2"><button onClick={p.onConfirmarAchei} className={cx(PRIMARY, 'flex-1')}>Confirmar</button><button onClick={() => p.onToque('achei')} className={SMALL_BTN}>Mudar</button></div>
                     </div>
                   : <button onClick={() => p.onToque('achei')} className={cx(PRIMARY, 'mt-3 w-full')}><MapPinPlus size={18} />Tocar no mapa onde achei</button>)}
-              {!CLOUD_ENABLED && !REPORT_ENDPOINT && <p className="m-0 mt-3 text-[12px] text-[#9A98BE]">Sem servidor da comunidade configurado: o achado fica no seu mapa e o texto é copiado para você mandar.</p>}
+              {!REPORT_ENDPOINT && <p className="m-0 mt-3 text-[12px] text-[#9A98BE]">O achado fica no seu mapa e o texto é copiado para você mandar para o {AUTOR.nome} conferir.</p>}
             </>
           )}
           {p.ativa === 'comparar' && (
@@ -4233,9 +4234,9 @@ function Sidebar(p: SidebarProps) {
           </button>
         </div>
         <TipBubble />
-        {p.conta?.ligada && !p.conta.email && (
-          <button onClick={p.conta.abrir} className={cx('mt-3 flex w-full items-center gap-2.5 rounded-xl border border-[#FFB84D]/40 bg-[#FFB84D]/[.08] px-3 py-2.5 text-left text-sm', FOCUS)} data-convite-conta>
-            <Cloud size={18} className="shrink-0 text-[#FFB84D]" /><span className="min-w-0 flex-1"><b>Salve seu progresso na nuvem</b><span className="block text-[13px] text-[#C4C2E0]">Entre com seu e-mail, sem senha</span></span><ChevronRight size={16} className="text-[#9A98BE]" />
+        {p.conta && !p.conta.codigo && (
+          <button onClick={p.conta.abrir} className={cx('mt-3 flex w-full items-center gap-2.5 rounded-xl border border-[#FFB84D]/40 bg-[#FFB84D]/[.08] px-3 py-2.5 text-left text-sm', FOCUS)} data-convite-codigo>
+            <Cloud size={18} className="shrink-0 text-[#FFB84D]" /><span className="min-w-0 flex-1"><b>Salve seu progresso com um código</b><span className="block text-[13px] text-[#C4C2E0]">Sem cadastro: abre em qualquer aparelho</span></span><ChevronRight size={16} className="text-[#9A98BE]" />
           </button>
         )}
       </div>
@@ -5554,21 +5555,21 @@ export function Modal({ title, onClose, children, wide }: { title: string; onClo
   );
 }
 
-/** Convite para entrar (só aparece com a nuvem configurada e sem login). */
-export interface ContaResumo { ligada: boolean; email: string | null; abrir(): void }
+/** Convite para salvar com código (sem código) ou o lembrete de que está salvo (com código). */
+export interface ContaResumo { codigo: string | null; abrir(): void }
 export function ConviteConta({ conta, className }: { conta?: ContaResumo; className?: string }) {
-  if (!conta?.ligada) return null;
-  if (conta.email) return (
-    <p className={cx('m-0 flex items-center gap-2 rounded-xl border border-[#00F0FF]/35 bg-[#00F0FF]/[.07] px-3 py-2.5 text-sm', className)} data-conta-logada>
-      <Cloud size={17} className="shrink-0 text-[#00F0FF]" /><span className="min-w-0 flex-1">Salvo na nuvem como <b className="break-all">{conta.email}</b></span>
-      <button onClick={conta.abrir} className={SMALL_BTN}>Conta</button>
+  if (!conta) return null;
+  if (conta.codigo) return (
+    <p className={cx('m-0 flex items-center gap-2 rounded-xl border border-[#00F0FF]/35 bg-[#00F0FF]/[.07] px-3 py-2.5 text-sm', className)} data-codigo-ativo>
+      <Cloud size={17} className="shrink-0 text-[#00F0FF]" /><span className="min-w-0 flex-1">Salvo no código <b className="tabular-nums">{mascararCodigo(conta.codigo)}</b></span>
+      <button onClick={conta.abrir} className={SMALL_BTN}>Código</button>
     </p>
   );
   return (
-    <div className={cx('flex flex-wrap items-center gap-3 rounded-xl border border-[#FFB84D]/40 bg-[#FFB84D]/[.08] px-3 py-3', className)} data-convite-conta>
+    <div className={cx('flex flex-wrap items-center gap-3 rounded-xl border border-[#FFB84D]/40 bg-[#FFB84D]/[.08] px-3 py-3', className)} data-convite-codigo>
       <Cloud size={20} className="shrink-0 text-[#FFB84D]" />
-      <p className="m-0 min-w-0 flex-1 text-sm leading-snug"><b>Não perca seu progresso.</b> Entre com seu e-mail e ele fica guardado na nuvem, em qualquer aparelho.</p>
-      <button onClick={conta.abrir} className={cx(PRIMARY, 'h-10')}><LogIn size={17} />Entrar com e-mail</button>
+      <p className="m-0 min-w-0 flex-1 text-sm leading-snug"><b>Não perca seu progresso.</b> Crie um código e abra o mapa em qualquer aparelho, sem cadastro.</p>
+      <button onClick={conta.abrir} className={cx(PRIMARY, 'h-10')}><KeyRound size={17} />Criar código</button>
     </div>
   );
 }
@@ -5653,7 +5654,7 @@ function SemJanela({ onClose }: { onClose(): void }) {
 const janela = <K extends keyof typeof import('./telas/janelas')>(nome: K) =>
   lazy(() => janelas().then(m => ({ default: m[nome] as never as ComponentType<any> })).catch(() => ({ default: SemJanela as ComponentType<any> })));
 const HelpModal = janela('HelpModal') as unknown as typeof import('./telas/janelas').HelpModal;
-const CloudModal = janela('CloudModal') as unknown as typeof import('./telas/janelas').CloudModal;
+const CodigoModal = janela('CodigoModal') as unknown as typeof import('./telas/janelas').CodigoModal;
 const DatasetModal = janela('DatasetModal') as unknown as typeof import('./telas/janelas').DatasetModal;
 const MarkerEditorModal = janela('MarkerEditorModal') as unknown as typeof import('./telas/janelas').MarkerEditorModal;
 const CustomMarkerModal = janela('CustomMarkerModal') as unknown as typeof import('./telas/janelas').CustomMarkerModal;
@@ -5664,7 +5665,6 @@ const NovidadesModal = janela('NovidadesModal') as unknown as typeof import('./t
 const PixModal = janela('PixModal') as unknown as typeof import('./telas/janelas').PixModal;
 const InstalarIphoneModal = janela('InstalarIphoneModal') as unknown as typeof import('./telas/janelas').InstalarIphoneModal;
 const ContribuirModal = janela('ContribuirModal') as unknown as typeof import('./telas/janelas').ContribuirModal;
-const ModerarModal = janela('ModerarModal') as unknown as typeof import('./telas/janelas').ModerarModal;
 
 export type DownloadsApi = { save(req: { filename: string; data: string }): Promise<{ status: string }> };
 
@@ -5808,20 +5808,13 @@ export async function copiarTexto(t: string): Promise<boolean> {
 /** Quem faz o site e o convite (discreto) para apoiar com Pix. */
 /* ---------- Contador de acessos (3.11): começa em 200, conta 1 vez por sessão ---------- */
 const VISITA_SESSAO = 'o-corre:visita-sessao', VISITA_EM = 'o-corre:visita-em', VISITAS_CACHE = 'o-corre:visitas';
-/** Lê (ou soma e lê) o total: primeiro no contador.php do próprio servidor; sem PHP, na função contar_visita do Supabase (se configurado). */
+/** Lê (ou soma e lê) o total no contador.php do próprio servidor (sem PHP, o contador fica escondido). */
 async function pedirVisitas(somar: boolean): Promise<number | null> {
   const ok = totalValido;
   try {
     const r = await fetchComPrazo(`contador.php?acao=${somar ? 'somar' : 'ler'}`, 4000, { method: somar ? 'POST' : 'GET', cache: 'no-store' });
     if (r.ok && /json/i.test(r.headers.get('content-type') ?? '')) { const n = ok(((await r.json()) as { total?: unknown }).total); if (n !== null) return n; }
-  } catch { /* sem PHP no servidor: tenta a nuvem */ }
-  await carregarConfigNuvem();
-  if (CLOUD_ENABLED) {
-    try {
-      const r = await fetchComPrazo(`${SUPA_URL}/rest/v1/rpc/contar_visita`, 4000, { method: 'POST', headers: cabecalhos(), body: JSON.stringify({ somar }) });
-      if (r.ok) { const n = ok(await r.json()); if (n !== null) return n; }
-    } catch { /* sem a função no Supabase: o contador fica escondido */ }
-  }
+  } catch { /* sem PHP no servidor: o contador fica escondido */ }
   return null;
 }
 let visitaPedido: Promise<number | null> | null = null; // um pedido só por carregamento, mesmo com o contador em dois lugares
@@ -6295,10 +6288,8 @@ export function montarConjunto(proprios: unknown, fontes: { id: string; nome?: s
   return { marcadores: markersData, pendentes: pendentesData, fontes: FONTES };
 }
 
-/** Inicialização: login (retorno do OAuth) + dados. Chamado em main.tsx antes do render. */
+/** Inicialização: fotos e dados. Chamado em main.tsx antes do render. */
 export async function bootstrap() {
-  await carregarConfigNuvem();
-  await completeOAuthRedirect();
   await Promise.race([loadLocalImages(), new Promise(r => setTimeout(r, 1500))]); // fotos enviadas no editor (nunca trava a abertura)
   const marcacoes = async () => {
     try {
@@ -6419,13 +6410,12 @@ export function datasetBaseImage(): BaseImage {
 }
 
 /* =========================================================================
-   4c. NUVEM (Supabase via REST, sem SDK): login com e-mail (código ou link,
-   sem senha), Google opcional, progresso sincronizado e relatórios. Liga com
-   o arquivo data/nuvem.json no site (sem precisar montar de novo) ou com as
-   variáveis VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY no build (veja o README).
+   4c. SALVAR COM CÓDIGO (3.17): sem conta, sem e-mail e sem serviço de fora.
+   O mapa cria um código (16 letras e números) e o progresso fica no próprio
+   servidor do site (public/progresso.php). Em outro aparelho, a pessoa digita
+   o código ou abre o link/QR (#codigo=…). As peças puras ficam em codigo-salvo.js.
    ========================================================================= */
 const ENV: Record<string, string | undefined> = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
-let SUPA_URL = (ENV.VITE_SUPABASE_URL ?? '').replace(/\/$/, '');
 /*
  * Mapa detalhado: blocos do projeto gtadb.org (dados sob CC BY 4.0 — crédito:
  * "gtadb.org and all contributors"). O gtadb pede para não buscar mídia ao vivo
@@ -6448,197 +6438,32 @@ function tileRect(t: TileSet, z: number, x: number, y: number, pad = 0) {
   const n = 256 / 2 ** z;
   return { x: (x * n - t.bx) / t.ax - pad, y: (y * n - t.by) / t.ay - pad, w: n / t.ax + 2 * pad, h: n / t.ay + 2 * pad };
 }
-let SUPA_KEY = ENV.VITE_SUPABASE_ANON_KEY ?? '';
-if (SUPA_KEY && chaveSecreta(SUPA_KEY)) { SUPA_KEY = ''; console.warn('VITE_SUPABASE_ANON_KEY é a chave SECRETA do Supabase: use a chave pública (publishable/anon).'); }
-export let CLOUD_ENABLED = !!(SUPA_URL && SUPA_KEY);
-let LOGIN_GOOGLE = ENV.VITE_LOGIN_GOOGLE === 'sim';
-/** Sem as variáveis no build, lê data/nuvem.json do próprio site (o arquivo fica no servidor e não some ao subir uma versão nova). */
-async function carregarConfigNuvem() {
-  if (CLOUD_ENABLED) return;
-  try {
-    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 2500);
-    const r = await fetch('data/nuvem.json', { cache: 'no-cache', signal: ctl.signal }).finally(() => clearTimeout(t));
-    if (!r.ok) return;
-    const c = lerConfigNuvem(await r.json());
-    if (c) { SUPA_URL = c.url; SUPA_KEY = c.chave; LOGIN_GOOGLE = c.google; CLOUD_ENABLED = true; }
-    else console.warn('data/nuvem.json inválido: precisa de "supabaseUrl" (https) e "chavePublica" (nunca a chave secreta).');
-  } catch { /* sem arquivo: o site funciona sem conta */ }
-}
-const SESSION_KEY = 'gta6-leonida-sessao:v1';
-type Session = { access_token: string; refresh_token: string; expires_at: number; user: { id: string; email: string } };
 export interface CloudData { completed: string[]; notes: Record<string, string>; customMarkers: CustomMarker[]; manualTrophies: string[]; favSubs: string[] }
 
-/** A chave pública vai no cabeçalho apikey; Authorization só leva o token do jogador (ou a chave antiga em JWT). */
-function cabecalhos(token?: string): Record<string, string> {
-  const h: Record<string, string> = { apikey: SUPA_KEY, 'Content-Type': 'application/json' };
-  if (token) h.Authorization = `Bearer ${token}`;
-  else if (SUPA_KEY.startsWith('eyJ')) h.Authorization = `Bearer ${SUPA_KEY}`;
-  return h;
-}
-async function supa<T = unknown>(path: string, init: RequestInit = {}, token?: string): Promise<T | null> {
-  let r: Response;
-  try { r = await fetch(SUPA_URL + path, { ...init, headers: { ...cabecalhos(token), ...(init.headers as Record<string, string> | undefined) } }); }
-  catch { throw { status: 0, codigo: 'rede', msg: '' } satisfies ErroConta; }
-  const text = await r.text();
-  let j: unknown = null;
-  try { j = text ? JSON.parse(text) : null; } catch { /* resposta sem JSON */ }
-  if (!r.ok) {
-    const e = (j && typeof j === 'object' ? j : {}) as Record<string, unknown>;
-    throw { status: r.status, codigo: String(e.error_code ?? e.code ?? ''), msg: String(e.msg ?? e.error_description ?? e.message ?? '') } satisfies ErroConta;
-  }
-  return j as T;
-}
-const loadSession = (): Session | null => { try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch { return null; } };
-const saveSession = (s: Session | null) => { try { if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s)); else localStorage.removeItem(SESSION_KEY); } catch { /* ignore */ } };
-const enderecoDeVolta = () => location.origin + location.pathname;
-function loginWithGoogle() {
-  location.href = `${SUPA_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(enderecoDeVolta())}`;
-}
-/** Pede o código de entrada: o Supabase manda um e-mail com o código (e um link que também entra). Cria a conta na primeira vez. */
-async function pedirCodigo(email: string) {
-  await supa(`/auth/v1/otp?redirect_to=${encodeURIComponent(enderecoDeVolta())}`, { method: 'POST', body: JSON.stringify({ email: email.trim().toLowerCase(), create_user: true }) });
-}
-const sessaoDe = (d: { access_token: string; refresh_token: string; expires_in: number; user: { id: string; email?: string } }, email = ''): Session =>
-  ({ access_token: d.access_token, refresh_token: d.refresh_token, expires_at: Date.now() / 1000 + (Number(d.expires_in) || 3600), user: { id: d.user.id, email: d.user.email ?? email } });
-/** Confere o código digitado e abre a sessão. */
-async function confirmarCodigo(email: string, codigo: string): Promise<Session> {
-  const e = email.trim().toLowerCase();
-  const d = await supa<{ access_token: string; refresh_token: string; expires_in: number; user: { id: string; email?: string } }>('/auth/v1/verify', { method: 'POST', body: JSON.stringify({ type: 'email', email: e, token: codigoLimpo(codigo) }) });
-  if (!d?.access_token || !d.user?.id) throw { status: 403, codigo: 'sem-sessao', msg: '' } satisfies ErroConta;
-  const s = sessaoDe(d, e); saveSession(s); return s;
-}
-/** Volta do login (link do e-mail ou Google): tokens no #fragmento. O resultado vira um aviso na tela. */
-export let RETORNO_LOGIN: null | { ok: true; email: string } | { ok: false; msg: string } = null;
-async function completeOAuthRedirect() {
-  const hash = location.hash;
-  if (!CLOUD_ENABLED || !/(^|[#&])(access_token|error_description)=/.test(hash)) return;
-  const h = new URLSearchParams(hash.slice(1));
-  try { history.replaceState(null, '', location.pathname + location.search); } catch { /* ignore */ }
-  if (h.get('error_description') || h.get('error')) {
-    RETORNO_LOGIN = { ok: false, msg: /expired|invalid/i.test(`${h.get('error_code')} ${h.get('error_description')}`) ? 'O link do e-mail venceu ou já foi usado. Peça um código novo em “Entrar”.' : 'Não deu para entrar por esse link. Tente de novo em “Entrar”.' };
-    return;
-  }
-  const access_token = h.get('access_token') ?? '';
-  try {
-    const user = await supa<{ id: string; email: string }>('/auth/v1/user', {}, access_token);
-    if (user) {
-      saveSession({ access_token, refresh_token: h.get('refresh_token') ?? '', expires_at: Date.now() / 1000 + Number(h.get('expires_in') ?? 3600), user: { id: user.id, email: user.email } });
-      RETORNO_LOGIN = { ok: true, email: user.email };
-    }
-  } catch { RETORNO_LOGIN = { ok: false, msg: 'Não deu para entrar por esse link. Tente de novo em “Entrar”.' }; }
-}
-async function freshSession(s: Session): Promise<Session> {
-  if (s.expires_at - 60 > Date.now() / 1000) return s;
-  const d = await supa<{ access_token: string; refresh_token: string; expires_in: number }>('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: JSON.stringify({ refresh_token: s.refresh_token }) });
-  if (!d) throw new Error('refresh');
-  const n = { ...s, access_token: d.access_token, refresh_token: d.refresh_token, expires_at: Date.now() / 1000 + d.expires_in };
-  saveSession(n); return n;
-}
-async function pullCloud(s: Session) {
-  const rows = await supa<{ data: CloudData }[]>(`/rest/v1/progresso?select=data&user_id=eq.${encodeURIComponent(s.user.id)}`, {}, s.access_token);
-  return rows?.[0]?.data ?? null;
-}
-async function pushCloud(s: Session, data: CloudData) {
-  await supa('/rest/v1/progresso?on_conflict=user_id', {
-    method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
-    body: JSON.stringify({ user_id: s.user.id, data, updated_at: new Date().toISOString() }),
-  }, s.access_token);
-}
-export async function sendCloudReport(report: Record<string, unknown>) {
-  const s = loadSession();
-  await supa('/rest/v1/relatorios', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ ...report, user_id: s?.user.id ?? null }) }, s?.access_token);
-}
-/* ---------- "Eu sei como faz" (3.16): dicas de jogadores para o que a fonte ainda não diz ----------
- * Tudo passa por funções do supabase/schema.sql: a dica entra como pendente e só aparece depois que
- * um moderador aprova. Sem a nuvem ligada, a janela copia o texto e abre o Instagram para mandar por DM. */
-export interface DicaComunidade { id: number; pergunta: string | null; texto: string; apelido: string | null; aprovado_em: string | null }
-export interface DicaPendente { id: number; pin_id: string; pergunta: string | null; texto: string; apelido: string | null; criado_em: string; logado: boolean }
+/* ---------- "Eu sei como faz" (3.16; 3.17 sem login) ----------
+ * A dica vai por mensagem no Instagram: a janela copia o texto pronto e abre o perfil.
+ * O que conferir no jogo entra no mapa como guia revisado. */
 export const LIMITE_DICA = { min: 20, max: 1500, apelido: 40 } as const;
-const dicasCache = new Map<string, Promise<DicaComunidade[]>>();
-/** Dicas aprovadas de um ponto (uma busca por ponto por visita; falhou, tenta de novo na próxima vez). */
-export function dicasDoPin(id: string): Promise<DicaComunidade[]> {
-  if (!CLOUD_ENABLED) return Promise.resolve([]);
-  let p = dicasCache.get(id);
-  if (!p) {
-    p = supa<DicaComunidade[]>('/rest/v1/rpc/contribuicoes_aprovadas', { method: 'POST', body: JSON.stringify({ p_pin: id }) })
-      .then(r => (Array.isArray(r) ? r.filter(d => d && typeof d.texto === 'string') : []))
-      .catch(() => { dicasCache.delete(id); return []; });
-    dicasCache.set(id, p);
-  }
-  return p;
-}
-/** Manda uma dica (com ou sem login). Volta "ok" ou lança ErroConta com o código do servidor em msg. */
-export async function enviarDica(d: { pin: string; texto: string; pergunta: string | null; apelido: string | null }) {
-  const s = loadSession(), sess = s ? await freshSession(s).catch(() => null) : null;
-  return supa<string>('/rest/v1/rpc/enviar_contribuicao', { method: 'POST', body: JSON.stringify({ p_pin: d.pin, p_texto: d.texto, p_pergunta: d.pergunta, p_apelido: d.apelido }) }, sess?.access_token);
-}
-/** Funções de moderador (sou_moderador, listar_contribuicoes, moderar_contribuicao): precisam de login. */
-export async function rpcModerador<T>(fn: 'sou_moderador' | 'listar_contribuicoes' | 'moderar_contribuicao', args: Record<string, unknown> = {}) {
-  const s = loadSession();
-  if (!s) throw { status: 401, codigo: 'sem-sessao', msg: 'sem-sessao' } satisfies ErroConta;
-  const f = await freshSession(s);
-  if (fn === 'moderar_contribuicao') dicasCache.clear();
-  return supa<T>(`/rest/v1/rpc/${fn}`, { method: 'POST', body: JSON.stringify(args) }, f.access_token);
-}
-const ERRO_DICA: Record<string, string> = {
-  'dica-curta': `Escreva um pouco mais: pelo menos ${LIMITE_DICA.min} letras.`,
-  'dica-longa': 'Ficou longo demais: até 1.500 letras.',
-  'sem-links': 'Sem links, sites ou e-mails: conte o passo com as suas palavras.',
-  'apelido-invalido': `O apelido tem até ${LIMITE_DICA.apelido} letras e não pode ter link.`,
-  'muitas-agora': 'Você mandou várias dicas seguidas. Espere um pouco e tente de novo.',
-  'fila-cheia': 'Tem muita dica esperando conferência agora. Tente mais tarde.',
-  'pin-invalido': 'Não deu para identificar este ponto. Recarregue a página e tente de novo.',
-  'sem-permissao': 'Esta conta não é de moderador.',
-  'sem-sessao': 'Entre na sua conta para moderar.',
-  'nao-achei': 'Essa dica não existe mais (outra pessoa já moderou?).',
-};
-/** Mensagem amigável para um erro do envio ou da moderação. */
-export function mensagemDeErroDica(e: unknown) {
-  const x = (e ?? {}) as Partial<ErroConta>;
-  if (x.msg && ERRO_DICA[x.msg]) return ERRO_DICA[x.msg];
-  if (x.status === 0) return 'Sem internet agora. Tente de novo.';
-  if (x.status === 404 || x.codigo === 'PGRST202') return 'O servidor ainda não recebe dicas (falta rodar o supabase/schema.sql da versão 3.16).';
-  return 'Não deu para enviar agora. Tente de novo daqui a pouco.';
-}
 /** Quem abre a janela "Eu sei como faz" (o App passa; sem ele o botão não aparece). */
 export const ContribuirCtx = createContext<((m: MapMarker, perguntas: string[]) => void) | null>(null);
-/** "A fonte ainda não diz", as dicas aprovadas da comunidade e o botão "Eu sei como faz". */
+/** "A fonte ainda não diz" e o botão "Eu sei como faz". */
 export function ComunidadeConta({ m, perguntas }: { m: MapMarker; perguntas: string[] }) {
   const abrir = useContext(ContribuirCtx);
-  const [dicas, setDicas] = useState<DicaComunidade[]>([]);
-  useEffect(() => {
-    let vivo = true; setDicas([]);
-    void dicasDoPin(m.id).then(d => { if (vivo) setDicas(d); });
-    return () => { vivo = false; };
-  }, [m.id]);
-  if (!perguntas.length && !dicas.length) return null;
+  if (!perguntas.length) return null;
   return (
     <div className="mt-3" data-comunidade>
-      {perguntas.length > 0 && <p className="m-0 flex items-start gap-1.5 text-[13px] leading-snug text-[#9A98BE]" data-falta-saber><CircleHelp size={14} className="mt-0.5 shrink-0" />A fonte ainda não diz: {perguntas.join(' · ')}.</p>}
-      {dicas.length > 0 && (
-        <div className="mt-2.5 rounded-xl border border-[#A3E635]/30 bg-[#A3E635]/[.06] px-3 py-2.5" data-comunidade-conta>
-          <p className="m-0 flex items-center gap-1.5 text-[14px] font-bold text-[#D9F99D]"><Users size={15} />A comunidade conta · {dicas.length}</p>
-          <ul className="m-0 mt-1.5 grid list-none gap-2 p-0">
-            {dicas.map(d => (
-              <li key={d.id} className="text-[14px] leading-relaxed text-[#E4E2F5]" data-dica-comunidade>
-                {d.pergunta && <b className="text-[#F4F2FF]">{d.pergunta}: </b>}{d.texto}
-                <small className="block text-[12px] text-[#9A98BE]">{d.apelido ? `por ${d.apelido}` : 'por um jogador'}{d.aprovado_em ? ` · conferida em ${dataCurta(`${d.aprovado_em}T12:00:00`)}` : ''}</small>
-              </li>
-            ))}
-          </ul>
-          <p className="m-0 mt-2 text-[12px] leading-snug text-[#9A98BE]">Dica de jogador, lida por um moderador antes de aparecer. Pode ter detalhe errado: confira no jogo e reporte se não bater.</p>
-        </div>
-      )}
+      <p className="m-0 flex items-start gap-1.5 text-[13px] leading-snug text-[#9A98BE]" data-falta-saber><CircleHelp size={14} className="mt-0.5 shrink-0" />A fonte ainda não diz: {perguntas.join(' · ')}.</p>
       {abrir && (
         <button onClick={() => abrir(m, perguntas)} className={cx(SMALL_BTN, 'mt-2.5 border-[#A3E635]/40 text-[#D9F99D] hover:bg-[#A3E635]/10')} data-eu-sei>
-          <Lightbulb size={14} />{perguntas.length ? 'Eu sei como faz' : 'Tenho mais uma dica'}
+          <Lightbulb size={14} />Eu sei como faz
         </button>
       )}
     </div>
   );
 }
-/** Junta o progresso local com o da nuvem sem perder nada (união; em conflito, o local vence). */
-function mergeCloud(local: CloudData, remote: Partial<CloudData>): CloudData {
+
+/** Junta o progresso deste aparelho com o salvo no código sem perder nada (união; em conflito, o daqui vence). */
+export function mergeCloud(local: CloudData, remote: Partial<CloudData>): CloudData {
   const custom = new Map<string, CustomMarker>();
   sanitizeCustom(remote.customMarkers).forEach(c => custom.set(c.id, c));
   local.customMarkers.forEach(c => custom.set(c.id, c));
@@ -6650,78 +6475,122 @@ function mergeCloud(local: CloudData, remote: Partial<CloudData>): CloudData {
     favSubs: [...new Set([...(Array.isArray(remote.favSubs) ? remote.favSubs.filter(s => typeof s === 'string' && SUB[s]) : []), ...local.favSubs])],
   };
 }
-type CloudStatus = 'desligado' | 'sincronizando' | 'sincronizado' | 'erro';
-export function useCloudSync(snapshot: CloudData, apply: (d: CloudData) => void) {
-  const [session, setSession] = useState<Session | null>(() => (CLOUD_ENABLED ? loadSession() : null));
-  const [status, setStatus] = useState<CloudStatus>('desligado');
-  const ready = useRef(false);
+
+/* ---------- conversa com o progresso.php ---------- */
+type ErroCodigo = 'rede' | 'sem-servidor' | 'nao-achei' | 'codigo' | 'muitos' | 'grande' | 'cheio' | 'outro';
+const PROGRESSO_PHP = 'progresso.php';
+async function pedirProgresso<T>(acao: 'salvar' | 'ler' | 'apagar', corpo: Record<string, unknown>): Promise<T> {
+  let r: Response;
+  try { r = await fetchComPrazo(`${PROGRESSO_PHP}?acao=${acao}`, 12000, { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) }); }
+  catch { throw 'rede' as ErroCodigo; }
+  // sem PHP no servidor, o arquivo vem como texto (ou nem existe): não é JSON
+  if (!/json/i.test(r.headers.get('content-type') ?? '')) throw 'sem-servidor' as ErroCodigo;
+  let j: { erro?: string } & Record<string, unknown> = {};
+  try { j = await r.json(); } catch { throw 'sem-servidor' as ErroCodigo; }
+  if (!r.ok) {
+    const e = String(j.erro ?? '');
+    throw (['nao-achei', 'codigo', 'muitos', 'grande', 'cheio'].includes(e) ? e : r.status === 503 ? 'sem-servidor' : 'outro') as ErroCodigo;
+  }
+  return j as T;
+}
+const lerCodigoLocal = (): string | null => { try { const c = localStorage.getItem(CODIGO_KEY); return c && codigoValido(c) ? normalizarCodigo(c) : null; } catch { return null; } };
+const gravarCodigoLocal = (c: string | null) => { try { if (c) localStorage.setItem(CODIGO_KEY, c); else localStorage.removeItem(CODIGO_KEY); } catch { /* sem storage */ } };
+export type StatusCodigo = 'desligado' | 'salvando' | 'salvo' | 'erro' | 'sem-servidor';
+
+/**
+ * Sincroniza o progresso com o código guardado neste aparelho: ao abrir (e ao voltar para a aba) puxa o
+ * do servidor, junta com o daqui e grava a soma; depois, cada mudança vai sozinha em 2,5 s
+ * (e, se a pessoa fechar a aba antes, vai no fechamento).
+ */
+export function useCodigoSync(snapshot: CloudData, apply: (d: CloudData) => void) {
+  const [codigo, setCodigo] = useState<string | null>(lerCodigoLocal);
+  const [status, setStatus] = useState<StatusCodigo>(() => (lerCodigoLocal() ? 'salvando' : 'desligado'));
+  const [salvoEm, setSalvoEm] = useState<string | null>(null);
+  const [erro, setErro] = useState<ErroCodigo | null>(null);
+  const pronto = useRef(false), pendente = useRef(false);
   const snapRef = useRef(snapshot); snapRef.current = snapshot;
   const applyRef = useRef(apply); applyRef.current = apply;
-  const sessRef = useRef(session); sessRef.current = session;
-  /** Puxa a nuvem, junta com o que está aqui e devolve a soma para a nuvem. */
-  const sincronizar = useCallback(async () => {
-    const atual = sessRef.current; if (!atual) return;
-    const saiu = () => { saveSession(null); setSession(null); setStatus('desligado'); };
-    let s: Session;
-    try { setStatus('sincronizando'); s = await freshSession(atual); }
-    catch (e) {
-      // login que não renova mais (conta apagada ou vencido): sai da conta sem apagar nada deste navegador
-      const st = (e as Partial<ErroConta>).status;
-      if (st === 400 || st === 401 || st === 403) saiu(); else setStatus('erro');
-      return;
-    }
-    try {
-      const remote = await pullCloud(s);
-      if (sessRef.current?.user.id !== s.user.id) return;
-      const soma = remote ? mergeCloud(snapRef.current, remote) : snapRef.current;
-      if (remote) applyRef.current(soma);
-      ready.current = true;
-      await pushCloud(s, soma);
-      setStatus('sincronizado');
-    } catch (e) {
-      if ((e as Partial<ErroConta>).status === 401) saiu(); else setStatus('erro');
-    }
+  const codRef = useRef(codigo); codRef.current = codigo;
+  const falhou = (e: unknown) => { const x = (typeof e === 'string' ? e : 'outro') as ErroCodigo; setErro(x); setStatus(x === 'sem-servidor' ? 'sem-servidor' : 'erro'); };
+  const salvar = useCallback(async (cod: string, dados: CloudData) => {
+    setStatus('salvando');
+    const r = await pedirProgresso<{ salvo_em?: string }>('salvar', { codigo: cod, dados });
+    if (codRef.current !== cod) return;
+    pendente.current = false; setSalvoEm(r.salvo_em ?? new Date().toISOString()); setErro(null); setStatus('salvo');
   }, []);
+  /** Puxa o salvo no código, junta com o daqui e grava a soma. */
+  const sincronizar = useCallback(async () => {
+    const cod = codRef.current; if (!cod) return;
+    setStatus('salvando');
+    try {
+      let remoto: Partial<CloudData> | null = null;
+      try { remoto = (await pedirProgresso<{ dados?: Partial<CloudData> }>('ler', { codigo: cod })).dados ?? null; }
+      catch (e) { if (e !== 'nao-achei') throw e; } // código daqui que sumiu do servidor: grava de novo
+      if (codRef.current !== cod) return;
+      const soma = remoto ? mergeCloud(snapRef.current, remoto) : snapRef.current;
+      if (remoto) applyRef.current(soma);
+      pronto.current = true;
+      await salvar(cod, soma);
+    } catch (e) { falhou(e); }
+  }, [salvar]);
+  useEffect(() => { if (!codigo) { pronto.current = false; return; } void sincronizar(); }, [codigo, sincronizar]);
+  // voltou para a aba (ou para o celular): busca o que mudou no outro aparelho
   useEffect(() => {
-    if (!session) { ready.current = false; return; }
-    void sincronizar();
-  }, [session?.user.id, sincronizar]); // eslint-disable-line react-hooks/exhaustive-deps
-  // voltou para a aba (ou para o celular): busca o que mudou em outro aparelho
-  useEffect(() => {
-    if (!session) return;
-    const volta = () => { if (document.visibilityState === 'visible' && ready.current) void sincronizar(); };
+    if (!codigo) return;
+    const volta = () => { if (document.visibilityState === 'visible' && pronto.current) void sincronizar(); };
     document.addEventListener('visibilitychange', volta);
     return () => document.removeEventListener('visibilitychange', volta);
-  }, [session, sincronizar]);
+  }, [codigo, sincronizar]);
+  // mudou algo: grava em 2,5 s
   useEffect(() => {
-    if (!session || !ready.current) return;
-    const t = setTimeout(async () => {
-      try { setStatus('sincronizando'); const s = await freshSession(session); await pushCloud(s, snapshot); setStatus('sincronizado'); }
-      catch { setStatus('erro'); }
-    }, 1500);
+    if (!codigo || !pronto.current) return;
+    pendente.current = true;
+    const t = setTimeout(() => { salvar(codigo, snapshot).catch(falhou); }, 2500);
     return () => clearTimeout(t);
-  }, [snapshot, session]);
-  const sair = async () => {
-    const s = sessRef.current;
-    saveSession(null); setSession(null); setStatus('desligado');
-    if (s) { try { await supa('/auth/v1/logout', { method: 'POST' }, s.access_token); } catch { /* a sessão local já saiu */ } }
-  };
+  }, [snapshot, codigo, salvar]); // eslint-disable-line react-hooks/exhaustive-deps
+  // fechou a aba com mudança ainda não gravada: manda no fechamento
+  useEffect(() => {
+    const sai = () => {
+      const cod = codRef.current;
+      if (!cod || !pendente.current || !navigator.sendBeacon) return;
+      try { navigator.sendBeacon(`${PROGRESSO_PHP}?acao=salvar`, new Blob([JSON.stringify({ codigo: cod, dados: snapRef.current })], { type: 'application/json' })); } catch { /* sem beacon */ }
+    };
+    window.addEventListener('pagehide', sai);
+    return () => window.removeEventListener('pagehide', sai);
+  }, []);
   return {
-    enabled: CLOUD_ENABLED, google: LOGIN_GOOGLE, session, status,
-    loginGoogle: loginWithGoogle,
-    pedirCodigo,
-    entrarComCodigo: async (email: string, codigo: string) => { const s = await confirmarCodigo(email, codigo); setSession(s); },
+    codigo, status, salvoEm, erro,
+    /** Cria um código novo e grava o progresso daqui nele. */
+    criar: async () => {
+      const cod = gerarCodigo();
+      codRef.current = cod;
+      try { await salvar(cod, snapRef.current); } catch (e) { codRef.current = codigo; falhou(e); throw e; }
+      gravarCodigoLocal(cod); pronto.current = true; setCodigo(cod);
+      return cod;
+    },
+    /** Usa um código que já existe (de outro aparelho): junta o de lá com o daqui. */
+    usar: async (texto: string) => {
+      if (!codigoValido(texto)) throw 'codigo' as ErroCodigo;
+      const cod = normalizarCodigo(texto);
+      const r = await pedirProgresso<{ dados?: Partial<CloudData> }>('ler', { codigo: cod });
+      codRef.current = cod;
+      const soma = mergeCloud(snapRef.current, r.dados ?? {});
+      applyRef.current(soma);
+      gravarCodigoLocal(cod); pronto.current = true; setCodigo(cod);
+      await salvar(cod, soma).catch(falhou);
+    },
     sincronizar,
-    logout: () => { void sair(); },
-    /** Apaga a conta e o progresso guardado na nuvem (função apagar_minha_conta do schema.sql). O deste navegador fica. */
-    apagarConta: async () => {
-      const atual = sessRef.current; if (!atual) return;
-      const s = await freshSession(atual);
-      await supa('/rest/v1/rpc/apagar_minha_conta', { method: 'POST', body: '{}' }, s.access_token);
-      saveSession(null); setSession(null); setStatus('desligado');
+    /** Este aparelho para de usar o código (o progresso daqui fica, e o do servidor também). */
+    esquecer: () => { gravarCodigoLocal(null); pronto.current = false; pendente.current = false; setCodigo(null); setStatus('desligado'); setSalvoEm(null); setErro(null); },
+    /** Apaga o progresso do servidor e esquece o código aqui (o deste aparelho fica). */
+    apagar: async () => {
+      const cod = codRef.current; if (!cod) return;
+      await pedirProgresso('apagar', { codigo: cod });
+      gravarCodigoLocal(null); pronto.current = false; pendente.current = false; setCodigo(null); setStatus('desligado'); setSalvoEm(null); setErro(null);
     },
   };
 }
+export type CodigoApi = ReturnType<typeof useCodigoSync>;
 
 /* =========================================================================
    8. APP
@@ -6798,7 +6667,7 @@ export default function App() {
   const revelar = useCallback((id: string) => { SPOILER.vistos.add(id); setSpoilerTick(t => t + 1); }, []);
   const spoilerValor = useMemo<SpoilerValor>(() => ({ cap: capitulo, tick: spoilerTick, setCap: setCapitulo, revelar }), [capitulo, spoilerTick, setCapitulo, revelar]);
   const [mais, setMais] = useState(false); // celular: folha "Mais" com as ferramentas
-  const [modal, setModal] = useState<null | 'progresso' | 'save' | 'ajuda' | 'dados' | 'conta' | 'novidades' | 'pix' | 'instalar' | 'moderar'>(null);
+  const [modal, setModal] = useState<null | 'progresso' | 'save' | 'ajuda' | 'dados' | 'conta' | 'novidades' | 'pix' | 'instalar' | 'codigo'>(null);
   // quem já usava o site e voltou numa versão nova vê o aviso de novidades (quem chega pela primeira vez, não)
   const [novaVersao, setNovaVersao] = useState(() => {
     try {
@@ -6890,15 +6759,16 @@ export default function App() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch { /* storage indisponível */ }
   }, [completed, hiddenSubs, status, layer, notes, customMarkers, manualTrophies, clustering, favSubs]);
 
-  // nuvem (opcional): só aparece com Supabase configurado
+  // código de salvamento (3.17): o progresso vai para o próprio servidor do site
   const cloudSnapshot = useMemo<CloudData>(() => ({
     completed: [...completed].filter(id => !id.startsWith('teste-')), notes, customMarkers, manualTrophies: [...manualTrophies], favSubs: [...favSubs],
   }), [completed, notes, customMarkers, manualTrophies, favSubs]);
-  const cloud = useCloudSync(cloudSnapshot, d => {
+  const salvo = useCodigoSync(cloudSnapshot, d => {
     setCompleted(new Set(d.completed)); setNotes(d.notes); setCustomMarkers(d.customMarkers);
     setManualTrophies(new Set(d.manualTrophies)); setFavSubs(new Set(d.favSubs));
   });
-  const conta: ContaResumo = { ligada: cloud.enabled, email: cloud.session?.user.email ?? null, abrir: () => setModal('conta') };
+  const conta: ContaResumo = { codigo: salvo.codigo, abrir: () => setModal('codigo') };
+  const [codigoDoEndereco, setCodigoDoEndereco] = useState<string | null>(null);
 
   // imagem do mapa-base: a enviada no editor (IndexedDB) tem prioridade sobre a dos dados / mapa oficial
   useEffect(() => {
@@ -7056,9 +6926,8 @@ export default function App() {
     setCustomMarkers(prev => [...prev, { id: `achei-${Date.now().toString(36)}`, title: `Achei: ${s.item ?? s.label}`, note: 'Marcado por você com "Achei aqui".', color: CATEGORY[s.category].color, coordinates: acheiPonto, createdAt: new Date().toISOString() }]);
     const dados = { tipo: 'achei-aqui', subcategoria: acheiSub, coordenadas: acheiPonto, criadoEm: new Date().toISOString() };
     const ok = () => showToast('Achado salvo e enviado para a comunidade conferir. Obrigado!'), falhou = () => showToast('Achado salvo no seu mapa. Não deu para enviar agora.');
-    if (CLOUD_ENABLED) sendCloudReport({ marker_id: `achei:${acheiSub}`, tipo: 'Achei aqui', descricao: `${s.label} em [${acheiPonto.join(', ')}]`, dados }).then(ok, falhou);
-    else if (REPORT_ENDPOINT) fetch(REPORT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) }).then(r => (r.ok ? ok() : falhou()), falhou);
-    else navigator.clipboard?.writeText(JSON.stringify(dados, null, 2)).then(() => showToast('Achado salvo no seu mapa. O texto foi copiado para você mandar.'), () => showToast('Achado salvo no seu mapa.'));
+    if (REPORT_ENDPOINT) fetch(REPORT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) }).then(r => (r.ok ? ok() : falhou()), falhou);
+    else navigator.clipboard?.writeText(JSON.stringify(dados, null, 2)).then(() => showToast(`Achado salvo no seu mapa. O texto foi copiado: mande para o ${AUTOR.nome} conferir.`), () => showToast('Achado salvo no seu mapa.'));
     setAcheiPonto(null); setAcheiSub(null);
   };
   const meuLink = () => {
@@ -7318,12 +7187,13 @@ export default function App() {
     try { navigator.clipboard.writeText(location.href).then(() => showToast('Link copiado'), () => showToast('Não foi possível copiar')); } catch { showToast('Não foi possível copiar'); }
   };
 
-  // voltou do link do e-mail (ou do Google): avisa se entrou ou o que deu errado
+  // abriu o link/QR de um código (#codigo=…): limpa o endereço e pergunta antes de usar
   useEffect(() => {
-    if (!RETORNO_LOGIN) return;
-    const r = RETORNO_LOGIN; RETORNO_LOGIN = null;
-    const t = setTimeout(() => showToast(r.ok ? `Pronto! Seu progresso agora fica salvo na conta ${r.email}` : r.msg), 600);
-    return () => clearTimeout(t);
+    const c = codigoDoLink(location.hash);
+    if (!c) return;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch { /* sandbox */ }
+    if (c === salvo.codigo) { showToast('Este aparelho já usa esse código.'); return; }
+    setCodigoDoEndereco(c); setModal('codigo');
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const f = () => setDataVersion(v => v + 1);
@@ -7473,7 +7343,7 @@ export default function App() {
               <SearchBox query={query} setQuery={setQuery} completed={completed} customMarkers={customMarkers} inputRef={searchRef} isMobile={isMobile} dataVersion={dataVersion}
                 onPick={h => (h.kind === 'marker' ? openMarker(h.m.id) : openCustom(h.c.id))} />
             </div>
-            {isMobile && cloud.enabled && <BotaoConta cloud={cloud} compacto onClick={() => setModal('conta')} />}
+            {isMobile && <BotaoCodigo salvo={salvo} compacto onClick={() => setModal('codigo')} />}
           </div>
           <button onClick={() => setModal('progresso')} title="Seu progresso rumo aos 100%" aria-label={`Progresso: ${pctAll}% de Leonida`} data-progresso
             className={cx('flex shrink-0 items-center rounded-xl px-1 py-0.5 transition hover:bg-white/5', FOCUS)}>
@@ -7484,7 +7354,7 @@ export default function App() {
               <FileJson size={18} className="text-[#00F0FF]" />
             </button>
           )}
-          {!isMobile && cloud.enabled && <BotaoConta cloud={cloud} compacto={!largo} onClick={() => setModal('conta')} />}
+          {!isMobile && <BotaoCodigo salvo={salvo} compacto={!largo} onClick={() => setModal('codigo')} />}
         </header>
 
         {/* ---------- HUD: barra de filtros ---------- */}
@@ -7599,8 +7469,7 @@ export default function App() {
           onImport={t => { importDataset(t); setModal(null); }} onRestore={() => { void restoreDataset(); setModal(null); }}
           onImage={f => { void uploadBaseImage(f); }} onRemoveImage={removeBaseImage} onClose={() => setModal(null)} />
       )}
-      {modal === 'conta' && <CloudModal cloud={cloud} toast={showToast} onClose={() => setModal(null)} onModerar={() => setModal('moderar')} />}
-      {modal === 'moderar' && <ModerarModal toast={showToast} onClose={() => setModal(null)} onOpen={id => openMarker(id)} />}
+      {modal === 'codigo' && <CodigoModal salvo={salvo} pedido={codigoDoEndereco} toast={showToast} onClose={() => { setModal(null); setCodigoDoEndereco(null); }} onArquivo={() => { setModal('save'); setCodigoDoEndereco(null); }} />}
       {dicaPara && <ContribuirModal key={dicaPara.m.id} marker={dicaPara.m} perguntas={dicaPara.perguntas} toast={showToast} onClose={() => setDicaPara(null)} />}
       {editorTarget && (
         <MarkerEditorModal key={editorTarget.id ?? `novo-${editorTarget.catalogo ? 'veiculo' : editorTarget.coordinates.join(',')}`} marker={editingMarker} coordinates={editorTarget.coordinates}
@@ -7626,7 +7495,7 @@ export default function App() {
 }
 
 /* =========================================================================
-   9. NOTA TÉCNICA — dados reais, mapa-base, escala e nuvem
+   9. NOTA TÉCNICA — dados reais, mapa-base, escala e código de salvamento
    -------------------------------------------------------------------------
    DADOS
    • Ordem de carga (bootstrap, em main.tsx): cópia de trabalho do editor
@@ -7655,9 +7524,8 @@ export default function App() {
    • Milhares de pins: divida em index.json (id, coordenadas, subcategoria) +
      detalhes por região sob demanda, e rode supercluster num Web Worker.
 
-   NUVEM (opcional, gratuita no plano free do Supabase)
-   • Defina VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY e rode supabase/schema.sql.
-     Login Google (fluxo implícito, tokens no #fragmento), uma linha por usuário
-     em "progresso" (merge sem perder nada) e relatórios na tabela "relatorios",
-     ambas com RLS. Sem as variáveis, o botão de conta nem aparece.
+   SALVAR COM CÓDIGO (3.17, sem configuração)
+   • public/progresso.php guarda o progresso de cada código em progresso-dados/
+     (nome do arquivo = sha256 do código). O app junta sem perder nada (união) e
+     grava sozinho a cada mudança. Sem PHP, o botão avisa e o arquivo continua.
    ========================================================================= */

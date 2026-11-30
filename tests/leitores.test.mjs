@@ -2,7 +2,7 @@
 // Rode com: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { lerMissoes, lerTrofeus, fichaDoInfobox, lerLocalMissao } from '../scripts/lib/wiki.mjs';
 import { traduzirDescricao, converterOpenGta6 } from '../src/fontes/opengta6.js';
 
@@ -430,35 +430,82 @@ test('foto real do lugar: só captura dentro de screenshots/, com o crédito da 
   assert.equal(marcadores.find(m => m.id.endsWith('e2')).midia, undefined, 'sem captura: nada de imagem inventada');
 });
 
-test('login com e-mail: lê data/nuvem.json, recusa a chave secreta e traduz os erros do servidor', async () => {
-  const ts = await import('typescript').catch(() => import('/opt/npm-tools/node_modules/typescript/lib/typescript.js')).catch(() => null);
-  if (!ts) return; // sem o TypeScript à mão, o teste do app no navegador cobre o login
-  const src = readFileSync(new URL('../src/conta.ts', import.meta.url), 'utf8');
-  const js = ts.default.transpileModule(src, { compilerOptions: { target: 99, module: 99 } }).outputText;
-  const c = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'));
-  const jwt = role => `eyJhbGciOiJIUzI1NiJ9.${Buffer.from(JSON.stringify({ role })).toString('base64url')}.assinatura`;
-  assert.deepEqual(c.lerConfigNuvem({ supabaseUrl: 'https://abc.supabase.co/', chavePublica: 'sb_publishable_xyz' }), { url: 'https://abc.supabase.co', chave: 'sb_publishable_xyz', google: false });
-  assert.equal(c.lerConfigNuvem({ supabaseUrl: 'https://abc.supabase.co', anonKey: jwt('anon'), google: true }).google, true, 'aceita a chave anon antiga');
-  assert.equal(c.lerConfigNuvem({ supabaseUrl: 'https://abc.supabase.co', chavePublica: 'sb_secret_abc' }), null, 'chave secreta nova: recusa');
-  assert.equal(c.lerConfigNuvem({ supabaseUrl: 'https://abc.supabase.co', chavePublica: jwt('service_role') }), null, 'service_role: recusa');
-  assert.equal(c.lerConfigNuvem({ supabaseUrl: 'http://abc.supabase.co', chavePublica: 'sb_publishable_x' }), null, 'só https');
-  assert.equal(c.lerConfigNuvem({ supabaseUrl: 'https://SEU-PROJETO.supabase.co' }), null, 'sem chave: desligado');
-  assert.equal(c.lerConfigNuvem(null), null);
-  assert.ok(c.emailValido('jogador@exemplo.com.br') && !c.emailValido('jogador@') && !c.emailValido('a b@c.com'));
-  assert.equal(c.codigoLimpo(' 12 34-56 '), '123456');
-  assert.match(c.mensagemDeErroConta({ status: 429, codigo: 'over_email_send_rate_limit', msg: '' }), /Espere um minuto/);
-  assert.match(c.mensagemDeErroConta({ status: 403, codigo: 'otp_expired', msg: 'Token has expired or is invalid' }), /Código errado ou vencido/);
-  assert.match(c.mensagemDeErroConta({ status: 400, codigo: 'email_address_not_authorized', msg: 'Email address not authorized' }), /envio de e-mails/);
-  assert.match(c.mensagemDeErroConta({ status: 400, codigo: 'email_address_invalid', msg: '' }), /não parece válido/);
-  assert.match(c.mensagemDeErroConta({ status: 0, codigo: 'rede', msg: '' }), /Sem conexão/);
+test('salvar com código (3.17): código sem os caracteres parecidos, link/QR e nada de login ou Supabase no site', async () => {
+  const C = await import('../src/codigo-salvo.js');
+  assert.equal(C.ALFABETO.length, 31);
+  assert.doesNotMatch(C.ALFABETO, /[01OIL]/, 'sem 0, O, 1, I e L');
+  const vistos = new Set();
+  for (let i = 0; i < 300; i++) { const c = C.gerarCodigo(); assert.ok(C.codigoValido(c), c); vistos.add(c); }
+  assert.equal(vistos.size, 300, 'códigos sorteados não se repetem');
+  // sem viés: com bytes que só dão "fora do limite" o sorteio pede mais, nunca usa o resto
+  let chamadas = 0;
+  const c2 = C.gerarCodigo(n => { chamadas++; return Uint8Array.from({ length: n }, (_, i) => (chamadas === 1 ? 250 : i)); });
+  assert.equal(c2, C.ALFABETO.slice(0, 16)); assert.equal(chamadas, 2);
+  assert.equal(C.normalizarCodigo(' k7qm-4xpa 9rtd_2hwe '), 'K7QM4XPA9RTD2HWE');
+  assert.ok(C.codigoValido('k7qm-4xpa-9rtd-2hwe'));
+  assert.ok(!C.codigoValido('K7QM4XPA9RTD2HW0') && !C.codigoValido('K7QM4XPA9RTD2HW') && !C.codigoValido(null), '0, curto e vazio: não');
+  assert.equal(C.formatarCodigo('k7qm4xpa9r'), 'K7QM-4XPA-9R', 'formata enquanto digita');
+  assert.equal(C.mascararCodigo('K7QM4XPA9RTD2HWE'), '••••-••••-••••-2HWE');
+  const link = C.linkDoCodigo('https://www.onzeinicial.com.br/mapa-gta6/#og-1', 'K7QM4XPA9RTD2HWE');
+  assert.equal(link, 'https://www.onzeinicial.com.br/mapa-gta6/#codigo=K7QM-4XPA-9RTD-2HWE');
+  assert.equal(C.codigoDoLink('#codigo=K7QM-4XPA-9RTD-2HWE'), 'K7QM4XPA9RTD2HWE');
+  assert.equal(C.codigoDoLink('#codigo=XXXX'), null); assert.equal(C.codigoDoLink('#og-1'), null);
+  for (const e of ['rede', 'sem-servidor', 'nao-achei', 'codigo', 'muitos', 'grande', 'cheio', 'outro']) assert.ok(C.mensagemDoCodigo(e).length > 20, e);
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.match(app, /\/auth\/v1\/otp\?redirect_to=/, 'pede o código pelo e-mail');
-  assert.match(app, /'\/auth\/v1\/verify', \{ method: 'POST', body: JSON\.stringify\(\{ type: 'email'/, 'confere o código');
-  assert.match(app, /if \(token\) h\.Authorization = `Bearer \$\{token\}`;/, 'chave pública não vai como Bearer');
-  const sql = readFileSync(new URL('../supabase/schema.sql', import.meta.url), 'utf8');
-  assert.match(sql, /function public\.apagar_minha_conta\(\)[\s\S]*security definer[\s\S]*delete from auth\.users where id = auth\.uid\(\)/);
-  assert.match(sql, /grant execute on function public\.apagar_minha_conta\(\) to authenticated/);
-  assert.match(readFileSync(new URL('../supabase/email-codigo.html', import.meta.url), 'utf8'), /\{\{ \.Token \}\}/);
+  const jan = readFileSync(new URL('../src/telas/janelas.tsx', import.meta.url), 'utf8');
+  for (const f of [app, jan]) {
+    assert.doesNotMatch(f, /supabase|\/auth\/v1|nuvem\.json|CLOUD_ENABLED|sendCloudReport/i, 'sem login e sem Supabase');
+  }
+  assert.match(app, /export function useCodigoSync\(/);
+  assert.match(app, /pedirProgresso<\{ dados\?: Partial<CloudData> \}>\('ler'/);
+  assert.match(app, /navigator\.sendBeacon\(`\$\{PROGRESSO_PHP\}\?acao=salvar`/, 'fechou a aba: manda o que faltou');
+  assert.match(app, /codigoDoLink\(location\.hash\)[\s\S]{0,200}history\.replaceState/, 'o link do código sai do endereço');
+  assert.match(app, /setCodigoDoEndereco\(c\); setModal\('codigo'\)/, 'link de código: pergunta antes de usar');
+  assert.match(jan, /export function CodigoModal\(/);
+  assert.match(jan, /Guarde este código/); assert.match(jan, /Apagar do servidor/); assert.match(jan, /Esquecer o código neste aparelho/);
+  assert.match(readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8'), /\(contador\|progresso\)\\\.php/, 'o service worker não guarda o progresso.php');
+  // os arquivos do login (src/conta.ts, supabase/) podem sobrar numa pasta antiga: o que importa é ninguém usar
+  for (const f of [app, jan]) assert.doesNotMatch(f, /from '\.{1,2}\/conta'/, 'o app não usa mais src/conta.ts');
+  const priv = readFileSync(new URL('../public/privacidade.html', import.meta.url), 'utf8');
+  assert.match(priv, /Código de salvamento/); assert.doesNotMatch(priv, /Supabase|Entrar com|login com o seu e-mail/i);
+});
+
+test('progresso.php (3.17): guarda por código com nome embaralhado, limpa o formato e recusa abuso', async () => {
+  const php = readFileSync(new URL('../public/progresso.php', import.meta.url), 'utf8');
+  assert.match(php, /hash\('sha256', 'o-corre\|' \. \$codigo\)/, 'o código não fica salvo, só o resumo');
+  assert.match(php, /preg_match\('\/\^\[2-9A-HJKMNP-Z\]\{16\}\$\/'/, 'mesmo alfabeto do site');
+  assert.match(php, /\$MAX_BYTES = 300 \* 1024/); assert.match(php, /\$POR_HORA = 120/);
+  assert.match(php, /Require all denied/, 'pasta fechada para a web');
+  assert.doesNotMatch(php, /REMOTE_ADDR'\]\s*;\s*\n[^\n]*file_put_contents/, 'IP não vai para arquivo');
+  const { execFileSync } = await import('node:child_process');
+  const { mkdtempSync, copyFileSync, rmSync, readdirSync, readFileSync: ler } = await import('node:fs');
+  const { tmpdir } = await import('node:os'); const { join } = await import('node:path');
+  try { execFileSync('php', ['-v'], { stdio: 'ignore' }); } catch { return; } // sem PHP aqui: só a leitura acima
+  const dir = mkdtempSync(join(tmpdir(), 'progresso-'));
+  try {
+    copyFileSync(new URL('../public/progresso.php', import.meta.url), join(dir, 'progresso.php'));
+    const rodar = (acao, corpo, metodo = 'POST') => {
+      const arq = join(dir, 'corpo.json'); writeFileSync(arq, JSON.stringify(corpo));
+      const out = execFileSync('php', ['-r', `$_GET=['acao'=>'${acao}'];$_SERVER['REQUEST_METHOD']='${metodo}';$_SERVER['REMOTE_ADDR']='10.0.0.9';stream_wrapper_unregister('php');stream_wrapper_register('php','E');class E{public $context;private $d;private $p=0;function stream_open($a,$b,$c,&$d){$this->d=file_get_contents('${arq}');return true;}function stream_read($n){$r=substr($this->d,$this->p,$n);$this->p+=strlen($r);return $r;}function stream_eof(){return $this->p>=strlen($this->d);}function stream_stat(){return [];}}include '${join(dir, 'progresso.php')}';`], { encoding: 'utf8' });
+      return JSON.parse(out);
+    };
+    const C = 'K7QM4XPA9RTD2HWE';
+    assert.deepEqual(rodar('ler', { codigo: C }), { erro: 'nao-achei' });
+    const s = rodar('salvar', { codigo: 'k7qm-4xpa-9rtd-2hwe', dados: { completed: ['a', 'b', 7], notes: { a: 'nota' }, customMarkers: [], manualTrophies: [], favSubs: ['x'], lixo: 1 } });
+    assert.equal(s.ok, true);
+    const l = rodar('ler', { codigo: C });
+    assert.deepEqual(l.dados.completed, ['a', 'b'], 'só textos'); assert.equal(l.dados.lixo, undefined, 'campo estranho fica de fora');
+    assert.deepEqual(l.dados.notes, { a: 'nota' });
+    const arquivos = readdirSync(join(dir, 'progresso-dados'));
+    assert.ok(arquivos.some(f => /^[0-9a-f]{64}\.json$/.test(f)), 'arquivo com nome embaralhado');
+    assert.ok(!arquivos.some(f => f.includes(C)), 'o código não aparece no nome');
+    assert.doesNotMatch(arquivos.map(f => ler(join(dir, 'progresso-dados', f), 'utf8')).join(''), /K7QM|10\.0\.0\.9/, 'nem o código nem o IP ficam no disco');
+    assert.deepEqual(rodar('ler', { codigo: 'K7QM4XPA9RTD2HW0' }), { erro: 'codigo' });
+    assert.deepEqual(rodar('ler', { codigo: C }, 'GET'), { erro: 'metodo' });
+    assert.deepEqual(rodar('salvar', { codigo: C, dados: { completed: Array(4000).fill('x'.repeat(100)) } }), { erro: 'grande' });
+    assert.deepEqual(rodar('apagar', { codigo: C }), { ok: true });
+    assert.deepEqual(rodar('ler', { codigo: C }), { erro: 'nao-achei' });
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 test('versão: package.json, src/versao.ts, cache do sw.js e o topo do CHANGELOG dizem o mesmo número', () => {
@@ -868,7 +915,7 @@ test('site mais leve e carros raros (3.15): conversor só sob demanda, .htaccess
     else assert.ok(nivel > 0, `fora de <IfModule>: ${l.trim()}`);
   }
   assert.equal(nivel, 0);
-  assert.match(ht, /sw\\\.js/); assert.match(ht, /no-cache/); assert.match(ht, /contador\\\.php[\s\S]*no-store/);
+  assert.match(ht, /sw\\\.js/); assert.match(ht, /no-cache/); assert.match(ht, /\(contador\|progresso\)\\\.php[\s\S]*no-store/);
   // páginas dos carros raros
   const pg = readFileSync(new URL('../scripts/gerar-paginas.mjs', import.meta.url), 'utf8');
   assert.ok(pg.includes('guia/carros-raros/${sl}/') && pg.includes("gravar('guia/carros-raros/'"), 'página de cada carro raro e o índice');
@@ -878,7 +925,7 @@ test('site mais leve e carros raros (3.15): conversor só sob demanda, .htaccess
 test('mais leve (3.16): janelas pouco usadas num pedaço à parte, com aviso se não carregar', () => {
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const jan = readFileSync(new URL('../src/telas/janelas.tsx', import.meta.url), 'utf8');
-  const JANELAS = ['HelpModal', 'CloudModal', 'DatasetModal', 'MarkerEditorModal', 'CustomMarkerModal', 'SaveModal', 'ProgressModal', 'ReportModal', 'NovidadesModal', 'PixModal', 'InstalarIphoneModal', 'ContribuirModal', 'ModerarModal'];
+  const JANELAS = ['HelpModal', 'CodigoModal', 'DatasetModal', 'MarkerEditorModal', 'CustomMarkerModal', 'SaveModal', 'ProgressModal', 'ReportModal', 'NovidadesModal', 'PixModal', 'InstalarIphoneModal', 'ContribuirModal'];
   for (const n of JANELAS) {
     assert.match(jan, new RegExp(`export function ${n}\\(`), `${n} mora em telas/janelas.tsx`);
     assert.doesNotMatch(app, new RegExp(`function ${n}\\(`), `${n} saiu do App.tsx`);
@@ -891,38 +938,18 @@ test('mais leve (3.16): janelas pouco usadas num pedaço à parte, com aviso se 
   assert.match(app, /requestIdleCallback/, 'o pedaço vem em segundo plano depois que o mapa abre (fica guardado para usar offline)');
 });
 
-test('"Eu sei como faz" (3.16): dica dos jogadores só aparece depois de moderada; a chave secreta nunca vai para o site', () => {
-  const sql = readFileSync(new URL('../supabase/schema.sql', import.meta.url), 'utf8');
+test('"Eu sei como faz" e reportar (3.17): sem servidor de contas, o texto vai pronto por mensagem no Instagram', () => {
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const jan = readFileSync(new URL('../src/telas/janelas.tsx', import.meta.url), 'utf8');
-  assert.match(sql, /create table if not exists public\.contribuicoes/);
-  assert.match(sql, /alter table public\.contribuicoes enable row level security/);
-  assert.doesNotMatch(sql, /create policy[^;]*on public\.contribuicoes/, 'sem regra de leitura/gravação direta: só pelas funções');
-  assert.doesNotMatch(sql, /create policy[^;]*on public\.moderadores/);
-  assert.match(sql, /status\s+text not null default 'pendente'/, 'toda dica entra pendente');
-  for (const fn of ['enviar_contribuicao', 'contribuicoes_aprovadas', 'sou_moderador', 'listar_contribuicoes', 'moderar_contribuicao', 'acessos_por_dia']) {
-    const corpo = sql.slice(sql.indexOf(`function public.${fn}(`));
-    assert.ok(sql.includes(`function public.${fn}(`), `${fn} existe`);
-    assert.match(corpo.slice(0, 2500), /security definer\s+set search_path = ''/, `${fn}: security definer com search_path vazio`);
-    assert.match(sql, new RegExp(`revoke all on function public\\.${fn}\\(`), `${fn}: revoke`);
-  }
-  for (const fn of ['sou_moderador', 'listar_contribuicoes', 'moderar_contribuicao'])
-    assert.match(sql, new RegExp(`revoke all on function public\\.${fn}\\([^)]*\\) from public, anon;`), `${fn}: visitante sem login não chama`);
-  assert.match(sql, /status = 'aprovado'[\s\S]{0,120}limit 30/, 'o site só lê as aprovadas');
-  assert.match(sql, /md5\([\s\S]{0,80}current_date/, 'anti-spam com código do dia, sem guardar IP');
-  assert.doesNotMatch(sql, /ip\s+text\s+(not null|check|default)|inet/, 'nenhuma coluna de IP');
-  // limites iguais no site e no banco
-  const lim = app.match(/LIMITE_DICA = \{ min: (\d+), max: (\d+), apelido: (\d+) \}/);
-  assert.ok(lim, 'LIMITE_DICA no App');
-  assert.match(sql, new RegExp(`char_length\\(texto\\) between ${lim[1]} and ${lim[2]}`));
-  assert.match(sql, new RegExp(`char_length\\(apelido\\) <= ${lim[3]}`));
-  // o botão, a janela e o caminho sem nuvem
   assert.match(app, /export const ContribuirCtx = createContext/);
   assert.match(app, /<ComunidadeConta m=\{m\} perguntas=\{g\.faltaSaber \?\? \[\]\} \/>/);
   assert.match(app, /data-eu-sei/); assert.match(app, /data-falta-saber/);
-  assert.match(jan, /if \(!CLOUD_ENABLED\)[\s\S]{0,200}copiarTexto\(textoDaDica[\s\S]{0,120}AUTOR\.instagram/, 'sem nuvem: copia e abre o Instagram');
+  assert.match(jan, /copiarTexto\(textoDaDica\([\s\S]{0,80}\)\);\s*window\.open\(AUTOR\.instagram/, 'dica: copia e abre o Instagram');
   assert.match(jan, /Não copiei de outro site, guia ou vídeo/, 'quem manda confirma que a dica é dele');
-  for (const f of [app, jan]) assert.doesNotMatch(f, /sb_secret_[A-Za-z0-9]|service_role"?\s*[:=]/, 'nenhuma chave secreta no código do site');
+  assert.match(jan, /export function ReportModal[\s\S]{0,2500}copiarTexto\(texto\)[\s\S]{0,120}window\.open\(AUTOR\.instagram/, 'reportar: copia e abre o Instagram');
+  assert.doesNotMatch(jan, /ModerarModal|moderador/i, 'sem moderação (não tem mais login)');
+  const lim = app.match(/LIMITE_DICA = \{ min: (\d+), max: (\d+), apelido: (\d+) \}/);
+  assert.ok(lim && Number(lim[1]) === 20 && Number(lim[2]) === 1500);
   const priv = readFileSync(new URL('../public/privacidade.html', import.meta.url), 'utf8');
   assert.match(priv, /Eu sei como faz/); assert.match(priv, /acessos houve em cada dia/);
 });
@@ -941,8 +968,6 @@ test('acessos por dia (3.16): contador.php guarda os dias e a página estatistic
   assert.equal(serie.length, 10); assert.equal(serie[0].dia, '2026-11-20'); assert.equal(serie[3].visitas, 0, 'dia sem registro vale 0');
   const r = E.resumo(serie);
   assert.deepEqual([r.soma, r.hoje, r.ontem, r.melhor.dia, r.media7, r.comAcesso], [47, 12, 5, '2026-11-20', 2.4, 3]);
-  assert.deepEqual(E.deLinhas([{ dia: '2026-11-29', visitas: 3 }, { dia: 'x', visitas: 1 }]), { '2026-11-29': 3 });
-  assert.ok(E.chaveSecreta('sb_secret_abc') && !E.chaveSecreta('sb_publishable_abc'), 'a página recusa chave secreta no nuvem.json');
   assert.match(E.graficoSvg(serie, '2026-11-29'), /class="barra hoje"/);
   // com PHP instalado, roda o contador de verdade num arquivo temporário (sem PHP, só a leitura acima)
   const { execFileSync } = await import('node:child_process');

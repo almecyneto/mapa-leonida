@@ -1,6 +1,6 @@
 /*
  * Regra do contador de acessos (3.11), separada para ser testada.
- * O total fica no servidor (public/contador.php; sem PHP, a função contar_visita do Supabase).
+ * O total fica no servidor (public/contador.php).
  */
 export const BASE_VISITAS = 200;
 /** 30 min: voltar antes disso não conta como acesso novo (é a mesma visita). */

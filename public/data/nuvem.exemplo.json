@@ -1,6 +1,0 @@
-{
-  "_leia": "Para ligar o login com e-mail: copie este arquivo para data/nuvem.json NO SERVIDOR (ao lado de markers.json) e preencha. Use a chave PÚBLICA do Supabase (sb_publishable_... ou a anon antiga), nunca a secreta (sb_secret_... / service_role). google: true só se você ligou o Google no Supabase.",
-  "supabaseUrl": "https://SEU-PROJETO.supabase.co",
-  "chavePublica": "sb_publishable_COLE_AQUI",
-  "google": false
-}
