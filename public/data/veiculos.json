@@ -2,13 +2,13 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-11-30T17:54:07.009Z",
+  "atualizadoEm": "2026-12-01T22:21:39.198Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
     "licenca": "CC BY-NC-SA 3.0",
     "licencaUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.pt_BR",
-    "data": "2026-11-30",
+    "data": "2026-12-01",
     "nota": "Nomes, variantes e classes vêm do GTA Wiki sob CC BY-NC-SA 3.0; este arquivo segue sob a mesma licença."
   },
   "veiculos": [
@@ -203,7 +203,8 @@
         "classe": "Musculosos e de luxo",
         "fabricante": "Vapid",
         "estilo": "coupe utility de 2 portas",
-        "era": "1970s"
+        "era": "1970s",
+        "lugares": 2
       },
       "midia": [
         {
@@ -242,7 +243,8 @@
       "ficha": {
         "classe": "Compactos e hatches",
         "fabricante": "Declasse",
-        "estilo": "hatch de 4 portas"
+        "estilo": "hatch de 4 portas",
+        "era": "2019 (GTA VI)"
       },
       "midia": [
         {
@@ -576,7 +578,8 @@
         "classe": "SUVs",
         "fabricante": "Karin",
         "lugares": 4,
-        "estilo": "SUV de 4 portas"
+        "estilo": "SUV de 4 portas",
+        "era": "2019"
       },
       "midia": [
         {
@@ -3346,7 +3349,8 @@
       "ficha": {
         "classe": "Compactos e hatches",
         "fabricante": "Übermacht",
-        "estilo": "cupê de 2 portas"
+        "estilo": "cupê de 2 portas",
+        "era": "2023 (GTA VI)"
       },
       "midia": [
         {
@@ -3881,7 +3885,8 @@
       "ficha": {
         "classe": "SUVs",
         "fabricante": "Gallivanter",
-        "estilo": "SUV de 5 portas"
+        "estilo": "SUV de 5 portas",
+        "era": "2011 (GTA VI)"
       },
       "midia": [
         {
@@ -6217,6 +6222,65 @@
       "midia": [
         {
           "src": "imagens/veiculos/v-gauntlet-custom-1969.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
+    },
+    {
+      "id": "v-aml-205",
+      "title": "AML 205",
+      "estreia": "novo",
+      "status": "nao-verificado",
+      "ficha": {
+        "classe": "Trens",
+        "estilo": "passenger train"
+      },
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "fonteUrl": "https://gta.wiki/w/Unnamed_GTA_VI_GE_Genesis-inspired_locomotive",
+      "atualizadoEm": "2026-12-01",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-aml-205.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
+    },
+    {
+      "id": "v-aml-c2",
+      "title": "AML C2",
+      "estreia": "novo",
+      "status": "nao-verificado",
+      "ficha": {
+        "classe": "Trens"
+      },
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0)",
+      "fonteUrl": "https://gta.wiki/w/Unnamed_GTA_VI_Viewliner-inspired_railroad_car",
+      "atualizadoEm": "2026-12-01",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-aml-c2.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
+    },
+    {
+      "id": "v-metrotrain",
+      "title": "Metrotrain",
+      "estreia": "novo",
+      "status": "nao-verificado",
+      "ficha": {
+        "classe": "Trens",
+        "estilo": "passenger railroad car"
+      },
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "fonteUrl": "https://gta.wiki/w/Unnamed_GTA_VI_Hitachi_Rail-inspired_train",
+      "atualizadoEm": "2026-12-01",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-metrotrain.webp",
           "legenda": "Imagem de divulgação",
           "credito": "Rockstar Games (via GTA Wiki)"
         }
