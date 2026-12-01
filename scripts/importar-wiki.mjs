@@ -30,6 +30,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gravarIndice } from './lib/indice.mjs';
 import { lerLocalMissao, lerMissoes, lerTotalColecionavel, lerTrofeus } from './lib/wiki.mjs';
 import { FONTE_GTAWIKI, converterPinsWiki } from './lib/wiki-pins.mjs';
 
@@ -153,11 +154,7 @@ async function pinsDoWiki(missoes) {
   const cab = { app: 'gta6-leonida-mapa', tipo: 'fonte', fonte: FONTE_GTAWIKI, geradoEm, aviso: 'Pins marcados no mapa do GTA Wiki ({{LeonidaDayMap}}), CC BY-NC-SA 3.0. Entram nome, posição e o link da página; coordenadas convertidas para o mapa do site.', relatorio };
   writeFileSync(destino, JSON.stringify(cab).replace(/}$/, ',"marcadores":[\n') + linhas.join(',\n') + '\n]}\n');
   // índice: mantém as outras fontes
-  const idxPath = join(pasta, 'index.json');
-  const antigo = existsSync(idxPath) ? JSON.parse(readFileSync(idxPath, 'utf8')).fontes ?? [] : [];
-  const porId = new Map(antigo.map(f => [f.id, f]));
-  porId.set(FONTE_GTAWIKI.id, { id: FONTE_GTAWIKI.id, arquivo: 'gtawiki.json', nome: FONTE_GTAWIKI.nome, licenca: FONTE_GTAWIKI.licenca, url: FONTE_GTAWIKI.url, credito: FONTE_GTAWIKI.credito, total: marcadores.length, geradoEm });
-  writeFileSync(idxPath, JSON.stringify({ app: 'gta6-leonida-mapa', tipo: 'indice-fontes', atualizadoEm: new Date().toISOString(), fontes: [...porId.values()] }, null, 2));
+  gravarIndice(join(pasta, 'index.json'), [{ id: FONTE_GTAWIKI.id, arquivo: 'gtawiki.json', nome: FONTE_GTAWIKI.nome, licenca: FONTE_GTAWIKI.licenca, url: FONTE_GTAWIKI.url, credito: FONTE_GTAWIKI.credito, total: marcadores.length, geradoEm }]);
   console.log(`  pins do mapa do wiki: ${relatorio.convertidos} de ${relatorio.pins} em ${relatorio.paginas} páginas`);
   console.log(`    por subcategoria: ${Object.entries(relatorio.porSub).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(' · ') || '—'}`);
   const sem = Object.entries(relatorio.semRegra ?? {});

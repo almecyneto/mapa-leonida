@@ -37,8 +37,9 @@ export function coletar(d) {
   if (typeof d.wikiTs === 'string') {
     const missoes = bloco(d.wikiTs, 'MISSOES').split('\n').filter(l => /^\s*\["/.test(l)).map(l => textos(l)[0]).filter(Boolean);
     const trofeus = bloco(d.wikiTs, 'TROFEUS_WIKI').split('\n').filter(l => /^\s*\["/.test(l)).map(l => textos(l)[0]).filter(Boolean);
-    if (missoes.length) out.missoes = missoes.map(n => ({ id: `missao:${n}`, sub: 'missao', t: n.slice(0, 80) }));
-    if (trofeus.length) out.trofeus = trofeus.map(n => ({ id: `trofeu:${n}`, sub: 'trofeu', t: n.slice(0, 80) }));
+    // id sem diferença de maiúscula: "Bird In The Hand" → "Bird in the Hand" no wiki é a mesma missão (3.22.1)
+    if (missoes.length) out.missoes = missoes.map(n => ({ id: `missao:${n.toLowerCase()}`, sub: 'missao', t: n.slice(0, 80) }));
+    if (trofeus.length) out.trofeus = trofeus.map(n => ({ id: `trofeu:${n.toLowerCase()}`, sub: 'trofeu', t: n.slice(0, 80) }));
   }
   if (d.veiculos && Array.isArray(d.veiculos.veiculos)) {
     out.veiculos = d.veiculos.veiculos.filter(v => v && typeof v.id === 'string').map(v => ({ id: v.id, sub: 'veiculo', t: str(v.title).slice(0, 80) || v.id }));

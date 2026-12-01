@@ -7,6 +7,18 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.22.1 — 01/12/2026 · Tudo atualizado e robô sem commit à toa
+
+Inclui tudo da 3.22.0 (e, com ela, das anteriores), com os dados do robô até 01/12/2026.
+
+- **Dados novos do robô desde a 3.22.0**: 6 missões dos capítulos 4 e 5 ganharam local no GTA Wiki (VCIA Takedown, Sunset,
+  Starting From Zero, Bird in the Hand, Taking Liberties, VC Baby e Doggie Bag), e os prédios com nome do gtadb que tinham sumido
+  na 3.21 voltaram.
+- **Robô sem commit à toa**: o índice das bases (`public/data/fontes/index.json`) só é regravado quando alguma base muda. Antes,
+  a data dele mudava a cada rodada e gerava um commit e uma release site-pronto sem nada novo.
+- **Resumo dos dados mais limpo**: quando o wiki só troca maiúscula no nome de uma missão ou troféu ("Bird In The Hand" → "Bird in
+  the Hand"), isso não aparece mais como "+1 missão · −1 missão".
+
 ## 3.22.0 — 30/11/2026 · Passo a passo do primeiro acesso
 
 Inclui tudo da 3.21.0 (e, com ela, das anteriores).

@@ -44,7 +44,10 @@ const lida = f => todas || okHoje.has(f);
 
 let estado;
 try { estado = JSON.parse(readFileSync(ARQ_ESTADO, 'utf8')); } catch { estado = null; }
-const antes = estado && typeof estado.fontes === 'object' ? estado.fontes : {};
+const VERSAO_ESTADO = 2;
+const antes = estado && typeof estado.fontes === 'object' ? { ...estado.fontes } : {};
+// estado de antes da 3.22.1: os ids de missões e troféus mudaram de formato (sem maiúscula); viram base de novo, sem notícia
+if (estado && (estado.versao ?? 1) < 2) { delete antes.missoes; delete antes.trofeus; }
 const novoEstado = { ...antes };
 const entraram = [], sairam = {};
 for (const [f, itens] of Object.entries(agora)) {
@@ -75,7 +78,7 @@ const gravar = (arq, obj, bonito) => {
   if (existsSync(arq) && readFileSync(arq, 'utf8') === texto) return false;
   mkdirSync(dirname(arq), { recursive: true }); writeFileSync(arq, texto); return true;
 };
-const est = { app: 'gta6-leonida-mapa', tipo: 'estado-robo', versao: 1, aviso: 'Gerado pelo robô (scripts/resumir-mudancas.mjs). Códigos curtos dos ids já vistos em cada fonte, por subcategoria. Não edite.', fontes: Object.fromEntries(Object.keys(novoEstado).sort().map(k => [k, novoEstado[k]])) };
+const est = { app: 'gta6-leonida-mapa', tipo: 'estado-robo', versao: VERSAO_ESTADO, aviso: 'Gerado pelo robô (scripts/resumir-mudancas.mjs). Códigos curtos dos ids já vistos em cada fonte, por subcategoria. Não edite.', fontes: Object.fromEntries(Object.keys(novoEstado).sort().map(k => [k, novoEstado[k]])) };
 gravar(ARQ_ESTADO, est, true);
 if (!resumo || linha) gravar(ARQ_RESUMO, novoResumo, false);
 mkdirSync(dirname(ARQ_FRASE), { recursive: true });

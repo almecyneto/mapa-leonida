@@ -26,6 +26,7 @@ import { spawnSync } from 'node:child_process';
 import { FONTE_OPENGTA6, converterOpenGta6 } from '../src/fontes/opengta6.js';
 import { compactarMarcadores } from '../src/fontes/compactar.js';
 import { OG_DADOS, compilarBairros, compilarRuas } from './lib/og-geo.mjs';
+import { gravarIndice } from './lib/indice.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SAIDA = join(RAIZ, 'public', 'data', 'fontes');
@@ -188,12 +189,8 @@ async function main() {
   if (arg('gtadb', false)) { tentou++; try { await importarGtadb(); ok++; marcarOk('gtadb'); } catch (e) { aviso(`gtadb: ${e.message}`); } }
   if (fontes.length) {
     // mantém no índice as fontes que não foram atualizadas desta vez
-    const idxPath = join(SAIDA, 'index.json');
-    const antigo = existsSync(idxPath) ? JSON.parse(readFileSync(idxPath, 'utf8')).fontes ?? [] : [];
-    const porId = new Map(antigo.map(f => [f.id, f]));
-    fontes.forEach(f => porId.set(f.id, f));
-    writeFileSync(idxPath, JSON.stringify({ app: 'gta6-leonida-mapa', tipo: 'indice-fontes', atualizadoEm: new Date().toISOString(), fontes: [...porId.values()] }, null, 2));
-    console.log(`Índice: public/data/fontes/index.json (${porId.size} fonte${porId.size > 1 ? 's' : ''}).`);
+    const { gravou, total } = gravarIndice(join(SAIDA, 'index.json'), fontes);
+    console.log(`Índice: public/data/fontes/index.json (${total} fonte${total > 1 ? 's' : ''}${gravou ? '' : ', sem mudança'}).`);
   }
   // só falha de vez se nenhuma base deu certo (o que deu certo é publicado mesmo assim)
   process.exit(ok === 0 && tentou > 0 ? 1 : 0);

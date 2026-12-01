@@ -1162,7 +1162,7 @@ test('o que mudou nos dados (3.19): compara com a última leitura, junta o dia e
   const wikiTs = 'export const MISSOES: WikiMissao[] = [\n  ["Prologue", 0, "", "", 0],\n  ["Gone Fishing", 1, "Cal", "", 0],\n];\nexport const TROFEUS_WIKI: WikiTrofeu[] = [\n  ["Vice Got a Price!", "platinum", 0, "x", ""],\n];';
   const d0 = M.coletar({ opengta6: { marcadores: pins(40) }, gtadbTs, wikiTs, veiculos: { veiculos: [{ id: 'v-1', title: 'Infernus' }] } });
   assert.equal(d0.opengta6.length, 40); assert.deepEqual(d0.gtadb.map(x => [x.id, x.sub, x.t]), [['gd-l1', 'academia', 'Ajax Gym'], ['gd-l2', 'bar', 'Bar "Zé"']]);
-  assert.deepEqual(d0.missoes.map(x => x.id), ['missao:Prologue', 'missao:Gone Fishing']); assert.equal(d0.trofeus.length, 1); assert.equal(d0.veiculos[0].sub, 'veiculo');
+  assert.deepEqual(d0.missoes.map(x => x.id), ['missao:prologue', 'missao:gone fishing']); assert.equal(d0.trofeus.length, 1); assert.equal(d0.veiculos[0].sub, 'veiculo');
   const antes = M.retrato(d0.opengta6);
   assert.deepEqual(Object.keys(antes), ['bar', 'evento']);
   // hoje: saíram p0 e p1, entraram p40 e p41
@@ -1320,4 +1320,30 @@ test('gtadb (3.22): prédio sem nome com foto não engole o prédio com nome ao 
   const linhas = readFileSync(saida, 'utf8').split('\n').filter(l => /^ {2}\["L/.test(l)).map(l => JSON.parse(l.trim().replace(/,$/, '')));
   assert.deepEqual(linhas.map(l => [l[0], l[2]]), [['L2', "Aline's Thrift Store"]], 'fica o com nome; o sem nome sem foto e sem interesse não entra');
   rmSync(dir, { recursive: true, force: true });
+});
+
+test('robô sem commit à toa (3.22.1): índice só regrava quando muda e missão com outra maiúscula não vira notícia', async () => {
+  const { gravarIndice } = await import('../scripts/lib/indice.mjs');
+  const { mkdtempSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const dir = mkdtempSync(join(tmpdir(), 'indice-'));
+  const arq = join(dir, 'index.json');
+  const og = { id: 'opengta6', arquivo: 'opengta6.json', total: 10, geradoEm: '2026-11-28T00:00:00.000Z' };
+  const wiki = { id: 'gtawiki', arquivo: 'gtawiki.json', total: 5, geradoEm: '2026-11-30T00:00:00.000Z' };
+  assert.equal(gravarIndice(arq, [og, wiki], new Date('2026-12-01T00:00:00Z')).gravou, true, 'primeira vez grava');
+  const t1 = readFileSync(arq, 'utf8');
+  assert.equal(gravarIndice(arq, [og], new Date('2026-12-02T00:00:00Z')).gravou, false, 'nada mudou: não regrava');
+  assert.equal(readFileSync(arq, 'utf8'), t1, 'a data do índice fica igual');
+  assert.equal(gravarIndice(arq, [{ ...wiki, total: 6 }], new Date('2026-12-03T00:00:00Z')).gravou, true, 'mudou: grava');
+  const d = JSON.parse(readFileSync(arq, 'utf8'));
+  assert.equal(d.atualizadoEm, '2026-12-03T00:00:00.000Z'); assert.deepEqual(d.fontes.map(f => f.id), ['opengta6', 'gtawiki'], 'mantém as outras bases');
+  rmSync(dir, { recursive: true, force: true });
+  const M = await import('../scripts/lib/mudancas.mjs');
+  const ts = nome => `export const MISSOES: WikiMissao[] = [\n  ["${nome}", 4, "", "", 0],\n];`;
+  const a = M.coletar({ wikiTs: ts('Bird In The Hand') }).missoes, b = M.coletar({ wikiTs: ts('Bird in the Hand') }).missoes;
+  const r = M.compararFonte(M.retrato(a), b);
+  assert.equal(r.entraram.length, 0); assert.deepEqual(r.sairam, {}, 'só mudou a maiúscula: nada entrou nem saiu');
+  const res = readFileSync(new URL('../scripts/resumir-mudancas.mjs', import.meta.url), 'utf8');
+  assert.match(res, /if \(estado && \(estado\.versao \?\? 1\) < 2\) \{ delete antes\.missoes; delete antes\.trofeus; \}/, 'estado antigo: missões e troféus viram base de novo, sem notícia');
 });
