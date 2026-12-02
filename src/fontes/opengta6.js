@@ -19,6 +19,7 @@ import { CORRECOES_DE_PINS } from '../dados/conferido-no-jogo.js';
 
 export { FONTE_OPENGTA6 } from './opengta6-fonte.js';
 import { FONTE_OPENGTA6 } from './opengta6-fonte.js';
+import { compilarNomes, semHistoria } from './sem-historia.js';
 
 /** Foto real do lugar (captura do jogo), quando a base tem. Só aceita um arquivo de imagem dentro de screenshots/. */
 export function fotoDe(r) {
@@ -239,10 +240,7 @@ export function quandoDe(texto) {
   else if (/\b(during the day|daytime|day time|in daylight)\b/i.test(d)) out.push('de dia');
   if (/\bmorning\b/i.test(d)) out.push('de manhã');
   if (/\b(raining|rain|thunderstorm|storm)\b/i.test(d)) out.push('com chuva');
-  const cap = d.match(/\b(?:during|in) chapter (\d)\b/i) || d.match(/\bunlocked:\s*chapter (\d)/i);
-  if (cap) out.push(/unlocked/i.test(cap[0]) ? `a partir do capítulo ${cap[1]}` : `durante o capítulo ${cap[1]}`);
-  const missao = d.match(/\bafter (?:completing |finishing )?(?:the )?(?:chapter \d )?missions? ["“]([^"”]{2,60})["”]/i);
-  if (missao) out.push(`depois da missão “${missao[1].trim()}”`);
+  // 3.23 (zero spoiler): capítulo e missão não entram; quem precisa saber vê o aviso "com o avanço do jogo"
   return out;
 }
 /** A que o easter egg faz referência ("a nod to Dexter" → "Dexter"). */
@@ -268,7 +266,6 @@ export function etiquetasDe(r, sub) {
   }
   if (sub === 'evento' || sub === 'easter') {
     if (quandoDe(d).includes('à noite')) out.push('noite');
-    if (/\b(chapter \d|mission ["“])/i.test(d)) out.push('historia');
   }
   if ((sub === 'easter' || sub === 'evento') && referenciaDe(d)) out.push('referencia');
   return out;
@@ -330,8 +327,6 @@ function fichaDe(r, sub) {
     if (seg.length) ficha.seguranca = seg;
     const rast = d.match(/\b(no|standard|advanced) tracker\b/i);
     if (rast) ficha.rastreador = { no: 'Sem rastreador', standard: 'Padrão', advanced: 'Avançado' }[rast[1].toLowerCase()];
-    const cap = d.match(/\bchapter (\d)\b/i);
-    if (cap && !ficha.desbloqueio) ficha.desbloqueio = `Capítulo ${cap[1]}`;
   }
   if (sub === 'evento' || sub === 'easter') {
     const quando = quandoDe(d);
@@ -343,7 +338,7 @@ function fichaDe(r, sub) {
   if (sub === 'evento') {
     const premio = d.match(/\breward:\s*(?:the )?([^.)]{2,60})/i);
     if (premio) ficha.consequencia = `Recompensa: ${premio[1].trim().replace(/^adrenaline$/i, 'adrenalina')}`;
-    else if (/\bunlocks? (?:the |a )?side mission/i.test(d)) ficha.consequencia = 'Libera uma missão secundária';
+    else if (/\bunlocks? (?:the |a )?side mission/i.test(d)) ficha.consequencia = 'Libera uma atividade nova';
     else if (/\bunlocks? more races/i.test(d)) ficha.consequencia = 'Libera mais corridas';
     const ref = referenciaDe(d); if (ref) ficha.referencia = ref;
   }
@@ -461,7 +456,7 @@ export function traduzirDescricao(texto) {
  * @param {{ traducoes?: { nomes?: Record<string, string>, frases?: Record<string, string> } }} [opcoes] dicionário de tradução (public/data/traducoes/opengta6-pt.json)
  * @returns {{ marcadores: object[], relatorio: { total: number, convertidos: number, porSub: Record<string, number>, ignorados: Record<string, number>, foraDoMapa: number } }}
  */
-export function converterOpenGta6(lista, { traducoes, lugares } = {}) {
+export function converterOpenGta6(lista, { traducoes, lugares, nomesHistoria } = {}) {
   const rel = { total: 0, convertidos: 0, porSub: {}, ignorados: {}, foraDoMapa: 0, traduzidos: { nomes: 0, descricoes: 0, descricoesEmIngles: 0 } };
   const dicNomes = traducoes?.nomes ?? {}, dicFrases = traducoes?.frases ?? null;
   const out = [], vistos = new Set(), originais = new Map();
@@ -541,7 +536,12 @@ export function converterOpenGta6(lista, { traducoes, lugares } = {}) {
   const marcos = (Array.isArray(lista) ? lista : []).filter(r => r && /landmark/i.test(String(r.type || '')));
   const comArea = (Array.isArray(lista) ? lista : []).filter(r => r && typeof r.area === 'string' && r.area.trim());
   arrematarGuias(out, originais, { lugares: [...(Array.isArray(lugares) ? lugares : []), ...marcos], areas: [...(Array.isArray(lugares) ? lugares : []), ...comArea] }, dicNomes, rel);
-  return { marcadores: out, relatorio: rel };
+  // zero spoiler (3.23): nada que ligue à história; com os nomes das missões (só o robô tem), também a frase que cita uma pelo nome
+  const nomesDeLugar = out.flatMap(m => [m.title, m.tituloOriginal]); // nome de missão que também é nome de lugar ou ponto ("Coffee Break Cafe") não entra
+  const limpos = semHistoria(out, compilarNomes(Array.isArray(nomesHistoria) ? nomesHistoria : [], nomesDeLugar));
+  const iguais = new Set(out);
+  rel.semHistoria = { textosLimpos: limpos.filter(m => !iguais.has(m)).length, fora: out.length - limpos.length };
+  return { marcadores: limpos, relatorio: rel };
 }
 
 /*

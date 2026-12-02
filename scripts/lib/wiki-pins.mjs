@@ -7,8 +7,11 @@
  * e o link da página, e aparece no relatório (relatorio.semRegra) para ganhar uma regra depois. Assim nada novo do wiki
  * fica de fora. Só ficam de fora as marcações de região (cidade, bairro, condado), que não são pontos.
  * Os textos dos editores do wiki não são copiados: entram nome, posição e o link da página.
+ * Zero spoiler (3.23): páginas de missões (Strangers & Freaks) e pins com nome de missão ficam de fora, e tudo
+ * passa pelo filtro de src/fontes/sem-historia.js.
  */
 import { lerPinsLeonida } from './wiki.mjs';
+import { semHistoria } from '../../src/fontes/sem-historia.js';
 import { SERIES_CARTAS } from '../../src/fontes/opengta6.js';
 
 export const FONTE_GTAWIKI = {
@@ -60,7 +63,8 @@ const POR_NOME = [
 export function converterPinsWiki(paginas, ctx = {}) {
   const rel = { paginas: paginas.length, pins: 0, convertidos: 0, porSub: {}, ignoradas: {}, semRegra: {}, foraDoMapa: 0 };
   const out = [], vistos = new Set(), lugares = new Set();
-  const missaoPorSlug = new Map((ctx.missoes ?? []).map(m => [slug(m.nome), m]));
+  const nomesMissao = new Set((ctx.missoes ?? []).map(m => slug(m.nome)).filter(Boolean));
+  const ehMissao = (...ts) => ts.some(t => t && (nomesMissao.has(slug(t)) || [...nomesMissao].some(n => n.length > 6 && slug(t).startsWith(`${n}-`))));
   // várias variantes têm o mesmo nome-base (Stanier G2, Stanier G2 (táxi)…): guarda todas e escolhe pela página
   const veiculoPorNome = new Map();
   for (const v of ctx.veiculos ?? []) { const k = slug(v.title.replace(/\(.*?\)/g, '')); veiculoPorNome.set(k, [...(veiculoPorNome.get(k) ?? []), v]); }
@@ -75,16 +79,13 @@ export function converterPinsWiki(paginas, ctx = {}) {
     const pins = lerPinsLeonida(pg.texto);
     rel.pins += pins.length;
     const regra = POR_PAGINA.find(([re]) => re.test(pg.titulo))?.[1];
-    const usadosNaPagina = new Set(), porSecao = new Map();
+    const porSecao = new Map();
     for (const p of pins) {
       porSecao.set(p.secao, (porSecao.get(p.secao) ?? 0) + 1);
       let r = null;
-      if (regra === 'MISSAO') {
-        // ponto de início de missão secundária: id igual ao do item da lista (ms-…), então o progresso continua
-        const m = missaoPorSlug.get(slug(p.linha)), nome = m?.nome;
-        // o link vai para a página da missão (a mesma do item da lista)
-        if (nome && !usadosNaPagina.has(nome)) { usadosNaPagina.add(nome); r = { sub: 'secundaria', titulo: nome, id: `ms-${slug(nome)}`, missao: true, pagina: m.pagina || nome }; }
-      } else if (regra === 'CARTA') {
+      // 3.23 (zero spoiler): página de missões e pin com nome de missão não entram
+      if (regra === 'MISSAO' || ehMissao(pg.titulo, p.linha, p.titulo, p.guardar?.nome)) { rel.ignoradas[pg.titulo] = (rel.ignoradas[pg.titulo] || 0) + 1; continue; }
+      if (regra === 'CARTA') {
         const serie = SERIES_CARTAS.find(([, ks]) => ks.some(k => p.secao.toLowerCase().includes(k)))?.[0];
         if (serie) r = { sub: serie, titulo: `${p.secao}${p.linha ? ` #${p.linha}` : ''}` };
       } else if (typeof regra === 'function') {
@@ -109,20 +110,23 @@ export function converterPinsWiki(paginas, ctx = {}) {
       }
       const [wx, wy] = p.mundo;
       if (wx < 0 || wx > 1000 || wy < 0 || wy > 1396) { rel.foraDoMapa++; continue; }
-      // o mesmo lugar em duas páginas (ex.: a loja e a página do fabricante) vira um pin só; missões no mesmo ponto continuam separadas
+      // o mesmo lugar em duas páginas (ex.: a loja e a página do fabricante) vira um pin só
       const lugar = `${r.sub}:${Math.round(wx * 2)}:${Math.round(wy * 2)}`;
-      if (!r.missao) { if (lugares.has(lugar)) continue; lugares.add(lugar); }
+      if (lugares.has(lugar)) continue;
+      lugares.add(lugar);
       let id = r.id ?? `gw-${slug(`${pg.titulo}-${r.titulo}`)}`;
-      if (vistos.has(id)) { if (r.missao) continue; let n = 2; while (vistos.has(`${id}-${n}`)) n++; id = `${id}-${n}`; }
+      if (vistos.has(id)) { let n = 2; while (vistos.has(`${id}-${n}`)) n++; id = `${id}-${n}`; }
       vistos.add(id);
       out.push({
         id, title: r.titulo, region: '', subcategory: r.sub, coordinates: [wx, wy],
-        description: r.missao ? 'Ponto de início da missão, segundo o GTA Wiki.' : `Local segundo o GTA Wiki (página "${pg.titulo}").`,
+        description: `Local segundo o GTA Wiki (página "${pg.titulo}").`,
         howToSteps: [], requirements: { character: 'ambos' }, rewards: [], status: 'nao-verificado',
-        tags: ['fonte-externa', 'gtawiki', ...(r.missao ? ['missao'] : [])], fonte: FONTE_GTAWIKI.credito, fonteUrl: wikiUrl(r.pagina ?? pg.titulo),
+        tags: ['fonte-externa', 'gtawiki'], fonte: FONTE_GTAWIKI.credito, fonteUrl: wikiUrl(r.pagina ?? pg.titulo),
       });
       rel.convertidos++; rel.porSub[r.sub] = (rel.porSub[r.sub] || 0) + 1;
     }
   }
-  return { marcadores: out, relatorio: rel };
+  const limpos = semHistoria(out);
+  rel.convertidos = limpos.length;
+  return { marcadores: limpos, relatorio: rel };
 }

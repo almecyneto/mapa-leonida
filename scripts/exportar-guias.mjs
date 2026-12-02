@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
  * Exporta as listas completas de easter eggs e eventos aleatórios, no esquema unificado do guia (3.10),
- * com os nomes de campo pedidos para o portal: tipo_ativacao, prerequisitos (horario, clima, missao…),
+ * com os nomes de campo pedidos para o portal: tipo_ativacao, prerequisitos (horario, clima, personagem…),
  * etapas [], recompensa_ou_referencia, alertas. Lê as bases publicadas em public/data/fontes/ (as mesmas
  * que o site usa), então roda sem internet. Não muda nenhum arquivo do projeto.
  *
@@ -13,6 +13,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expandirBase } from '../src/fontes/compactar.js';
+import { semHistoriaMarcador } from '../src/fontes/sem-historia.js';
 import { TIPOS_ATIVACAO, subtituloDe, nomeCompletoDe, rotuloTipo, ehVeiculo } from '../src/fontes/guias-rotulos.js';
 import { TEMAS_EASTER } from '../src/dados/easter-eggs.js';
 const TEMA = Object.fromEntries(TEMAS_EASTER.map(t => [t.id, t.label]));
@@ -27,7 +28,7 @@ const idx = existsSync(join(pasta, 'index.json')) ? JSON.parse(readFileSync(join
 const pontos = [];
 for (const f of idx.fontes ?? []) {
   const p = join(pasta, f.arquivo);
-  if (existsSync(p)) for (const m of expandirBase(JSON.parse(readFileSync(p, 'utf8')))) pontos.push({ ...m, _fonte: f });
+  if (existsSync(p)) for (const m0 of expandirBase(JSON.parse(readFileSync(p, 'utf8')))) { const m = semHistoriaMarcador(m0); if (m) pontos.push({ ...m, _fonte: f }); } // zero spoiler (3.23)
 }
 
 // condados (src/dados/regioes.ts, lido como texto para não precisar do TypeScript aqui): o mesmo cálculo do app
@@ -39,7 +40,7 @@ const regiaoDe = c => (Array.isArray(c) ? REGIOES.find(r => dentro(c, r.poly))?.
 const ESQUEMA = {
   tipo_ativacao: Object.fromEntries(Object.entries(TIPOS_ATIVACAO).map(([k, v]) => [k, `${v.label}: ${v.dica}`])),
   veiculos: 'metodo_obtencao (o tipo de ativação do carro: Estacionado no Local, Dentro de Garagem, Escondido em Lugar Fechado, Dentro de Contêiner, Recompensa de Desafio ou Missão, Obtenção por Etapas, Só em Certo Horário, Via Evento ou Missão, Aparece às Vezes, Encomenda), variante (homenagem, rosa, dourada, roxa, única) e raridade { nivel: secreto | raro, motivos [] }',
-  prerequisitos: 'horario, clima, missao (progresso na história), personagem, itens [] e outros []; null = a fonte não diz',
+  prerequisitos: 'horario, clima, personagem, itens [] e outros []; null = a fonte não diz (sem spoiler: nada da história)',
   etapas: 'passo a passo numerado, em português, na ordem',
   recompensa_ou_referencia: 'desfecho [], recompensa [], dinheiro (ganho, em $ do jogo), custo (o que a cena pede), itens [] (pontos ligados), referencia + explicacao (referência cultural), relatos [] (relatos de jogadores, não confirmados)',
   alertas: 'avisos que a fonte dá (evento que continua dias depois, item que some, posição aproximada…)',
@@ -80,7 +81,7 @@ function item(m) {
       raridade: g?.raridade ? { nivel: g.raridade.nivel === 'secreto' ? 'secreto (escondido ou por etapas)' : 'raro (variante especial)', motivos: g.raridade.motivos } : null,
     } : {}),
     tipo_ativacao_id: g?.tipoAtivacao ?? null,
-    prerequisitos: { horario: nulo(p.horario), clima: nulo(p.clima), missao: nulo(p.missao), personagem: nulo(p.personagem), itens: nulo(p.itens), outros: nulo(p.outros) },
+    prerequisitos: { horario: nulo(p.horario), clima: nulo(p.clima), personagem: nulo(p.personagem), itens: nulo(p.itens), outros: nulo(p.outros) },
     etapas: g?.etapas ?? [],
     recompensa_ou_referencia: {
       desfecho: nulo(rr.desfecho), recompensa: nulo(rr.recompensa), dinheiro: rr.dinheiro ?? null, custo: rr.custo ?? null, itens: nulo(rr.itens),

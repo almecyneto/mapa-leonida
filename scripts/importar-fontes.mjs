@@ -77,7 +77,11 @@ async function importarOpenGta6() {
       catch (e) { if (!existsSync(cacheL)) throw e; console.warn(`  ! ${e.message}: usando a cópia anterior dos lugares`); lugares = JSON.parse(readFileSync(cacheL, 'utf8')); }
     }
   } catch (e) { console.warn(`  ! lugares com nome não baixados (${e.message}): seguem só os pontos`); }
-  const { marcadores, relatorio } = converterOpenGta6(JSON.parse(texto), { traducoes, lugares });
+  // zero spoiler (3.23): nomes das missões e capítulos guardados pelo importar-wiki (fora do site), para o filtro
+  let nomesHistoria = [];
+  try { nomesHistoria = JSON.parse(readFileSync(join(RAIZ, 'scripts', 'dados', 'nomes-da-historia.json'), 'utf8')).nomes ?? []; } catch { /* sem o arquivo: só as palavras (missão, capítulo…) */ }
+  const { marcadores, relatorio } = converterOpenGta6(JSON.parse(texto), { traducoes, lugares, nomesHistoria });
+  if (relatorio.semHistoria) console.log(`  zero spoiler: ${relatorio.semHistoria.textosLimpos} pontos com texto limpo, ${relatorio.semHistoria.fora} fora`);
   if (!marcadores.length) throw new Error('a base veio vazia ou num formato desconhecido; nada foi trocado');
   mkdirSync(SAIDA, { recursive: true });
   const destino = join(SAIDA, 'opengta6.json');
@@ -95,7 +99,8 @@ async function importarOpenGta6() {
       if (Array.isArray(antigo.marcadores) && antigo.marcadores.map(m => JSON.stringify(m)).join('\n') === linhas.join('\n')) geradoEm = antigo.geradoEm ?? geradoEm;
     } catch { /* arquivo antigo estragado: reescreve */ }
   }
-  const cabecalho = { app: 'gta6-leonida-mapa', tipo: 'fonte', fonte: FONTE_OPENGTA6, geradoEm, padrao,
+  // semHistoria: os pontos já passaram pelo filtro de spoiler aqui (com os nomes das missões): o app não refaz (3.23)
+  const cabecalho = { app: 'gta6-leonida-mapa', tipo: 'fonte', fonte: FONTE_OPENGTA6, geradoEm, semHistoria: 1, padrao,
     aviso: 'Pontos convertidos da base Open GTA 6 Map (fbritoferreira), sob CC BY 4.0. Nomes e descrições traduzidos para o português (public/data/traducoes/opengta6-pt.json); coordenadas convertidas para o mapa do site.', relatorio };
   writeFileSync(destino, JSON.stringify(cabecalho).replace(/}$/, ',"marcadores":[\n') + linhas.join(',\n') + '\n]}\n');
   console.log(`Open GTA 6 Map: ${relatorio.convertidos} de ${relatorio.total + (relatorio.lugares?.total ?? 0)} registros convertidos (${relatorio.foraDoMapa} fora do mapa)${relatorio.comFoto ? `, ${relatorio.comFoto} com foto real do lugar` : ""}.`);

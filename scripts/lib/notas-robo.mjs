@@ -3,7 +3,7 @@
  * classificar sozinho (tipos novos, páginas sem regra, frases em inglês). Lê só arquivos que já estão no repositório.
  */
 const soma = o => Object.values(o ?? {}).reduce((a, b) => a + (Number.isInteger(b) ? b : 0), 0);
-const EXTRA = { missao: ['missão', 'missões'], trofeu: ['troféu', 'troféus'], veiculo: ['veículo', 'veículos'] };
+const EXTRA = { trofeu: ['troféu', 'troféus'], veiculo: ['veículo', 'veículos'] };
 const pins = o => Object.entries(o ?? {}).filter(([k]) => !(k in EXTRA)).reduce((a, [, n]) => a + (Number.isInteger(n) ? n : 0), 0);
 const lista = (o, max = 6) => {
   const e = Object.entries(o ?? {}).filter(([, n]) => Number.isInteger(n) && n > 0).sort((a, b) => b[1] - a[1]);

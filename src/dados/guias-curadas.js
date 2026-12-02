@@ -36,9 +36,9 @@ export const GUIAS_CURADAS = {
     recompensaOuReferencia: { desfecho: ["Depois de deixar o caçador ferido no hospital, você ganha um rifle."] },
   },
   "og-random-event-026": {
-    prerequisitos: { missao: "Ter feito o roubo com o Donnie", outros: null },
-    etapas: ["Depois do roubo com o Donnie, passe por este trecho da rodovia.", "Os Kingfishers fecham a estrada e atiram em você."],
-    alertas: ["A fonte diz que o evento pode aparecer, não que aparece sempre."],
+    prerequisitos: { missao: null, outros: null },
+    etapas: ["Passe por este trecho da rodovia.", "Os Kingfishers fecham a estrada e atiram em você."],
+    alertas: ["A fonte diz que o evento pode aparecer, não que aparece sempre.", "Só aparece com o avanço do jogo."],
   },
   "og-random-event-027": {
     etapas: ["Junte as fotos de desaparecidos que aparecem pela região.", "Compare com os cartazes de desaparecidos de Port Gellhorn.", "Descubra onde cada foto foi tirada para ver se há ligação."],
@@ -56,8 +56,9 @@ export const GUIAS_CURADAS = {
     recompensaOuReferencia: { desfecho: ["O navio fantasma aparece."] },
   },
   "og-random-event-121": {
-    prerequisitos: { outros: ["Poder atacar as operações de drogas da Kolt & Associates (isso é liberado nessa missão)."] },
-    etapas: ["Depois da missão, passe por este trecho da rodovia.", "Eles jogam o seu carro para fora da estrada e tentam matar você."],
+    prerequisitos: { missao: null, outros: ["Poder atacar as operações de drogas da Kolt & Associates."] },
+    etapas: ["Passe por este trecho da rodovia.", "Eles jogam o seu carro para fora da estrada e tentam matar você."],
+    alertas: ["Só aparece com o avanço do jogo."],
   },
   "og-random-event-314": {
     prerequisitos: { outros: null },
@@ -73,11 +74,11 @@ export const GUIAS_CURADAS = {
       "Liberte os presos.",
       "Antes de escapar, pegue a escopeta CPD Moreland 850 no porta-malas aberto da viatura à direita da saída.",
     ],
-    dicas: ["É a missão secreta “By Invitation Only”."],
     alertas: ["Se você escapar sem pegar a escopeta, pode perder a arma para sempre."],
   },
   "og-random-event-420": {
-    prerequisitos: { missao: "Ter terminado todas as missões do Kyle e deixado ele vivo", outros: null },
+    prerequisitos: { missao: null, outros: null },
+    alertas: ["Só aparece com o avanço do jogo."],
     etapas: ["Vá até o ponto marcado no mapa.", "O Kyle aparece aqui depois de matar todo mundo."],
     recompensaOuReferencia: { recompensa: ["Saque fácil deixado no local."] },
   },

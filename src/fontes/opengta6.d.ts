@@ -10,7 +10,7 @@ export interface RelatorioConversao {
 }
 /** Dicionário de tradução (public/data/traducoes/opengta6-pt.json). */
 export interface TraducoesOpenGta6 { nomes?: Record<string, string>; frases?: Record<string, string> }
-export declare function converterOpenGta6(lista: unknown, opcoes?: { traducoes?: TraducoesOpenGta6; lugares?: unknown }): { marcadores: Record<string, unknown>[]; relatorio: RelatorioConversao };
+export declare function converterOpenGta6(lista: unknown, opcoes?: { traducoes?: TraducoesOpenGta6; lugares?: unknown; nomesHistoria?: string[] }): { marcadores: Record<string, unknown>[]; relatorio: RelatorioConversao };
 /** Espécies citadas numa área de caça ("javalis, panteras de Leonida…"), em português. */
 export declare function animaisDe(texto: string): string[];
 /** Frases da descrição, divididas do mesmo jeito que o dicionário. */

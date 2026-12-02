@@ -16,12 +16,12 @@ export const TIPOS_ATIVACAO = {
   garagem: { label: 'Dentro de Garagem', curto: 'Garagem', dica: 'Fica dentro de uma garagem fechada.' },
   escondido: { label: 'Escondido em Lugar Fechado', curto: 'Escondido', dica: 'Fica num galpão, celeiro, hangar, bunker ou outro lugar fechado.' },
   container: { label: 'Dentro de Contêiner', curto: 'Contêiner', dica: 'Fica trancado num contêiner: precisa abrir.' },
-  recompensa: { label: 'Recompensa de Desafio ou Missão', curto: 'Recompensa', dica: 'Você ganha completando algo (desafio, coleção, missão).' },
+  recompensa: { label: 'Recompensa de Desafio', curto: 'Recompensa', dica: 'Você ganha completando algo (desafio, coleção, atividade).' },
   spawn: { label: 'Aparece às Vezes', curto: 'Às vezes', dica: 'Nem sempre está no lugar.' },
   encomenda: { label: 'Encomenda', curto: 'Encomenda', dica: 'Um contato pede este veículo.' },
 };
 /* Nos veículos, os tipos que também valem para eventos ganham um nome que fala de conseguir o carro. */
-const NOME_NO_VEICULO = { etapas: 'Obtenção por Etapas', 'horario-clima': 'Só em Certo Horário', encontro: 'Via Evento ou Missão', pistas: 'Seguindo Pistas' };
+const NOME_NO_VEICULO = { etapas: 'Obtenção por Etapas', 'horario-clima': 'Só em Certo Horário', encontro: 'Via Evento', pistas: 'Seguindo Pistas' };
 export const SUBS_DE_VEICULO = ['especial', 'spawn', 'encomenda', 'wyman', 'unico', 'abandonado', 'gratis'];
 export const ehVeiculo = sub => SUBS_DE_VEICULO.includes(sub);
 /** Nome do tipo, conforme a camada (no carro, "Múltiplas Etapas" vira "Obtenção por Etapas"). */

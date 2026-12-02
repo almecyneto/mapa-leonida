@@ -9,7 +9,7 @@ import { hashId } from '../../src/novos.js';
 
 export const MAX_DIAS = 30, MAX_NOVOS_DIA = 40;
 /** Subcategorias "de catálogo" (não são pins do mapa): contam à parte no resumo. */
-export const EXTRAS = { missao: ['missão', 'missões'], trofeu: ['troféu', 'troféus'], veiculo: ['veículo', 'veículos'] };
+export const EXTRAS = { trofeu: ['troféu', 'troféus'], veiculo: ['veículo', 'veículos'] };
 
 const str = v => (typeof v === 'string' ? v : '');
 /** Strings "…" de uma linha de array gerada (JSON), na ordem. */
@@ -35,10 +35,8 @@ export function coletar(d) {
     }).filter(Boolean);
   }
   if (typeof d.wikiTs === 'string') {
-    const missoes = bloco(d.wikiTs, 'MISSOES').split('\n').filter(l => /^\s*\["/.test(l)).map(l => textos(l)[0]).filter(Boolean);
     const trofeus = bloco(d.wikiTs, 'TROFEUS_WIKI').split('\n').filter(l => /^\s*\["/.test(l)).map(l => textos(l)[0]).filter(Boolean);
-    // id sem diferença de maiúscula: "Bird In The Hand" → "Bird in the Hand" no wiki é a mesma missão (3.22.1)
-    if (missoes.length) out.missoes = missoes.map(n => ({ id: `missao:${n.toLowerCase()}`, sub: 'missao', t: n.slice(0, 80) }));
+    // 3.23 (zero spoiler): missões não entram no resumo (nem estão mais no arquivo); id do troféu sem diferença de maiúscula (3.22.1)
     if (trofeus.length) out.trofeus = trofeus.map(n => ({ id: `trofeu:${n.toLowerCase()}`, sub: 'trofeu', t: n.slice(0, 80) }));
   }
   if (d.veiculos && Array.isArray(d.veiculos.veiculos)) {

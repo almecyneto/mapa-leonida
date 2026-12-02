@@ -74,9 +74,10 @@ test('mapa do wiki: pins com contexto e conversão por página', () => {
     { titulo: 'Hauler', texto: '{{LeonidaDayMap|x:-1000, y:1000}}' },
     { titulo: 'Some Random Page', texto: '{{LeonidaDayMap|x:0, y:0}}' },
   ], { missoes, veiculos });
-  const ms = marcadores.filter(m => m.subcategory === 'secundaria');
-  assert.deepEqual(ms.map(m => m.id), ['ms-catch-a-bigger-fish', 'ms-search-for-tree-effigies', 'ms-brother-to-brother', 'ms-attend-eddie-acosta-s-party']);
-  assert.equal(ms[2].title, 'Brother to Brother', 'nome da lista oficial de missões');
+  // 3.23 (zero spoiler): a página de missões (Strangers & Freaks) não vira pin nenhum, nem "outro"
+  assert.ok(!marcadores.some(m => m.subcategory === 'secundaria' || m.id.startsWith('ms-')), 'missão não vira pin');
+  assert.ok(!marcadores.some(m => /Effigies|Bigger Fish|Brother to Brother|Eddie Acosta/.test(m.title)), 'nada com nome de missão');
+  assert.equal(relatorio.ignoradas['Strangers & Freaks in GTA VI'], 6, 'os 6 pins da página de missões ficam de fora (e vão para o relatório)');
   assert.equal(marcadores.filter(m => m.subcategory === 'playlist').length, 2);
   assert.match(marcadores.find(m => m.subcategory === 'playlist').title, /^Pôster de playlist \(The Sniper of La Perle\): Aunt Zola’s Soul Food - La Perle$/);
   assert.equal(marcadores.find(m => m.subcategory === 'loja-armas').title, 'Iron & Oak');
@@ -86,7 +87,6 @@ test('mapa do wiki: pins com contexto e conversão por página', () => {
   assert.equal(relatorio.semRegra['Some Random Page'], 1, 'página sem regra vai para o relatório');
   const outro = marcadores.find(m => m.subcategory === 'outro' && /Some_Random_Page$/.test(m.fonteUrl));
   assert.equal(outro.title, 'Some Random Page');
-  assert.ok(marcadores.some(m => m.subcategory === 'outro' && /^Search for Tree Effigies/.test(m.title)), 'os outros pontos da missão (efígies) também entram');
   // 3.20.1: regras novas para páginas que apareceram no wiki
   const r2 = converterPinsWiki([
     { titulo: 'Gyms in GTA VI', texto: '== Zenith ==\n=== Locations ===\n{{LeonidaDayMap|x:1000, y:-1000, title:Zenith}}\n== Ajax Gym ==\n=== Locations ===\n{{LeonidaDayMap|x:1400, y:-900, title:Ajax Gym}}' },
@@ -208,11 +208,51 @@ test('local das missões no wiki: infobox (com "(start)"), {{Location}} e frase 
   assert.deepEqual(lerLocalMissao(ib('') + "'''Prologue''' is the first mission in {{VI}}, involving [[Jason Duval]] and [[Lucia Caminos]]."), []);
 });
 
-test('missões com local viram pin (mesmo id do item da lista) e o aproximado avisa', () => {
+test('zero spoiler (3.23): nada da história no app, nos dados e no robô', async () => {
   const src = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.match(src, /function pinsDeMissao/);
-  assert.match(src, /list = \[\.\.\.list, \.\.\.pinsDeMissao\(list\)\]/);
-  assert.match(src, /Local aproximado: o pin marca/);
+  assert.doesNotMatch(src, /function pinsDeMissao|SpoilerCtx|MISSOES|CAPITULOS_WIKI|cat\('historia'/, 'sem missões, capítulos e modo sem spoiler no app');
+  assert.match(src, /const lista: unknown\[\] = opcoes\.jaSemHistoria \? raw : semHistoria\(raw as unknown\[\]\)/, 'toda base passa pelo filtro ao entrar no app (menos a que o robô já filtrou)');
+  assert.match(readFileSync(new URL('../scripts/importar-fontes.mjs', import.meta.url), 'utf8'), /semHistoria: 1, padrao/, 'o robô marca a base filtrada');
+  const wb = readFileSync(new URL('../src/wiki-base.ts', import.meta.url), 'utf8');
+  assert.doesNotMatch(wb, /MISSOES|CAPITULOS_WIKI|Complete Chapter|final mission/, 'o arquivo do wiki não traz missões nem troféus da história');
+  const { tirarHistoria, semHistoriaMarcador, trofeuDaHistoria, compilarNomes, avisoDeProgresso } = await import('../src/fontes/sem-historia.js');
+  // frase, trecho e parêntese
+  assert.equal(tirarHistoria('Contêiner SCOOP. Precisa do cortador (Capítulo 3).'), 'Contêiner SCOOP. Precisa do cortador.');
+  assert.equal(tirarHistoria('Depois do Capítulo 1, embaixo da escada: a cobra Dolores com os ovos.'), 'Embaixo da escada: a cobra Dolores com os ovos.');
+  assert.equal(tirarHistoria('Brian paga por narcóticos; Liberado: Capítulo 1; Joias: baixo'), 'Brian paga por narcóticos; Joias: baixo');
+  assert.equal(tirarHistoria('Arma única, perto do lago. Recompensa da missão do Kirk.'), 'Arma única, perto do lago.');
+  assert.equal(tirarHistoria('Na frente do Isla Tropical do Brian há um Twinstripe Vigero.'), 'Na frente do Isla Tropical do Brian há um Twinstripe Vigero.', 'texto revisado: personagem sem história fica');
+  // texto da fonte ainda em inglês: sem revisão, frase com personagem da história também sai
+  assert.equal(tirarHistoria('After his death, in the office desk. (texto da fonte, em inglês)'), 'In the office desk. (texto da fonte, em inglês)');
+  assert.equal(tirarHistoria('Unique pistol in a garage. The garage only opens after you finish the main story. (texto da fonte, em inglês)'), 'Unique pistol in a garage. (texto da fonte, em inglês)');
+  assert.equal(tirarHistoria("Right behind Brian's lockup. Contents are random. (texto da fonte, em inglês)"), 'Contents are random. (texto da fonte, em inglês)');
+  // nome de missão sem a palavra "missão" (só o robô conhece os nomes); nome de lugar não entra
+  const re = compilarNomes(['Hey Arnold', 'Ocean Beach', 'Sunset'], ['Ocean Beach']);
+  assert.equal(tirarHistoria('A casa de Brian e Lori. Como aparece no fim de Hey Arnold.', re), 'A casa de Brian e Lori.');
+  assert.equal(tirarHistoria('Bar em Ocean Beach.', re), 'Bar em Ocean Beach.', 'Ocean Beach é bairro: fica');
+  assert.equal(tirarHistoria('Como no fim de Hey Arnold. Fica em Key Lento.', compilarNomes(['Hey Arnold!'])), 'Fica em Key Lento.', 'pontuação do fim do nome não atrapalha');
+  // aviso neutro
+  assert.equal(avisoDeProgresso('na mesa, só no Capítulo 1'), 'Some com o avanço do jogo: pegue cedo.');
+  assert.equal(avisoDeProgresso('Liberado no capítulo final.'), 'Só aparece com o avanço do jogo.');
+  // ponto inteiro
+  assert.equal(semHistoriaMarcador({ id: 'ms-x', subcategory: 'secundaria', title: 'Missão', description: '' }), null, 'missão sai inteira');
+  const ev = semHistoriaMarcador({ id: 'og-y', subcategory: 'evento', title: 'Cartazes (missão secundária)', description: 'No Capítulo 2, alguém mexe na caçamba.', tags: ['historia', 'noite'],
+    ficha: { gatilho: 'Durante o capítulo 2' }, guia: { prerequisitos: { missao: 'Durante o capítulo 2', horario: 'À noite' }, etapas: ['Vá até o ponto.'] } });
+  assert.equal(ev.title, 'Cartazes');
+  assert.equal(ev.description, 'Alguém mexe na caçamba.');
+  assert.deepEqual(ev.tags, ['noite']);
+  assert.equal(ev.ficha.gatilho, undefined);
+  assert.deepEqual(ev.guia.prerequisitos, { horario: 'À noite' });
+  // troféus da história
+  assert.deepEqual(['Complete Chapter 2.', 'Complete Gone Fishing.', 'Complete the final mission for Andy.', 'Complete The Cartel Heist.', 'Complete 250 Stunts.', 'Complete an arcade game.', 'Try each type of activity once.'].map(trofeuDaHistoria),
+    [true, true, true, true, false, false, false]);
+  // revisados à mão: cada id existe na base e o texto revisado não tem história
+  const { TEXTOS_SEM_HISTORIA } = await import('../src/dados/sem-historia.js');
+  const { RE_HISTORIA } = await import('../src/fontes/sem-historia.js');
+  for (const [id, r] of Object.entries(TEXTOS_SEM_HISTORIA)) {
+    assert.match(id, /^og-/);
+    for (const [k, v] of Object.entries(r)) if (k !== 'aviso') assert.doesNotMatch(JSON.stringify(v), RE_HISTORIA, `${id}.${k}`);
+  }
 });
 
 test('tudo que abre leva ao mapa: peixes nos pontos de pesca, veículo vai aos pins ou a onde costuma aparecer', () => {
@@ -365,8 +405,9 @@ test('guia de interação: tipo de ativação, horário, dinheiro e passos saem 
   assert.deepEqual(gs.dinheiroDe('help push it out for $200'), { ganho: 200, custo: 0 });
   assert.deepEqual(gs.dinheiroDe('a man asks you for $2,000'), { ganho: 0, custo: 2000 });
   assert.deepEqual(gs.dinheiroDe('roughly $1.8k in drugs'), { ganho: 1800, custo: 0 });
-  assert.equal(gs.missaoDe('After completing the chapter 2 mission "Slam Dunk" and gain'), 'Depois da missão “Slam Dunk” (capítulo 2)');
-  assert.equal(gs.missaoDe('During Chapter 2, a dumpster diver'), 'Durante o capítulo 2');
+  // 3.23 (zero spoiler): missão e capítulo não viram requisito
+  assert.equal(gs.missaoDe('After completing the chapter 2 mission "Slam Dunk" and gain'), '');
+  assert.equal(gs.missaoDe('During Chapter 2, a dumpster diver'), '');
   assert.ok(gs.ehImperativo('Ajude a empurrar a van para fora da lama.'));
   assert.ok(gs.ehImperativo('Com a faca, suba ao topo do farol'));
   assert.ok(!gs.ehImperativo('Dois homens estão com a van atolada.'));
@@ -635,7 +676,7 @@ test('base compacta: ida e volta sem perder nada (crédito, etiquetas, fotos e c
   assert.equal(expandirBase({ padrao: { ...padrao, foto: { ...foto, base: 'javascript:' } }, marcadores: [{ id: 'd', coordinates: [0, 0], foto: 'x.jpg' }] })[0].midia, undefined, 'foto só com endereço https');
 });
 
-test('novos no mapa e modo sem spoiler', async () => {
+test('novos no mapa (e o modo sem spoiler saiu em 3.23)', async () => {
   const ts = await import('typescript').catch(() => import('/opt/npm-tools/node_modules/typescript/lib/typescript.js')).catch(() => null);
   if (!ts) return;
   const src = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
@@ -670,16 +711,8 @@ test('novos no mapa e modo sem spoiler', async () => {
   const antigo = JSON.stringify({ em: '2026-11-01T00:00:00Z', h: ids.map(N.hashId).join('.') });
   const migrado = N.atualizarNovos(N.lerEstado(null, antigo), [...ids, 'novo-3'], depois(1));
   assert.deepEqual(migrado.novos, ['novo-3'], 'aceita o resumo da versão anterior');
-  const spJs = fatia('const CHAVE_CAPITULO', '/** Cópia da missão sem nada');
-  const sp = new Function('localStorage', 'CAPITULOS_WIKI', `${spJs}; return { escondido, nomeDoCapitulo };`)({ getItem: () => null }, { 0: 'Prologue', 3: 'Nome do 3' });
-  const m3 = { id: 'ms-x', subcategory: 'principal', chapter: 3 };
-  assert.equal(sp.escondido(m3, null), false, 'desligado: mostra tudo');
-  assert.equal(sp.escondido(m3, 2), true, 'capítulo 3 escondido para quem está no 2');
-  assert.equal(sp.escondido(m3, 3), false);
-  assert.equal(sp.escondido({ ...m3, subcategory: 'secundaria' }, 0), false, 'secundárias não têm capítulo');
-  assert.equal(sp.escondido(m3, 2, new Set(['ms-x'])), false, 'pediu para ver');
-  assert.equal(sp.nomeDoCapitulo(3, 2), '', 'nome do capítulo à frente também some');
-  assert.equal(sp.nomeDoCapitulo(3, null), 'Nome do 3');
+  // 3.23 (zero spoiler): o modo sem spoiler saiu junto com a história (nada para esconder); a escolha antiga é apagada
+  assert.match(src, /localStorage\.removeItem\('o-corre:capitulo'\)/);
 });
 
 test('dados tirados do texto da fonte: garagem, rosa, homenagem, quando aparece, recompensa e referência', async () => {
@@ -689,8 +722,8 @@ test('dados tirados do texto da fonte: garagem, rosa, homenagem, quando aparece,
   assert.equal(og.maiorValorDe('around $1,500'), 1500);
   assert.equal(og.maiorValorDe('sem dinheiro'), 0);
   assert.deepEqual(og.quandoDe('robbing the liquor store late at night'), ['à noite']);
-  assert.deepEqual(og.quandoDe('After completing the chapter 2 mission "Slam Dunk" you can'), ['depois da missão “Slam Dunk”']);
-  assert.deepEqual(og.quandoDe('During Chapter 2, a dumpster diver'), ['durante o capítulo 2']);
+  assert.deepEqual(og.quandoDe('After completing the chapter 2 mission "Slam Dunk" you can'), [], '3.23: missão não vira "quando aparece"');
+  assert.deepEqual(og.quandoDe('During Chapter 2, a dumpster diver'), [], '3.23: capítulo também não');
   assert.equal(og.referenciaDe('a nod to Dexter: plastic wrap'), 'Dexter');
   assert.equal(og.referenciaDe('The apartment from the Dexter series, with items'), 'Dexter (série)');
   assert.equal(og.referenciaDe('A nod to Grove Street from GTA San Andreas.'), 'Grove Street (GTA San Andreas)');
@@ -909,11 +942,13 @@ test('easter eggs (3.13): os 71 revisados, com tema, foto descrita, contexto, on
   try { pins = JSON.parse(readFileSync(new URL('../public/data/fontes/opengta6.json', import.meta.url), 'utf8')).marcadores; } catch { /* sem o arquivo gerado */ }
   if (pins) {
     const ees = pins.filter(m => m.subcategory === 'easter');
-    assert.equal(ees.length, 71);
+    // a base cresce sozinha (3.23: 154): os 71 revisados continuam lá, revisados e com tema; os novos entram com o guia automático
+    assert.ok(ees.length >= 71, 'pelo menos os 71 revisados');
+    for (const id of Object.keys(GUIAS_EASTER)) { const m = ees.find(x => x.id === id); assert.ok(m?.guia?.curado && m.guia.temas?.length, `${id}: revisado e com tema`); }
     for (const m of ees) {
-      assert.ok(m.guia?.curado && m.guia.temas?.length, `${m.id}: revisado e com tema`);
+      assert.ok(m.guia, `${m.id}: tem guia`);
       assert.doesNotMatch(m.title, /^easter egg:/i);
-      if (m.foto) assert.ok(m.guia.naFoto, `${m.id}: tem foto e falta dizer o que aparece nela`);
+      if (m.foto && m.guia.curado) assert.ok(m.guia.naFoto, `${m.id}: tem foto e falta dizer o que aparece nela`);
       for (const l of m.guia.ligados ?? []) assert.ok(pins.some(x => x.id === l.id) && l.titulo, `${m.id}: ligado ${l.id}`);
     }
     assert.ok(ees.filter(m => m.guia.local?.area).length >= 60, 'onde fica');
@@ -1177,7 +1212,7 @@ test('o que mudou nos dados (3.19): compara com a última leitura, junta o dia e
   const wikiTs = 'export const MISSOES: WikiMissao[] = [\n  ["Prologue", 0, "", "", 0],\n  ["Gone Fishing", 1, "Cal", "", 0],\n];\nexport const TROFEUS_WIKI: WikiTrofeu[] = [\n  ["Vice Got a Price!", "platinum", 0, "x", ""],\n];';
   const d0 = M.coletar({ opengta6: { marcadores: pins(40) }, gtadbTs, wikiTs, veiculos: { veiculos: [{ id: 'v-1', title: 'Infernus' }] } });
   assert.equal(d0.opengta6.length, 40); assert.deepEqual(d0.gtadb.map(x => [x.id, x.sub, x.t]), [['gd-l1', 'academia', 'Ajax Gym'], ['gd-l2', 'bar', 'Bar "Zé"']]);
-  assert.deepEqual(d0.missoes.map(x => x.id), ['missao:prologue', 'missao:gone fishing']); assert.equal(d0.trofeus.length, 1); assert.equal(d0.veiculos[0].sub, 'veiculo');
+  assert.equal(d0.missoes, undefined, '3.23 (zero spoiler): missão não entra no resumo'); assert.equal(d0.trofeus.length, 1); assert.equal(d0.veiculos[0].sub, 'veiculo');
   const antes = M.retrato(d0.opengta6);
   assert.deepEqual(Object.keys(antes), ['bar', 'evento']);
   // hoje: saíram p0 e p1, entraram p40 e p41
@@ -1187,17 +1222,18 @@ test('o que mudou nos dados (3.19): compara com a última leitura, junta o dia e
   assert.match(M.compararFonte(antes, M.coletar({ opengta6: { marcadores: pins(10) } }).opengta6).suspeito, /sumiram/, 'leitura quebrada não vira notícia');
   const resumo1 = M.registrar(null, { dia: '2026-11-30', entraram: r.entraram, sairam: r.sairam, total: 40 });
   assert.equal(resumo1.dias.length, 1); assert.deepEqual(resumo1.dias[0].entraram, { evento: 1, bar: 1 });
-  const resumo2 = M.registrar(resumo1, { dia: '2026-11-30', entraram: [{ id: 'missao:X', sub: 'missao', t: 'X' }], sairam: {}, total: 40 });
-  assert.equal(resumo2.dias.length, 1, 'mesmo dia: soma'); assert.equal(resumo2.dias[0].entraram.missao, 1); assert.equal(resumo2.dias[0].novos.length, 3);
-  assert.equal(resumo1.dias[0].entraram.missao, undefined, 'não mexe no resumo antigo');
+  const resumo2 = M.registrar(resumo1, { dia: '2026-11-30', entraram: [{ id: 'trofeu:x', sub: 'trofeu', t: 'X' }], sairam: {}, total: 40 });
+  assert.equal(resumo2.dias.length, 1, 'mesmo dia: soma'); assert.equal(resumo2.dias[0].entraram.trofeu, 1); assert.equal(resumo2.dias[0].novos.length, 3);
+  assert.equal(resumo1.dias[0].entraram.trofeu, undefined, 'não mexe no resumo antigo');
   const resumo3 = M.registrar(resumo2, { dia: '2026-12-01', entraram: [], sairam: {}, total: 40 });
   assert.equal(resumo3.dias.length, 1, 'dia sem mudança não entra');
-  assert.equal(M.frase(r.entraram, r.sairam), '+2 pontos, 2 saíram'); assert.equal(M.frase([{ id: 'a', sub: 'missao' }], { bar: 1 }), '1 saiu · +1 missão'); assert.equal(M.frase([], {}), '');
+  assert.equal(M.frase(r.entraram, r.sairam), '+2 pontos, 2 saíram'); assert.equal(M.frase([{ id: 'a', sub: 'trofeu' }], { bar: 1 }), '1 saiu · +1 troféu'); assert.equal(M.frase([], {}), '');
   // leitura no app
   const lido = V.mudancasValidas(resumo2);
   assert.equal(lido.dias[0].novos[0].titulo, 'Ponto 40'); assert.equal(V.pinsNa(lido.dias[0].entraram), 2);
   assert.equal(V.mudancasValidas({ tipo: 'outro', dias: [] }), null); assert.equal(V.mudancasValidas(null), null);
   assert.deepEqual(V.mudancasValidas({ tipo: 'mudancas', dias: [{ dia: 'ontem', entraram: { a: 1 } }, { dia: '2026-01-01', entraram: { 'X Y': 1 } }] }).dias, [], 'dia ou subcategoria estranhos saem');
+  assert.deepEqual(V.mudancasValidas({ tipo: 'mudancas', dias: [{ dia: '2026-11-30', entraram: { missao: 1 }, novos: [['ms-x', 'Nome da missão', 'missao']] }] }).dias, [], '3.23: missão de resumo antigo não aparece');
   assert.equal(V.diaCurto('2026-11-30', new Date(2026, 10, 30)), '30/11'); assert.equal(V.diaCurto('2025-11-30', new Date(2026, 10, 30)), '30/11/2025');
   // o robô roda o resumo e grava estado e resumo; os dois ficam fora do zip do projeto
   const wf = readFileSync(new URL('../.github/workflows/atualizar-dados.yml', import.meta.url), 'utf8');
@@ -1337,7 +1373,7 @@ test('gtadb (3.22): prédio sem nome com foto não engole o prédio com nome ao 
   rmSync(dir, { recursive: true, force: true });
 });
 
-test('robô sem commit à toa (3.22.1): índice só regrava quando muda e missão com outra maiúscula não vira notícia', async () => {
+test('robô sem commit à toa (3.22.1): índice só regrava quando muda e troféu com outra maiúscula não vira notícia', async () => {
   const { gravarIndice } = await import('../scripts/lib/indice.mjs');
   const { mkdtempSync, rmSync } = await import('node:fs');
   const { tmpdir } = await import('node:os');
@@ -1355,10 +1391,11 @@ test('robô sem commit à toa (3.22.1): índice só regrava quando muda e missã
   assert.equal(d.atualizadoEm, '2026-12-03T00:00:00.000Z'); assert.deepEqual(d.fontes.map(f => f.id), ['opengta6', 'gtawiki'], 'mantém as outras bases');
   rmSync(dir, { recursive: true, force: true });
   const M = await import('../scripts/lib/mudancas.mjs');
-  const ts = nome => `export const MISSOES: WikiMissao[] = [\n  ["${nome}", 4, "", "", 0],\n];`;
-  const a = M.coletar({ wikiTs: ts('Bird In The Hand') }).missoes, b = M.coletar({ wikiTs: ts('Bird in the Hand') }).missoes;
+  const ts = nome => `export const TROFEUS_WIKI: WikiTrofeu[] = [\n  ["${nome}", "bronze", 5, "x", ""],\n];`;
+  const a = M.coletar({ wikiTs: ts('Top Of The World') }).trofeus, b = M.coletar({ wikiTs: ts('Top of the World') }).trofeus;
   const r = M.compararFonte(M.retrato(a), b);
   assert.equal(r.entraram.length, 0); assert.deepEqual(r.sairam, {}, 'só mudou a maiúscula: nada entrou nem saiu');
   const res = readFileSync(new URL('../scripts/resumir-mudancas.mjs', import.meta.url), 'utf8');
-  assert.match(res, /if \(estado && \(estado\.versao \?\? 1\) < 2\) \{ delete antes\.missoes; delete antes\.trofeus; \}/, 'estado antigo: missões e troféus viram base de novo, sem notícia');
+  assert.match(res, /if \(estado && \(estado\.versao \?\? 1\) < 3\) \{ delete antes\.missoes; delete antes\.trofeus; \}/, 'estado antigo: troféus viram base de novo, sem notícia');
+  assert.match(res, /delete antes\.missoes;/, '3.23: missões saem do estado do robô');
 });

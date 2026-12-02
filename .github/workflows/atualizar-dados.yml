@@ -37,6 +37,7 @@ on:
       - 'src/fontes/**'
       - 'scripts/importar-fontes.mjs'
       - 'scripts/importar-wiki.mjs'
+      - 'src/dados/**'
       - 'scripts/baixar-imagens-veiculos.mjs'
       - 'scripts/gerar_gtadb.py'
       - 'scripts/resumir-mudancas.mjs'
@@ -108,6 +109,7 @@ jobs:
           if [ -d public/imagens/veiculos ]; then git add public/imagens/veiculos; fi
           if [ -f public/data/mudancas.json ]; then git add public/data/mudancas.json; fi
           if [ -d scripts/estado ]; then git add scripts/estado; fi
+          if [ -f scripts/dados/nomes-da-historia.json ]; then git add scripts/dados/nomes-da-historia.json; fi
           if git diff --cached --quiet; then
             echo "Nada mudou nas bases."
           else

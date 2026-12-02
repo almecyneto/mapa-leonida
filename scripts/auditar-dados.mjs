@@ -25,8 +25,8 @@ for (const f of idx.fontes ?? []) {
 
 const TEMAS = {
   veiculos: { nome: 'Veículos (especiais, spawns, encomendas, peças do Wyman)', subs: ['especial', 'spawn', 'encomenda', 'wyman'], campos: ['aparece', 'referencia', 'ferramenta', 'rastreador'], etiquetas: ['raro', 'secreto', 'variante-rara', 'garagem', 'rosa', 'homenagem', 'noite'] },
-  eventos: { nome: 'Eventos aleatórios', subs: ['evento'], campos: ['gatilho', 'pagamento', 'consequencia', 'referencia'], etiquetas: ['noite', 'historia', 'referencia'] },
-  easter: { nome: 'Easter eggs', subs: ['easter'], campos: ['gatilho', 'referencia', 'recompensa'], etiquetas: ['noite', 'historia', 'referencia'] },
+  eventos: { nome: 'Eventos aleatórios', subs: ['evento'], campos: ['gatilho', 'pagamento', 'consequencia', 'referencia'], etiquetas: ['noite', 'referencia'] },
+  easter: { nome: 'Easter eggs', subs: ['easter'], campos: ['gatilho', 'referencia', 'recompensa'], etiquetas: ['noite', 'referencia'] },
 };
 const vago = m => !m.description || m.description.replace(/\(.*?\)/g, '').trim().length < 25;
 const rel = { geradoEm: new Date().toISOString(), atualizadoEm: idx.atualizadoEm ?? null, totalPontos: pontos.length, temas: {} };

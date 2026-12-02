@@ -39,15 +39,17 @@ const agora = coletar({
 const todas = process.argv.includes('--todas') || !process.env.GITHUB_ACTIONS;
 const okDir = join(RAIZ, '.cache', 'ok');
 const okHoje = new Set(['proprios', 'veiculos', ...(existsSync(okDir) ? readdirSync(okDir) : [])]);
-if (okHoje.has('wiki')) { okHoje.add('missoes'); okHoje.add('trofeus'); }
+if (okHoje.has('wiki')) okHoje.add('trofeus');
 const lida = f => todas || okHoje.has(f);
 
 let estado;
 try { estado = JSON.parse(readFileSync(ARQ_ESTADO, 'utf8')); } catch { estado = null; }
-const VERSAO_ESTADO = 2;
+const VERSAO_ESTADO = 3;
 const antes = estado && typeof estado.fontes === 'object' ? { ...estado.fontes } : {};
-// estado de antes da 3.22.1: os ids de missões e troféus mudaram de formato (sem maiúscula); viram base de novo, sem notícia
-if (estado && (estado.versao ?? 1) < 2) { delete antes.missoes; delete antes.trofeus; }
+// estado de antes da 3.22.1: os ids de troféus mudaram de formato (sem maiúscula); antes da 3.23 havia missões e os
+// troféus da história (zero spoiler: saíram). Missões somem do estado; troféus viram base de novo, sem notícia.
+if (estado && (estado.versao ?? 1) < 3) { delete antes.missoes; delete antes.trofeus; }
+delete antes.missoes;
 const novoEstado = { ...antes };
 const entraram = [], sairam = {};
 for (const [f, itens] of Object.entries(agora)) {
@@ -69,6 +71,12 @@ for (const [f, itens] of Object.entries(agora)) {
 const total = ['proprios', 'opengta6', 'gtawiki', 'gtadb'].reduce((a, f) => a + (agora[f]?.length ?? 0), 0);
 let resumo;
 try { resumo = JSON.parse(readFileSync(ARQ_RESUMO, 'utf8')); } catch { resumo = null; }
+// 3.23 (zero spoiler): dias antigos com missões perdem essa parte (e o dia que só tinha missão sai)
+if (resumo && Array.isArray(resumo.dias)) {
+  resumo.dias = resumo.dias.map(d => ({ ...d, entraram: semMissao(d.entraram), sairam: semMissao(d.sairam), novos: (d.novos ?? []).filter(x => x?.[2] !== 'missao') }))
+    .filter(d => Object.keys(d.entraram ?? {}).length || Object.keys(d.sairam ?? {}).length);
+}
+function semMissao(o) { const { missao, ...resto } = o ?? {}; return resto; }
 const novoResumo = registrar(resumo, { dia: diaBrasilia(), entraram, sairam, total });
 const linha = frase(entraram, sairam);
 

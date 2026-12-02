@@ -39,7 +39,7 @@ import type { ComponentType, CSSProperties, HTMLAttributes, MouseEvent as RMouse
 // Ícones Lucide. No seu projeto use o pacote oficial:
 //   import { Search, Eye, EyeOff, ... } from 'lucide-react'   (type Icon = LucideIcon)
 import {
-  LuSearch as Search, LuEye as Eye, LuEyeOff as EyeOff, LuTrophy as Trophy, LuFileJson as FileJson, LuDownload as Download, LuX as X, LuCheck as Check, LuPlus as Plus, LuMinus as Minus, LuRotateCcw as RotateCcw, LuChevronDown as ChevronDown, LuMapPin as MapPin, LuClock as Clock, LuCloudSun as CloudSun, LuUser as User, LuGift as Gift, LuFlag as Flag, LuShuffle as Shuffle, LuBanknote as Banknote, LuGem as Gem, LuPlane as Plane, LuSprayCan as SprayCan, LuPackage as Package, LuBird as Bird, LuCar as Car, LuSailboat as Sailboat, LuRadar as Radar, LuCassetteTape as CassetteTape, LuFootprints as Footprints, LuHouse as House, LuCrosshair as Crosshair, LuWrench as Wrench, LuSparkles as Sparkles, LuDrama as Drama, LuWalletCards as WalletCards, LuBriefcase as Briefcase, LuMic as Mic, LuSpline as Spline, LuWind as Wind, LuGauge as Gauge, LuTimer as Timer, LuBike as Bike, LuContainer as Container, LuFlagTriangleRight as FlagTriangleRight, LuWaves as Waves, LuSwords as Swords, LuTarget as Target, LuVolleyball as Volleyball, LuStore as Store, LuPawPrint as PawPrint, LuClapperboard as Clapperboard, LuPuzzle as Puzzle, LuFish as Fish, LuGhost as Ghost, LuAnchor as Anchor, LuBuilding2 as Building2, LuShirt as Shirt, LuBoxes as Boxes, LuActivity as Activity, LuFilterX as FilterX, LuZap as Zap, LuGamepad2 as Gamepad2, LuSiren as Siren, LuHandshake as Handshake, LuUserX as UserX, LuSandwich as Sandwich, LuWine as Wine, LuScale as Scale, LuLandmark as Landmark, LuHandCoins as HandCoins, LuTruck as Truck, LuVault as Vault, LuMonitor as Monitor, LuDoorClosed as DoorClosed, LuFlaskConical as FlaskConical, LuCoins as Coins, LuSword as Sword, LuShield as Shield, LuWatch as Watch, LuOrbit as Orbit, LuNewspaper as Newspaper, LuBookOpen as BookOpen, LuMusic as Music, LuCompass as Compass, LuShip as Ship, LuShovel as Shovel, LuCamera as Camera, LuShapes as Shapes, LuSignpost as Signpost, LuSparkle as Sparkle, LuRabbit as Rabbit, LuDog as Dog, LuTurtle as Turtle, LuBug as Bug, LuCarFront as CarFront, LuClipboardList as ClipboardList, LuPaintBucket as PaintBucket, LuFuel as Fuel, LuDroplets as Droplets, LuPlugZap as PlugZap, LuWarehouse as Warehouse, LuKeyRound as KeyRound, LuBus as Bus, LuTrainFront as TrainFront, LuCreditCard as CreditCard, LuDumbbell as Dumbbell, LuPartyPopper as PartyPopper, LuTreePalm as TreePalm, LuRecycle as Recycle, LuScissors as Scissors, LuPenTool as PenTool, LuSmartphone as Smartphone, LuUtensilsCrossed as UtensilsCrossed, LuCoffee as Coffee, LuBeer as Beer, LuPizza as Pizza, LuCircleDot as CircleDot, LuGoal as Goal, LuDices as Dices, LuFlower2 as Flower2, LuUmbrella as Umbrella, LuFan as Fan, LuHourglass as Hourglass, LuRocket as Rocket, LuFocus as Focus, LuMove as Move, LuDatabase as Database, LuImage as ImageIcon, LuCloudOff as CloudOff, LuCloud as Cloud, LuRefreshCw as RefreshCw, LuPencilLine as PencilLine, LuTrendingUp as TrendingUp, LuLocateFixed as LocateFixed, LuMap as MapIcon, LuTrash2 as Trash2, LuLock as Lock, LuListChecks as ListChecks, LuMousePointer2 as MousePointer2, LuInfo as Info, LuArrowRight as ArrowRight, LuMegaphone as Megaphone, LuHeart as Heart, LuQrCode as QrCode, LuLayoutGrid as LayoutGrid, LuEgg as Egg, LuZoomIn as ZoomIn, LuZoomOut as ZoomOut, LuLayers as Layers, LuChevronUp as ChevronUp, LuImageOff as ImageOff, LuListOrdered as ListOrdered, LuEraser as Eraser, LuNotebookPen as NotebookPen, LuMapPinPlus as MapPinPlus, LuRoute as Route, LuUsers as Users, LuMonitorSmartphone as MonitorSmartphone, LuStar as Star, LuLightbulb as Lightbulb, LuCircleHelp as CircleHelp, LuLink as LinkIcon, LuTriangleAlert as TriangleAlert, LuMedal as Medal, LuAward as Award, LuCircle as CircleIcon, LuCircleCheck as CircleCheck, LuPencil as Pencil, LuChevronRight as ChevronRight, LuCrown as Crown, LuChevronLeft as ChevronLeft, LuMaximize2 as Maximize2, LuArrowUp as ArrowUp, LuArrowDown as ArrowDown, LuScanLine as ScanLine, LuCalendar as Calendar, LuBookMarked as BookMarked, LuMapPinned as MapPinned, LuCircleX as CircleX, LuClipboardPen as ClipboardPen, LuListTree as ListTree, LuBuilding as Building, LuSkull as Skull, LuHospital as Hospital, LuShieldAlert as ShieldAlert, LuChefHat as ChefHat, LuShieldEllipsis as ShieldEllipsis, LuBriefcaseBusiness as BriefcaseBusiness, LuMailOpen as MailOpen, LuFlame as Flame, LuExternalLink as ExternalLink, LuLanguages as Languages,
+  LuSearch as Search, LuEye as Eye, LuEyeOff as EyeOff, LuTrophy as Trophy, LuFileJson as FileJson, LuDownload as Download, LuX as X, LuCheck as Check, LuPlus as Plus, LuMinus as Minus, LuRotateCcw as RotateCcw, LuChevronDown as ChevronDown, LuMapPin as MapPin, LuClock as Clock, LuCloudSun as CloudSun, LuUser as User, LuGift as Gift, LuShuffle as Shuffle, LuBanknote as Banknote, LuGem as Gem, LuPlane as Plane, LuSprayCan as SprayCan, LuPackage as Package, LuBird as Bird, LuCar as Car, LuSailboat as Sailboat, LuRadar as Radar, LuCassetteTape as CassetteTape, LuFootprints as Footprints, LuHouse as House, LuCrosshair as Crosshair, LuWrench as Wrench, LuSparkles as Sparkles, LuDrama as Drama, LuWalletCards as WalletCards, LuBriefcase as Briefcase, LuMic as Mic, LuSpline as Spline, LuWind as Wind, LuGauge as Gauge, LuTimer as Timer, LuBike as Bike, LuContainer as Container, LuFlagTriangleRight as FlagTriangleRight, LuWaves as Waves, LuSwords as Swords, LuTarget as Target, LuVolleyball as Volleyball, LuStore as Store, LuPawPrint as PawPrint, LuClapperboard as Clapperboard, LuPuzzle as Puzzle, LuFish as Fish, LuGhost as Ghost, LuAnchor as Anchor, LuBuilding2 as Building2, LuShirt as Shirt, LuBoxes as Boxes, LuActivity as Activity, LuFilterX as FilterX, LuZap as Zap, LuGamepad2 as Gamepad2, LuSiren as Siren, LuHandshake as Handshake, LuUserX as UserX, LuSandwich as Sandwich, LuWine as Wine, LuScale as Scale, LuLandmark as Landmark, LuHandCoins as HandCoins, LuTruck as Truck, LuVault as Vault, LuMonitor as Monitor, LuDoorClosed as DoorClosed, LuFlaskConical as FlaskConical, LuCoins as Coins, LuSword as Sword, LuShield as Shield, LuWatch as Watch, LuOrbit as Orbit, LuNewspaper as Newspaper, LuBookOpen as BookOpen, LuMusic as Music, LuCompass as Compass, LuShip as Ship, LuShovel as Shovel, LuCamera as Camera, LuShapes as Shapes, LuSignpost as Signpost, LuSparkle as Sparkle, LuRabbit as Rabbit, LuDog as Dog, LuTurtle as Turtle, LuBug as Bug, LuCarFront as CarFront, LuClipboardList as ClipboardList, LuPaintBucket as PaintBucket, LuFuel as Fuel, LuDroplets as Droplets, LuPlugZap as PlugZap, LuWarehouse as Warehouse, LuKeyRound as KeyRound, LuBus as Bus, LuTrainFront as TrainFront, LuCreditCard as CreditCard, LuDumbbell as Dumbbell, LuPartyPopper as PartyPopper, LuTreePalm as TreePalm, LuRecycle as Recycle, LuScissors as Scissors, LuPenTool as PenTool, LuSmartphone as Smartphone, LuUtensilsCrossed as UtensilsCrossed, LuCoffee as Coffee, LuBeer as Beer, LuPizza as Pizza, LuCircleDot as CircleDot, LuGoal as Goal, LuDices as Dices, LuFlower2 as Flower2, LuUmbrella as Umbrella, LuFan as Fan, LuHourglass as Hourglass, LuRocket as Rocket, LuFocus as Focus, LuMove as Move, LuDatabase as Database, LuImage as ImageIcon, LuCloudOff as CloudOff, LuCloud as Cloud, LuRefreshCw as RefreshCw, LuPencilLine as PencilLine, LuTrendingUp as TrendingUp, LuLocateFixed as LocateFixed, LuMap as MapIcon, LuTrash2 as Trash2, LuLock as Lock, LuListChecks as ListChecks, LuMousePointer2 as MousePointer2, LuInfo as Info, LuArrowRight as ArrowRight, LuMegaphone as Megaphone, LuHeart as Heart, LuQrCode as QrCode, LuLayoutGrid as LayoutGrid, LuEgg as Egg, LuZoomIn as ZoomIn, LuZoomOut as ZoomOut, LuLayers as Layers, LuChevronUp as ChevronUp, LuImageOff as ImageOff, LuListOrdered as ListOrdered, LuEraser as Eraser, LuNotebookPen as NotebookPen, LuMapPinPlus as MapPinPlus, LuRoute as Route, LuUsers as Users, LuMonitorSmartphone as MonitorSmartphone, LuStar as Star, LuLightbulb as Lightbulb, LuCircleHelp as CircleHelp, LuLink as LinkIcon, LuTriangleAlert as TriangleAlert, LuMedal as Medal, LuAward as Award, LuCircle as CircleIcon, LuCircleCheck as CircleCheck, LuPencil as Pencil, LuChevronRight as ChevronRight, LuCrown as Crown, LuChevronLeft as ChevronLeft, LuMaximize2 as Maximize2, LuArrowUp as ArrowUp, LuArrowDown as ArrowDown, LuScanLine as ScanLine, LuCalendar as Calendar, LuBookMarked as BookMarked, LuMapPinned as MapPinned, LuCircleX as CircleX, LuClipboardPen as ClipboardPen, LuListTree as ListTree, LuBuilding as Building, LuSkull as Skull, LuHospital as Hospital, LuShieldAlert as ShieldAlert, LuChefHat as ChefHat, LuShieldEllipsis as ShieldEllipsis, LuBriefcaseBusiness as BriefcaseBusiness, LuMailOpen as MailOpen, LuFlame as Flame, LuExternalLink as ExternalLink, LuLanguages as Languages,
 } from 'react-icons/lu';
 import type { IconType } from 'react-icons';
 import { CLASSES_VEICULO, VEICULOS_BASE, VEICULOS_FONTE } from './veiculos-base';
@@ -49,8 +49,8 @@ import { FONTE_OPENGTA6 } from './fontes/opengta6-fonte.js';
 import type { TraducoesOpenGta6 } from './fontes/opengta6.js';
 // o conversor da Open GTA 6 Map (com os guias revisados) só carrega quando o site não tem o arquivo já convertido (3.15)
 const carregarConversor = () => import('./fontes/opengta6.js');
-import { CAPITULOS_WIKI, MISSOES, TOTAIS_WIKI, TROFEUS_WIKI, WIKI_FONTE } from './wiki-base';
-import type { WikiMissao } from './wiki-base';
+import { TOTAIS_WIKI, TROFEUS_WIKI, WIKI_FONTE } from './wiki-base';
+import { semHistoria, trofeuDaHistoria } from './fontes/sem-historia.js';
 import { BAIRROS } from './bairros-base';
 import { bairroEm } from './bairros.js';
 import { lerRuas, rotaPelasRuas, textoDistancia } from './ruas.js';
@@ -95,13 +95,12 @@ export interface MapMarker {
   requirements: Requirements;
   rewards: Reward[];
   status: 'exemplo' | 'nao-verificado' | 'verificado';
-  chapter?: number;     // missões: 0 = prólogo, 1–5 = capítulos
   collection?: string;  // cartas e coleções: nome da série
   tags?: string[];
   midia?: Midia[];                      // fotos do ponto (a 1ª é a capa)
   ficha?: Record<string, FichaValor>;   // campos do modelo de ficha da categoria (FICHAS)
   fonte?: string;                       // de onde veio a informação (ex.: "Conferido no jogo, PS5")
-  fonteUrl?: string;                    // link da fonte (ex.: página da missão no GTA Wiki)
+  fonteUrl?: string;                    // link da fonte (ex.: página do lugar no GTA Wiki)
   tituloOriginal?: string;              // nome como está na fonte (em inglês), quando o título foi traduzido: entra na busca
   atualizadoEm?: string;                // AAAA-MM-DD, preenchido pelo editor ao salvar
   semLocal?: boolean;                   // item do catálogo de veículos: sem posição no mapa
@@ -134,10 +133,6 @@ export type TrophyRule =
   | { kind: 'sub'; sub: SubcategoryId; meta?: number }          // meta: quantos bastam (sem meta, todos)
   | { kind: 'category'; category: CategoryId; meta?: number }
   | { kind: 'subs'; subs: SubcategoryId[]; meta?: number }
-  | { kind: 'missoes'; ids: string[] }                          // missões pelo id (ms-…)
-  | { kind: 'capitulo'; n: number }                             // missões principais do capítulo (as opcionais não contam)
-  | { kind: 'contato'; contato: string }                        // todas as missões secundárias de um contato
-  | { kind: 'estranhos'; meta: number }                         // séries completas de missões secundárias (Strangers & Freaks)
   | { kind: 'conjuntos'; category: CategoryId; meta: number }   // subcategorias completas (ex.: séries de cartas)
   | { kind: 'catalogo'; meta: number }                          // veículos do catálogo marcados
   | { kind: 'regions' }    // ao menos um achado em cada região
@@ -176,14 +171,13 @@ export function bairroDe(m: Pick<MapMarker, 'coordinates'> & { semLocal?: boolea
 }
 
 /* Seções da sidebar (agrupam as categorias). */
-/* Seções na mesma ordem dos chips (3.9): situar-se, veículos, coleção, eventos e segredos, atividades, história, grana… */
+/* Seções na mesma ordem dos chips (3.9): situar-se, veículos, coleção, eventos e segredos, atividades, grana… */
 export const SECTIONS: Section[] = [
   { id: 'lugares', label: 'Locais e transporte', icon: MapIcon },
   { id: 'garagem', label: 'Carros e veículos', icon: Car },
   { id: 'colecoes', label: 'Coleção', icon: Gem },
   { id: 'mundo', label: 'Mundo', icon: Sparkles },
   { id: 'cidade', label: 'Lazer e cidade', icon: Building2 },
-  { id: 'jornada', label: 'História', icon: Flag },
   { id: 'crime', label: 'Grana e roubos', icon: Banknote },
   { id: 'natureza', label: 'Animais e natureza', icon: PawPrint },
   { id: 'estilo', label: 'Estilo', icon: Shirt },
@@ -222,9 +216,6 @@ const CARTAS: [id: string, nome: string, icon: Icon, total: number][] = [
 /** Id estável a partir de um nome ("Here, Kitty Kitty" -> "here-kitty-kitty"). */
 const slugId = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const wikiUrl = (pagina: string) => `https://gta.wiki/w/${encodeURIComponent(pagina.replace(/ /g, '_')).replace(/%2F/g, '/').replace(/'/g, '%27')}`;
-/* Missões do GTA Wiki (wiki-base.ts, gerado por scripts/importar-wiki.mjs): o total das subcategorias vem da lista. */
-const MISSOES_PRINCIPAIS = MISSOES.filter(m => m[1] >= 0), MISSOES_SECUNDARIAS = MISSOES.filter(m => m[1] < 0);
-const missaoId = (nome: string) => `ms-${slugId(nome)}`;
 
 export const CATEGORIES: Category[] = [
   /* Mapa de Leonida: lugares nomeados no mapa oficial + prédios do gtadb */
@@ -232,10 +223,7 @@ export const CATEGORIES: Category[] = [
     ['bairro', 'Cidades e bairros', Building2], ['natural', 'Ilhas, parques e lagos', TreePalm],
     ['aeroporto', 'Aeroportos e campos de pouso', Plane, 10, 'Aeroporto ou campo de pouso'],
     ['atracao', 'Pontos turísticos e marcos', Landmark, 53, 'Ponto turístico'], ['predio', 'Prédios e endereços', Building]]),
-  /* Jornada */
-  cat('historia', 'jornada', 'História', '#FF2A85', Flag, 'Como Fazer', [
-    ['principal', 'Missões principais', Flag, MISSOES_PRINCIPAIS.length || undefined, 'Missão principal'],
-    ['secundaria', 'Missões secundárias', FlagTriangleRight, MISSOES_SECUNDARIAS.length || undefined, 'Missão secundária']]),
+  /* 3.23 (zero spoiler): a categoria História (missões e capítulos) saiu do site */
   cat('acontecimentos', 'mundo', 'Acontecimentos', '#FF6FB5', Shuffle, 'Como Fazer', [
     ['evento', 'Eventos aleatórios', Shuffle, 512, 'Evento aleatório'], ['estranho', 'Personagens excêntricos', Drama], ['emergencia', 'Emergências na estrada', Siren]]),
   cat('contratos', 'crime', 'Golpes & Contratos', '#FF4D6D', Banknote, 'Como Fazer', [
@@ -370,9 +358,9 @@ const fc = (id: string, label: string, tipo: FichaTipo, extra: Partial<FichaCamp
 const fg = (id: string, label: string, icon: Icon, campos: FichaCampo[]): FichaGrupo => ({ id, label, icon, campos });
 const DIFICULDADE = fc('dificuldade', 'Dificuldade', 'opcao', { opcoes: ['Fácil', 'Média', 'Difícil', 'Muito difícil'], tons: ['ok', 'info', 'alerta', 'perigo'], destaque: true });
 const TEMPO = fc('tempo', 'Tempo estimado', 'texto', { dica: 'Ex.: 10–15 min', destaque: true });
-const PERDIVEL = fc('perdivel', 'Perdível', 'sim-nao', { dica: 'Some depois de certo ponto da história?' });
+const PERDIVEL = fc('perdivel', 'Perdível', 'sim-nao', { dica: 'Some com o avanço do jogo?' });
 const CONTA100 = fc('conta100', 'Conta para os 100%', 'sim-nao');
-const DESBLOQUEIO = fc('desbloqueio', 'Quando libera', 'texto', { dica: 'Ex.: depois da missão X, no capítulo 2' });
+const DESBLOQUEIO = fc('desbloqueio', 'Quando libera', 'texto', { dica: 'Ex.: desde o começo, ou com o avanço do jogo (sem dizer a missão: o site não tem spoiler)' });
 const HORARIO = fc('funcionamento', 'Horário de funcionamento', 'texto', { dica: 'Ex.: 6h às 22h (horário do jogo)' });
 const RARIDADE = fc('raridade', 'Raridade', 'opcao', { opcoes: ['Comum', 'Incomum', 'Raro', 'Único'], tons: ['info', 'ok', 'raro', 'alerta'], destaque: true });
 const NUMERO_SERIE = fc('numero', 'Número na coleção', 'texto', { dica: 'Ex.: 7/24', destaque: true });
@@ -393,19 +381,9 @@ export const FICHAS: Record<CategoryId, FichaGrupo[]> = {
       ENTRA,
       fc('acesso', 'Melhor forma de chegar', 'texto', { destaque: true }),
       fc('tem', 'O que tem aqui', 'lista', { dica: 'Um item por linha: lojas, esconderijo, oficina…' }),
-      fc('ligacoes', 'Missões e contatos ligados', 'lista'),
+      fc('ligacoes', 'Contatos ligados', 'lista'),
       DESBLOQUEIO,
     ]),
-  ],
-  historia: [
-    fg('missao', 'Missão', Flag, [
-      fc('contato', 'Quem passa a missão', 'texto', { destaque: true }),
-      fc('pagamento', 'Pagamento', 'dinheiro', { destaque: true }),
-      fc('desbloqueia', 'Desbloqueia', 'lista', { dica: 'Missões, lugares, veículos… um por linha' }),
-      fc('opcionais', 'Objetivos opcionais', 'lista'),
-      fc('escolha', 'Tem escolha que muda o rumo', 'sim-nao'),
-    ]),
-    NA_PRATICA(),
   ],
   acontecimentos: [
     fg('evento', 'Como acontece', Shuffle, [
@@ -670,32 +648,8 @@ function fichaTexto(c: FichaCampo, v: FichaValor): string {
   return v;
 }
 
-/*
- * Modo sem spoiler: o jogador diz até que capítulo chegou; nomes de missões principais (e dos capítulos)
- * depois dele ficam escondidos até ele tocar para ver. null = desligado. Fica só no navegador.
- */
-const CHAVE_CAPITULO = 'o-corre:capitulo';
-function lerCapitulo(): number | null {
-  try { const v = localStorage.getItem(CHAVE_CAPITULO); if (v === null || v === '') return null; const n = Number(v); return Number.isInteger(n) && n >= 0 && n <= 9 ? n : null; } catch { return null; }
-}
-const SPOILER = { cap: lerCapitulo(), vistos: new Set<string>() };
-/** A missão está escondida pelo modo sem spoiler? */
-export function escondido(m: Pick<MapMarker, 'id' | 'subcategory' | 'chapter'>, cap: number | null = SPOILER.cap, vistos: Set<string> = SPOILER.vistos): boolean {
-  return cap !== null && m.subcategory === 'principal' && m.chapter !== undefined && m.chapter > cap && !vistos.has(m.id);
-}
-/** Nome do capítulo, ou vazio se ele vem depois de onde o jogador está (o nome também entrega a história). */
-export function nomeDoCapitulo(c: number, cap: number | null = SPOILER.cap): string { return cap !== null && c > cap ? '' : (CAPITULOS_WIKI[c] ?? ''); }
-/** Cópia da missão sem nada que entregue a história (nome, contato, link do wiki), para a ficha. */
-function missaoSemSpoiler(m: MapMarker): MapMarker {
-  return { ...m, title: `Missão do capítulo ${m.chapter}`, tituloOriginal: undefined, fonteUrl: undefined, ficha: undefined,
-    description: `O nome desta missão está escondido pelo modo sem spoiler (você disse que está ${SPOILER.cap === 0 ? 'no Prólogo' : `no capítulo ${SPOILER.cap}`}). Dá para marcar como feita mesmo assim.` };
-}
-interface SpoilerValor { cap: number | null; tick: number; setCap(c: number | null): void; revelar(id: string): void }
-const SpoilerCtx = createContext<SpoilerValor>({ cap: null, tick: 0, setCap: () => undefined, revelar: () => undefined });
-
-/** Capítulos da história (filtro da categoria História). 0 = prólogo. */
-export const CHAPTERS = [{ n: 0, label: 'Prólogo' }, { n: 1, label: 'Cap. 1' }, { n: 2, label: 'Cap. 2' }, { n: 3, label: 'Cap. 3' }, { n: 4, label: 'Cap. 4' }, { n: 5, label: 'Cap. 5' }];
-const CHAPTER_LABEL: Record<number, string> = Object.fromEntries(CHAPTERS.map(c => [c.n, c.label]));
+/* 3.23 (zero spoiler): o modo sem spoiler saiu junto com a história; a escolha antiga é apagada do navegador. */
+try { localStorage.removeItem('o-corre:capitulo'); } catch { /* sem armazenamento */ }
 
 /** Destaques: atalhos prontos que juntam subcategorias de várias categorias. */
 export interface Highlight { id: string; label: string; icon: Icon; color: string; subs: SubcategoryId[] }
@@ -761,7 +715,7 @@ const PASSOS_VITRINE = [
   'Fuja e venda o saque a um receptador antes de ser pego: joia não é dinheiro até ser vendida.',
 ];
 const PASSOS_BANCO = [
-  'Tenha o bloqueador de tinta da missão "Credit Check": sem ele ninguém compra as notas marcadas.',
+  'Tenha o bloqueador de tinta: sem ele ninguém compra as notas marcadas.',
   'Cuide do alarme e das câmeras; a gravação fica na sala de segurança (câmera com ícone de nuvem não dá para apagar).',
   'Pegue o dinheiro do caixa e o cofre; nos bancos grandes, a caixa-forte só abre quando chega o carro-forte.',
   'Fuja e venda as notas marcadas à Yasmani, em Little Cuba.',
@@ -772,20 +726,20 @@ const ROUBO_INFO: Record<string, RouboInfo> = {
   conveniencia: { ...BALCAO, nota: 'Loja de balcão: entra nos assaltos rápidos ("Stick Ups"), que os guias contam em 91 pelo mapa.' },
   lanchonete: { ...BALCAO, nota: 'Lanchonete: entra nos assaltos rápidos ("Stick Ups"), que os guias contam em 91 pelo mapa.' },
   bebidas: { ...BALCAO, nota: 'Loja de bebidas: entra nos assaltos rápidos ("Stick Ups"), que os guias contam em 91 pelo mapa.' },
-  penhor: { ganho: '$1.000 a $12.000', saque: 'Itens das vitrines e o cofre dos fundos (é saque: precisa vender)', receptador: 'Dunk, no trailer de Port Gellhorn (paga pouco); Yasmani, em Little Cuba, a partir do capítulo 3',
-    desbloqueio: 'Capítulo 2, depois da missão "Coffee Break"', seguranca: SEG_PADRAO, passos: PASSOS_VITRINE,
+  penhor: { ganho: '$1.000 a $12.000', saque: 'Itens das vitrines e o cofre dos fundos (é saque: precisa vender)', receptador: 'Dunk, no trailer de Port Gellhorn (paga pouco); Yasmani, em Little Cuba, mais para a frente no jogo',
+    desbloqueio: 'Com o avanço do jogo', seguranca: SEG_PADRAO, passos: PASSOS_VITRINE,
     nota: 'Casa de penhor: um dos 35 "Smash \'n\' Grabs" do jogo (15 casas de penhor e 20 joalherias, segundo os guias).' },
   joalheria: { ganho: '$10.000 a $25.000', ganhoNota: 'As joalherias de Vice City costumam pagar mais ($14.000 a $25.000).', saque: 'Joias das vitrines e o cofre dos fundos (é saque: precisa vender)',
-    receptador: 'Yasmani, em Little Cuba, ou Dunk, em Port Gellhorn (paga pouco)', desbloqueio: 'Capítulo 3, depois de "Yasmani\'s Jewelry Jobs"', seguranca: SEG_PADRAO, passos: PASSOS_VITRINE,
+    receptador: 'Yasmani, em Little Cuba, ou Dunk, em Port Gellhorn (paga pouco)', desbloqueio: 'Com o avanço do jogo', seguranca: SEG_PADRAO, passos: PASSOS_VITRINE,
     nota: 'Joalheria: um dos 35 "Smash \'n\' Grabs" do jogo (20 joalherias e 15 casas de penhor, segundo os guias).' },
   agencia: { ganho: '$5.000 a $20.000', saque: 'Notas marcadas do caixa e do cofre', receptador: 'Yasmani, em Little Cuba (precisa do bloqueador de tinta)',
-    desbloqueio: 'Capítulo 3, depois de "Credit Check"', seguranca: SEG_PADRAO, passos: PASSOS_BANCO,
+    desbloqueio: 'Com o avanço do jogo', seguranca: SEG_PADRAO, passos: PASSOS_BANCO,
     nota: 'Agência bancária: uma das 14 agências pequenas que dá para assaltar, segundo os guias.' },
   'banco-grande': { ganho: 'Até $205.000', ganhoNota: 'O valor alto vem da caixa-forte; o caixa e o cofre rendem bem menos.', saque: 'Caixa, cofre e caixa-forte, em notas marcadas', receptador: 'Yasmani, em Little Cuba (precisa do bloqueador de tinta)',
-    desbloqueio: 'Fim do capítulo 4, depois de "That\'s Where The Money Is…"', seguranca: 'Guardas, câmeras, alarme; a caixa-forte só abre com o carro-forte', passos: PASSOS_BANCO, procurado: 4,
+    desbloqueio: 'Com o avanço do jogo', seguranca: 'Guardas, câmeras, alarme; a caixa-forte só abre com o carro-forte', passos: PASSOS_BANCO, procurado: 4,
     nota: 'Banco com caixa-forte: um dos 8 bancos grandes do jogo, segundo os guias.' },
   agiota: { ganho: '$5.000 a $15.000', ganhoNota: 'A loja de Little Cuba chega a $25.000.', saque: 'Dinheiro do caixa e do cofre dos fundos, em notas marcadas', receptador: 'Yasmani, em Little Cuba (precisa do bloqueador de tinta)',
-    desbloqueio: 'Capítulo 3, depois de "Credit Check"', seguranca: SEG_PADRAO, passos: PASSOS_BANCO, nota: 'Payday Loan: uma das 7 lojas de empréstimo que dá para assaltar, segundo os guias.' },
+    desbloqueio: 'Com o avanço do jogo', seguranca: SEG_PADRAO, passos: PASSOS_BANCO, nota: 'Payday Loan: uma das 7 lojas de empréstimo que dá para assaltar, segundo os guias.' },
 };
 const AGENCIA_TOP = '$15.000 a $45.000';
 const CAVEAT_ROUBO = 'O valor é a faixa típica deste tipo de assalto nos guias de jogadores; no jogo, o mapa mostra quanto cada assalto pode render.';
@@ -824,7 +778,7 @@ function gd([chave, sub, title, x, y, endereco, inspirado, flags, tipo, extra]: 
   };
 }
 
-/* 110 lugares lidos do mapa oficial. Missões, colecionáveis e atividades entram pelo modo editor ou por data/markers.json. */
+/* 110 lugares lidos do mapa oficial. Colecionáveis e atividades entram pelo modo editor ou por data/markers.json. */
 const MARCADORES_OFICIAIS: MapMarker[] = [
   pl('natural', 'Hyde Island', [578, 125]),
   pl('natural', 'Saint Attaway Islands', [530, 144]),
@@ -945,11 +899,10 @@ export const GTADB_MARKERS: MapMarker[] = GTADB_BASE.filter(r => SUB_CATEGORY[r[
 export const DEFAULT_MARKERS: MapMarker[] = MARCADORES_OFICIAIS;
 
 /*
- * Troféus: a lista oficial do jogo (55, segundo o GTA Wiki: wiki-base.ts, atualizada
- * todo dia pelo GitHub Action). Aqui ficam a tradução do requisito e a regra que
- * liga cada troféu ao mapa e às missões. Troféu novo que apareça no wiki entra
- * sozinho: "Complete <missão>." e "Complete Chapter N." viram regra automática;
- * o resto fica para marcar à mão até ganhar regra aqui.
+ * Troféus: a lista oficial do jogo (GTA Wiki: wiki-base.ts, atualizada todo dia pelo GitHub Action),
+ * sem os da história (3.23, zero spoiler: capítulo, missão e séries de missões ficam de fora, já no robô
+ * e de novo aqui). Aqui ficam a tradução do requisito e a regra que liga cada troféu ao mapa.
+ * Troféu novo que apareça no wiki entra sozinho, para marcar à mão até ganhar regra aqui.
  */
 const GRAU_TROFEU: Record<string, TrophyTier> = { platinum: 'platina', gold: 'ouro', silver: 'prata', bronze: 'bronze' };
 const TROFEU_PT: Record<string, string> = {
@@ -962,12 +915,6 @@ const TROFEU_PT: Record<string, string> = {
   'Earn Cash, Not Kudos': 'Vença 20 corridas diferentes.',
   'Baited My Tackle': 'Vença o Cal num desafio de pesca.',
   'Stick Fiddler': 'Termine um jogo de fliperama.',
-  'Road to Rehabilitation': 'Conclua a última missão do Andy.',
-  'This Was No Boat Accident': 'Conclua a última missão do Kenton.',
-  'The Lone Rider': 'Conclua a última missão do Billy.',
-  'Strangers & Freaks': 'Conclua 8 séries de missões de estranhos pelo estado de Leonida.',
-  'Supply & Demand': 'Conclua a última missão do Randy.',
-  'Spin On This!': 'Conclua a última missão do Tyrone.',
   'Positive Mental Attitude': 'Medite em todos os pontos de meditação de Leonida.',
   'Fair Game': 'Cace um animal único para o Bret.',
   "Don't Touch My Deck": 'Complete 3 séries de cartas colecionáveis.',
@@ -997,22 +944,14 @@ const TROFEU_PT: Record<string, string> = {
   'Little Boxes': 'Compre todas as garagens.',
   'On the Spot': 'Registre 10 veículos no app Scooter Bros.',
 };
-const missoes = (...nomes: string[]): TrophyRule => ({ kind: 'missoes', ids: nomes.map(missaoId) });
 const TROFEU_REGRA: Record<string, TrophyRule> = {
   'Vice Got a Price!': { kind: 'platinum' },
   'A Long Road': { kind: 'all' },
-  'You Gotta Know When to Get Off': missoes(MISSOES_PRINCIPAIS.length ? MISSOES_PRINCIPAIS[MISSOES_PRINCIPAIS.length - 1][0] : 'The End Of The Road'),
   'Cunning Stunts': { kind: 'category', category: 'manobras', meta: 250 },
   'The Shootist': { kind: 'sub', sub: 'tiro' },
   'Top Fun': { kind: 'sub', sub: 'drone' },
   'Earn Cash, Not Kudos': { kind: 'category', category: 'corridas', meta: 20 },
   'Stick Fiddler': { kind: 'sub', sub: 'fliperama', meta: 1 },
-  'Road to Rehabilitation': { kind: 'contato', contato: 'Andy Lee-Scott' },
-  'This Was No Boat Accident': { kind: 'contato', contato: 'Kenton Rees' },
-  'The Lone Rider': { kind: 'contato', contato: 'Billy' },
-  'Supply & Demand': { kind: 'contato', contato: 'Randy Kozlov' },
-  'Spin On This!': { kind: 'contato', contato: 'Tyrone Russo' },
-  'Strangers & Freaks': { kind: 'estranhos', meta: 8 },
   'Positive Mental Attitude': { kind: 'sub', sub: 'meditacao' },
   "Don't Touch My Deck": { kind: 'conjuntos', category: 'cartas', meta: 3 },
   'You WAiNKer!': { kind: 'category', category: 'turismo', meta: 100 },
@@ -1021,26 +960,10 @@ const TROFEU_REGRA: Record<string, TrophyRule> = {
   'A Classic Blitz Play': { kind: 'sub', sub: 'carro-forte', meta: 1 },
   'Little Boxes': { kind: 'sub', sub: 'garagem' },
 };
-const NOME_MISSAO = new Map(MISSOES.map(m => [m[0].toLowerCase(), m[0]]));
-/** Regra e tradução automáticas para requisitos no formato padrão do jogo. */
-function regraAuto(req: string): TrophyRule | null {
-  const cap = req.match(/^Complete Chapter (\d+)\.?$/i);
-  if (cap) return { kind: 'capitulo', n: Number(cap[1]) };
-  const m = req.match(/^Complete (.+?)\.?$/i), nome = m && NOME_MISSAO.get(m[1].toLowerCase());
-  return nome ? missoes(nome) : null;
-}
-function requisitoPt(req: string): string {
-  const cap = req.match(/^Complete Chapter (\d+)\.?$/i);
-  if (cap) return `Conclua o Capítulo ${cap[1]}${CAPITULOS_WIKI[Number(cap[1])] ? ` (${CAPITULOS_WIKI[Number(cap[1])]})` : ''}.`;
-  if (/^Complete the final mission\.?$/i.test(req)) return 'Conclua a missão final da história.';
-  const m = req.match(/^Complete (.+?)\.?$/i);
-  if (m && NOME_MISSAO.has(m[1].toLowerCase())) return `Conclua a missão ${NOME_MISSAO.get(m[1].toLowerCase())}.`;
-  return req;
-}
-export const trophiesData: Trophy[] = TROFEUS_WIKI.map(([nome, grau, gamerscore, req, pagina]) => ({
+export const trophiesData: Trophy[] = TROFEUS_WIKI.filter(([, , , req]) => !trofeuDaHistoria(req)).map(([nome, grau, gamerscore, req, pagina]) => ({
   id: `tr-${slugId(nome)}`, title: nome, tier: GRAU_TROFEU[grau] ?? 'bronze', gamerscore, original: req, url: wikiUrl(pagina || nome),
-  description: TROFEU_PT[nome] ?? requisitoPt(req),
-  rule: TROFEU_REGRA[nome] ?? regraAuto(req) ?? { kind: 'manual' },
+  description: TROFEU_PT[nome] ?? req,
+  rule: TROFEU_REGRA[nome] ?? { kind: 'manual' },
 }));
 const TIER_COLOR: Record<TrophyTier, string> = { bronze: '#E0915A', prata: '#C9D1DC', ouro: '#FFB84D', platina: '#4CC9F0' };
 const TIER_LABEL: Record<TrophyTier, string> = { bronze: 'Bronze', prata: 'Prata', ouro: 'Ouro', platina: 'Platina' };
@@ -1086,39 +1009,12 @@ export let pendentesData: MapMarker[] = [];
 let PENDENTE: Record<string, MapMarker> = {};
 let PINS_POR_SUB = new Map<SubcategoryId, MapMarker[]>();
 let PEND_POR_SUB = new Map<SubcategoryId, MapMarker[]>();
-/*
- * Missões: em vez de números, itens com nome, capítulo e quem passa a missão
- * (lista do GTA Wiki em wiki-base.ts). Ids fixos: ms-<nome>. Se alguém
- * cadastrar o ponto de início de uma missão com o mesmo nome, o item vira esse pin.
- */
-function missaoItem([nome, cap, contato, pagina, opcional]: WikiMissao | [string, number, string, string, number]): MapMarker {
-  const onde = cap === 0 ? 'Prólogo' : cap > 0 ? `Capítulo ${cap}${CAPITULOS_WIKI[cap] ? `: ${CAPITULOS_WIKI[cap]}` : ''}` : 'Missão secundária (Strangers & Freaks)';
-  return {
-    id: missaoId(nome), title: nome, region: 'vice-city', category: 'historia', subcategory: cap >= 0 ? 'principal' : 'secundaria', coordinates: [0, 0],
-    description: `${onde}${contato ? ` · passada por ${contato}` : ''}.${opcional ? ' Missão opcional.' : ''} Ainda não há local conhecido para o início dela (o mapa usa o local informado no GTA Wiki e vira pin sozinho quando ele aparecer). Marque aqui quando concluir para contar no seu progresso.`,
-    howToSteps: [], requirements: { character: 'ambos' }, rewards: [], status: 'nao-verificado', pendente: true,
-    ...(cap >= 0 ? { chapter: cap } : {}), ...(contato ? { ficha: { contato } } : {}),
-    tags: ['missao', ...(opcional ? ['opcional'] : [])],
-    fonte: `Nome, capítulo e contato: ${WIKI_FONTE.credito}`, fonteUrl: wikiUrl(pagina || nome),
-  };
-}
-const NOMEADOS: Partial<Record<SubcategoryId, MapMarker[]>> = { principal: MISSOES_PRINCIPAIS.map(missaoItem), secundaria: MISSOES_SECUNDARIAS.map(missaoItem) };
-/** Contatos das missões secundárias e os ids de cada série (para os troféus). */
-const SERIES_SECUNDARIAS = new Map<string, string[]>();
-for (const m of MISSOES_SECUNDARIAS) { const l = SERIES_SECUNDARIAS.get(m[2]); if (l) l.push(missaoId(m[0])); else SERIES_SECUNDARIAS.set(m[2], [missaoId(m[0])]); }
 function gerarPendentes() {
   PINS_POR_SUB = new Map();
   for (const m of markersData) { const l = PINS_POR_SUB.get(m.subcategory); if (l) l.push(m); else PINS_POR_SUB.set(m.subcategory, [m]); }
   PEND_POR_SUB = new Map(); pendentesData = [];
   for (const c of CATEGORIES) for (const s of c.subs) {
     if (!s.total) continue;
-    const nomeados = NOMEADOS[s.id];
-    if (nomeados) {
-      const pinsSub = PINS_POR_SUB.get(s.id) ?? [];
-      const comPin = new Set(pinsSub.map(m => norm(m.title))), idsPin = new Set(pinsSub.map(m => m.id));
-      const lista = nomeados.filter(m => !comPin.has(norm(m.title)) && !idsPin.has(m.id));
-      PEND_POR_SUB.set(s.id, lista); pendentesData.push(...lista); continue;
-    }
     const comLocal = (PINS_POR_SUB.get(s.id) ?? []).length, faltam = Math.max(0, s.total - comLocal), lista: MapMarker[] = [];
     for (let k = 1; k <= faltam; k++) lista.push({
       id: `ck-${s.id}-${k}`, title: `${s.item ?? s.label} #${comLocal + k}`, region: 'vice-city', category: c.id, subcategory: s.id, coordinates: [0, 0],
@@ -1231,48 +1127,6 @@ function mesclarFontes(proprios: MapMarker[]): MapMarker[] {
   return out;
 }
 const soProprios = (list: MapMarker[]) => list.filter(m => !m.tags?.includes('fonte-externa'));
-/*
- * Missões no mapa: o GTA Wiki diz onde cada uma acontece ("Starlet Motel, Kelly County"). O pin vai para o
- * lugar com o mesmo nome nas bases (o mais perto do bairro citado, quando há vários: Fleeca de Key Lento) ou,
- * sem o lugar, para o bairro/condado — e o painel avisa que é aproximado. Mesmo id do item da lista (ms-…).
- */
-const variantesNome = (n: string) => { const k = nomeLimpo(n); return [...new Set([k, k.replace(/ safehouse$/, ' house'), k.replace(/ house$/, ' safehouse'), k.replace(/^the /, '')])]; };
-function pinsDeMissao(base: MapMarker[]): MapMarker[] {
-  const porNome = new Map<string, MapMarker[]>();
-  const pesoLugar = (m: MapMarker) => (m.category === 'lugares' ? 0 : m.tags?.includes('missao') ? 2 : 1);
-  for (const m of base) for (const n of [m.title, m.tituloOriginal]) if (n) { const k = nomeLimpo(n); porNome.set(k, [...(porNome.get(k) ?? []), m]); }
-  const regiao = new Map(REGIONS.map(r => [nomeLimpo(r.label), r.labelAt] as const));
-  const achar = (nome: string): MapMarker[] => variantesNome(nome).flatMap(k => porNome.get(k) ?? []).sort((a, b) => pesoLugar(a) - pesoLugar(b));
-  const coordsDe = (nome: string): Coords | null => achar(nome)[0]?.coordinates ?? regiao.get(nomeLimpo(nome)) ?? null;
-  const jaTem = new Set(base.filter(m => m.subcategory === 'principal' || m.subcategory === 'secundaria').flatMap(m => [m.id, nomeLimpo(m.title)]));
-  const out: MapMarker[] = [];
-  for (const linha of MISSOES) {
-    const local = (linha as unknown[])[5];
-    if (typeof local !== 'string' || !local) continue;
-    const item = missaoItem(linha);
-    if (jaTem.has(item.id) || jaTem.has(nomeLimpo(item.title))) continue;
-    const nomes = local.split('|').map(x => x.trim()).filter(Boolean);
-    const area = nomes.slice(1).map(coordsDe).find(Boolean) ?? null;
-    let coords: Coords | null = null, exato = '', soRegiao = false;
-    for (let i = 0; i < nomes.length && !coords; i++) {
-      const reg = regiao.get(nomeLimpo(nomes[i])), cands = reg ? [] : achar(nomes[i]); // nome de região (Vice City, Kelly County) vale como região
-      if (cands.length) {
-        const c = area && cands.length > 1 ? [...cands].sort((a, b) => Math.hypot(a.coordinates[0] - area[0], a.coordinates[1] - area[1]) - Math.hypot(b.coordinates[0] - area[0], b.coordinates[1] - area[1]))[0] : cands[0];
-        coords = c.coordinates; exato = nomes[i]; soRegiao = c.subcategory === 'bairro';
-      } else if (reg) { coords = reg; exato = nomes[i]; soRegiao = true; }
-    }
-    if (!coords) continue;
-    const aproximado = nomes[0] !== exato || soRegiao;
-    const onde = nomes.join(', ');
-    out.push({
-      ...item, coordinates: coords, pendente: undefined,
-      region: (REGIONS.find(r => pointInPoly(coords!, r.poly)) ?? REGIONS[0]).id,
-      description: `${item.description.replace(/ O ponto de início ainda não está no mapa:.*$/, '')} Onde acontece, segundo o GTA Wiki: ${onde}.${aproximado ? ` Local aproximado: o pin marca ${exato}${nomes[0] !== exato ? ` (o lugar "${nomes[0]}" ainda não está nas bases)` : ', não um ponto exato'}.` : ''}`,
-      tags: [...(item.tags ?? []), 'fonte-externa', 'gtawiki', aproximado ? 'local-aproximado' : 'local-wiki'],
-    });
-  }
-  return out;
-}
 /* Peixes: cada espécie tem o seu ponto de pesca na base ("Hotspot - Cobia"): a espécie vira pin ali, em "Peixes". */
 function pinsDePeixe(base: MapMarker[]): MapMarker[] {
   const out: MapMarker[] = [], vistos = new Set(base.filter(m => m.subcategory === 'peixe').map(m => m.id));
@@ -1374,7 +1228,6 @@ export function alvosNoMapa(m: MapMarker): MapMarker[] {
 }
 export function setDataset(list: MapMarker[]) {
   list = mesclarFontes(soProprios(list));
-  list = [...list, ...pinsDeMissao(list)];
   list = [...list, ...pinsDePeixe(list)];
   list = [...list, ...pinsDeEspecie(list)];
   markersData = list;
@@ -1531,16 +1384,12 @@ export const regionAt = (x: number, y: number) => REGIONS.find(r => pointInPoly(
 function trophyProgress(t: Trophy, completed: Set<string>, manual: Set<string>): { done: number; total: number } {
   const rule = t.rule;
   const ate = (p: { done: number; total: number }, meta?: number) => (meta ? { done: Math.min(meta, p.done), total: meta } : p);
-  const ids = missoesDaRegra(rule);
-  if (ids) return { done: ids.filter(id => completed.has(id)).length, total: ids.length };
   switch (rule.kind) {
     case 'sub': return ate(progressoDe([rule.sub], completed), rule.meta);
     case 'category': return ate(progressoDe(CATEGORY[rule.category]?.subs.map(s => s.id) ?? [], completed), rule.meta);
     case 'subs': return ate(progressoDe(rule.subs, completed), rule.meta);
-    case 'estranhos': return ate({ done: [...SERIES_SECUNDARIAS.values()].filter(l => l.every(id => completed.has(id))).length, total: rule.meta }, rule.meta);
     case 'conjuntos': return ate({ done: (CATEGORY[rule.category]?.subs ?? []).filter(s => { if (!s.total) return false; const p = progressoDe([s.id], completed); return p.total > 0 && p.done >= p.total; }).length, total: rule.meta }, rule.meta);
     case 'catalogo': return ate({ done: veiculosData.filter(v => completed.has(v.id)).length, total: rule.meta }, rule.meta);
-    case 'missoes': case 'capitulo': case 'contato': return { done: 0, total: 0 };
     case 'all': return progressoDe(ALL_SUBS, completed);
     case 'regions': return { done: REGIONS.filter(r => markersData.some(m => m.region === r.id && completed.has(m.id))).length, total: REGIONS.length };
     case 'manual': return { done: manual.has(t.id) ? 1 : 0, total: 1 };
@@ -1549,13 +1398,6 @@ function trophyProgress(t: Trophy, completed: Set<string>, manual: Set<string>):
       return { done: others.filter(o => isTrophyDone(o, completed, manual)).length, total: others.length };
     }
   }
-}
-/** Ids das missões de um troféu ligado à história (null quando o troféu não é de missões). */
-function missoesDaRegra(rule: TrophyRule): string[] | null {
-  if (rule.kind === 'missoes') return rule.ids;
-  if (rule.kind === 'capitulo') return MISSOES_PRINCIPAIS.filter(m => m[1] === rule.n && !m[4]).map(m => missaoId(m[0]));
-  if (rule.kind === 'contato') return SERIES_SECUNDARIAS.get(rule.contato) ?? [];
-  return null;
 }
 /** Subcategorias de um troféu ligado ao mapa (para o botão "Ver no mapa"). */
 function subsDaRegra(rule: TrophyRule): SubcategoryId[] | null {
@@ -2927,11 +2769,11 @@ function PlatinaPanel({ completed, manual, onToggle, onShow }: { completed: Set<
           <p className="m-0 mt-1 text-sm text-[#C4C2E0]">troféus conquistados</p>
         </div>
       </section>
-      <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#9A98BE]">Lista oficial do jogo: {rows.length} troféus ({gs} G no Xbox), segundo o <a href={WIKI_FONTE.paginas[1]} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted hover:text-[#F4F2FF]">GTA Wiki</a>. Os ligados ao mapa e às missões avançam sozinhos quando você marca; os outros você marca à mão.</p>
+      <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#9A98BE]">Lista oficial do jogo, segundo o <a href={WIKI_FONTE.paginas[1]} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted hover:text-[#F4F2FF]">GTA Wiki</a>, sem os troféus da história (para não dar spoiler): {rows.length} troféus ({gs} G no Xbox). Os ligados ao mapa avançam sozinhos quando você marca; os outros você marca à mão.</p>
       <div className="mt-3 grid gap-2">
         {rows.map(({ t, done, total, ok }) => {
           const color = TIER_COLOR[t.tier], TIcon = t.tier === 'platina' ? Crown : ok ? Award : Medal;
-          const canShow = !!subsDaRegra(t.rule), deMissao = !!missoesDaRegra(t.rule);
+          const canShow = !!subsDaRegra(t.rule);
           return (
             <div key={t.id} className="rounded-2xl border p-3" style={{ borderColor: ok ? `${color}88` : '#272B4D', background: ok ? `${color}14` : 'rgba(11,5,18,.4)' }}>
               <div className="flex gap-3">
@@ -2954,7 +2796,6 @@ function PlatinaPanel({ completed, manual, onToggle, onShow }: { completed: Set<
                       <button onClick={() => onToggle(t.id)} aria-pressed={ok} className={SMALL_BTN}>{ok ? <><CircleCheck size={14} className="text-[#00F0FF]" />Conquistado</> : <><CircleIcon size={14} />Marcar como conquistado</>}</button>
                     )}
                     {canShow && !ok && <button onClick={() => onShow(t)} className={SMALL_BTN}><MapPin size={14} />Ver no mapa</button>}
-                    {deMissao && !ok && <button onClick={() => onShow(t)} className={SMALL_BTN}><Flag size={14} />{total > 1 ? 'Próxima missão' : 'Ver a missão'}</button>}
                   </div>
                 </div>
               </div>
@@ -2983,7 +2824,6 @@ interface SidebarProps {
   clustering: boolean; onClustering(v: boolean): void;
   stress: boolean; onStress(v: boolean): void;
   favSubs: Set<SubcategoryId>; onToggleFav(s: SubcategoryId): void; onSolo(ids: SubcategoryId[], label: string): void;
-  chapter: number | null; onChapter(n: number | null): void;
   editor: boolean; onEditor(v: boolean): void;
   onAddVeiculo(): void; selectedId: string | null;
   /** Ir direto ao ponto no mapa (fecha o painel e destaca o pin). */
@@ -3045,79 +2885,9 @@ function TraduzirTexto({ texto }: { texto: string }) {
   );
 }
 
-/** Missões sem local: lista com nome, agrupada por capítulo (principais) ou por quem passa (secundárias). */
-function ListaDeMissoes({ pend, cor, completed, onToggle, onOpen, chapter }: { pend: MapMarker[]; cor: string; completed: Set<string>; onToggle(id: string): void; onOpen(id: string): void; chapter: number | null }) {
-  const sp = useContext(SpoilerCtx);
-  const principais = pend.some(m => m.subcategory === 'principal');
-  const lista = pend.filter(m => chapter === null || m.chapter === undefined || m.chapter === chapter);
-  const grupos = new Map<string, MapMarker[]>();
-  for (const m of lista) {
-    const nomeCap = m.chapter !== undefined ? nomeDoCapitulo(m.chapter, sp.cap) : '';
-    const k = m.chapter !== undefined ? (m.chapter === 0 ? 'Prólogo' : `Capítulo ${m.chapter}${nomeCap ? ` · ${nomeCap}` : ''}`) : String(m.ficha?.contato ?? 'Outras');
-    const l = grupos.get(k); if (l) l.push(m); else grupos.set(k, [m]);
-  }
-  const feitos = lista.filter(m => completed.has(m.id)).length;
-  const [aberto, setAberto] = useState<string | null>(() => [...grupos.entries()].find(([, l]) => l.some(m => !completed.has(m.id)))?.[0] ?? null);
-  return (
-    <li className="mb-1 mt-1 rounded-lg border border-dashed border-[#3a2758] bg-white/[.02] p-2">
-      {principais && (
-        <label className="mb-1.5 flex flex-wrap items-center gap-2 rounded-md bg-white/[.03] px-2 py-1.5 text-[13px] text-[#C4C2E0]" data-sem-spoiler>
-          <EyeOff size={14} className="shrink-0 text-[#FF7AB8]" /><b className="text-[#F4F2FF]">Sem spoiler</b>
-          <select value={sp.cap ?? ''} onChange={e => sp.setCap(e.target.value === '' ? null : Number(e.target.value))} className="ml-auto h-8 rounded-md border border-[#272B4D] bg-[#0b0d1c] px-2 text-[13px] text-[#F4F2FF]" aria-label="Modo sem spoiler: em que capítulo você está">
-            <option value="">desligado (mostrar tudo)</option>
-            {CHAPTERS.map(c => <option key={c.n} value={c.n}>{c.n === 0 ? 'estou no Prólogo' : `estou no Capítulo ${c.n}`}</option>)}
-          </select>
-        </label>
-      )}
-      <p className="m-0 text-[13px] leading-tight text-[#C4C2E0]"><b className="text-[#F4F2FF]">{feitos} de {lista.length}</b> concluídas{chapter !== null ? ` (${CHAPTER_LABEL[chapter]})` : ''} · lista do <a href={WIKI_FONTE.paginas[0]} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted">GTA Wiki</a></p>
-      <div className="mt-1.5 flex flex-col gap-1">
-        {[...grupos.entries()].map(([g, ms]) => {
-          const ok = ms.filter(m => completed.has(m.id)).length, open = aberto === g;
-          return (
-            <div key={g}>
-              <button onClick={() => setAberto(open ? null : g)} aria-expanded={open} className={cx('flex w-full items-center gap-2 rounded-md px-1.5 py-1 text-left text-[13px] font-semibold hover:bg-white/5', FOCUS)}>
-                <ChevronRight size={13} className={cx('shrink-0 transition', open && 'rotate-90')} />
-                <span className="min-w-0 flex-1 truncate">{g}</span>
-                <span className="shrink-0 tabular-nums text-[#9A98BE]" style={ok === ms.length ? { color: cor } : undefined}>{ok}/{ms.length}</span>
-              </button>
-              {open && (
-                <ul className="m-0 list-none p-0 pl-4" aria-label={g}>
-                  {ms.map(m => {
-                    const d = completed.has(m.id), oculto = escondido(m, sp.cap);
-                    return (
-                      <li key={m.id} className="flex items-center gap-1.5">
-                        <button onClick={() => onToggle(m.id)} aria-pressed={d} aria-label={`${d ? 'Desmarcar' : 'Marcar'} ${oculto ? `missão escondida do capítulo ${m.chapter}` : m.title}`} className={cx('grid h-7 w-7 shrink-0 place-items-center rounded-md', FOCUS)}>
-                          {d ? <CircleCheck size={16} style={{ color: cor }} /> : <CircleIcon size={16} className="text-[#9A98BE]" />}
-                        </button>
-                        {oculto ? (
-                          <button onClick={() => sp.revelar(m.id)} className={cx('flex min-w-0 flex-1 items-center gap-1.5 rounded-md py-1 text-left text-[13px] text-[#9A98BE]', FOCUS, d && 'line-through')} data-spoiler title="Escondida pelo modo sem spoiler: toque para ver o nome">
-                            <span className="h-2.5 w-24 shrink-0 rounded-full bg-[#9A98BE]/30" aria-hidden="true" /><span className="truncate">escondida · ver</span>
-                          </button>
-                        ) : (
-                          <button onClick={() => onOpen(m.id)} className={cx('min-w-0 flex-1 truncate rounded-md py-1 text-left text-[13px] hover:underline', FOCUS, d && 'text-[#9A98BE] line-through')}>
-                            {m.title}{m.tags?.includes('opcional') ? <span className="text-[#9A98BE]"> (opcional)</span> : null}
-                          </button>
-                        )}
-                        {!oculto && m.chapter !== undefined && m.ficha?.contato ? <span className="max-w-[40%] shrink-0 truncate text-[12px] text-[#9A98BE]">{String(m.ficha.contato)}</span> : null}
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </li>
-  );
-}
-
-type PendentesProps = { sub: SubcategoryId; cor: string; completed: Set<string>; onToggle(id: string): void; onOpen(id: string): void; chapter?: number | null };
+type PendentesProps = { sub: SubcategoryId; cor: string; completed: Set<string>; onToggle(id: string): void; onOpen(id: string): void };
 function PendentesDaSub(p: PendentesProps) {
-  const pend = itensDaSub(p.sub).pendentes;
-  return pend[0]?.tags?.includes('missao')
-    ? <ListaDeMissoes pend={pend} cor={p.cor} completed={p.completed} onToggle={p.onToggle} onOpen={p.onOpen} chapter={p.chapter ?? null} />
-    : <PendentesNumerados {...p} />;
+  return <PendentesNumerados {...p} />;
 }
 /*
  * Itens de uma camada que ainda não têm posição em nenhuma base aberta: não viram lista clicável
@@ -3236,7 +3006,7 @@ function ListaRoubos({ completed, hiddenSubs, onToggleDone, onIr, onSolo }: { co
 
 /* ---------- Aba Veículos › Raros (3.11): carros escondidos, por etapas e variantes raras, com o passo a passo ---------- */
 export const GRUPOS_RAROS: { id: string; label: string; dica: string; teste(m: MapMarker): boolean }[] = [
-  { id: 'etapas', label: 'Por etapas e recompensas', dica: 'Saem completando algo: murais, trilhas, desafios, missões, códigos.', teste: m => ['recompensa', 'etapas', 'encontro', 'horario-clima', 'pistas'].includes(m.guia?.tipoAtivacao ?? '') && !m.guia?.cadeia?.id.startsWith('wyman-') },
+  { id: 'etapas', label: 'Por etapas e recompensas', dica: 'Saem completando algo: murais, trilhas, desafios, códigos.', teste: m => ['recompensa', 'etapas', 'encontro', 'horario-clima', 'pistas'].includes(m.guia?.tipoAtivacao ?? '') && !m.guia?.cadeia?.id.startsWith('wyman-') },
   { id: 'wyman', label: 'Projetos do Wyman (peças e encomendas)', dica: 'As peças de cada clássico ficam espalhadas; a encomenda pede para escanear com o WAiNK.', teste: m => !!m.guia?.cadeia?.id.startsWith('wyman-') },
   { id: 'garagem', label: 'Em garagens fechadas', dica: 'Dentro de garagens de casas, mansões e lojas.', teste: m => m.guia?.tipoAtivacao === 'garagem' },
   { id: 'escondido', label: 'Escondidos (galpões, celeiros, hangares)', dica: 'Em lugares fechados ou fora de vista.', teste: m => m.guia?.tipoAtivacao === 'escondido' },
@@ -3544,7 +3314,7 @@ const subsDe = (cats: CategoryId[], menos: SubcategoryId[] = []): SubcategoryId[
  *  2. Veículos: o item mais procurado num mapa de GTA (especiais, em garagens, encomendas).
  *  3–5. Colecionáveis, meteoritos e relógios: o grosso dos 100%.
  *  6–7. Eventos aleatórios e easter eggs: o que quem explora quer achar e não acha sozinho.
- *  8–10. Atividades, saltos e missões: o que fazer em cada canto.
+ *  8–10. Atividades, saltos, golpes e contratos: o que fazer em cada canto.
  *  11–13. Grana, cofres e armas: dinheiro e equipamento (os roubos também têm aba própria).
  *  14–18. Operações ilegais, animais, estilo, serviços e WAiNK: pontos de nicho e de consulta.
  */
@@ -3558,7 +3328,7 @@ export const GRUPOS_FILTRO: GrupoFiltro[] = [
   { id: 'easter', label: 'Easter eggs', tipo: 'easter', cor: '#E040FB', subs: subsDe(['misterios']) },
   { id: 'atividades', label: 'Corridas e atividades', tipo: 'bandeira', cor: '#34D399', subs: subsDe(['corridas', 'esportes']) },
   { id: 'manobras', label: 'Saltos e manobras', tipo: 'salto', cor: '#6C7BFF', subs: subsDe(['manobras']) },
-  { id: 'missoes', label: 'Missões e contratos', tipo: 'missao', cor: '#FF2A85', subs: [...subsDe(['historia']), 'golpe', 'faccao', 'procurado'] },
+  { id: 'missoes', label: 'Golpes e contratos', tipo: 'missao', cor: '#FF2A85', subs: ['golpe', 'faccao', 'procurado'] },
   { id: 'roubos', label: 'Grana e roubos', tipo: 'banco', cor: '#FF7B00', subs: [...subsDe(['roubos'], ['gangue']), 'grana', 'caixa-amarela'] },
   { id: 'cofres', label: 'Cofres', tipo: 'cofre', cor: '#FFB347', subs: ['cofre', 'computador', 'porta'] },
   { id: 'armas', label: 'Armas', tipo: 'arma', cor: '#FFB84D', subs: ['arma', 'arma-unica', 'paraquedas', 'protecao', 'loja-armas'] },
@@ -3693,8 +3463,8 @@ export function opcoesRefino(g: GrupoFiltro): OpcaoRefino[] {
   if (g.id === 'eventos') {
     etiqueta('noite-ev', 'À noite', 'noite');
     { const o = contar(pins, { id: 'pagam', label: 'Pagam em dinheiro', tipo: 'atributo', teste: m => Number(m.ficha?.pagamento) > 0 }); if (o.n) out.push(o); }
-    { const o = contar(pins, { id: 'rendem', label: 'Rendem algo ou liberam missão', tipo: 'atributo', teste: m => !!m.ficha?.consequencia }); if (o.n) out.push(o); }
-    etiqueta('historia-ev', 'Ligados à história', 'historia'); etiqueta('referencia-ev', 'Referências', 'referencia');
+    { const o = contar(pins, { id: 'rendem', label: 'Rendem algo ou liberam atividade', tipo: 'atributo', teste: m => !!m.ficha?.consequencia }); if (o.n) out.push(o); }
+    etiqueta('referencia-ev', 'Referências', 'referencia');
     porGuia();
     const tipos = new Map<string, number>(); pins.filter(m => m.subcategory === 'evento').forEach(m => tipos.set(m.title, (tipos.get(m.title) ?? 0) + 1));
     [...tipos].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).forEach(([x]) => out.push(contar(pins, { id: `evento-${x}`, label: x, tipo: 'atributo', teste: m => m.title === x })));
@@ -4243,7 +4013,7 @@ function ListaNovidades({ d, completed, onOpen }: { d: NovidadesPainel; complete
     <div className="rounded-xl border border-white/10 bg-white/[.03] p-4 text-center" data-novidades-vazio>
       <Sparkles size={26} className="mx-auto text-[#FFD84D]" />
       <p className="m-0 mt-2 font-bold">Você já viu todas as novidades</p>
-      <p className="m-0 mt-1 text-[13.5px] text-[#C4C2E0]">Quando entrar ponto, veículo ou missão nova no mapa, aparece aqui, com um aviso quando você abrir o site. As bases são conferidas 4 vezes por dia.</p>
+      <p className="m-0 mt-1 text-[13.5px] text-[#C4C2E0]">Quando entrar ponto ou veículo novo no mapa, aparece aqui, com um aviso quando você abrir o site. As bases são conferidas 4 vezes por dia.</p>
       {historico}
     </div>
   );
@@ -4311,7 +4081,6 @@ function Sidebar(p: SidebarProps) {
     todos: inRegion.length, achados: inRegion.filter(m => completed.has(m.id)).length, faltam: inRegion.filter(m => !completed.has(m.id)).length,
   };
   const passStatus = (m: MapMarker) => status === 'todos' || (status === 'achados') === completed.has(m.id);
-  const passChapter = (m: MapMarker) => p.chapter === null || m.category !== 'historia' || m.chapter === p.chapter;
   /** true quando só estas subcategorias estão visíveis (filtro "solo" ativo) */
   const isSolo = (ids: SubcategoryId[]) => { const set = new Set(ids); return ALL_SUBS.every(s => hiddenSubs.has(s) !== set.has(s)); };
   const favList = ALL_SUBS.filter(s => p.favSubs.has(s));
@@ -4451,7 +4220,6 @@ function Sidebar(p: SidebarProps) {
                         const ms = markersData.filter(m => m.category === c.id), cProg = progressoDe(c.subs.map(s => s.id), completed), cDone = cProg.done;
                         const groupOn = c.subs.some(s => !hiddenSubs.has(s.id)), isOpen = expanded.has(c.id), CIcon = c.icon;
                         const catSubs = c.subs.map(s => s.id), focused = isSolo(catSubs);
-                        const chapterCounts = c.id === 'historia' ? CHAPTERS.map(ch => ({ ...ch, n2: [...ms, ...pendentesData.filter(m => m.category === 'historia')].filter(m => m.chapter === ch.n).length })).filter(ch => ch.n2 > 0) : [];
                         return (
                           <div key={c.id} className="rounded-2xl border border-[#272B4D] bg-[#070913]/40 p-2">
                             <div className="flex items-center gap-1.5">
@@ -4488,27 +4256,12 @@ function Sidebar(p: SidebarProps) {
                                 })}
                               </div>
                             )}
-                            {isOpen && chapterCounts.length > 0 && (
-                              <div role="group" aria-label="Filtrar por capítulo" className="mx-1 mt-2.5 flex flex-wrap gap-1">
-                                {[{ n: -1, label: 'Todos', n2: ms.length }, ...chapterCounts].map(ch => {
-                                  const on = ch.n === -1 ? p.chapter === null : p.chapter === ch.n;
-                                  return (
-                                    <button key={ch.n} aria-pressed={on} onClick={() => p.onChapter(ch.n === -1 || on ? null : ch.n)}
-                                      className={cx('h-8 rounded-full border px-2.5 text-[13px] font-semibold transition', FOCUS,
-                                        on ? 'text-[#F4F2FF]' : 'border-[#272B4D] text-[#C4C2E0] hover:text-[#F4F2FF]')}
-                                      style={on ? { borderColor: `${c.color}aa`, background: `${c.color}22` } : undefined}>
-                                      {ch.label} <span className="tabular-nums text-[#9A98BE]">{ch.n2}</span>
-                                    </button>
-                                  );
-                                })}
-                              </div>
-                            )}
                             {isOpen && (
                               <ul className="m-0 mt-1.5 list-none p-0">
                                 {c.subs.filter(s => subTemConteudo(s.id)).map(s => {
                                   const sm = ms.filter(m => m.subcategory === s.id), it = itensDaSub(s.id), sd = Math.min(it.total, it.lista.filter(m => completed.has(m.id)).length);
                                   const on = !hiddenSubs.has(s.id), subOpen = expandedSubs.has(s.id), SIcon = s.icon, fav = p.favSubs.has(s.id);
-                                  const items = sm.filter(m => (region === 'todas' || m.region === region) && passStatus(m) && passChapter(m));
+                                  const items = sm.filter(m => (region === 'todas' || m.region === region) && passStatus(m));
                                   return (
                                     <li key={s.id}>
                                       <div className="flex items-center gap-0.5">
@@ -4535,7 +4288,7 @@ function Sidebar(p: SidebarProps) {
                                           {items.length === 0 && !it.pendentes.length && <li className="px-2 py-1.5 text-[13px] text-[#9A98BE]">{sm.length ? 'Nada aqui com os filtros atuais.' : 'Ainda sem pontos cadastrados.'}</li>}
                                           {items.map(m => {
                                             const d = completed.has(m.id);
-                                            const extra = [m.chapter !== undefined ? CHAPTER_LABEL[m.chapter] : '', m.collection ?? '', p.noteIds.has(m.id) ? 'com nota' : ''].filter(Boolean).join(' · ');
+                                            const extra = [m.collection ?? '', p.noteIds.has(m.id) ? 'com nota' : ''].filter(Boolean).join(' · ');
                                             return (
                                               <li key={m.id} className="flex items-center gap-0.5">
                                                 <button role="checkbox" aria-checked={d} aria-label={`Achado: ${m.title}`} onClick={() => p.onToggleDone(m.id)}
@@ -4549,7 +4302,7 @@ function Sidebar(p: SidebarProps) {
                                               </li>
                                             );
                                           })}
-                                          {it.pendentes.length > 0 && <PendentesDaSub sub={s.id} cor={c.color} completed={completed} onToggle={p.onToggleDone} onOpen={p.onOpenMarker} chapter={p.chapter} />}
+                                          {it.pendentes.length > 0 && <PendentesDaSub sub={s.id} cor={c.color} completed={completed} onToggle={p.onToggleDone} onOpen={p.onOpenMarker} />}
                                         </ul>
                                       )}
                                     </li>
@@ -4852,7 +4605,6 @@ function GuiaInteracaoView({ m, g, H4, onOpen, onIrVarios }: { m: MapMarker; g: 
         <Selo icon={TI} cor={cor} title={tipo.dica} data-selo="tipo">{rotuloTipo(g.tipoAtivacao, m.subcategory)}</Selo>
         {p.horario && <Selo icon={Clock} cor="#B15CFF" data-selo="horario">{p.horario}</Selo>}
         {p.clima && <Selo icon={CloudSun} cor="#4CC9F0" data-selo="clima">{p.clima}</Selo>}
-        {p.missao && <Selo icon={Flag} cor="#FF2A85" data-selo="missao">{p.missao}</Selo>}
         {p.personagem && <Selo icon={User} cor="#00F0FF" data-selo="personagem">Só com {p.personagem}</Selo>}
         {rr.dinheiro ? <Selo icon={Coins} cor="#FFB84D" data-selo="dinheiro">Rende {fmtMoney(rr.dinheiro)}</Selo> : null}
         {rr.custo ? <Selo icon={HandCoins} cor="#FF7B00" data-selo="custo">Pedem até {fmtMoney(rr.custo)}</Selo> : null}
@@ -5370,11 +5122,9 @@ interface DrawerProps {
   onIrNoMapa?: (id: string) => void; onIrNoMapaVarios?: (ids: string[]) => void;
   /** O que falta perto deste ponto e o próximo da mesma camada. */
   perto?: PertoDaqui;
-  /** Missão escondida pelo modo sem spoiler: botão para ver o nome mesmo assim. */
-  onRevelar?: () => void;
   editor?: { onEdit(): void; onMove?: () => void; onDelete(): void };
 }
-function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, onClose, onCenter, onNote, onReport, onCopyLink, onOpen, onRotaAte, onIrNoMapa, onIrNoMapaVarios, perto, onRevelar, editor }: DrawerProps) {
+function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, onClose, onCenter, onNote, onReport, onCopyLink, onOpen, onRotaAte, onIrNoMapa, onIrNoMapaVarios, perto, editor }: DrawerProps) {
   const [armedDel, setArmedDel] = useState(false);
   const [foto, setFoto] = useState<number | null>(null);
   // celular: a ficha abre baixa (nome + botões, com o mapa à vista) e sobe arrastando ou tocando no nome
@@ -5461,7 +5211,6 @@ function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, on
                   <MapPin size={14} />{ondeFica(m)}
                 </span>
               )}
-              {m.chapter !== undefined && <span className="rounded-full border border-[#FF2A85]/45 bg-[#FF2A85]/10 px-2.5 py-1 text-[13px] font-semibold text-[#FF7AB8]">{CHAPTER_LABEL[m.chapter] ?? `Cap. ${m.chapter}`}</span>}
               {m.collection && <span className="rounded-full border border-[#B15CFF]/45 bg-[#B15CFF]/10 px-2.5 py-1 text-[13px] font-semibold text-[#D49BFF]">{m.collection}</span>}
               {m.status === 'exemplo' && <span className="rounded-full border border-[#FFB84D]/45 px-2.5 py-1 text-[13px] font-semibold text-[#FFB84D]">Dado de exemplo</span>}
               {m.status === 'verificado' && <span className="rounded-full border border-[#00F0FF]/45 px-2.5 py-1 text-[13px] font-semibold text-[#00F0FF]">✓ Verificado</span>}
@@ -5481,12 +5230,6 @@ function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, on
                 <button onClick={() => { if (!armedDel) { setArmedDel(true); return; } setArmedDel(false); editor.onDelete(); }}
                   className={cx(SMALL_BTN, armedDel && 'border-[#FF2A85] bg-[#FF2A85] text-white hover:bg-[#FF2A85]')}><Trash2 size={13} />{armedDel ? 'Confirmar exclusão' : 'Excluir'}</button>
               </div>
-            )}
-            {onRevelar && (
-              <p className="m-0 mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-[#FF2A85]/40 bg-[#FF2A85]/[.08] px-3 py-2 text-sm text-[#C4C2E0]" data-spoiler-ficha>
-                <EyeOff size={16} className="shrink-0 text-[#FF7AB8]" /><span className="min-w-0 flex-1">Nome escondido pelo modo sem spoiler.</span>
-                <button onClick={onRevelar} className={SMALL_BTN}>Mostrar mesmo assim</button>
-              </p>
             )}
             <MidiaDoPin m={m} cor={cat.color} tiles={tiles} onAmpliar={setFoto} onReport={onReport} />
             {eNovo(m.id) && (
@@ -5584,7 +5327,6 @@ function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, on
                   { icon: User, k: 'Personagem', v: CHARACTER_LABEL[req.character] },
                   { icon: Clock, k: 'Horário no jogo', v: req.timeWindow ? `${req.timeWindow.from} – ${req.timeWindow.to}` : guia ? (guia.prerequisitos.horario ?? 'A fonte não diz') : 'Qualquer horário' },
                   { icon: CloudSun, k: 'Clima', v: req.weather?.length ? req.weather.map(w => WEATHER_LABEL[w]).join(' ou ') : guia ? (guia.prerequisitos.clima ?? 'A fonte não diz') : 'Qualquer clima' },
-                  ...(guia?.prerequisitos.missao ? [{ icon: Flag, k: 'Progresso na história', v: guia.prerequisitos.missao }] : []),
                   ...(req.prerequisite ? [{ icon: Lock, k: 'Pré-requisito', v: req.prerequisite }] : []),
                   ...(req.notes ? [{ icon: Info, k: 'Observação', v: req.notes }] : []),
                 ].map(({ icon: RIcon, k, v }) => (
@@ -5631,7 +5373,7 @@ function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, on
             <button ref={doneBtn} onClick={onToggleDone} aria-pressed={done} data-acao="visitado" title={done ? 'Toque para desmarcar' : undefined}
               className={cx('flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl px-2 text-[15px] font-bold transition', FOCUS,
                 done ? 'bg-[#00F0FF]/10 text-[#00F0FF] shadow-[inset_0_0_0_1px_rgba(0,240,255,.6)] hover:bg-[#00F0FF]/15' : 'sunset-bg text-white hover:brightness-110')}>
-              <Check size={19} className="shrink-0" /><span className="truncate">{m.semLocal ? (done ? 'Já dirigi · Desmarcar' : 'Marcar como “já dirigi”') : m.pendente ? (m.tags?.includes('missao') ? (done ? 'Concluída · Desmarcar' : 'Marcar como concluída') : done ? 'Encontrado · Desmarcar' : 'Marcar como encontrado') : done ? (perto?.proximo ? 'Visitado' : 'Visitado · Desmarcar') : 'Marcar como visitado'}</span>
+              <Check size={19} className="shrink-0" /><span className="truncate">{m.semLocal ? (done ? 'Já dirigi · Desmarcar' : 'Marcar como “já dirigi”') : m.pendente ? (done ? 'Encontrado · Desmarcar' : 'Marcar como encontrado') : done ? (perto?.proximo ? 'Visitado' : 'Visitado · Desmarcar') : 'Marcar como visitado'}</span>
             </button>
             {done && perto?.proximo && onOpen && (
               <button onClick={() => onOpen(perto.proximo!.id)} data-acao="proximo" title={`Próximo que falta em ${SUB[m.subcategory].label}: ${perto.proximo.title} (atalho N)`}
@@ -6102,10 +5844,13 @@ const STATUS_TYPES: MapMarker['status'][] = ['exemplo', 'nao-verificado', 'verif
 const str = (v: unknown, max = 2000) => (typeof v === 'string' ? v.slice(0, max) : '');
 
 /** Valida e normaliza marcações vindas de JSON (arquivo, importação ou editor). */
-export function sanitizeMarkers(raw: unknown): MapMarker[] {
+export function sanitizeMarkers(raw: unknown, opcoes: { jaSemHistoria?: boolean } = {}): MapMarker[] {
   if (!Array.isArray(raw)) return [];
+  // 3.23 (zero spoiler): nada que ligue à história, de qualquer base. A base que o robô já filtrou (semHistoria: 1 no
+  // cabeçalho) não passa de novo: o filtro do robô é o mais forte (conhece os nomes das missões) e o celular agradece.
+  const lista: unknown[] = opcoes.jaSemHistoria ? raw : semHistoria(raw as unknown[]);
   const seen = new Set<string>(), out: MapMarker[] = [];
-  for (const x of raw) {
+  for (const x of lista) {
     if (!x || typeof x !== 'object') continue;
     const o = x as Record<string, unknown>, c = o.coordinates;
     const id = str(o.id, 80).trim(), sub = str(o.subcategory, 60);
@@ -6131,7 +5876,6 @@ export function sanitizeMarkers(raw: unknown): MapMarker[] {
       id, title: str(o.title, 120) || 'Sem título', region, category: SUB_CATEGORY[sub], subcategory: sub, coordinates: coords,
       description: str(o.description), howToSteps: Array.isArray(o.howToSteps) ? o.howToSteps.map(v => str(v, 400)).filter(Boolean).slice(0, 30) : [],
       requirements, rewards, status: STATUS_TYPES.includes(o.status as MapMarker['status']) ? o.status as MapMarker['status'] : 'nao-verificado',
-      ...(typeof o.chapter === 'number' && o.chapter >= 0 && o.chapter <= 9 ? { chapter: Math.round(o.chapter) } : {}),
       ...(str(o.collection) ? { collection: str(o.collection, 80) } : {}),
       ...(Array.isArray(o.tags) ? { tags: o.tags.map(t => str(t, 40)).filter(Boolean).slice(0, 12) } : {}),
       ...sanitizeExtras(o),
@@ -6359,8 +6103,8 @@ async function carregarFontesLocais(): Promise<boolean> {
       try {
         const rr = await fetchComPrazo('data/fontes/' + arquivo, 15000, { cache: 'no-cache' });
         if (!rr.ok) continue;
-        const j = await rr.json() as { marcadores?: unknown; padrao?: unknown };
-        const ms = comFonte(sanitizeMarkers(expandirBase(j)), id); // arquivo compacto: volta a ter crédito, etiquetas e fotos em cada ponto
+        const j = await rr.json() as { marcadores?: unknown; padrao?: unknown; semHistoria?: unknown };
+        const ms = comFonte(sanitizeMarkers(expandirBase(j), { jaSemHistoria: j.semHistoria === 1 }), id); // arquivo compacto: volta a ter crédito, etiquetas e fotos em cada ponto
         novas.push({ info: { id, nome: str(f.nome, 80) || id, licenca: str(f.licenca, 40), url: safeUrl(str(f.url, 300)), credito: str(f.credito, 200), total: ms.length, origem: 'arquivo', geradoEm: str(f.geradoEm, 40) || undefined }, marcadores: ms });
       } catch { /* arquivo com problema: segue sem ele */ }
     }
@@ -6731,7 +6475,6 @@ export default function App() {
   const [clustering, setClustering] = useState(saved.clustering !== false);
   const [stress, setStress] = useState(false);
   const [favSubs, setFavSubs] = useState(() => new Set((saved.favSubs ?? []).filter(s => SUB[s])));
-  const [chapter, setChapter] = useState<number | null>(null);
   const [dataVersion, setDataVersion] = useState(0);
   const [editor, setEditor] = useState(false);
   const [editorTarget, setEditorTarget] = useState<null | { coordinates: Coords; id?: string; catalogo?: boolean }>(null);
@@ -6786,15 +6529,6 @@ export default function App() {
   const [soUltimate, setSoUltimate] = useState(false);
   const [calor, setCalor] = useState(false); // mapa de calor do que ainda falta
   const [pinsHidden, setPinsHidden] = useState(false);
-  // modo sem spoiler (capítulo onde o jogador está; null = desligado) e nomes que ele pediu para ver nesta visita
-  const [capitulo, setCapituloEstado] = useState<number | null>(() => SPOILER.cap);
-  const [spoilerTick, setSpoilerTick] = useState(0);
-  const setCapitulo = useCallback((c: number | null) => {
-    SPOILER.cap = c; SPOILER.vistos = new Set(); setCapituloEstado(c); setSpoilerTick(t => t + 1);
-    try { if (c === null) localStorage.removeItem(CHAVE_CAPITULO); else localStorage.setItem(CHAVE_CAPITULO, String(c)); } catch { /* sem armazenamento */ }
-  }, []);
-  const revelar = useCallback((id: string) => { SPOILER.vistos.add(id); setSpoilerTick(t => t + 1); }, []);
-  const spoilerValor = useMemo<SpoilerValor>(() => ({ cap: capitulo, tick: spoilerTick, setCap: setCapitulo, revelar }), [capitulo, spoilerTick, setCapitulo, revelar]);
   const [mais, setMais] = useState(false); // celular: folha "Mais" com as ferramentas
   const [modal, setModal] = useState<null | 'progresso' | 'save' | 'ajuda' | 'dados' | 'conta' | 'novidades' | 'pix' | 'instalar' | 'codigo' | 'fotos'>(null);
   // quem já usava o site e voltou numa versão nova vê o aviso de novidades (quem chega pela primeira vez, não)
@@ -6998,13 +6732,12 @@ export default function App() {
       (!soUltimate || /ultimate/i.test(m.requirements?.notes ?? '')) &&
       (region === 'todas' || m.region === region) &&
       (status === 'todos' || (status === 'achados') === completed.has(m.id)) &&
-      (chapter === null || m.category !== 'historia' || m.chapter === chapter) &&
       (!soDoAmigo || !amigo || (amigo.ids.has(m.id) && !completed.has(m.id))) &&
       (!consulta || bateBusca(consulta, SEARCH_INDEX.get(m.id) ?? indiceBusca([m.title])))));
-  }, [query, hiddenSubs, region, status, completed, selectedId, focoSet, stress, chapter, dataVersion, soDoAmigo, amigo, refinoAtual, soComFoto, soUltimate, modoNovosSet]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [query, hiddenSubs, region, status, completed, selectedId, focoSet, stress, dataVersion, soDoAmigo, amigo, refinoAtual, soComFoto, soUltimate, modoNovosSet]); // eslint-disable-line react-hooks/exhaustive-deps
   // mexeu em camada, busca ou filtro: sai do modo Novidades (o mapa volta a seguir os filtros)
   const modoNovosRef = useRef(modoNovos); modoNovosRef.current = modoNovos;
-  useEffect(() => { if (modoNovosRef.current) { setModoNovos(null); setTab(t => (t === 'novos' ? 'leonida' : t)); } }, [hiddenSubs, query, region, status, refino, soComFoto, soUltimate, chapter, soDoAmigo]);
+  useEffect(() => { if (modoNovosRef.current) { setModoNovos(null); setTab(t => (t === 'novos' ? 'leonida' : t)); } }, [hiddenSubs, query, region, status, refino, soComFoto, soUltimate, soDoAmigo]);
   const algumaLigada = ALL_SUBS.some(s => !hiddenSubs.has(s));
   useEffect(() => { if (algumaLigada || query.trim()) setConvite(false); }, [algumaLigada, query]);
   // ferramentas (rota, estou aqui): com o mapa limpo, usam os itens importantes
@@ -7013,7 +6746,7 @@ export default function App() {
     const imp = new Set(IMPORTANTES);
     return markersData.filter(m => imp.has(m.subcategory) && (region === 'todas' || m.region === region));
   }, [algumaLigada, visibleMarkers, region, dataVersion]); // eslint-disable-line react-hooks/exhaustive-deps
-  const activeFilters = Number(soComFoto) + Number(soUltimate) + Number(!!refinoAtual) + Number(region !== 'todas') + Number(status !== 'todos') + Number(!!query.trim()) + Number(pinsHidden) + Number(chapter !== null);
+  const activeFilters = Number(soComFoto) + Number(soUltimate) + Number(!!refinoAtual) + Number(region !== 'todas') + Number(status !== 'todos') + Number(!!query.trim()) + Number(pinsHidden);
 
   const openMarker = useCallback((id: string, fly = true) => {
     const m = findMarker(id); if (!m) return;
@@ -7089,11 +6822,10 @@ export default function App() {
     const m0 = MARKER[id] ?? PENDENTE[id];
     if (!m0) return;
     if (!contaNoProgresso(m0)) { showToast(had ? 'Marcação desfeita' : 'Marcado como visitado (não conta para os 100%)'); return; }
-    if (!had && m0.subcategory === 'principal' && m0.chapter !== undefined && SPOILER.cap !== null && m0.chapter > SPOILER.cap) setCapitulo(m0.chapter); // fez: já chegou lá
     const novo = new Set(completed); if (had) novo.delete(id); else novo.add(id);
     const sub = progressoDe([m0.subcategory], novo), geral = progressoDe(ALL_SUBS, novo);
     showToast(had ? 'Marcação desfeita' : `${m0.pendente ? 'Encontrado' : 'Concluído'}! ${SUB[m0.subcategory].label}: ${sub.done} de ${sub.total} · geral ${geral.done} de ${geral.total}`);
-  }, [completed, showToast, setCapitulo]);
+  }, [completed, showToast]);
   const setNote = useCallback((id: string, text: string) => setNotes(prev => {
     const n = { ...prev }; if (text) n[id] = text.slice(0, 2000); else delete n[id]; return n;
   }), []);
@@ -7174,9 +6906,9 @@ export default function App() {
   });
   const setSubsVisible = (ids: SubcategoryId[], visible: boolean) => setHiddenSubs(prev => { const n = new Set(prev); ids.forEach(s => (visible ? n.delete(s) : n.add(s))); return n; });
   const clearFound = (ids: string[]) => { setCompleted(prev => { const n = new Set(prev); ids.forEach(id => n.delete(id)); return n; }); showToast(`${ids.length} achados limpos`); };
-  /** Limpa os filtros (região, busca, status, capítulo). As camadas ligadas ficam: são o que o jogador escolheu ver. */
+  /** Limpa os filtros (região, busca, status). As camadas ligadas ficam: são o que o jogador escolheu ver. */
   const clearFilters = (resetTab = false) => {
-    setRegion('todas'); setQuery(''); setStatus('todos'); setPinsHidden(false); setChapter(null); setSoComFoto(false); setSoUltimate(false); setRefino(null);
+    setRegion('todas'); setQuery(''); setStatus('todos'); setPinsHidden(false); setSoComFoto(false); setSoUltimate(false); setRefino(null);
     if (resetTab) setTab('leonida');
     mapRef.current?.reset();
   };
@@ -7187,7 +6919,7 @@ export default function App() {
   /** Limpar mapa: tira todos os pins (camadas, busca, destaque, rota, "estou aqui" e marcadores pessoais), sem convite. */
   const limparMapa = () => {
     setHiddenSubs(new Set(ALL_SUBS)); setSoDoAmigo(false); setQuery(''); setFoco([]); setRota(null); setAqui(null);
-    setMeusOcultos(true); setConvite(false); setRegion('todas'); setChapter(null); setPinsHidden(false); setTab('leonida'); setRefino(null); setSoComFoto(false); setSoUltimate(false); setCalor(false);
+    setMeusOcultos(true); setConvite(false); setRegion('todas'); setPinsHidden(false); setTab('leonida'); setRefino(null); setSoComFoto(false); setSoUltimate(false); setCalor(false);
     closeDrawer();
     showToast('Mapa limpo');
   };
@@ -7345,8 +7077,6 @@ export default function App() {
   // troféus
   const toggleTrophy = (id: string) => setManualTrophies(prev => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const showTrophy = (t: Trophy) => {
-    const ids = missoesDaRegra(t.rule);
-    if (ids) { const prox = ids.find(id => !completed.has(id)) ?? ids[0]; if (prox) openMarker(prox); return; }
     const alvo = new Set(subsDaRegra(t.rule) ?? []);
     const ms = markersData.filter(m => alvo.has(m.subcategory));
     if (!ms.length) { showToast(`${t.title}: ainda não há pins com local para isso no mapa`); return; }
@@ -7477,7 +7207,7 @@ export default function App() {
   const mapaVazio = convite && !pinsHidden && !algumaLigada && !query.trim() && !foco.length;
 
   return (
-    <SpoilerCtx.Provider value={spoilerValor}>
+    <>
     <ContribuirCtx.Provider value={abrirDica}>
     <div className="ff-body no-scroll fixed inset-0 h-[100dvh] w-screen bg-[#070913] text-[#F4F2FF] antialiased" data-segunda={segundaTela || undefined}>
       <style>{GLOBAL_CSS}</style>
@@ -7659,7 +7389,7 @@ export default function App() {
           customMarkers={customMarkers} onOpenCustom={openCustom} onAddCustom={startPlacing}
           manualTrophies={manualTrophies} onToggleTrophy={toggleTrophy} onShowTrophy={showTrophy} onHelp={() => setModal('ajuda')} onNovidades={abrirNovidades} onPix={copiarPix} onQr={() => setModal('pix')} onInstalar={onInstalar}
           activeFilters={activeFilters} onClearFilters={() => clearFilters()} clustering={clustering} onClustering={setClustering} stress={stress} onStress={toggleStress}
-          favSubs={favSubs} onToggleFav={toggleFav} onSolo={solo} chapter={chapter} onChapter={setChapter} editor={editor} onEditor={toggleEditor}
+          favSubs={favSubs} onToggleFav={toggleFav} onSolo={solo} editor={editor} onEditor={toggleEditor}
           onAddVeiculo={() => setEditorTarget({ coordinates: [0, 0], catalogo: true })} selectedId={selectedId} onIrNoMapa={irNoMapa}
           onIrNoMapaVarios={irNoMapaVarios} onRaros={q => verRaros(q)} onRotaDe={rotaDe}
           novidades={{
@@ -7674,7 +7404,7 @@ export default function App() {
           }} />
         {!isMobile && !painelAberto && <div data-ui className="absolute bottom-4 z-30" style={{ left: 84 }}><Legenda /></div>}
 
-        <PinDrawer marker={selected && escondido(selected, capitulo) ? missaoSemSpoiler(selected) : selected} onRevelar={selected && escondido(selected, capitulo) ? () => revelar(selected.id) : undefined} done={!!selected && completed.has(selected.id)} isMobile={isMobile} topo={hud.topo + 8} tiles={tiles} note={selected ? notes[selected.id] ?? '' : ''}
+        <PinDrawer marker={selected} done={!!selected && completed.has(selected.id)} isMobile={isMobile} topo={hud.topo + 8} tiles={tiles} note={selected ? notes[selected.id] ?? '' : ''}
           onNote={t => selected && setNote(selected.id, t)} onReport={() => selected && setReportFor(selected.id)} onCopyLink={standalone ? copyLink : undefined}
           onToggleDone={() => selected && toggleDone(selected.id)} onClose={closeDrawer} onCenter={() => selected && mapRef.current?.flyTo(selected)} onOpen={openMarker}
           onIrNoMapa={irNoMapa} onIrNoMapaVarios={irNoMapaVarios} perto={pertoDaqui}
@@ -7735,7 +7465,7 @@ export default function App() {
       </div>
     </div>
     </ContribuirCtx.Provider>
-    </SpoilerCtx.Provider>
+    </>
   );
 }
 

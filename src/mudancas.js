@@ -19,8 +19,9 @@ export function mudancasValidas(j) {
   for (const d of j.dias.slice(0, 60)) {
     if (!d || typeof d.dia !== 'string' || !DIA.test(d.dia)) continue;
     const entraram = contagem(d.entraram), sairam = contagem(d.sairam);
+    delete entraram.missao; delete sairam.missao; // 3.23 (zero spoiler): missão não aparece, nem em resumo antigo
     const novos = (Array.isArray(d.novos) ? d.novos : []).slice(0, 60)
-      .filter(x => Array.isArray(x) && typeof x[0] === 'string' && typeof x[1] === 'string' && typeof x[2] === 'string' && x[0].length < 200)
+      .filter(x => Array.isArray(x) && typeof x[0] === 'string' && typeof x[1] === 'string' && typeof x[2] === 'string' && x[0].length < 200 && x[2] !== 'missao')
       .map(x => ({ id: x[0], titulo: x[1].slice(0, 120), sub: x[2].slice(0, 40) }));
     if (!soma(entraram) && !soma(sairam)) continue;
     dias.push({ dia: d.dia, entraram, sairam, novos, total: Number.isInteger(d.total) && d.total >= 0 ? d.total : 0 });

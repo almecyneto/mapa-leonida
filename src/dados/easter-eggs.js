@@ -26,7 +26,7 @@ const SKUNK_SERIE = "A história do Skunk Ape no jogo junta vários pontos: o pa
 const BASES = "As cinco bases ficam embaixo de boias amarelas. A 2 tem um computador com pistas das outras; a 5 começa a caça aos meteoritos guardados em cofres; a 1 tem o cofre 80085; o submarino e o cargueiro afundados também escondem fragmentos.";
 const AQUARIUS = "Na vida real, perto de Key Largo, fica a Aquarius, a única base de pesquisa submarina do mundo ainda em operação. O mapa do jogo tem uma “Underwater Research Station” inspirada nela.";
 const MERGULHO = ["Um barco para chegar até o ponto no mar", "Equipamento de mergulho para descer fundo (nas fotos o personagem usa cilindro). O mapa marca vários pontos de “Equipamento de mergulho”: o mais perto aparece em “Onde fica”."];
-const NOFLUSHERS = "Como a série funciona: escaneie um dos QR codes #NoFlushers com o WAiNK e responda a mensagem do movimento. Isso abre uma missão secundária para encontrar um contato no Frank's Waffles, em Tequesta (Vice-Dale County); o código da reunião é 00-00-02. Há outros cartazes, QR codes e marcações no chão pelo mapa (em banheiros, no quadro de avisos de uma igreja, perto de uma joalheria e de uma fonte).";
+const NOFLUSHERS = "Como a série funciona: escaneie um dos QR codes #NoFlushers com o WAiNK e responda a mensagem do movimento. Isso abre uma sequência secreta: encontrar um contato no Frank's Waffles, em Tequesta (Vice-Dale County); o código da reunião é 00-00-02. Há outros cartazes, QR codes e marcações no chão pelo mapa (em banheiros, no quadro de avisos de uma igreja, perto de uma joalheria e de uma fonte).";
 const OVNI = "O mistério dos OVNIs tem 16 pontos no mapa: carros largados com as portas abertas e rastros de roupa até o mato, abduções com raio de luz, uma van suspensa no ar e personagens obcecados por alienígenas — como o Bud, que grita “woo woo” em cima do carro por volta das 19h, e um fã que fala da “Área 69” de San Andreas e de alienígenas que conversam pelos sonhos.";
 
 /** @type {Record<string, Partial<import('../fontes/guias').GuiaInteracao>>} */
@@ -95,9 +95,9 @@ export const GUIAS_EASTER = {
     temas: ['gta'],
     etapas: ["Vá até a casa do Jason, a casa sobre palafitas em Key Lento.", "Procure o barco ao lado da casa."],
     naFoto: "A tela do GPS do barco, com o mapa do litoral e um ponto vermelho.",
-    recompensaOuReferencia: { referencia: "Michael De Santa (GTA V)", confirmada: true, explicacao: "Michael é um dos três protagonistas de GTA V (2013). Na missão “Father/Son”, ladrões levam o iate dele rebocado pela rodovia; Michael e Franklin vão atrás, mas ele acaba sem o barco." },
-    contexto: ["O barco fica bem ao lado da primeira casa do Jason — a Rockstar pôs um pedaço de GTA V no quintal do protagonista novo. A casa foi emprestada pelo Brian e é o primeiro esconderijo de Jason e Lucia."],
-    alertas: ["A casa do Jason pega fogo na missão “Home Sweet Home”, no fim do capítulo 1, e várias coisas dela só existem nesse capítulo. A fonte não diz se o barco continua aqui depois: vá cedo."],
+    recompensaOuReferencia: { referencia: "Michael De Santa (GTA V)", confirmada: true, explicacao: "Michael é um dos três protagonistas de GTA V (2013). Logo no começo daquele jogo, ladrões levam o iate dele rebocado pela rodovia; Michael e Franklin vão atrás, mas ele acaba sem o barco." },
+    contexto: ["O barco fica bem ao lado da casa do Jason — a Rockstar pôs um pedaço de GTA V no quintal do protagonista novo."],
+    alertas: ["Várias coisas da casa do Jason somem com o avanço do jogo, e a fonte não diz se o barco continua aqui depois: vá cedo."],
     ligados: [{ id: "og-safehouse-001" }, { id: "og-hidden-package-124" }],
   },
   "og-easter-egg-055": {
@@ -136,7 +136,7 @@ export const GUIAS_EASTER = {
   "og-easter-egg-047": {
     temas: ['lendas'],
     etapas: ["Vá até o ponto marcado no nordeste de Key Lento, perto do Jeb's Snack Bar.", "Pegue o panfleto do Skunk Ape."],
-    recompensaOuReferencia: { desfecho: ["Começa a história do Skunk Ape."], referencia: "Skunk Ape (lenda da Flórida)", confirmada: true, explicacao: null },
+    recompensaOuReferencia: { desfecho: ["Começa a série do Skunk Ape."], referencia: "Skunk Ape (lenda da Flórida)", confirmada: true, explicacao: null },
     contexto: [SKUNK_APE, SKUNK_SERIE],
     dicas: ["As efígies do Skunk Ape são eventos aleatórios: aparecem na série do painel, com “Ver a série”."],
   },
@@ -166,7 +166,7 @@ export const GUIAS_EASTER = {
     etapas: ["Vá até o gazebo marcado em Capri.", "Beba um gole no bebedouro embaixo dele."],
     recompensaOuReferencia: { desfecho: ["Vida, fôlego e a terceira barra enchem até o máximo temporário."] },
     contexto: ["Pela lenda, o explorador espanhol Juan Ponce de León procurava a Fonte da Juventude quando chegou à Flórida, em 1513. Em St. Augustine existe até hoje um parque turístico com esse nome."],
-    dicas: ["O efeito é temporário: beba logo antes de uma missão ou briga difícil."],
+    dicas: ["O efeito é temporário: beba logo antes de uma briga difícil."],
   },
   "og-easter-egg-027": {
     temas: ['sobrenatural', 'lendas'],
@@ -334,7 +334,7 @@ export const GUIAS_EASTER = {
   "og-easter-egg-037": {
     temas: ['enigma'],
     tipoAtivacao: 'etapas',
-    etapas: ["Vá à Ajax Gym, na SW 4th St (Vice Beach).", "Entre no banheiro.", "Escaneie o panfleto “Stop! Don't flush” com o WAiNK.", "Responda a mensagem do movimento: começa a sequência secreta de missões."],
+    etapas: ["Vá à Ajax Gym, na SW 4th St (Vice Beach).", "Entre no banheiro.", "Escaneie o panfleto “Stop! Don't flush” com o WAiNK.", "Responda a mensagem do movimento: começa a sequência secreta."],
     naFoto: "O panfleto nos azulejos do banheiro: “STOP! DON'T FLUSH — Scan to learn the truth!”, com o QR code e uma seta.",
     recompensaOuReferencia: { desfecho: ["Começa a sequência secreta #NoFlushers, que leva a uma reunião no Frank's Waffles, em Tequesta."] },
     contexto: [NOFLUSHERS],
@@ -504,7 +504,7 @@ export const GUIAS_EASTER = {
     naFoto: "O jacaré adulto, com um chapéu rosa de abas largas, deitado no chão escuro do galpão.",
     recompensaOuReferencia: { desfecho: ["O Gary não é o único: há um segundo jacaré de chapéu escondido aqui."] },
     contexto: ["O Gary original é o jacaré do evento “Bazar de garagem (Gary, o jacaré)”, a poucos passos daqui: uma senhora vende coisas no quintal com ele do lado."],
-    dicas: ["A vizinha Shirley, ali perto, oferece dois bicos durante o capítulo e empresta o carro em troca."],
+    dicas: ["A vizinha Shirley, ali perto, oferece dois bicos e empresta o carro em troca."],
     ligados: [{ id: "og-random-event-088" }, { id: "og-random-event-075" }],
     faltaSaber: ["como abrir o galpão"],
   },
@@ -575,7 +575,7 @@ export const GUIAS_EASTER = {
     recompensaOuReferencia: { desfecho: ["A cena sugere um corpo enterrado: no tambor cabe uma pessoa e a terra mexida tem o tamanho de um corpo."] },
     contexto: ["A Mandy é a mulher do evento “Mandy filmando o vizinho”, bem ali: na frente de uma casa amarela, ela filma escondida o vizinho pelado."],
     ligados: [{ id: "og-random-event-052" }],
-    faltaSaber: ["se a cena leva a alguma missão"],
+    faltaSaber: ["se a cena leva a mais alguma coisa"],
   },
   "og-easter-egg-017": {
     temas: ['crime'],
@@ -593,7 +593,7 @@ export const GUIAS_EASTER = {
     naFoto: "O celular mostra um vídeo em modo selfie: uma mulher de biquíni e óculos escuros sorri num barco em alto-mar, com outra pessoa acenando atrás.",
     recompensaOuReferencia: { recompensa: ["Fragmento de meteorito, dentro do “O” do SOS"] },
     ligados: [{ id: "og-meteorite-030" }],
-    faltaSaber: ["o resto do vídeo", "se leva a alguma missão"],
+    faltaSaber: ["o resto do vídeo", "se leva a mais alguma coisa"],
   },
   "og-easter-egg-018": {
     temas: ['curiosidade'],
@@ -608,10 +608,10 @@ export const GUIAS_EASTER = {
     etapas: ["Vá até a casa marcada em Key Lento, perto do 24/7.", "Veja a casa de Brian e Lori."],
     naFoto: "Ao anoitecer, a entrada da casa: pilares iluminados, palmeiras e um caminho de pedras.",
     contexto: [
-      "O Brian é quem empresta ao Jason a casa sobre palafitas de Key Lento, o primeiro esconderijo do casal (diz a ficha do esconderijo na mesma base). Em Key Lento também ficam a oficina e a marina do Brian.",
+      "Em Key Lento também ficam a oficina e a marina do Brian.",
       "A Rockstar apresentou no site oficial do jogo o personagem Brian Heder, um contrabandista veterano das Keys.",
     ],
-    dicas: ["Na caixa de correio da rua, em frente, há uma carta Delights. A fonte também cita o fim de “Hey Arnold” (desenho da Nickelodeon), sem explicar a ligação."],
+    dicas: ["Na caixa de correio da rua, em frente, há uma carta Delights."],
     ligados: [{ id: "og-safehouse-001" }, { id: "og-card-delights-008" }],
   },
   "og-easter-egg-026": {

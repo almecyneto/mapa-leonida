@@ -3,7 +3,7 @@
  * Páginas do guia para buscadores (SEO), geradas depois do "vite build":
  *   dist/guia/index.html                 índice com todas as categorias
  *   dist/guia/<categoria>/index.html     uma página por categoria, com os totais do jogo,
- *                                        os pontos já no mapa e os itens sem local (missões com nome)
+ *                                        os pontos já no mapa e os itens sem local
  *   dist/guia/trofeus/index.html         os troféus do jogo, em português
  *   dist/guia/catalogo-de-veiculos/     o catálogo de veículos com a ficha
  *   dist/guia/novidades/index.html     todas as versões (do CHANGELOG.md) · dist/data/novidades.json para a janela "Novidades"
@@ -53,7 +53,7 @@ async function carregarApp() {
   const cache = join(RAIZ, '.cache'); mkdirSync(cache, { recursive: true });
   const saida = join(cache, 'seo-app.mjs');
   await esbuild.build({
-    stdin: { contents: "export { CATEGORIES, CHAPTERS, REGIONS, TOTAL_DO_JOGO, trophiesData, itensDaSub, subTemConteudo, montarConjunto, setVeiculos, sanitizeVeiculos, raridadeDoPin, GRUPOS_RAROS, fichaDoJogoDe, guiaComFichaDoJogo, CAMPOS_DO_JOGO, textoCampoJogo, bairroDe, SUB } from './src/App';\nexport { WIKI_FONTE, CAPITULOS_WIKI } from './src/wiki-base';", resolveDir: RAIZ, loader: 'ts' },
+    stdin: { contents: "export { CATEGORIES, REGIONS, TOTAL_DO_JOGO, trophiesData, itensDaSub, subTemConteudo, montarConjunto, setVeiculos, sanitizeVeiculos, raridadeDoPin, GRUPOS_RAROS, fichaDoJogoDe, guiaComFichaDoJogo, CAMPOS_DO_JOGO, textoCampoJogo, bairroDe, SUB } from './src/App';\nexport { WIKI_FONTE } from './src/wiki-base';", resolveDir: RAIZ, loader: 'ts' },
     bundle: true, platform: 'node', format: 'esm', outfile: saida, jsx: 'automatic', logLevel: 'error',
     define: { 'process.env.NODE_ENV': '"production"', 'import.meta.env': '{"VITE_FONTES_REMOTAS":"0"}' },
     loader: { '.css': 'empty', '.png': 'empty', '.webp': 'empty', '.svg': 'empty' },
@@ -187,7 +187,7 @@ async function main() {
     const g = m.guia, sub = g ? subtituloDe(g, m.subcategory) : '', rr = g?.recompensaOuReferencia ?? {};
     const meta = [local(m), sub && `(${sub})`].filter(Boolean).join(' · ');
     if (!g) return `<li class="guia-it"><a href="${linkMapa(2, m.id)}">${esc(m.title)}</a>${meta ? ` <span class="meta">· ${esc(meta)}</span>` : ''}</li>`;
-    const pre = [g.acesso, g.prerequisitos.horario, g.prerequisitos.clima, g.prerequisitos.missao, g.prerequisitos.personagem && `só com ${g.prerequisitos.personagem}`, ...(g.prerequisitos.itens ?? []).map(x => `leve: ${x.toLowerCase()}`), ...(g.prerequisitos.outros ?? [])].filter(Boolean);
+    const pre = [g.acesso, g.prerequisitos.horario, g.prerequisitos.clima, g.prerequisitos.personagem && `só com ${g.prerequisitos.personagem}`, ...(g.prerequisitos.itens ?? []).map(x => `leve: ${x.toLowerCase()}`), ...(g.prerequisitos.outros ?? [])].filter(Boolean);
     const lugar = g.local?.lugar, onde = [g.local?.area, lugar && `${lugar.junto ? 'fica em' : 'perto de'} ${lugar.nome}${lugar.inspirado ? ` (inspirado em ${lugar.inspirado})` : ''}`].filter(Boolean).join(' · ');
     const notas = [
       g.adulto && `<b>Conteúdo adulto (+18).</b>`,
@@ -222,7 +222,7 @@ async function main() {
       const pins = daCat.filter(m => m.subcategory === s.id && idOk(m.id)).sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'));
       const pend = pendentes.filter(m => m.subcategory === s.id);
       totalCat += s.total ?? 0; noMapa += pins.length;
-      corpo += `<h2 id="${esc(s.id)}">${esc(s.label)}</h2>\n<p>${s.total ? `<span class="selo">${num(s.total)} no jogo</span> ` : ''}<span class="selo">${num(pins.length)} no mapa</span>${pend.length && !pend[0].tags?.includes('missao') ? ` <span class="selo">${num(pend.length)} sem local ainda</span>` : ''}</p>\n`;
+      corpo += `<h2 id="${esc(s.id)}">${esc(s.label)}</h2>\n<p>${s.total ? `<span class="selo">${num(s.total)} no jogo</span> ` : ''}<span class="selo">${num(pins.length)} no mapa</span>${pend.length ? ` <span class="selo">${num(pend.length)} sem local ainda</span>` : ''}</p>\n`;
       if (pins.length) {
         const comGuia = pins.some(m => m.guia);
         const mostra = pins.slice(0, comGuia ? 800 : 400);
@@ -230,12 +230,6 @@ async function main() {
           ? `<ul class="guias">${mostra.map(itemComGuia).join('')}</ul>\n<p class="meta">Passo a passo montado a partir do texto do Open GTA 6 Map (CC BY 4.0); o que a fonte não diz aparece como “a fonte ainda não diz”.</p>\n`
           : `<ul class="itens">${mostra.map(m => `<li><a href="${linkMapa(2, m.id)}">${esc(m.title)}</a>${local(m) ? ` <span class="meta">· ${esc(local(m))}</span>` : ''}</li>`).join('')}</ul>\n`;
         if (pins.length > mostra.length) corpo += `<p>E mais ${num(pins.length - mostra.length)} pontos: veja todos no <a href="../../">mapa interativo</a>.</p>\n`;
-      }
-      if (pend[0]?.tags?.includes('missao')) {
-        const grupos = new Map();
-        for (const m of pend) { const k = m.chapter !== undefined ? (m.chapter === 0 ? 'Prólogo' : `Capítulo ${m.chapter}${app.CAPITULOS_WIKI[m.chapter] ? `: ${app.CAPITULOS_WIKI[m.chapter]}` : ''}`) : String(m.ficha?.contato ?? 'Outras'); (grupos.get(k) ?? grupos.set(k, []).get(k)).push(m); }
-        for (const [g, ms] of grupos) corpo += `<h3>${esc(g)} <span class="meta">(${ms.length})</span></h3>\n<ul class="itens">${ms.map(m => `<li><a href="${linkMapa(2, m.id)}">${esc(m.title)}</a>${m.chapter !== undefined && m.ficha?.contato ? ` <span class="meta">· ${esc(m.ficha.contato)}</span>` : ''}${m.tags?.includes('opcional') ? ' <span class="meta">(opcional)</span>' : ''}</li>`).join('')}</ul>\n`;
-        corpo += `<p class="meta">Nomes, capítulos e contatos: <a href="${esc(app.WIKI_FONTE.paginas[0])}" rel="noopener">GTA Wiki</a> (CC BY-NC-SA 3.0).</p>\n`;
       }
     }
     const intro = `<p>${esc(c.label)} em Leonida (GTA VI): ${totalCat ? `${num(totalCat)} itens no jogo, ` : ''}${num(noMapa)} já com local no mapa interativo. Toque num item para abrir o mapa direto no ponto e marcar o seu progresso, sem cadastro.</p>\n<p>${subs.map(s => `<a href="#${esc(s.id)}">${esc(s.label)}</a>`).join(' · ')}</p>\n`;
@@ -261,7 +255,7 @@ async function main() {
     for (const m of ees) {
       const g = m.guia, sl = slugEE.get(m.id), caminho = `guia/easter-eggs/${sl}/`, P = 3, rr = g.recompensaOuReferencia ?? {};
       const sub = subtituloDe(g, m.subcategory), lugar = g.local?.lugar, temas = (g.temas ?? []).filter(t => TEMA[t]);
-      const pre = [g.prerequisitos.horario, g.prerequisitos.clima, g.prerequisitos.missao, g.prerequisitos.personagem && `só com ${g.prerequisitos.personagem}`, ...(g.prerequisitos.itens ?? []).map(x => `leve: ${x.toLowerCase()}`), ...(g.prerequisitos.outros ?? [])].filter(Boolean);
+      const pre = [g.prerequisitos.horario, g.prerequisitos.clima, g.prerequisitos.personagem && `só com ${g.prerequisitos.personagem}`, ...(g.prerequisitos.itens ?? []).map(x => `leve: ${x.toLowerCase()}`), ...(g.prerequisitos.outros ?? [])].filter(Boolean);
       const colados = marcadores.filter(x => x.id !== m.id && !x.pendente && idOk(x.id) && !SO_ENCHE.has(x.subcategory) && distancia(x.coordinates, m.coordinates) <= 3).sort((a, b) => distancia(a.coordinates, m.coordinates) - distancia(b.coordinates, m.coordinates));
       const ligados = (g.ligados ?? []).filter(l => porId.has(l.id));
       const serie = g.cadeia ? marcadores.filter(x => x.guia?.cadeia?.id === g.cadeia.id && x.id !== m.id) : [];
@@ -327,7 +321,7 @@ ${porTema.map(({ t, ms }) => `<h2 id="${esc(t.id)}">${esc(t.label)} <span class=
       const g0 = m.guia, g = app.guiaComFichaDoJogo(m, g0), sl = slugRaro.get(m.id), caminho = `guia/carros-raros/${sl}/`, P = 3, rr = g.recompensaOuReferencia ?? {};
       const nivel = app.raridadeDoPin(m), lugar = g.local?.lugar, metodo = rotuloTipo(g.tipoAtivacao, m.subcategory);
       const { valores, modelo, conferido } = app.fichaDoJogoDe(m);
-      const pre = [g.prerequisitos.horario, g.prerequisitos.clima, g.prerequisitos.missao, g.prerequisitos.personagem && `só com ${g.prerequisitos.personagem}`, ...(g.prerequisitos.itens ?? []).map(x => `leve: ${x.toLowerCase()}`), ...(g.prerequisitos.outros ?? [])].filter(Boolean);
+      const pre = [g.prerequisitos.horario, g.prerequisitos.clima, g.prerequisitos.personagem && `só com ${g.prerequisitos.personagem}`, ...(g.prerequisitos.itens ?? []).map(x => `leve: ${x.toLowerCase()}`), ...(g.prerequisitos.outros ?? [])].filter(Boolean);
       const ligados = (g.ligados ?? []).filter(l => porId.has(l.id));
       const serie = g.cadeia ? marcadores.filter(x => x.guia?.cadeia?.id === g.cadeia.id && x.id !== m.id) : [];
       const jaListados = new Set([...ligados.map(l => l.id), ...serie.map(x => x.id), lugar?.id]);
@@ -384,7 +378,7 @@ ${grupos.map(({ g, ms }) => `<h2 id="${esc(g.id)}">${esc(g.label)} <span class="
     const unicos = arr => [...new Set(arr.filter(Boolean))];
     const ordemId = (a, b) => a.id.localeCompare(b.id, 'en', { numeric: true });
     const linkPin = (prof, id) => (slugEv.get(id) ? `${'../'.repeat(prof - 2)}${slugEv.get(id)}/` : slugEE.get(id) ? `${'../'.repeat(prof - 2)}../easter-eggs/${slugEE.get(id)}/` : slugRaro.get(id) ? `${'../'.repeat(prof - 2)}../carros-raros/${slugRaro.get(id)}/` : linkMapa(prof, id));
-    const preDe = g => [g.prerequisitos.horario, g.prerequisitos.clima, g.prerequisitos.missao, g.prerequisitos.personagem && `só com ${g.prerequisitos.personagem}`, ...(g.prerequisitos.itens ?? []).map(x => `leve: ${x.toLowerCase()}`), ...(g.prerequisitos.outros ?? [])].filter(Boolean);
+    const preDe = g => [g.prerequisitos.horario, g.prerequisitos.clima, g.prerequisitos.personagem && `só com ${g.prerequisitos.personagem}`, ...(g.prerequisitos.itens ?? []).map(x => `leve: ${x.toLowerCase()}`), ...(g.prerequisitos.outros ?? [])].filter(Boolean);
     const tipoDe = gr => (gr.cadeia ? 'serie' : gr.ms.some(m => rrDe(m).recompensa?.length || rrDe(m).itens?.length || rrDe(m).dinheiro) ? 'recompensa' : gr.ms.some(m => rrDe(m).referencia) ? 'referencia' : 'revisado');
     const TIPOS_EV = [
       { id: 'serie', label: 'Séries e mistérios em partes', dica: 'Eventos que continuam em outros lugares ou em outros dias. A página junta todas as partes.' },
@@ -465,9 +459,9 @@ ${porTipo.map(({ t, gs }) => `<h2 id="${t.id}">${esc(t.label)} <span class="meta
   const gs = tr.reduce((a, t) => a + (t.gamerscore ?? 0), 0);
   gravar('guia/trofeus/', pagina({
     caminho: 'guia/trofeus/', profundidade: 2, h1: `Troféus e conquistas do GTA VI (${tr.length})`, trilha: [{ nome: 'Troféus', caminho: 'guia/trofeus/' }],
-    titulo: `Todos os ${tr.length} troféus do GTA VI em português`,
-    descricao: `Lista dos ${tr.length} troféus e conquistas do GTA VI (${gs} G) com o requisito de cada um em português e o que conta para a platina.`,
-    corpo: `<p>${tr.length} troféus no PlayStation e conquistas no Xbox (${gs} G). No mapa interativo, os troféus ligados a missões e colecionáveis avançam sozinhos conforme você marca o progresso (aba Platina).</p>
+    titulo: `${tr.length} troféus do GTA VI em português, sem spoiler`,
+    descricao: `Os ${tr.length} troféus e conquistas do GTA VI fora da história (${gs} G), com o requisito de cada um em português. Sem spoiler: os troféus de missões e capítulos ficam de fora.`,
+    corpo: `<p>${tr.length} troféus no PlayStation e conquistas no Xbox (${gs} G), sem os da história: para não dar spoiler, os troféus de missões, capítulos e séries de missões ficam de fora desta lista. No mapa interativo, os ligados a colecionáveis e atividades avançam sozinhos conforme você marca o progresso.</p>
 <table><thead><tr><th>Troféu</th><th>Grau</th><th>Como conseguir</th></tr></thead><tbody>
 ${tr.map(t => `<tr><td><b>${esc(t.title)}</b></td><td>${esc(graus[t.tier] ?? t.tier)}${t.gamerscore ? ` <span class="meta">· ${t.gamerscore} G</span>` : ''}</td><td>${esc(t.description)}</td></tr>`).join('\n')}
 </tbody></table>
@@ -489,6 +483,22 @@ ${tr.map(t => `<tr><td><b>${esc(t.title)}</b></td><td>${esc(graus[t.tier] ?? t.t
     }));
   }
 
+  // zero spoiler (3.23): o dicionário de tradução que vai junto com o site (só usado se o site precisar converter a base
+  // no navegador) não leva frase nem nome que ligue à história
+  {
+    const arqDic = join(DIST, 'data', 'traducoes', 'opengta6-pt.json'), dic = lerJson(arqDic);
+    if (dic && typeof dic.frases === 'object') {
+      const { RE_HISTORIA, compilarNomes } = await import(pathToFileURL(join(RAIZ, 'src', 'fontes', 'sem-historia.js')).href);
+      const nomesH = lerJson(join(RAIZ, 'scripts', 'dados', 'nomes-da-historia.json'))?.nomes ?? [];
+      const reN = compilarNomes(nomesH);
+      const ruim = (...ts) => ts.some(t => typeof t === 'string' && (RE_HISTORIA.test(t) || (reN && reN.test(t))));
+      let fora = 0;
+      for (const campo of ['frases', 'nomes']) for (const [en, pt] of Object.entries(dic[campo] ?? {})) if (ruim(en, pt)) { delete dic[campo][en]; fora++; }
+      writeFileSync(arqDic, JSON.stringify(dic));
+      console.log(`Dicionário publicado sem história: ${fora} frases e nomes ficaram de fora.`);
+    }
+  }
+
   // novidades: todas as versões do CHANGELOG.md (página e o JSON da janela "Novidades" do mapa)
   const changelog = join(RAIZ, 'CHANGELOG.md');
   const versoes = existsSync(changelog) ? lerChangelog(readFileSync(changelog, 'utf8')) : [];
@@ -497,15 +507,15 @@ ${tr.map(t => `<tr><td><b>${esc(t.title)}</b></td><td>${esc(graus[t.tier] ?? t.t
     writeFileSync(join(DIST, 'data', 'novidades.json'), JSON.stringify({ gerado: HOJE, versoes }));
     // o que mudou nos dados (3.19): resumo do robô, se existir (public/data/mudancas.json)
     const mud = lerJson(join(DIST, 'data', 'mudancas.json'));
-    const EXTRA = { missao: ['missão', 'missões'], trofeu: ['troféu', 'troféus'], veiculo: ['veículo', 'veículos'] };
+    const EXTRA = { trofeu: ['troféu', 'troféus'], veiculo: ['veículo', 'veículos'] };
     const nomeSub = (k, n) => (EXTRA[k] ? EXTRA[k][n > 1 ? 1 : 0] : app.SUB?.[k]?.label ?? k);
     const diasMud = Array.isArray(mud?.dias) ? mud.dias.filter(d => typeof d?.dia === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.dia)).slice(0, 14) : [];
     const blocoMud = diasMud.length ? `<h2 id="dados">Dados do mapa: o que mudou nos últimos dias</h2>
 <p>O robô do site confere as bases abertas todo dia e conta o que entrou e o que saiu.</p>
 <ul>${diasMud.map(d => {
-      const ent = Object.entries(d.entraram ?? {}).filter(([, n]) => Number.isInteger(n) && n > 0), sai = Object.entries(d.sairam ?? {}).filter(([, n]) => Number.isInteger(n) && n > 0);
+      const ent = Object.entries(d.entraram ?? {}).filter(([k, n]) => k !== 'missao' && Number.isInteger(n) && n > 0), sai = Object.entries(d.sairam ?? {}).filter(([k, n]) => k !== 'missao' && Number.isInteger(n) && n > 0);
       const [a, m, dd] = d.dia.split('-');
-      const novos = (Array.isArray(d.novos) ? d.novos : []).filter(x => Array.isArray(x) && typeof x[1] === 'string').slice(0, 8);
+      const novos = (Array.isArray(d.novos) ? d.novos : []).filter(x => Array.isArray(x) && typeof x[1] === 'string' && x[2] !== 'missao').slice(0, 8);
       return `<li><b>${dd}/${m}/${a}</b>: ${[ent.length ? `entraram ${ent.map(([k, n]) => `${n} ${esc(nomeSub(k, n))}`).join(', ')}` : '', sai.length ? `saíram ${sai.map(([k, n]) => `${n} ${esc(nomeSub(k, n))}`).join(', ')}` : ''].filter(Boolean).join('; ')}${novos.length ? `<br><span class="meta">${novos.map(x => esc(x[1])).join(' · ')}</span>` : ''}</li>`;
     }).join('\n')}</ul>` : '';
     const corpo = `<p>Tudo o que mudou no O Corre, da versão mais nova à primeira. Cada versão inclui tudo o que veio antes; o seu progresso salvo continua valendo em todas.</p>
@@ -526,8 +536,8 @@ ${versoes.map(v => `<h2 id="v${v.versao.replace(/\./g, '-')}">${esc(v.versao)}${
   const totalJogo = app.TOTAL_DO_JOGO;
   gravar('guia/', pagina({
     caminho: 'guia/', profundidade: 1, h1: 'Guia de Leonida (GTA VI): tudo para os 100%', trilha: [],
-    titulo: 'Guia completo do GTA VI: colecionáveis, missões, troféus e mapa',
-    descricao: `Guia gratuito em português do GTA VI: ${num(totalJogo)} itens contados para os 100%, missões, troféus, veículos e o mapa interativo de Leonida.`,
+    titulo: 'Guia completo do GTA VI sem spoiler: colecionáveis, troféus e mapa',
+    descricao: `Guia gratuito em português do GTA VI, sem spoiler da história: ${num(totalJogo)} itens contados para os 100%, troféus, veículos e o mapa interativo de Leonida.`,
     corpo: `<p>Tudo o que conta para os 100% em Leonida, em português e de graça: ${num(totalJogo)} itens com total conhecido no jogo. Cada lista abre o mapa interativo direto no ponto.</p>
 <ul class="grade">
 ${resumo.map(({ c, totalCat, noMapa }) => `<li><a href="${esc(c.id)}/"><b>${esc(c.label)}</b></a><span>${totalCat ? `${num(totalCat)} no jogo · ` : ''}${num(noMapa)} no mapa</span></li>`).join('\n')}

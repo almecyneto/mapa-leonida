@@ -42,7 +42,7 @@ const REFERENCIAS = [
   [/\bmario\b/i, 'Super Mario (Nintendo)', 'Os blocos dos jogos do Mario que soltam itens quando o personagem bate neles.'],
   [/\bSaw\b(?! you)|jigsaw/, 'Jogos Mortais (Saw)', 'Franquia de terror iniciada em 2004, em que o assassino Jigsaw prende as vítimas em armadilhas e “jogos” mortais.'],
   [/grove street/i, 'Grove Street (GTA San Andreas)', 'A rua da gangue Grove Street Families, de Carl “CJ” Johnson, em GTA San Andreas (2004).'],
-  [/michael de santa|\bfather\/son\b/i, 'Michael De Santa (GTA V)', 'Um dos três protagonistas de GTA V (2013). “Father/Son” é uma das primeiras missões do jogo, com o filho dele, Jimmy.'],
+  [/michael de santa|\bfather\/son\b/i, 'Michael De Santa (GTA V)', 'Um dos três protagonistas de GTA V (2013). Logo no começo daquele jogo, ladrões levam o iate dele, numa perseguição com o filho, Jimmy.'],
   [/vercetti/i, 'Tommy Vercetti (GTA Vice City)', 'Protagonista de GTA Vice City (2002), jogo ambientado em 1986 na Vice City da Rockstar.', false],
   [/arthur morgan/i, 'Arthur Morgan (Red Dead Redemption 2)', 'Protagonista de Red Dead Redemption 2 (2018), também da Rockstar.'],
   [/x-files/i, 'Arquivo X (série)', 'Série de TV sobre dois agentes do FBI que investigam casos de OVNIs e fenômenos paranormais.'],
@@ -125,8 +125,15 @@ export function climaDe(texto) {
   if (/\b(when (it'?s )?foggy|in (the )?fog\b|during (the )?fog)\b/i.test(d)) return 'com neblina';
   return '';
 }
-/** Progresso na história que a fonte cita. */
+/**
+ * Progresso na história que a fonte cita. Desde a 3.23 (zero spoiler) não vira requisito: capítulo e missão
+ * não aparecem no site (o aviso neutro "com o avanço do jogo" vem de src/fontes/sem-historia.js).
+ */
 export function missaoDe(texto) {
+  return '';
+}
+/** O que a fonte diz sobre capítulo e missão (só para separar a frase; nada disso vai para o site). */
+function missaoNaFonte(texto) {
   const d = String(texto || '');
   const m1 = d.match(/\bafter (?:completing|finishing) (?:the )?chapter (\d) missions? ["“]([^"”]{2,60})["”]/i);
   if (m1) return `Depois da missão “${m1[2].trim()}” (capítulo ${m1[1]})`;
@@ -242,12 +249,11 @@ const RE_UNICO_EN = /\b(one[- ]time|only once|won'?t (come back|reappear|respawn
 export function guiaDe(r, sub, { frases } = {}) {
   const nome = String(r?.name || ''), desc = String(r?.description || '').trim(), area = typeof r?.area === 'string' ? r.area.trim() : '';
   const tudo = `${nome}. ${desc}`;
-  const hor = horarioDe(desc), clima = climaDe(desc), missao = missaoDe(desc);
+  const hor = horarioDe(desc), clima = climaDe(desc), missao = missaoNaFonte(desc);
   const pers = desc.match(/\bonly as (jason|lucia)\b|\b(jason|lucia) only\b/i);
   const prerequisitos = {};
   if (hor) prerequisitos.horario = maiusc(hor.texto);
   if (clima) prerequisitos.clima = maiusc(clima);
-  if (missao) prerequisitos.missao = missao;
   if (pers) prerequisitos.personagem = maiusc((pers[1] || pers[2]).toLowerCase());
   const itens = itensDe(desc);
   if (itens.length) prerequisitos.itens = itens;
@@ -310,7 +316,7 @@ export function guiaDe(r, sub, { frases } = {}) {
   const { ganho, custo } = dinheiroDe(desc);
   if (custo) outros.push(`Leve dinheiro: na cena pedem até ${dinheiroBR(custo)}.`);
   if (outros.length) prerequisitos.outros = [...new Set(outros)];
-  if (RE_SEGUE.test(desc) || RE_SEGUE.test(us.map(u => u.pt).join(' '))) alertas.push('A história continua: volte ao local alguns dias depois (no jogo).');
+  if (RE_SEGUE.test(desc) || RE_SEGUE.test(us.map(u => u.pt).join(' '))) alertas.push('O evento continua: volte ao local alguns dias depois (no jogo).');
   if (/lose it for good|lose it forever|gone for good/i.test(desc)) alertas.push('Se não pegar na hora, pode perder o item para sempre.');
   const rr = {};
   if (desfecho.length) rr.desfecho = desfecho;
@@ -318,7 +324,7 @@ export function guiaDe(r, sub, { frases } = {}) {
   if (ganho) rr.dinheiro = ganho;
   if (custo) rr.custo = custo;
   if (relatos.length) rr.relatos = relatos;
-  if (/\bunlocks? (?:the |a )?side mission|\bunlock a side mission/i.test(desc) && !recompensa.some(x => /miss[ãa]o/i.test(x))) (rr.recompensa ??= []).push('Libera uma missão secundária.');
+  if (/\bunlocks? (?:the |a )?side mission|\bunlock a side mission/i.test(desc) && !recompensa.some(x => /miss[ãa]o/i.test(x))) (rr.recompensa ??= []).push('Libera uma atividade nova.');
   const ref = referenciaExplicadaDe(tudo);
   if (ref) Object.assign(rr, ref);
   const cadeia = cadeiaDe(tudo, sub);
@@ -373,9 +379,9 @@ export function raridadeVeiculoDe(nome, desc, sub, tipo) {
   if (tipo === 'garagem') motivos.push('Dentro de garagem fechada');
   if (tipo === 'escondido') motivos.push('Escondido em lugar fechado');
   if (tipo === 'container') motivos.push('Trancado num contêiner');
-  if (tipo === 'recompensa') motivos.push('Recompensa de desafio ou missão');
+  if (tipo === 'recompensa') motivos.push('Recompensa de desafio ou atividade');
   if (tipo === 'etapas') motivos.push('Só sai com várias etapas');
-  if (tipo === 'encontro') motivos.push('Aparece num evento ou depois de missão');
+  if (tipo === 'encontro') motivos.push('Aparece num evento');
   if (tipo === 'horario-clima') motivos.push('Só aparece em certo horário');
   const secreto = motivos.length > 0;
   if (/tribute|homage|paul walker/i.test(t)) motivos.push('Homenagem');
@@ -414,9 +420,6 @@ export function guiaVeiculoDe(r, sub, { frases } = {}) {
   const hor = horarioDe(desc) ?? (/\bin the evening\b/i.test(desc) ? { texto: 'à noitinha', exato: false } : null);
   const prerequisitos = {};
   if (hor) prerequisitos.horario = maiusc(hor.texto);
-  const cap = desc.match(/\(chapter (\d)\)/i)?.[1];
-  const missao = missaoDe(desc) || (cap ? `A partir do capítulo ${cap}` : '') || (/\bafter the mission for (\w+)/i.test(desc) ? `Depois da missão para o ${desc.match(/\bafter the mission for (\w+)/i)[1]}` : '');
-  if (missao) prerequisitos.missao = missao;
   const itens = ITENS_VEICULO.filter(([re]) => re.test(desc)).map(([, x]) => x);
   if (itens.length) prerequisitos.itens = itens;
   const outros = [];

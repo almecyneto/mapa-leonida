@@ -7,6 +7,36 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.23.0 — 02/12/2026 · Zero spoiler
+
+Inclui tudo da 3.22.2 (e, com ela, das anteriores), com os dados das bases até 02/12/2026.
+
+- **Nada da história no site**: missões, capítulos e o que acontece na história saíram de todo lugar.
+  - saiu a categoria **História** (as missões principais e secundárias, com capítulo e quem passa cada uma) e, com ela, o
+    modo sem spoiler, que só escondia uma parte;
+  - os pontos de início de missão do GTA Wiki saíram do mapa;
+  - **troféus**: ficam os 37 que não são da história. Os de capítulo, de missão e de séries de missões saíram do mapa e da
+    página Guia › Troféus;
+  - **fichas** de pontos, eventos, veículos, easter eggs e esconderijos: saiu tudo o que citava capítulo, missão ou o que
+    acontece com os personagens;
+  - o que só aparece, ou some, com o avanço do jogo fica com um aviso neutro, sem dizer quando nem por quê: "Só aparece com
+    o avanço do jogo" ou "Some com o avanço do jogo: pegue cedo". Assim dá para fazer os 100% sem perder nada e sem spoiler;
+  - **assaltos**: "Quando libera" agora diz só "Com o avanço do jogo" (antes dizia o capítulo e a missão);
+  - **Novidades**: missão não aparece mais em "Dados do mapa", e o texto da 3.22.1 não cita mais nomes de missões;
+  - a ajuda ("O mapa tem spoiler da história?") e a política de privacidade explicam a mudança.
+- **Filtro automático**: tudo o que chega das bases passa por um filtro de spoiler (`src/fontes/sem-historia.js`), no robô
+  e de novo no app:
+  - sai a frase (ou só o trecho) que cita capítulo, prólogo, missão ou o nome de uma missão. Os nomes ficam num arquivo fora
+    do site (`scripts/dados/nomes-da-historia.json`), atualizado pelo robô a partir do GTA Wiki;
+  - texto que ainda chega em inglês, sem revisão, também perde a frase que cita um personagem da história;
+  - 40 pontos ganharam texto revisado à mão (`src/dados/sem-historia.js`), para não perder a informação útil
+    (onde fica, o que precisa levar).
+- **Bases atualizadas**: a Open GTA 6 Map cresceu para 7.577 pontos (eram 6.207), com 83 easter eggs novos. Eles entram com
+  o guia automático; os textos novos que a fonte ainda não traduziu aparecem em inglês, marcados.
+- O seu progresso salvo continua valendo. Missões que você tinha marcado ficam guardadas no navegador, só não aparecem mais.
+- **Ao subir no site**: apague a pasta `guia/historia/` da hospedagem (a página da história saiu do site e não é
+  substituída pelo zip). Não apague `contador-dados` nem `progresso-dados`.
+
 ## 3.22.2 — 02/12/2026 · Todo acesso conta
 
 Inclui tudo da 3.22.1 (e, com ela, das anteriores).
@@ -27,13 +57,11 @@ Inclui tudo da 3.22.1 (e, com ela, das anteriores).
 
 Inclui tudo da 3.22.0 (e, com ela, das anteriores), com os dados do robô até 01/12/2026.
 
-- **Dados novos do robô desde a 3.22.0**: 6 missões dos capítulos 4 e 5 ganharam local no GTA Wiki (VCIA Takedown, Sunset,
-  Starting From Zero, Bird in the Hand, Taking Liberties, VC Baby e Doggie Bag), e os prédios com nome do gtadb que tinham sumido
-  na 3.21 voltaram.
+- **Dados novos do robô desde a 3.22.0**: os prédios com nome do gtadb que tinham sumido na 3.21 voltaram.
 - **Robô sem commit à toa**: o índice das bases (`public/data/fontes/index.json`) só é regravado quando alguma base muda. Antes,
   a data dele mudava a cada rodada e gerava um commit e uma release site-pronto sem nada novo.
-- **Resumo dos dados mais limpo**: quando o wiki só troca maiúscula no nome de uma missão ou troféu ("Bird In The Hand" → "Bird in
-  the Hand"), isso não aparece mais como "+1 missão · −1 missão".
+- **Resumo dos dados mais limpo**: quando o wiki só troca maiúscula num nome ("Fulano De Tal" → "Fulano de Tal"), isso não
+  aparece mais como um item que entrou e outro que saiu.
 
 ## 3.22.0 — 30/11/2026 · Passo a passo do primeiro acesso
 
