@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-01T22:21:39.198Z",
+  "atualizadoEm": "2026-12-02T18:37:27.471Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -101,7 +101,8 @@
         "classe": "Esportivos e supercarros",
         "fabricante": "Pegassi",
         "lugares": 2,
-        "estilo": "coupé de 2 portas"
+        "estilo": "coupé de 2 portas",
+        "era": "2010s"
       },
       "midia": [
         {
