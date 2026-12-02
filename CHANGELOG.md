@@ -7,6 +7,22 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.22.2 — 02/12/2026 · Todo acesso conta
+
+Inclui tudo da 3.22.1 (e, com ela, das anteriores).
+
+- **Contador de acessos conta tudo**: toda vez que o mapa abre, soma 1. Atualizar a página (F5), abrir outra aba e voltar logo
+  depois agora contam; antes, cada aparelho contava no máximo uma vez a cada 30 minutos.
+  - o acesso conta assim que o mapa abre, esteja o número na tela ou não;
+  - continuam de fora os robôs (Google, prévia de link no WhatsApp e no Telegram, navegador automático);
+  - só para segurar robô martelando o `contador.php`, o mesmo aparelho não soma duas vezes no mesmo segundo nem mais de 120 vezes
+    por hora. Gente usando o mapa nunca chega perto disso;
+  - a página `estatisticas.html` passa a mostrar os acessos por dia com a regra nova: os números a partir de hoje ficam bem maiores
+    que os de antes, e não dá para comparar um com o outro.
+- **Privacidade e ajuda** explicam a regra nova. O resumo do aparelho (sem o IP) fica guardado 1 hora em vez de 30 minutos, e o
+  navegador não guarda mais a hora da última contagem.
+- Subir por cima, como sempre: **não apague** as pastas `contador-dados` e `progresso-dados`. O total continua de onde estava.
+
 ## 3.22.1 — 01/12/2026 · Tudo atualizado e robô sem commit à toa
 
 Inclui tudo da 3.22.0 (e, com ela, das anteriores), com os dados do robô até 01/12/2026.

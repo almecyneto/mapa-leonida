@@ -777,21 +777,22 @@ test('veículos: método de obtenção, raridade, ferramentas e passos saem do t
   assert.equal(por('vehicle-request-950').guia.tipoAtivacao, 'encomenda');
 });
 
-test('contador de acessos: conta 1 vez por sessão, não conta F5 nem robô, e o servidor começa em 200', async () => {
-  const { deveContarVisita, totalValido, BASE_VISITAS, JANELA_VISITA } = await import('../src/visitas.js');
+test('contador de acessos: todo acesso conta (F5 também), robô não, e o servidor começa em 200', async () => {
+  const { deveContarVisita, totalValido, BASE_VISITAS } = await import('../src/visitas.js');
   const UA = 'Mozilla/5.0 (X11; Linux x86_64) Chrome/130';
   assert.equal(BASE_VISITAS, 200);
-  assert.equal(deveContarVisita(1e12, null, null, UA), true, 'primeiro acesso conta');
-  assert.equal(deveContarVisita(1e12, '1', null, UA), false, 'F5 na mesma sessão não conta');
-  assert.equal(deveContarVisita(1e12, null, String(1e12 - 60000), UA), false, 'outra aba 1 min depois não conta');
-  assert.equal(deveContarVisita(1e12, null, String(1e12 - JANELA_VISITA - 1), UA), true, 'voltou depois de 30 min: conta');
-  assert.equal(deveContarVisita(1e12, null, null, 'Googlebot/2.1'), false);
-  assert.equal(deveContarVisita(1e12, null, null, 'Mozilla/5.0 HeadlessChrome/130'), false);
+  assert.equal(deveContarVisita(UA), true, 'abrir o mapa conta, sempre (F5, outra aba, voltar logo depois)');
+  assert.equal(deveContarVisita('Googlebot/2.1'), false);
+  assert.equal(deveContarVisita('Mozilla/5.0 HeadlessChrome/130'), false);
+  assert.equal(deveContarVisita('WhatsApp/2.23'), false, 'prévia de link não conta');
   assert.deepEqual([totalValido(232), totalValido('201'), totalValido(150), totalValido('x')], [232, 201, null, null]);
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(app, /VISITA_SESSAO|sessionStorage\.setItem\('o-corre:visita/, 'sem a trava de uma vez por sessão');
+  assert.match(app, /useEffect\(\(\) => \{ void buscarVisitas\(\); \}, \[\]\)/, 'conta assim que o mapa abre, com o número na tela ou não');
   // o contador.php de verdade (só se o PHP estiver instalado; no GitHub Actions está)
   const { spawnSync, spawn } = await import('node:child_process');
   if (spawnSync('php', ['-v']).status !== 0) return;
-  const { mkdtempSync, copyFileSync } = await import('node:fs');
+  const { mkdtempSync, copyFileSync, readFileSync: ler, writeFileSync } = await import('node:fs');
   const { tmpdir } = await import('node:os');
   const pasta = mkdtempSync(`${tmpdir()}/contador-`);
   copyFileSync(new URL('../public/contador.php', import.meta.url), `${pasta}/contador.php`);
@@ -803,11 +804,25 @@ test('contador de acessos: conta 1 vez por sessão, não conta F5 nem robô, e o
     const pedir = async (acao, metodo = 'GET', ua = UA) => (await (await fetch(`${url}?acao=${acao}`, { method: metodo, headers: { 'User-Agent': ua } })).json()).total;
     assert.equal(await pedir('ler'), 200, 'começa em 200');
     assert.equal(await pedir('somar', 'POST'), 201);
-    assert.equal(await pedir('somar', 'POST'), 201, 'o mesmo aparelho em menos de 30 min não soma');
-    assert.equal(await pedir('somar', 'POST', 'Outro navegador'), 202);
-    assert.equal(await pedir('somar', 'GET', 'Mais um'), 202, 'somar só com POST');
+    const arq = `${pasta}/contador-dados/visitas.json`;
+    const marcarUltimo = t => { const d = JSON.parse(ler(arq, 'utf8')); for (const k of Object.keys(d.vistos)) d.vistos[k][2] = t; writeFileSync(arq, JSON.stringify(d)); };
+    marcarUltimo(Math.floor(Date.now() / 1000) + 5); // o último pedido "agora mesmo"
+    assert.equal(await pedir('somar', 'POST'), 201, 'repetido no mesmo segundo (pedido duplicado) não soma');
+    marcarUltimo(0);
+    assert.equal(await pedir('somar', 'POST'), 202, 'F5 do mesmo aparelho logo depois soma');
+    assert.equal(await pedir('somar', 'POST', 'Outro navegador'), 203);
+    assert.equal(await pedir('somar', 'GET', 'Mais um'), 203, 'somar só com POST');
     await Promise.all(Array.from({ length: 20 }, (_, i) => pedir('somar', 'POST', `nav ${i}`)));
-    assert.equal(await pedir('ler'), 222, 'acessos juntos: nenhuma soma se perde');
+    assert.equal(await pedir('ler'), 223, 'acessos juntos: nenhuma soma se perde');
+    // robô martelando: o mesmo aparelho para de somar depois de 120 na mesma hora
+    const d = JSON.parse(ler(arq, 'utf8'));
+    for (const k of Object.keys(d.vistos)) d.vistos[k] = [d.vistos[k][0], 120, 0];
+    writeFileSync(arq, JSON.stringify(d));
+    assert.equal(await pedir('somar', 'POST'), 223, 'acima de 120 por hora do mesmo aparelho não soma');
+    assert.equal(await pedir('somar', 'POST', 'Gente nova'), 224);
+    // arquivo da regra antiga (30 min: só um número por chave) continua funcionando
+    const velho = JSON.parse(ler(arq, 'utf8')); velho.vistos = { abc: Math.floor(Date.now() / 1000) }; writeFileSync(arq, JSON.stringify(velho));
+    assert.equal(await pedir('somar', 'POST', 'Depois da troca'), 225);
   } finally { srv.kill(); }
 });
 
@@ -993,7 +1008,7 @@ test('"Eu sei como faz" e reportar (3.17): sem servidor de contas, o texto vai p
 test('acessos por dia (3.16): contador.php guarda os dias e a página estatisticas.html mostra o gráfico', async () => {
   const php = readFileSync(new URL('../public/contador.php', import.meta.url), 'utf8');
   assert.match(php, /\$acao !== 'dias'/); assert.match(php, /America\/Sao_Paulo/); assert.match(php, /\$MAX_DIAS = 400/);
-  assert.match(php, /if \(!isset\(\$dados\['vistos'\]\[\$chave\]\)\) \{[\s\S]{0,400}\$dados\['dias'\]\[\$d\]/, 'o dia só soma quando o total soma (mesma regra de 30 min)');
+  assert.match(php, /\$MAX_POR_HORA\) \{[\s\S]{0,400}\$dados\['dias'\]\[\$d\]/, 'o dia só soma quando o total soma (mesma regra)');
   const html = readFileSync(new URL('../public/estatisticas.html', import.meta.url), 'utf8');
   assert.match(html, /<meta name="robots" content="noindex,nofollow">/);
   assert.match(html, /<script type="module" src="estatisticas\.js">/);

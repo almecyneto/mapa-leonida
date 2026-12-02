@@ -5924,8 +5924,8 @@ export async function copiarTexto(t: string): Promise<boolean> {
   } catch { return false; }
 }
 /** Quem faz o site e o convite (discreto) para apoiar com Pix. */
-/* ---------- Contador de acessos (3.11): começa em 200, conta 1 vez por sessão ---------- */
-const VISITA_SESSAO = 'o-corre:visita-sessao', VISITA_EM = 'o-corre:visita-em', VISITAS_CACHE = 'o-corre:visitas';
+/* ---------- Contador de acessos (3.11): começa em 200; desde a 3.22.2, toda vez que o mapa abre conta (F5 também) ---------- */
+const VISITAS_CACHE = 'o-corre:visitas';
 /** Lê (ou soma e lê) o total no contador.php do próprio servidor (sem PHP, o contador fica escondido). */
 async function pedirVisitas(somar: boolean): Promise<number | null> {
   const ok = totalValido;
@@ -5935,16 +5935,14 @@ async function pedirVisitas(somar: boolean): Promise<number | null> {
   } catch { /* sem PHP no servidor: o contador fica escondido */ }
   return null;
 }
-let visitaPedido: Promise<number | null> | null = null; // um pedido só por carregamento, mesmo com o contador em dois lugares
+let visitaPedido: Promise<number | null> | null = null; // um pedido só por carregamento (cada F5 é um carregamento novo e soma)
 function buscarVisitas(): Promise<number | null> {
   if (!visitaPedido) visitaPedido = (async () => {
-    let sessao: string | null = null, ultima: string | null = null;
-    try { sessao = sessionStorage.getItem(VISITA_SESSAO); ultima = localStorage.getItem(VISITA_EM); } catch { /* navegador sem armazenamento: só lê */ }
-    const somar = deveContarVisita(Date.now(), sessao, ultima, navigator.userAgent);
+    const somar = deveContarVisita(navigator.userAgent);
     const total = await pedirVisitas(somar);
-    if (total !== null) try {
-      if (somar) { sessionStorage.setItem(VISITA_SESSAO, '1'); localStorage.setItem(VISITA_EM, String(Date.now())); }
-      localStorage.setItem(VISITAS_CACHE, String(total));
+    try {
+      localStorage.removeItem('o-corre:visita-em'); sessionStorage.removeItem('o-corre:visita-sessao'); // marcas da regra antiga (30 min)
+      if (total !== null) localStorage.setItem(VISITAS_CACHE, String(total));
     } catch { /* ok */ }
     return total;
   })();
@@ -6739,6 +6737,8 @@ export default function App() {
   const [editorTarget, setEditorTarget] = useState<null | { coordinates: Coords; id?: string; catalogo?: boolean }>(null);
   const [moving, setMoving] = useState<string | null>(null);
   const [baseImage, setBaseImage] = useState<BaseImage | null>(datasetBaseImage);
+  // 3.22.2: o acesso conta assim que o mapa abre, esteja o número na tela ou não (um pedido só por carregamento)
+  useEffect(() => { void buscarVisitas(); }, []);
   /* Janelas (ajuda, conta, editor…): o pedaço vem em segundo plano, quando o aparelho está livre,
    * para abrir na hora e ficar guardado para usar sem internet (3.16). */
   useEffect(() => {

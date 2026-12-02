@@ -7,10 +7,10 @@
  *   GET  contador.php?acao=dias&n=90    (3.16) acessos por dia, horário de Brasília: {"total": N, "dias": {"2026-11-29": 12, ...}}
  *                                       É o que a página estatisticas.html mostra. Só números do dia, nada sobre quem acessou.
  *
- * Começa em 200. O site só pede "somar" uma vez por sessão (não conta F5 nem abas abertas juntas) e,
- * aqui no servidor, o mesmo aparelho também não soma de novo antes de 30 minutos: a chave é um resumo
- * (hash) do IP + navegador com um sal sorteado que troca todo dia, apagado depois de 30 minutos.
- * Não dá para voltar ao IP a partir dela.
+ * Começa em 200. Desde a 3.22.2, toda vez que o mapa abre conta: F5, outra aba e voltar logo depois, tudo soma.
+ * Só para segurar robô martelando o contador, o mesmo aparelho não soma duas vezes no mesmo segundo nem mais
+ * de 120 vezes por hora. Para isso a chave é um resumo (hash) do IP + navegador com um sal sorteado que troca
+ * todo dia, apagado depois de 1 hora. Não dá para voltar ao IP a partir dela.
  *
  * O número fica em contador-dados/visitas.json, criado sozinho na primeira visita. Essa pasta não vem no
  * zip do site: subir uma versão nova por cima não zera o contador (só não apague a pasta contador-dados).
@@ -22,7 +22,8 @@ header('X-Content-Type-Options: nosniff');
 header('X-Robots-Tag: noindex');
 
 $BASE = 200;          // de onde o contador começa
-$JANELA = 1800;       // 30 minutos: o mesmo aparelho não soma de novo antes disso
+$HORA = 3600;         // a chave de cada aparelho dura 1 hora
+$MAX_POR_HORA = 120;  // 3.22.2: o mesmo aparelho soma até 120 vezes por hora (F5 de gente conta; robô martelando, não)
 $MAX_VISTOS = 20000;  // limite da lista de chaves recentes (não deixa o arquivo crescer sem fim)
 $MAX_DIAS = 400;      // guarda pouco mais de um ano de acessos por dia
 
@@ -55,18 +56,22 @@ if ($somar) {
     $dados['sal'] = bin2hex(function_exists('random_bytes') ? random_bytes(16) : openssl_random_pseudo_bytes(16));
     $dados['dia'] = $hoje;
   }
-  foreach ($dados['vistos'] as $k => $t) if ($agora - (int) $t > $JANELA) unset($dados['vistos'][$k]);
+  // cada chave guarda [começo da hora, quantas somou nessa hora, último pedido]; a regra antiga (30 min) guardava só um número
+  foreach ($dados['vistos'] as $k => $v) if (!is_array($v) || count($v) !== 3 || $agora - (int) $v[0] >= $HORA) unset($dados['vistos'][$k]);
   $ip = isset($_SERVER['REMOTE_ADDR']) ? (string) $_SERVER['REMOTE_ADDR'] : '';
   $nav = isset($_SERVER['HTTP_USER_AGENT']) ? substr((string) $_SERVER['HTTP_USER_AGENT'], 0, 200) : '';
   $chave = substr(hash('sha256', $dados['sal'] . '|' . $ip . '|' . $nav), 0, 16);
-  if (!isset($dados['vistos'][$chave])) {
+  $v = isset($dados['vistos'][$chave]) ? $dados['vistos'][$chave] : array($agora, 0, 0);
+  if ($agora - (int) $v[2] >= 1 && (int) $v[1] < $MAX_POR_HORA) { // todo acesso soma, menos o repetido no mesmo segundo
+    $v[1] = (int) $v[1] + 1;
     $dados['total'] = (int) $dados['total'] + 1;
     $diaBr = new DateTime('now', new DateTimeZone('America/Sao_Paulo'));
     $d = $diaBr->format('Y-m-d');
     $dados['dias'][$d] = (isset($dados['dias'][$d]) ? (int) $dados['dias'][$d] : 0) + 1;
     if (count($dados['dias']) > $MAX_DIAS) { ksort($dados['dias']); $dados['dias'] = array_slice($dados['dias'], -$MAX_DIAS, null, true); }
   }
-  $dados['vistos'][$chave] = $agora;
+  $v[2] = $agora;
+  $dados['vistos'][$chave] = array((int) $v[0], (int) $v[1], (int) $v[2]);
   if (count($dados['vistos']) > $MAX_VISTOS) $dados['vistos'] = array_slice($dados['vistos'], -$MAX_VISTOS, null, true);
 }
 if ($somar || $novo) {

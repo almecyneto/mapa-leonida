@@ -73,7 +73,8 @@ O build transforma o CHANGELOG na página `guia/novidades/` e no `data/novidades
   entrada.
 - **Contador de acessos (3.11)**: `public/contador.php` (vai no zip do site) guarda o total em `contador-dados/visitas.json`, criado na
   primeira visita (não vem no zip, então subir uma versão nova não zera; não apague essa pasta). Começa em 200. O app (`useVisitas`,
-  regra em `src/visitas.js`) pede "somar" uma vez por sessão e não antes de 30 min; robôs não contam. Para conferir depois de subir:
+  regra em `src/visitas.js`) pede "somar" toda vez que o mapa abre, F5 incluído (3.22.2); robôs não contam, e o servidor ignora o
+  mesmo aparelho repetido no mesmo segundo ou acima de 120 por hora. Para conferir depois de subir:
   abra `https://SEU-SITE/mapa-gta6/contador.php?acao=ler` — deve aparecer `{"total":200}` (ou mais). Se aparecer o código do arquivo
   ou ele baixar, a hospedagem não roda PHP e o contador fica escondido (nunca mostra número inventado).
 - **Base compacta** (`src/fontes/compactar.js`): o `opengta6.json` guarda uma vez só, no cabeçalho `padrao`, o que se repete em
