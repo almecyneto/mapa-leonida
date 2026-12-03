@@ -1,6 +1,6 @@
 {
  "sobre": "Créditos das imagens dos veículos. Capturas e artes © Rockstar Games, usadas no GTA Wiki como uso justo (fair use); não cobertas pela licença CC do wiki. Convertidas para WebP (até 1280 px).",
- "geradoEm": "2026-12-01T22:21:39.200Z",
+ "geradoEm": "2026-12-03T17:41:59.355Z",
  "imagens": [
   {
    "id": "v-kit-car",
@@ -2629,6 +2629,15 @@
    "enviadoPor": "Monkeypolice188",
    "credito": "Rockstar Games (via GTA Wiki)",
    "arquivo": "imagens/veiculos/v-aml-c2.webp"
+  },
+  {
+   "id": "v-stockade-policia",
+   "titulo": "Stockade (polícia)",
+   "arquivoNoWiki": "MCSO-GTAVI-PoliceStockade.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:MCSO-GTAVI-PoliceStockade.png",
+   "enviadoPor": "Blob66",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-stockade-policia.webp"
   }
  ]
 }

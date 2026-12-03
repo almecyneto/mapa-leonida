@@ -2,13 +2,13 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-02T18:37:27.471Z",
+  "atualizadoEm": "2026-12-03T17:41:59.353Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
     "licenca": "CC BY-NC-SA 3.0",
     "licencaUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.pt_BR",
-    "data": "2026-12-01",
+    "data": "2026-12-03",
     "nota": "Nomes, variantes e classes vêm do GTA Wiki sob CC BY-NC-SA 3.0; este arquivo segue sob a mesma licença."
   },
   "veiculos": [
@@ -7429,6 +7429,13 @@
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
       "fonteUrl": "https://gta.wiki/w/Stockade_(police)",
       "atualizadoEm": "2026-11-30",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-stockade-policia.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ],
       "dadosGtaTown": "https://gtatown.com/garage/vehicles/interstate-stockade-99"
     },
     {
@@ -7495,7 +7502,9 @@
       "status": "nao-verificado",
       "ficha": {
         "classe": "Trens",
-        "estilo": "passenger train"
+        "estilo": "passenger train",
+        "fabricante": "AmLoco",
+        "era": "2013"
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
       "fonteUrl": "https://gta.wiki/w/Unnamed_GTA_VI_GE_Genesis-inspired_locomotive",
@@ -7514,9 +7523,12 @@
       "estreia": "novo",
       "status": "nao-verificado",
       "ficha": {
-        "classe": "Trens"
+        "classe": "Trens",
+        "fabricante": "AmLoco",
+        "estilo": "passenger train car",
+        "era": "2013"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0)",
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
       "fonteUrl": "https://gta.wiki/w/Unnamed_GTA_VI_Viewliner-inspired_railroad_car",
       "atualizadoEm": "2026-12-01",
       "midia": [
@@ -7546,11 +7558,48 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ]
+    },
+    {
+      "id": "v-riata-1970",
+      "title": "Riata (1970)",
+      "estreia": "novo",
+      "status": "nao-verificado",
+      "ficha": {
+        "classe": "SUVs",
+        "fabricante": "Vapid",
+        "estilo": "SUV de 3 portas",
+        "era": "1970",
+        "velocidade": 2.8,
+        "aceleracao": 2.6,
+        "asfalto": 3.2,
+        "offroad": 6.6,
+        "resistencia": 3
+      },
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "fonteUrl": "https://gta.wiki/w/Riata_(1970)",
+      "atualizadoEm": "2026-12-03",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-riata-70"
+    },
+    {
+      "id": "v-tr5000",
+      "title": "TR5000",
+      "estreia": "retorno",
+      "status": "nao-verificado",
+      "ficha": {
+        "classe": "Trens",
+        "fabricante": "XTRX",
+        "lugares": 1,
+        "estilo": "tanker car",
+        "era": "2010s"
+      },
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "fonteUrl": "https://gta.wiki/w/TR5000",
+      "atualizadoEm": "2026-12-03"
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-03T03:31:04.538Z",
-    "veiculos": 210,
+    "lidoEm": "2026-12-03T17:41:59.398Z",
+    "veiculos": 211,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"
   }
