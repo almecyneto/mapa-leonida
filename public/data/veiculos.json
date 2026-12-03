@@ -2,13 +2,13 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-02T18:37:27.471Z",
+  "atualizadoEm": "2026-12-03T11:45:27.865Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
     "licenca": "CC BY-NC-SA 3.0",
     "licencaUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.pt_BR",
-    "data": "2026-12-01",
+    "data": "2026-12-03",
     "nota": "Nomes, variantes e classes vêm do GTA Wiki sob CC BY-NC-SA 3.0; este arquivo segue sob a mesma licença."
   },
   "veiculos": [
@@ -1106,7 +1106,14 @@
         "estilo": "van",
         "era": "1979"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-youga-xl-1979.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-d7700",
@@ -2410,7 +2417,14 @@
         "fabricante": "Decker",
         "estilo": "helicóptero"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-crake.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-police-maverick-civil",
@@ -6235,7 +6249,9 @@
       "status": "nao-verificado",
       "ficha": {
         "classe": "Trens",
-        "estilo": "passenger train"
+        "estilo": "passenger train",
+        "fabricante": "AmLoco",
+        "era": "2013"
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
       "fonteUrl": "https://gta.wiki/w/Unnamed_GTA_VI_GE_Genesis-inspired_locomotive",
@@ -6254,9 +6270,12 @@
       "estreia": "novo",
       "status": "nao-verificado",
       "ficha": {
-        "classe": "Trens"
+        "classe": "Trens",
+        "fabricante": "AmLoco",
+        "estilo": "passenger train car",
+        "era": "2013"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0)",
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
       "fonteUrl": "https://gta.wiki/w/Unnamed_GTA_VI_Viewliner-inspired_railroad_car",
       "atualizadoEm": "2026-12-01",
       "midia": [
@@ -6282,6 +6301,51 @@
       "midia": [
         {
           "src": "imagens/veiculos/v-metrotrain.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
+    },
+    {
+      "id": "v-riata-1970",
+      "title": "Riata (1970)",
+      "estreia": "novo",
+      "status": "nao-verificado",
+      "ficha": {
+        "classe": "SUVs",
+        "fabricante": "Vapid",
+        "estilo": "SUV de 3 portas",
+        "era": "1970"
+      },
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "fonteUrl": "https://gta.wiki/w/Riata_(1970)",
+      "atualizadoEm": "2026-12-03",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-riata-1970.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
+    },
+    {
+      "id": "v-tr5000",
+      "title": "TR5000",
+      "estreia": "retorno",
+      "status": "nao-verificado",
+      "ficha": {
+        "classe": "Trens",
+        "fabricante": "XTRX",
+        "lugares": 1,
+        "estilo": "tanker car",
+        "era": "2010s"
+      },
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "fonteUrl": "https://gta.wiki/w/TR5000",
+      "atualizadoEm": "2026-12-03",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-tr5000.webp",
           "legenda": "Imagem de divulgação",
           "credito": "Rockstar Games (via GTA Wiki)"
         }

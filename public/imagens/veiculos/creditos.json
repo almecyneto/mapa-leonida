@@ -1,6 +1,6 @@
 {
  "sobre": "Créditos das imagens dos veículos. Capturas e artes © Rockstar Games, usadas no GTA Wiki como uso justo (fair use); não cobertas pela licença CC do wiki. Convertidas para WebP (até 1280 px).",
- "geradoEm": "2026-12-01T22:21:39.200Z",
+ "geradoEm": "2026-12-03T11:45:27.867Z",
  "imagens": [
   {
    "id": "v-kit-car",
@@ -2629,6 +2629,42 @@
    "enviadoPor": "Monkeypolice188",
    "credito": "Rockstar Games (via GTA Wiki)",
    "arquivo": "imagens/veiculos/v-aml-c2.webp"
+  },
+  {
+   "id": "v-riata-1970",
+   "titulo": "Riata (1970)",
+   "arquivoNoWiki": "RiataClassic-GTAVI-FrontQuarter.jpg",
+   "paginaDoArquivo": "https://gta.wiki/w/File:RiataClassic-GTAVI-FrontQuarter.jpg",
+   "enviadoPor": "AutisticTorch",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-riata-1970.webp"
+  },
+  {
+   "id": "v-youga-xl-1979",
+   "titulo": "Youga XL (1979)",
+   "arquivoNoWiki": "YougaXL1979-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:YougaXL1979-GTAVI-FrontQuarter.png",
+   "enviadoPor": "Monkeypolice188",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-youga-xl-1979.webp"
+  },
+  {
+   "id": "v-crake",
+   "titulo": "Crake",
+   "arquivoNoWiki": "Crake-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:Crake-GTAVI-FrontQuarter.png",
+   "enviadoPor": "Grok",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-crake.webp"
+  },
+  {
+   "id": "v-tr5000",
+   "titulo": "TR5000",
+   "arquivoNoWiki": "TankerCar-GTAVI-OfficialScreenshot-MountKalagaNationalPark06.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:TankerCar-GTAVI-OfficialScreenshot-MountKalagaNationalPark06.png",
+   "enviadoPor": "Monkeypolice188",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-tr5000.webp"
   }
  ]
 }
