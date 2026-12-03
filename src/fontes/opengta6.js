@@ -13,6 +13,7 @@
  * Nada é inventado: registro sem tipo conhecido ou sem posição fica de fora e aparece no relatório.
  */
 
+import { SUBS_FORA } from '../dados/fora-do-mapa.js';
 import { guiaDe, guiaVeiculoDe, ligarGuias, mesclarGuia, dinheiroDe, SUBS_VEICULO } from './guias.js';
 import { GUIAS_CURADAS } from '../dados/guias-curadas.js';
 import { CORRECOES_DE_PINS } from '../dados/conferido-no-jogo.js';
@@ -94,6 +95,8 @@ const POR_TIPO = [
   [/^vehicle request$/i, 'encomenda'], [/^wyman car$/i, 'wyman'], [/^vehicle spawn$/i, 'spawn'], [/^kitty litter lab$/i, 'lab'],
   [/^waink no ?flusher$/i, 'flusher'], [/^comics?$/i, 'revista'],
   [/^easter egg$/i, 'easter'], // a base guarda alguns easter eggs na camada de pacotes ("Exploding Beached Whale"): o tipo diz o que são
+  [/^shipwreck$/i, 'naufragio'], [/^clothing pickups?$/i, 'peca'], // 3.25: antes caíam em "Outros pontos das bases"
+  [/^parking garage$/i, 'outro'], // estacionamento: sai na limpeza (src/dados/fora-do-mapa.js), sem aparecer como tipo novo no relatório
 ];
 /* O id da fonte também diz o que o ponto é (easter-egg-049, random-event-358…), mesmo quando o nome não diz. */
 const POR_ID = [
@@ -479,6 +482,7 @@ export function converterOpenGta6(lista, { traducoes, lugares, nomesHistoria } =
     }
     const chave = `${kind}${tipo ? ' · ' + tipo : ''}`;
     if (!sub) { rel.ignorados[chave] = (rel.ignorados[chave] || 0) + 1; sub = 'outro'; } // tipo novo: entra em "Outros pontos das bases" e aparece no relatório
+    if (SUBS_FORA.has(sub)) { rel.limpeza = (rel.limpeza || 0) + 1; continue; } // 3.25: o que só enche o mapa nem é convertido (src/dados/fora-do-mapa.js)
     const x = Number(r.x), y = Number(r.y);
     if (!Number.isFinite(x) || !Number.isFinite(y)) { rel.ignorados['sem posição'] = (rel.ignorados['sem posição'] || 0) + 1; continue; }
     const wx = Math.round(((x - BX) / AX) * 10) / 10, wy = Math.round(((y - BY) / AY) * 10) / 10;
@@ -532,6 +536,7 @@ export function converterOpenGta6(lista, { traducoes, lugares, nomesHistoria } =
   }
   for (const m of out) if (m.guia) { m.guia = mesclarGuia(m.guia, GUIAS_CURADAS[m.id]); rel.guias = (rel.guias || 0) + 1; if (m.guia.curado) rel.guiasRevisados = (rel.guiasRevisados || 0) + 1; }
   if (Array.isArray(lugares)) converterLugares(lugares, Array.isArray(lista) ? lista : [], { out, rel, vistos, dicNomes });
+  for (let i = out.length - 1; i >= 0; i--) if (SUBS_FORA.has(out[i].subcategory)) { out.splice(i, 1); rel.limpeza = (rel.limpeza || 0) + 1; } // lugares com nome também
   // candidatos a "onde fica": os lugares com nome e os marcos (Landmark / WAiNK landmark) da própria base
   const marcos = (Array.isArray(lista) ? lista : []).filter(r => r && /landmark/i.test(String(r.type || '')));
   const comArea = (Array.isArray(lista) ? lista : []).filter(r => r && typeof r.area === 'string' && r.area.trim());

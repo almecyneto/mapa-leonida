@@ -10,6 +10,7 @@
 #   • veículos do GTA Wiki (public/data/veiculos.json): veículo novo na lista do wiki entra sozinho no catálogo, e a
 #     ficha (fabricante, lugares, carroceria, preço) é preenchida; veículo sem foto ganha a imagem da galeria do wiki
 #     (public/imagens/veiculos, com o crédito em creditos.json);
+#   • números de desempenho de carros e armas do GTA Town (gtatown.com), na ficha de cada um, com o link que a licença pede;
 #   • o resumo "o que mudou nos dados" (public/data/mudancas.json, na janela Novidades), comparando com
 #     o que o robô viu da última vez (scripts/estado/pontos-vistos.json). Esses dois arquivos não vão no zip do
 #     projeto: extrair uma versão nova não apaga o histórico.
@@ -37,6 +38,7 @@ on:
       - 'src/fontes/**'
       - 'scripts/importar-fontes.mjs'
       - 'scripts/importar-wiki.mjs'
+      - 'scripts/importar-gtatown.mjs'
       - 'src/dados/**'
       - 'scripts/baixar-imagens-veiculos.mjs'
       - 'scripts/gerar_gtadb.py'
@@ -93,6 +95,11 @@ jobs:
           # com o "sharp", as imagens viram .webp (bem menores); sem ele, ficam no formato do wiki
           npm install --no-save --no-package-lock --no-audit --no-fund --omit=dev sharp > /dev/null 2>&1 || echo "Sem sharp: as fotos ficam no formato do wiki."
           node scripts/baixar-imagens-veiculos.mjs --fotos-faltando
+
+      - name: Desempenho de carros e armas (GTA Town)
+        # todo dia, depois das bases: a licença pede dados com menos de 30 dias e o link de cada registro no site
+        continue-on-error: true
+        run: node scripts/importar-gtatown.mjs
 
       - name: O que mudou nos dados
         continue-on-error: true

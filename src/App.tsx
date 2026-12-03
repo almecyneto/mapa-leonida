@@ -28,7 +28,7 @@ export { AUTOR, PIX_APOIO };
 export const PIX_COPIA_E_COLA = brCodePix({ chave: PIX_APOIO, nome: PIX_NOME, cidade: PIX_CIDADE });
 import { VERSAO, VERSAO_DATA, VERSAO_TITULO } from './versao';
 import { REGIOES } from './dados/regioes';
-import { ICONE_DA_CAMADA, CAMADAS_DE_CARRO, IconeTipo, LEGENDA, type TipoIcone } from './dados/tipos-de-pin';
+import { ICONE_DA_CAMADA, CAMADAS_DE_CARRO, IconeTipo, type TipoIcone } from './dados/tipos-de-pin';
 import { ORDEM_TIPOS, TIPOS_ATIVACAO, ehVeiculo, rotuloTipo, subtituloDe } from './fontes/guias-rotulos.js';
 import type { GuiaInteracao, TipoAtivacao } from './fontes/guias';
 import { bateBusca, buscaParecida, indiceBusca, notaBusca, prepararBusca, vocabularioDe, type Consulta } from './busca.js';
@@ -39,7 +39,7 @@ import type { ComponentType, CSSProperties, HTMLAttributes, MouseEvent as RMouse
 // Ícones Lucide. No seu projeto use o pacote oficial:
 //   import { Search, Eye, EyeOff, ... } from 'lucide-react'   (type Icon = LucideIcon)
 import {
-  LuSearch as Search, LuEye as Eye, LuEyeOff as EyeOff, LuTrophy as Trophy, LuFileJson as FileJson, LuDownload as Download, LuX as X, LuCheck as Check, LuPlus as Plus, LuMinus as Minus, LuRotateCcw as RotateCcw, LuChevronDown as ChevronDown, LuMapPin as MapPin, LuClock as Clock, LuCloudSun as CloudSun, LuUser as User, LuGift as Gift, LuShuffle as Shuffle, LuBanknote as Banknote, LuGem as Gem, LuPlane as Plane, LuSprayCan as SprayCan, LuPackage as Package, LuBird as Bird, LuCar as Car, LuSailboat as Sailboat, LuRadar as Radar, LuCassetteTape as CassetteTape, LuFootprints as Footprints, LuHouse as House, LuCrosshair as Crosshair, LuWrench as Wrench, LuSparkles as Sparkles, LuDrama as Drama, LuWalletCards as WalletCards, LuBriefcase as Briefcase, LuMic as Mic, LuSpline as Spline, LuWind as Wind, LuGauge as Gauge, LuTimer as Timer, LuBike as Bike, LuContainer as Container, LuFlagTriangleRight as FlagTriangleRight, LuWaves as Waves, LuSwords as Swords, LuTarget as Target, LuVolleyball as Volleyball, LuStore as Store, LuPawPrint as PawPrint, LuClapperboard as Clapperboard, LuPuzzle as Puzzle, LuFish as Fish, LuGhost as Ghost, LuAnchor as Anchor, LuBuilding2 as Building2, LuShirt as Shirt, LuBoxes as Boxes, LuActivity as Activity, LuFilterX as FilterX, LuZap as Zap, LuGamepad2 as Gamepad2, LuSiren as Siren, LuHandshake as Handshake, LuUserX as UserX, LuSandwich as Sandwich, LuWine as Wine, LuScale as Scale, LuLandmark as Landmark, LuHandCoins as HandCoins, LuTruck as Truck, LuVault as Vault, LuMonitor as Monitor, LuDoorClosed as DoorClosed, LuFlaskConical as FlaskConical, LuCoins as Coins, LuSword as Sword, LuShield as Shield, LuWatch as Watch, LuOrbit as Orbit, LuNewspaper as Newspaper, LuBookOpen as BookOpen, LuMusic as Music, LuCompass as Compass, LuShip as Ship, LuShovel as Shovel, LuCamera as Camera, LuShapes as Shapes, LuSignpost as Signpost, LuSparkle as Sparkle, LuRabbit as Rabbit, LuDog as Dog, LuTurtle as Turtle, LuBug as Bug, LuCarFront as CarFront, LuClipboardList as ClipboardList, LuPaintBucket as PaintBucket, LuFuel as Fuel, LuDroplets as Droplets, LuPlugZap as PlugZap, LuWarehouse as Warehouse, LuKeyRound as KeyRound, LuBus as Bus, LuTrainFront as TrainFront, LuCreditCard as CreditCard, LuDumbbell as Dumbbell, LuPartyPopper as PartyPopper, LuTreePalm as TreePalm, LuRecycle as Recycle, LuScissors as Scissors, LuPenTool as PenTool, LuSmartphone as Smartphone, LuUtensilsCrossed as UtensilsCrossed, LuCoffee as Coffee, LuBeer as Beer, LuPizza as Pizza, LuCircleDot as CircleDot, LuGoal as Goal, LuDices as Dices, LuFlower2 as Flower2, LuUmbrella as Umbrella, LuFan as Fan, LuHourglass as Hourglass, LuRocket as Rocket, LuFocus as Focus, LuMove as Move, LuDatabase as Database, LuImage as ImageIcon, LuCloudOff as CloudOff, LuCloud as Cloud, LuRefreshCw as RefreshCw, LuPencilLine as PencilLine, LuTrendingUp as TrendingUp, LuLocateFixed as LocateFixed, LuMap as MapIcon, LuTrash2 as Trash2, LuLock as Lock, LuListChecks as ListChecks, LuMousePointer2 as MousePointer2, LuInfo as Info, LuArrowRight as ArrowRight, LuMegaphone as Megaphone, LuHeart as Heart, LuQrCode as QrCode, LuLayoutGrid as LayoutGrid, LuEgg as Egg, LuZoomIn as ZoomIn, LuZoomOut as ZoomOut, LuLayers as Layers, LuChevronUp as ChevronUp, LuImageOff as ImageOff, LuListOrdered as ListOrdered, LuEraser as Eraser, LuNotebookPen as NotebookPen, LuMapPinPlus as MapPinPlus, LuRoute as Route, LuUsers as Users, LuMonitorSmartphone as MonitorSmartphone, LuStar as Star, LuLightbulb as Lightbulb, LuCircleHelp as CircleHelp, LuLink as LinkIcon, LuTriangleAlert as TriangleAlert, LuMedal as Medal, LuAward as Award, LuCircle as CircleIcon, LuCircleCheck as CircleCheck, LuPencil as Pencil, LuChevronRight as ChevronRight, LuCrown as Crown, LuChevronLeft as ChevronLeft, LuMaximize2 as Maximize2, LuArrowUp as ArrowUp, LuArrowDown as ArrowDown, LuScanLine as ScanLine, LuCalendar as Calendar, LuBookMarked as BookMarked, LuMapPinned as MapPinned, LuCircleX as CircleX, LuClipboardPen as ClipboardPen, LuListTree as ListTree, LuBuilding as Building, LuSkull as Skull, LuHospital as Hospital, LuShieldAlert as ShieldAlert, LuChefHat as ChefHat, LuShieldEllipsis as ShieldEllipsis, LuBriefcaseBusiness as BriefcaseBusiness, LuMailOpen as MailOpen, LuFlame as Flame, LuExternalLink as ExternalLink, LuLanguages as Languages,
+  LuSearch as Search, LuEye as Eye, LuEyeOff as EyeOff, LuTrophy as Trophy, LuFileJson as FileJson, LuDownload as Download, LuX as X, LuEllipsis as MoreHorizontal, LuCheck as Check, LuPlus as Plus, LuMinus as Minus, LuRotateCcw as RotateCcw, LuChevronDown as ChevronDown, LuMapPin as MapPin, LuClock as Clock, LuCloudSun as CloudSun, LuUser as User, LuGift as Gift, LuShuffle as Shuffle, LuBanknote as Banknote, LuGem as Gem, LuPlane as Plane, LuSprayCan as SprayCan, LuPackage as Package, LuBird as Bird, LuCar as Car, LuSailboat as Sailboat, LuRadar as Radar, LuCassetteTape as CassetteTape, LuFootprints as Footprints, LuHouse as House, LuCrosshair as Crosshair, LuWrench as Wrench, LuSparkles as Sparkles, LuDrama as Drama, LuWalletCards as WalletCards, LuBriefcase as Briefcase, LuMic as Mic, LuSpline as Spline, LuWind as Wind, LuGauge as Gauge, LuTimer as Timer, LuBike as Bike, LuContainer as Container, LuFlagTriangleRight as FlagTriangleRight, LuWaves as Waves, LuSwords as Swords, LuTarget as Target, LuVolleyball as Volleyball, LuStore as Store, LuPawPrint as PawPrint, LuClapperboard as Clapperboard, LuPuzzle as Puzzle, LuFish as Fish, LuGhost as Ghost, LuAnchor as Anchor, LuBuilding2 as Building2, LuShirt as Shirt, LuBoxes as Boxes, LuActivity as Activity, LuFilterX as FilterX, LuZap as Zap, LuGamepad2 as Gamepad2, LuSiren as Siren, LuHandshake as Handshake, LuUserX as UserX, LuSandwich as Sandwich, LuWine as Wine, LuScale as Scale, LuLandmark as Landmark, LuHandCoins as HandCoins, LuTruck as Truck, LuVault as Vault, LuMonitor as Monitor, LuDoorClosed as DoorClosed, LuFlaskConical as FlaskConical, LuCoins as Coins, LuSword as Sword, LuShield as Shield, LuWatch as Watch, LuOrbit as Orbit, LuNewspaper as Newspaper, LuBookOpen as BookOpen, LuMusic as Music, LuCompass as Compass, LuShip as Ship, LuShovel as Shovel, LuCamera as Camera, LuShapes as Shapes, LuSignpost as Signpost, LuSparkle as Sparkle, LuRabbit as Rabbit, LuDog as Dog, LuTurtle as Turtle, LuBug as Bug, LuCarFront as CarFront, LuClipboardList as ClipboardList, LuPaintBucket as PaintBucket, LuFuel as Fuel, LuDroplets as Droplets, LuPlugZap as PlugZap, LuWarehouse as Warehouse, LuKeyRound as KeyRound, LuBus as Bus, LuTrainFront as TrainFront, LuCreditCard as CreditCard, LuDumbbell as Dumbbell, LuPartyPopper as PartyPopper, LuTreePalm as TreePalm, LuRecycle as Recycle, LuScissors as Scissors, LuPenTool as PenTool, LuSmartphone as Smartphone, LuUtensilsCrossed as UtensilsCrossed, LuCoffee as Coffee, LuBeer as Beer, LuPizza as Pizza, LuCircleDot as CircleDot, LuGoal as Goal, LuDices as Dices, LuFlower2 as Flower2, LuUmbrella as Umbrella, LuFan as Fan, LuHourglass as Hourglass, LuRocket as Rocket, LuFocus as Focus, LuMove as Move, LuDatabase as Database, LuImage as ImageIcon, LuCloudOff as CloudOff, LuCloud as Cloud, LuRefreshCw as RefreshCw, LuPencilLine as PencilLine, LuTrendingUp as TrendingUp, LuLocateFixed as LocateFixed, LuMap as MapIcon, LuTrash2 as Trash2, LuLock as Lock, LuListChecks as ListChecks, LuMousePointer2 as MousePointer2, LuInfo as Info, LuArrowRight as ArrowRight, LuMegaphone as Megaphone, LuHeart as Heart, LuQrCode as QrCode, LuLayoutGrid as LayoutGrid, LuEgg as Egg, LuZoomIn as ZoomIn, LuZoomOut as ZoomOut, LuLayers as Layers, LuChevronUp as ChevronUp, LuImageOff as ImageOff, LuListOrdered as ListOrdered, LuEraser as Eraser, LuNotebookPen as NotebookPen, LuMapPinPlus as MapPinPlus, LuRoute as Route, LuUsers as Users, LuMonitorSmartphone as MonitorSmartphone, LuStar as Star, LuLightbulb as Lightbulb, LuCircleHelp as CircleHelp, LuLink as LinkIcon, LuTriangleAlert as TriangleAlert, LuMedal as Medal, LuAward as Award, LuCircle as CircleIcon, LuCircleCheck as CircleCheck, LuPencil as Pencil, LuChevronRight as ChevronRight, LuCrown as Crown, LuChevronLeft as ChevronLeft, LuMaximize2 as Maximize2, LuArrowUp as ArrowUp, LuArrowDown as ArrowDown, LuScanLine as ScanLine, LuCalendar as Calendar, LuBookMarked as BookMarked, LuMapPinned as MapPinned, LuCircleX as CircleX, LuClipboardPen as ClipboardPen, LuListTree as ListTree, LuBuilding as Building, LuSkull as Skull, LuHospital as Hospital, LuShieldAlert as ShieldAlert, LuChefHat as ChefHat, LuShieldEllipsis as ShieldEllipsis, LuBriefcaseBusiness as BriefcaseBusiness, LuMailOpen as MailOpen, LuFlame as Flame, LuExternalLink as ExternalLink, LuLanguages as Languages,
 } from 'react-icons/lu';
 import type { IconType } from 'react-icons';
 import { CLASSES_VEICULO, VEICULOS_BASE, VEICULOS_FONTE } from './veiculos-base';
@@ -51,10 +51,14 @@ import type { TraducoesOpenGta6 } from './fontes/opengta6.js';
 const carregarConversor = () => import('./fontes/opengta6.js');
 import { TOTAIS_WIKI, TROFEUS_WIKI, WIKI_FONTE } from './wiki-base';
 import { semHistoria, trofeuDaHistoria } from './fontes/sem-historia.js';
+import { urlGtaTown } from './fontes/gtatown.js';
 import { BAIRROS } from './bairros-base';
 import { bairroEm } from './bairros.js';
 import { lerRuas, rotaPelasRuas, textoDistancia } from './ruas.js';
 import type { Ruas } from './ruas.js';
+import { FAMILIAS, FAMILIA, COR_MARCA, COR_RARO, corComAlfa, familiaDe, type Familia, type FamiliaId } from './dados/familias';
+import { GLIFOS, glifoDaCamada, type Glifo } from './dados/glifos';
+import { BrilhoRaro, DesenhoPino, DesenhoTipo, FormaFamilia } from './dados/pino';
 
 /* =========================================================================
    1. TIPOS
@@ -101,6 +105,7 @@ export interface MapMarker {
   ficha?: Record<string, FichaValor>;   // campos do modelo de ficha da categoria (FICHAS)
   fonte?: string;                       // de onde veio a informação (ex.: "Conferido no jogo, PS5")
   fonteUrl?: string;                    // link da fonte (ex.: página do lugar no GTA Wiki)
+  dadosGtaTown?: string;                // 3.24: página do carro ou da arma no GTA Town (números de desempenho; a licença pede o link)
   tituloOriginal?: string;              // nome como está na fonte (em inglês), quando o título foi traduzido: entra na busca
   atualizadoEm?: string;                // AAAA-MM-DD, preenchido pelo editor ao salvar
   semLocal?: boolean;                   // item do catálogo de veículos: sem posição no mapa
@@ -123,7 +128,7 @@ export interface FichaCampo {
   sugestoes?: string[];   // texto: sugestões no editor
   destaque?: boolean;     // aparece na faixa de destaques, logo abaixo do título
 }
-export interface FichaGrupo { id: string; label: string; icon: Icon; campos: FichaCampo[] }
+export interface FichaGrupo { id: string; label: string; icon: Icon; campos: FichaCampo[]; subs?: string[]; gtatown?: boolean }
 /** Marcador criado pelo próprio jogador (só ele vê). */
 export interface CustomMarker { id: string; title: string; note: string; color: string; coordinates: Coords; createdAt: string }
 export type StatusFilter = 'todos' | 'achados' | 'faltam';
@@ -184,17 +189,15 @@ export const SECTIONS: Section[] = [
   { id: 'cem', label: 'Rumo aos 100%', icon: Trophy },
 ];
 /*
- * Camadas que já vêm ligadas (o resto começa desligado: é muita coisa de uma vez).
- * Tudo que dá para roubar, cofres, relógios, meteoritos, easter eggs, todos os animais, carros que valem a pena,
- * as lojas de estilo (com o que cada uma vende), eventos aleatórios, os lugares do WAiNK e as operações ilegais.
+ * "Só os importantes": as camadas que abrem juntas (o resto fica a um chip de distância).
+ * Roubos e operações ilegais, cofres e laboratórios, relógios, meteoritos, easter eggs, armas únicas, os clássicos do
+ * Wyman, as encomendas, os tesouros e os esconderijos.
  */
 export const IMPORTANTES: SubcategoryId[] = [
-  'conveniencia', 'lanchonete', 'bebidas', 'penhor', 'joalheria', 'agencia', 'banco-grande', 'agiota', 'gangue', 'carro-forte', 'caixa',
-  'cofre', 'relogio', 'meteorito', 'easter',
-  'caca-local', 'caca', 'peixe', 'pesca', 'ave', 'mamifero', 'pet', 'reptil', 'marinho', 'outros-animais',
-  'especial', 'encomenda', 'wyman', 'unico',
-  'casual', 'esportiva', 'social', 'praia', 'brecho', 'calcado', 'tatuagem',
-  'evento', 'ponto', 'curiosidade', 'escultura', 'flusher', 'placa',
+  // 3.25 (menos é mais): o que dá dinheiro, o que conta para os 100% e o que todo mundo procura primeiro.
+  // Eventos aleatórios, animais, lojas de roupa, cartas e carros especiais têm chip próprio, mas não abrem junto.
+  'conveniencia', 'lanchonete', 'bebidas', 'penhor', 'joalheria', 'agencia', 'banco-grande', 'agiota', 'gangue',
+  'cofre', 'lab', 'relogio', 'meteorito', 'easter', 'arma-unica', 'wyman', 'encomenda', 'tesouro', 'esconderijo',
 ];
 
 type SubDef = [id: string, label: string, icon: Icon, total?: number, item?: string];
@@ -222,7 +225,7 @@ export const CATEGORIES: Category[] = [
   cat('lugares', 'lugares', 'Lugares de Leonida', '#7FE3F7', MapIcon, 'Como Encontrar', [
     ['bairro', 'Cidades e bairros', Building2], ['natural', 'Ilhas, parques e lagos', TreePalm],
     ['aeroporto', 'Aeroportos e campos de pouso', Plane, 10, 'Aeroporto ou campo de pouso'],
-    ['atracao', 'Pontos turísticos e marcos', Landmark, 53, 'Ponto turístico'], ['predio', 'Prédios e endereços', Building]]),
+    ['atracao', 'Pontos turísticos e marcos', Landmark, 53, 'Ponto turístico']]), // 3.25: "Prédios e endereços" saiu (só enchia o mapa)
   /* 3.23 (zero spoiler): a categoria História (missões e capítulos) saiu do site */
   cat('acontecimentos', 'mundo', 'Acontecimentos', '#FF6FB5', Shuffle, 'Como Fazer', [
     ['evento', 'Eventos aleatórios', Shuffle, 512, 'Evento aleatório'], ['estranho', 'Personagens excêntricos', Drama], ['emergencia', 'Emergências na estrada', Siren]]),
@@ -259,7 +262,7 @@ export const CATEGORIES: Category[] = [
   cat('exploracao', 'natureza', 'Exploração', '#00F0FF', Compass, 'Como Encontrar', [
     ['subaquatico', 'Descobertas subaquáticas', Anchor, 33, 'Descoberta subaquática'], ['naufragio', 'Naufrágios', Ship, 8, 'Naufrágio'],
     ['tesouro', 'Tesouros', Shovel, 47, 'Tesouro'], ['arte', 'Arte de rua Ahol', SprayCan, 112, 'Arte Ahol'], ['mural', 'Murais 1010', Shapes, 5, 'Mural 1010'],
-    ['outro', 'Outros pontos das bases', MapPin]]),
+  ]),
   cat('turismo', 'mundo', 'Turismo & WAiNK', '#4CC9F0', Camera, 'Como Encontrar', [
     ['ponto', 'Pontos turísticos', Camera, 31, 'Ponto turístico'], ['curiosidade', 'Curiosidades', Lightbulb, 36, 'Curiosidade'],
     ['escultura', 'Esculturas', Shapes, 23, 'Escultura'], ['placa', 'Outdoors da Peewees', Signpost, 4, 'Outdoor da Peewees'],
@@ -281,15 +284,14 @@ export const CATEGORIES: Category[] = [
     ['moto', 'Motos', Bike], ['barco', 'Barcos e airboats', Sailboat], ['aereo', 'Aviões e helicópteros', Plane], ['gratis', 'Carros e garagens grátis', Gift]]),
   cat('servicos-auto', 'garagem', 'Serviços automotivos', '#7DD3FC', Wrench, 'Como Encontrar', [
     ['repintura', "Pay 'n' Spray", PaintBucket, 19, "Pay 'n' Spray"], ['tuning', 'Oficinas de personalização', Wrench, 14, 'Oficina'],
-    ['posto', 'Postos de gasolina', Fuel, 57, 'Posto de gasolina'], ['lavajato', 'Lava-rápidos', Droplets, 6, 'Lava-rápido'],
-    ['recarga', 'Recarga elétrica', PlugZap, 126, 'Ponto de recarga'], ['garagem', 'Garagens', Warehouse, 21, 'Garagem'],
+    ['garagem', 'Garagens', Warehouse, 21, 'Garagem'], // 3.25: postos, lava-rápidos e recarga elétrica saíram
     ['aluguel', 'Aluguel de veículos', KeyRound, 7, 'Aluguel de veículos']]),
   cat('transporte', 'lugares', 'Transporte', '#94A3B8', Bus, 'Como Encontrar', [
-    ['onibus', 'Pontos de ônibus', Bus, 287, 'Ponto de ônibus'], ['trem', 'Estações de trem e metrô', TrainFront, 31, 'Estação'],
+    ['trem', 'Estações de trem e metrô', TrainFront, 31, 'Estação'], // 3.25: pontos de ônibus saíram
     ['balsa', 'Terminais de balsa', Ship, 2, 'Terminal de balsa'], ['marina', 'Marinas', Sailboat, 17, 'Marina'], ['heliponto', 'Helipontos', Target, 50, 'Heliponto']]),
   /* Cidade & Lazer */
   cat('servicos', 'cidade', 'Serviços da cidade', '#FDE047', Building2, 'Como Encontrar', [
-    ['atm', 'Caixas eletrônicos', CreditCard, 227, 'Caixa eletrônico'], ['academia', 'Academias', Dumbbell, 9, 'Academia'],
+    ['academia', 'Academias', Dumbbell, 9, 'Academia'], // 3.25: caixas eletrônicos comuns saíram (os de rebocar ficam em Roubos)
     ['boate', 'Boates', PartyPopper, 5, 'Boate'], ['loja-armas', 'Ammu-Nation (lojas de armas)', Crosshair, 24, 'Ammu-Nation'],
     ['esconderijo', 'Esconderijos', House, 5, 'Esconderijo'], ['negocio', 'Negócios à venda', Building2],
     ['hospital', 'Hospitais', Hospital, 8, 'Hospital'], ['policia', 'Delegacias', ShieldAlert, 19, 'Delegacia'],
@@ -299,11 +301,8 @@ export const CATEGORIES: Category[] = [
     ['social', 'Roupa social', Briefcase, 10, 'Loja de roupa social'], ['praia', 'Lembranças e moda praia', TreePalm, 24, 'Loja de praia'],
     ['brecho', 'Brechós', Recycle, 5, 'Brechó'], ['calcado', 'Calçados', Footprints, 17, 'Loja de calçados'],
     ['beleza', 'Cabelo e beleza', Scissors, 18, 'Salão'], ['tatuagem', 'Tatuagem', PenTool, 11, 'Estúdio de tatuagem'],
-    ['eletronico', 'Eletrônicos', Smartphone, 18, 'Loja de eletrônicos'], ['celular', 'Loja de celulares', Smartphone, 1, 'Loja de celulares'],
-    ['peca', 'Roupas para pegar', Shirt, 13, 'Peça de roupa']]),
-  cat('comida', 'cidade', 'Comer & beber', '#F59E0B', UtensilsCrossed, 'Como Encontrar', [
-    ['cafe', 'Cafés e para viagem', Coffee, 112, 'Café'], ['restaurante', 'Restaurantes', ChefHat], ['bar', 'Bares', Beer, 140, 'Bar'],
-    ['comida-rua', 'Comida de rua', Pizza, 163, 'Comida de rua']]),
+    ['peca', 'Roupas para pegar', Shirt, 13, 'Peça de roupa']]), // 3.25: lojas de eletrônicos e de celular saíram
+  /* 3.25: "Comer & beber" (cafés, bares, restaurantes, comida de rua) saiu: não conta para nada e enchia o mapa */
   cat('esportes', 'cidade', 'Esportes & jogos', '#34D399', Volleyball, 'Como Fazer', [
     ['basquete', 'Basquete', CircleDot, 100, 'Quadra de basquete'], ['golfe', 'Golfe', Goal, 3, 'Campo de golfe'],
     ['minigolfe', 'Minigolfe', FlagTriangleRight, 3, 'Minigolfe'], ['sinuca', 'Sinuca', Dices, 17, 'Mesa de sinuca'],
@@ -320,6 +319,8 @@ export const CATEGORIES: Category[] = [
   cat('cem', 'cem', 'Rumo aos 100%', '#C7F9FF', Trophy, 'Como Fazer', [
     ['trofeu', 'Troféus no mapa', Trophy], ['perdivel', 'Perdíveis (não deixe para depois)', Hourglass], ['inicio', 'Primeiros passos', Rocket]]),
 ];
+// 3.26: as categorias levam a cor da família (6 famílias em vez de 14 cores)
+for (const c of CATEGORIES) c.color = familiaDe(c.id).cor;
 const SUB_CATEGORY: Record<string, CategoryId> = Object.fromEntries(CATEGORIES.flatMap(c => c.subs.map(s => [s.id, c.id])));
 /** Total de itens no jogo por subcategoria (só as que têm total conhecido). */
 /*
@@ -355,7 +356,9 @@ export const TOTAL_DO_JOGO = Object.values(SUB_TOTAL).reduce((a, b) => a + b, 0)
    valor de venda e custo de registro; desempenho de 0 a 10).
    ========================================================================= */
 const fc = (id: string, label: string, tipo: FichaTipo, extra: Partial<FichaCampo> = {}): FichaCampo => ({ id, label, tipo, ...extra });
-const fg = (id: string, label: string, icon: Icon, campos: FichaCampo[]): FichaGrupo => ({ id, label, icon, campos });
+const fg = (id: string, label: string, icon: Icon, campos: FichaCampo[], extra: Pick<FichaGrupo, 'subs' | 'gtatown'> = {}): FichaGrupo => ({ id, label, icon, campos, ...extra });
+/** Os grupos da ficha que valem para o ponto (grupo com `subs` só aparece naquelas subcategorias: 3.24). */
+export const gruposDaFicha = (cat: CategoryId, sub?: string) => (FICHAS[cat] ?? []).filter(g => !g.subs || !sub || g.subs.includes(sub));
 const DIFICULDADE = fc('dificuldade', 'Dificuldade', 'opcao', { opcoes: ['Fácil', 'Média', 'Difícil', 'Muito difícil'], tons: ['ok', 'info', 'alerta', 'perigo'], destaque: true });
 const TEMPO = fc('tempo', 'Tempo estimado', 'texto', { dica: 'Ex.: 10–15 min', destaque: true });
 const PERDIVEL = fc('perdivel', 'Perdível', 'sim-nao', { dica: 'Some com o avanço do jogo?' });
@@ -442,6 +445,12 @@ export const FICHAS: Record<CategoryId, FichaGrupo[]> = {
       fc('volta', 'Reaparece', 'sim-nao'),
       fc('acesso', 'Como alcançar', 'texto'),
     ]),
+    // 3.24: números da arma, como nas barras do jogo (do GTA Town, com o link que a licença pede)
+    fg('arma-desempenho', 'Desempenho da arma', Gauge, [
+      BARRA('dano', 'Dano'), BARRA('cadencia', 'Cadência de tiro'), BARRA('alcance', 'Alcance'), BARRA('precisao', 'Precisão'),
+      fc('pente', 'Balas no pente', 'numero'),
+      fc('precoArma', 'Preço na loja', 'dinheiro', { dica: 'Na Ammu-Nation, quando dá para comprar' }),
+    ], { subs: ['arma', 'arma-unica'], gtatown: true }),
   ],
   cartas: [
     fg('carta', 'A carta', WalletCards, [
@@ -522,7 +531,7 @@ export const FICHAS: Record<CategoryId, FichaGrupo[]> = {
       BARRA('velocidade', 'Velocidade'), BARRA('aceleracao', 'Aceleração'), BARRA('asfalto', 'Dirigibilidade no asfalto'),
       BARRA('offroad', 'Dirigibilidade fora de estrada'), BARRA('resistencia', 'Resistência'),
       fc('nota', 'Nota geral', 'texto', { dica: 'Como aparece no jogo' }),
-    ]),
+    ], { gtatown: true }),
     fg('wainK', 'Roubo, venda e registro (WAiNK)', ScanLine, [
       fc('rastreador', 'Rastreador', 'opcao', { opcoes: ['Sem rastreador', 'Padrão', 'Avançado'], tons: ['ok', 'alerta', 'perigo'], destaque: true }),
       fc('seguranca', 'Segurança', 'multi', { opcoes: ['Trancado', 'Alarme', 'Sem chave (keyless)'] }),
@@ -1349,7 +1358,6 @@ const ONDE_PROCURAR: [RegExp, SubcategoryId[], string, RegExp?][] = [
   [/bombeiro|\bfire\b|pumper|brigade/i, ['bombeiros'], 'Bombeiros: aparece perto dos quartéis'],
   [/locomotiva|\btrem\b|freight train|vag[ãa]o|vcmm/i, ['trem'], 'Trem: passa pelas estações de trem e metrô'],
   [/airport bus|airtug|ripley|bagagem|escada de embarque/i, ['aeroporto'], 'Veículo de aeroporto: fica nos aeroportos'],
-  [/^bus$|dashound|shuttle|rental bus|ônibus/i, ['onibus'], 'Ônibus: passa pelos pontos de ônibus'],
   [/salva-vidas|lifeguard/i, ['bairro', 'natural', 'atracao', 'ponto'], 'Salva-vidas: aparece nas praias', /\bbeach\b|\bpraia\b/i],
   [/reboque de (barco|jet ski)|boat trailer/i, ['marina'], 'Reboque de barco: aparece perto das marinas'],
 ];
@@ -1554,10 +1562,16 @@ const GLOBAL_CSS = `
 .chip .chip-ico{display:grid;place-items:center;width:28px;height:28px;border-radius:999px;background:var(--c,#FFB84D);color:#0B0B18;flex:none}
 .chip .chip-ico.livre{background:none;color:var(--c,#FFB84D)}
 .chip .n{font-weight:600;font-size:12.5px;opacity:.75;font-variant-numeric:tabular-nums}
-.chip[aria-pressed=true]{color:#F4F2FF;border-color:var(--c,#FFB84D);background:color-mix(in srgb,var(--c,#FFB84D) 20%,rgba(13,15,32,.78))}
-.chip[data-parcial]{color:#F4F2FF;border-style:dashed;border-color:var(--c,#FFB84D)}
-.chip.destaque[aria-pressed=true]{background:linear-gradient(90deg,#FF5E62,#FF2A85);border-color:transparent;color:#fff}
-.chip.destaque[aria-pressed=true] .chip-ico{background:rgba(255,255,255,.22);color:#fff}
+/* 3.26: dois estados claros: ligado = cheio na cor; desligado = neutro */
+.chip[aria-pressed=true]{color:#0B0B18;border-color:var(--c,#FFB84D);background:var(--c,#FFB84D)}
+.chip[aria-pressed=true] .chip-ico{background:rgba(11,11,24,.16);color:#0B0B18}.chip[aria-pressed=true] .chip-ico.livre{background:none;color:#0B0B18}.chip[aria-pressed=true] .n{opacity:.7}
+.chip[data-parcial]{color:#F4F2FF;border-color:var(--c,#FFB84D);background:color-mix(in srgb,var(--c,#FFB84D) 18%,rgba(13,15,32,.82))}
+.chip.destaque[aria-pressed=true]{background:#F4F2FF;border-color:#F4F2FF;color:#0B0B18}
+.chip.destaque[aria-pressed=true] .chip-ico{background:rgba(11,11,24,.12);color:#0B0B18}
+.chip.chip-familia{padding:0 14px;gap:7px}.chip.chip-familia>i{width:8px;height:8px;border-radius:99px;background:var(--c)}
+.chip-tipo{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:999px;border:1px solid #34385E;background:transparent;color:#C4C2E0;font-size:12.5px;font-weight:700;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.chip-tipo:hover{color:#F4F2FF;border-color:#4A4F7A}.chip-tipo>i{width:7px;height:7px;border-radius:99px;background:var(--c);flex:none}.chip-tipo .n{font-weight:600;font-size:11.5px;opacity:.7;font-variant-numeric:tabular-nums}
+.chip-tipo[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#0B0B18}.chip-tipo[data-parcial]{border-color:var(--c);color:#F4F2FF;background:color-mix(in srgb,var(--c) 16%,transparent)}
 .chip:disabled{opacity:.45;cursor:default}
 .dock-btn{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:13px;color:#F4F2FF;transition:background .15s,color .15s}
 .dock-btn:hover{background:rgba(255,255,255,.08)}
@@ -1627,6 +1641,7 @@ button:not(:disabled),label[for],[role=switch]{cursor:pointer}
 .mp-tip{position:absolute;left:0;bottom:24px;transform:translateX(-50%);white-space:nowrap;padding:6px 10px;border-radius:8px;background:#12142B;
  border:1px solid #272B4D;color:#F4F2FF;font:600 13px/1.2 Inter,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .15s}
 .mp-pin:hover .mp-tip,.mp-pin:focus-visible .mp-tip{opacity:1}
+.mp-pin:hover,.mp-pin:focus-visible{z-index:4}
 .mp-pin.is-done .mp-dot{opacity:.42;filter:saturate(.3)}
 .mp-secreto .mp-dot{box-shadow:0 0 0 2.5px #C77DFF,0 0 16px rgba(199,125,255,.75),0 6px 12px rgba(0,0,0,.45)}
 .mp-raro .mp-dot{box-shadow:0 0 0 2.5px #FFD166,0 0 16px rgba(255,209,102,.7),0 6px 12px rgba(0,0,0,.45)}
@@ -1636,8 +1651,11 @@ button:not(:disabled),label[for],[role=switch]{cursor:pointer}
 .mp-pin.is-sel .mp-dot{transform:scale(1.3);box-shadow:0 0 0 3px #fff,0 0 22px var(--c)}
 .mp-ping{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:9999px;border:2px solid var(--c);animation:mp-ping 1.6s ease-out infinite}
 @keyframes mp-ping{from{transform:scale(.7);opacity:.9}to{transform:scale(1.5);opacity:0}}
-.mp-clu .mp-dot{left:-22px;top:-22px;width:44px;height:44px;border:0;padding:4px;box-shadow:0 0 0 3px rgba(11,5,18,.55),0 0 18px rgba(255,42,133,.45)}
-.mp-clu .mp-dot b{display:grid;place-items:center;width:100%;height:100%;border-radius:9999px;background:#140A22;color:#F4F2FF;font:400 18px/1 Anton,Impact,sans-serif}
+.mp-clu .mp-dot{left:calc(var(--t,32px)/-2);top:calc(var(--t,32px)/-2);width:var(--t,32px);height:var(--t,32px);border:2.5px solid var(--c);padding:0;background:rgba(11,11,24,.92);box-shadow:0 2px 8px rgba(0,0,0,.5),0 0 10px color-mix(in srgb,var(--c) 35%,transparent)}
+.mp-clu .mp-dot b{color:#fff;font:400 calc(var(--t,32px)*.5)/1 'Bebas Neue',Anton,Impact,sans-serif;letter-spacing:.02em}
+.mp-clu-tip{position:absolute;left:calc(var(--t,32px)/2 + 10px);top:-24px;z-index:6;display:grid;gap:5px;min-width:190px;padding:10px 12px;border-radius:12px;background:#0B0B18;border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 28px rgba(0,0,0,.5);text-align:left;font:600 12px/1.3 'Plus Jakarta Sans',Inter,system-ui,sans-serif;color:#C4C2E0;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.mp-clu-n{color:#F4F2FF;font-weight:800;font-size:13px}.mp-clu-barra{display:flex;gap:2px;height:6px;border-radius:3px;overflow:hidden}.mp-clu-barra i{display:block}.mp-clu-l b{font-weight:800}.mp-clu-dica{font-size:11px;color:#9A98BE}
+@media (hover:hover){.mp-clu:hover .mp-clu-tip{opacity:1}}
 .mp-clu:focus-visible{outline:none}.mp-clu:focus-visible .mp-dot{outline:2px solid #F4F2FF;outline-offset:3px}
 .mp.placing,.mp.placing *{cursor:crosshair!important}
 .mp.on-pin{cursor:pointer}
@@ -1655,6 +1673,19 @@ button:not(:disabled),label[for],[role=switch]{cursor:pointer}
 .mp-pin.mp-custom .mp-tip{bottom:44px}
 .mp-dense .mp-pin:not(.mp-clu):not(.mp-custom) .mp-dot{left:-12px;top:-12px;width:24px;height:24px;border-width:1.5px;box-shadow:0 0 0 2px rgba(11,5,18,.6)}
 .mp-dense .mp-pin:not(.mp-clu):not(.mp-custom) .mp-dot svg{width:14px;height:14px}
+.mp-pin.mp-tipo .mp-dot{left:-18px;top:-41px;width:36px;height:41px;border:0;border-radius:0;background:none;box-shadow:none;transform-origin:50% 100%;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--c) 45%,transparent)) drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.mp-pin.mp-tipo .mp-dot svg{display:block;overflow:visible}
+.mp-pin.mp-tipo:focus-visible .mp-dot{outline:2px solid #F4F2FF;outline-offset:2px;border-radius:8px}
+.mp-pin.mp-tipo.is-done .mp-dot{opacity:.45;filter:saturate(.5) drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.mp-pin.mp-tipo.is-sel .mp-dot{transform:scale(1.28);box-shadow:none;filter:drop-shadow(0 0 12px var(--c)) drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.mp-pin.mp-tipo .mp-ping{left:-26px;top:-50px}
+.mp-pin.mp-tipo .mp-check{left:7px;top:-47px;width:18px;height:18px;background:#F4F2FF;color:#0B0B18;box-shadow:0 0 0 2px #0B0B18}
+.mp-pin.mp-tipo .mp-rar{left:6px;top:-48px;width:auto;height:auto;background:none;box-shadow:none}
+.mp-pin.mp-tipo .mp-note{left:-25px;top:-45px}
+.mp-pin.mp-tipo .mp-tip{bottom:50px}
+.mp-dense .mp-pin.mp-tipo:not(.mp-clu):not(.mp-custom) .mp-dot{left:-13px;top:-30px;width:26px;height:30px;border:0;box-shadow:none}
+.mp-dense .mp-pin.mp-tipo:not(.mp-clu):not(.mp-custom) .mp-dot svg{width:26px;height:30px}
+.mp-dense .mp-pin.mp-tipo .mp-check{left:3px;top:-36px;width:15px;height:15px}.mp-dense .mp-pin.mp-tipo .mp-rar{left:3px;top:-37px}.mp-dense .mp-pin.mp-tipo .mp-tip{bottom:38px}
 .mp-dense .mp-pin:not(.mp-clu):not(.mp-custom) .mp-dot svg{width:13px;height:13px}
 .mp-dense .mp-check{left:3px;top:-20px;width:15px;height:15px}.mp-dense .mp-note{display:none}
 @media (max-width:767px){.mp-label{font-size:16px}}
@@ -1850,31 +1881,53 @@ export function tipoDoPin(m: MapMarker): TipoIcone | null {
 /** Carros raros e escondidos (3.11): "secreto" (garagem fechada, galpão, contêiner, etapas) ou "raro" (variante especial). */
 export const raridadeDoPin = (m: MapMarker) => (ehVeiculo(m.subcategory) ? m.guia?.raridade?.nivel ?? null : null);
 export const COR_RARIDADE = { secreto: '#C77DFF', raro: '#FFD166' } as const;
+/** 3.26: desenho do tipo (carros pela classe do catálogo; o animal de caça pela espécie). */
+export function glifoDoPin(m: Pick<MapMarker, 'subcategory' | 'title' | 'id'> & Partial<MapMarker>): Glifo {
+  const s = m.subcategory;
+  if (s === 'especial' || s === 'unico' || s === 'spawn') {
+    const c = classeDoPin(m as MapMarker);
+    return GLIFOS[c === 0 || c === 1 ? 'carro-luxo' : c === 11 || c === 12 ? 'moto' : c === 13 ? 'barco' : c === 14 ? 'aviao' : c === 15 ? 'aereo' : 'carro'];
+  }
+  if (s === 'caca') return /jacar|crocod/i.test(m.title) ? GLIFOS.reptil : /\bperu/i.test(m.title) ? GLIFOS.ave : GLIFOS.caca;
+  return glifoDaCamada(s);
+}
+/** 3.26: família do pin (cor e formato). */
+export const familiaDoPin = (m: Pick<MapMarker, 'category' | 'subcategory'>): Familia => familiaDe(m.category, m.subcategory);
+/** Raros com brilho dourado: armas únicas, clássicos do Wyman e os carros raros e escondidos. */
+const ehRaroNoMapa = (m: MapMarker) => !!raridadeDoPin(m) || m.subcategory === 'arma-unica' || m.subcategory === 'wyman';
 const MarkerPin = memo(function MarkerPin({ m, done, sel, note, onSelect, pinRef, onHover }: { m: MapMarker; done: boolean; sel: boolean; note: boolean; onSelect(id: string): void; pinRef: PinRef; onHover?: (m: MapMarker, el: HTMLElement | null) => void }) {
-  const cat = CATEGORY[m.category], SubIcon = SUB[m.subcategory].icon, tipo = tipoDoPin(m), foto = !!m.midia?.length, rar = raridadeDoPin(m);
+  const fam = familiaDoPin(m), foto = !!m.midia?.length, rar = raridadeDoPin(m), brilho = ehRaroNoMapa(m);
   return (
-    <button ref={pinRef} data-ui className={cx('mp-pin', done && 'is-done', sel && 'is-sel', foto && 'tem-foto', rar && `mp-${rar}`)} style={{ '--c': cat.color } as CSSProperties} data-raridade={rar ?? undefined}
+    <button ref={pinRef} data-ui className={cx('mp-pin mp-tipo', done && 'is-done', sel && 'is-sel', foto && 'tem-foto', brilho && 'mp-brilho')} style={{ '--c': fam.cor } as CSSProperties} data-raridade={rar ?? undefined} data-familia={fam.id}
       onPointerEnter={foto && onHover ? e => { if (e.pointerType === 'mouse') onHover(m, e.currentTarget); } : undefined}
       onPointerLeave={foto && onHover ? () => onHover(m, null) : undefined}
       onClick={() => onSelect(m.id)} aria-label={`${m.title} — ${SUB[m.subcategory].label}${done ? ' (concluído)' : ''}`}>
       {sel && <span className="mp-ping" />}
-      <span className="mp-dot">{tipo ? <IconeTipo tipo={tipo} size={19} /> : <SubIcon size={17} />}</span>
-      {done && <span className="mp-check"><Check size={12} /></span>}
-      {rar && <span className="mp-rar" title={rar === 'secreto' ? 'Carro escondido ou por etapas' : 'Carro raro'}>{rar === 'secreto' ? <KeyRound size={10} /> : <Gem size={10} />}</span>}
+      <span className="mp-dot"><DesenhoPino familia={fam} glifo={glifoDoPin(m)} cheio={sel} largura={36} traco={2.4} /></span>
+      {done && <span className="mp-check"><Check size={11} /></span>}
+      {brilho && !done && <span className="mp-rar" title={rar === 'secreto' ? 'Escondido ou por etapas' : 'Raro'}><BrilhoRaro size={15} /></span>}
       {note && <span className="mp-note" title="Tem nota"><Pencil size={9} /></span>}
       <span className="mp-tip">{m.title}</span>
     </button>
   );
 });
-/** Cluster: anel com as cores das categorias agrupadas e a contagem. */
+/** 3.26: agrupado de uma cor só (a família que mais tem ali), menor, com o número de verdade; a mistura aparece no balão. */
 const ClusterPin = memo(function ClusterPin({ g, onOpen, pinRef }: { g: Group; onOpen(g: Group): void; pinRef: PinRef }) {
-  const counts = new Map<CategoryId, number>();
-  g.items.forEach(m => counts.set(m.category, (counts.get(m.category) ?? 0) + 1));
-  let acc = 0;
-  const stops = [...counts].map(([c, n]) => { const a = (acc / g.items.length) * 360; acc += n; return `${CATEGORY[c].color} ${r1(a)}deg ${r1((acc / g.items.length) * 360)}deg`; }).join(',');
+  const counts = new Map<FamiliaId, number>();
+  g.items.forEach(m => { const f = familiaDoPin(m).id; counts.set(f, (counts.get(f) ?? 0) + 1); });
+  const ord = [...counts].sort((a, b) => b[1] - a[1]), n = g.items.length, dom = FAMILIA[ord[0][0]];
+  const tam = n < 10 ? 28 : n < 50 ? 32 : n < 100 ? 36 : 40;
+  const mistura = ord.map(([f, k]) => `${k} ${FAMILIA[f].curto.toLowerCase()}`).join(', ');
   return (
-    <button ref={pinRef} data-ui className="mp-pin mp-clu" onClick={() => onOpen(g)} aria-label={`${g.items.length} marcações agrupadas — aproximar`}>
-      <span className="mp-dot" style={{ background: `conic-gradient(${stops})` }}><b>{g.items.length > 99 ? '99+' : g.items.length}</b></span>
+    <button ref={pinRef} data-ui className="mp-pin mp-clu" data-familia={dom.id} style={{ '--c': dom.cor, '--t': `${tam}px` } as CSSProperties} onClick={() => onOpen(g)}
+      aria-label={`${n} pontos agrupados (${mistura}). Aproximar`}>
+      <span className="mp-dot"><b>{n}</b></span>
+      <span className="mp-clu-tip" aria-hidden="true">
+        <span className="mp-clu-n">{n} {n === 1 ? 'ponto' : 'pontos'}</span>
+        <span className="mp-clu-barra">{ord.map(([f, k]) => <i key={f} style={{ flex: k, background: FAMILIA[f].cor }} />)}</span>
+        {ord.slice(0, 4).map(([f, k]) => <span key={f} className="mp-clu-l"><b style={{ color: FAMILIA[f].cor }}>{k}</b> {FAMILIA[f].nome.toLowerCase()}</span>)}
+        <span className="mp-clu-dica">Clique para chegar mais perto</span>
+      </span>
     </button>
   );
 });
@@ -1953,6 +2006,9 @@ function MapViewport({ ref, markers, completed, selectedId, destaques, layer, on
   // limites do mundo: desenho estilizado (0–1000) ou a imagem de mapa enviada
   const bounds = useMemo<[number, number, number, number]>(() => (baseImage ? [0, 0, baseImage.w, baseImage.h] : WORLD_BOUNDS), [baseImage]);
   const boundsRef = useRef(bounds); boundsRef.current = bounds;
+  // 3.26: no pôster oficial, a visão geral enquadra a ilha (sem as margens de mar, a legenda e o selo do pôster): ilha maior
+  const enquadre = useMemo<[number, number, number, number]>(() => (baseImage?.origem === 'oficial' ? [baseImage.w * .05, baseImage.h * .05, baseImage.w * .95, baseImage.h * .95] : bounds), [baseImage, bounds]);
+  const enquadreRef = useRef(enquadre); enquadreRef.current = enquadre;
   const fitFor = (w: number, h: number) => { const b = boundsRef.current; return Math.min(w / (b[2] - b[0]), h / (b[3] - b[1])); };
   /*
    * Camada canvas: sem agrupamento e com muitos pins, desenhar centenas de
@@ -2151,7 +2207,7 @@ function MapViewport({ ref, markers, completed, selectedId, destaques, layer, on
     const { w, h } = viewRef.current, dr = drawer ?? uiRef.current.drawerOpen;
     const hd = uiRef.current.hud;
     if (w < 768) return { l: 12, r: 12, t: hd.top + 8, b: dr ? h * 0.6 : hd.bottom };
-    return { l: hd.left, r: dr ? 508 : 16, t: hd.top + 8, b: 24 };
+    return { l: hd.left, r: dr ? 448 : 16, t: hd.top + 8, b: 24 };
   }, []);
   const camAt = useCallback((wx: number, wy: number, k: number, drawer?: boolean): Camera => {
     const p = pads(drawer), { w, h } = viewRef.current;
@@ -2185,8 +2241,8 @@ function MapViewport({ ref, markers, completed, selectedId, destaques, layer, on
 
   useImperativeHandle(ref, () => ({
     flyTo: (m, opts) => animateTo(camAt(m.coordinates[0], m.coordinates[1], Math.max(camRef.current.k, viewRef.current.fitK * (opts?.perto ? 6 : 3.2)), opts?.drawer)),
-    fitRegion: id => animateTo(camForBounds(id === 'todas' ? boundsRef.current : REGION[id].bbox)),
-    reset: () => animateTo(camForBounds(boundsRef.current)),
+    fitRegion: id => animateTo(camForBounds(id === 'todas' ? enquadreRef.current : REGION[id].bbox)),
+    reset: () => animateTo(camForBounds(enquadreRef.current)),
     flyToPoint: (c, opts) => animateTo(camAt(c[0], c[1], Math.max(camRef.current.k, viewRef.current.fitK * 3.2), opts?.drawer)),
     fitBounds: ([x0, y0, x1, y1]) => {
       const t = camForBounds([x0 - 30, y0 - 30, x1 + 30, y1 + 30]), maxK = viewRef.current.fitK * 4;
@@ -2207,7 +2263,7 @@ function MapViewport({ ref, markers, completed, selectedId, destaques, layer, on
     if (firstBase.current) { firstBase.current = false; return; }
     const { w, h } = viewRef.current; if (!w) return;
     viewRef.current = { w, h, fitK: fitFor(w, h) }; setView(viewRef.current);
-    commit(camForBounds(boundsRef.current));
+    commit(camForBounds(enquadreRef.current));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bounds]);
 
@@ -2219,7 +2275,7 @@ function MapViewport({ ref, markers, completed, selectedId, destaques, layer, on
       const old = viewRef.current;
       viewRef.current = { w: r.width, h: r.height, fitK: fitFor(r.width, r.height) };
       setView(viewRef.current); sizeCanvas();
-      if (!readyRef.current) { readyRef.current = true; commit(camForBounds(boundsRef.current)); renderBase(); paint(); onReady(); }
+      if (!readyRef.current) { readyRef.current = true; commit(camForBounds(enquadreRef.current)); renderBase(); paint(); onReady(); }
       else { const c = camRef.current; commit({ ...c, x: c.x + (r.width - old.w) / 2, y: c.y + (r.height - old.h) / 2 }); }
     });
     ro.observe(el);
@@ -2354,6 +2410,8 @@ function MapViewport({ ref, markers, completed, selectedId, destaques, layer, on
         <rect className="mp-ocean" width="100%" height="100%" />
         <rect className="mp-sun" width="100%" height="100%" />
         {tiles && <rect className="mp-tiles-sea" width="100%" height="100%" fill={tiles.ocean} />}
+        {/* 3.26: no pôster, o mar vai até as bordas da tela (a ilha não fica mais num quadro escuro) */}
+        {!tiles && !waitTiles && baseImage?.origem === 'oficial' && !imgFailed && layer !== 'neon' && <rect className="mp-mar-poster" width="100%" height="100%" fill="#02AACA" />}
         <g ref={worldRef}>
           {tiles
             ? <g className="mp-tiles">
@@ -2401,15 +2459,15 @@ function MapViewport({ ref, markers, completed, selectedId, destaques, layer, on
         ))}
       </div>
 
-      {/* canto inferior direito: zoom e camada do mapa (andam para o lado quando a ficha abre) */}
-      <div data-ui className={cx('absolute z-10 flex items-end gap-2 transition-[right] duration-300', isMobile ? 'right-2 flex-col' : 'bottom-4 flex-col', shiftRight ? 'right-[504px]' : !isMobile && 'right-3')}
+      {/* canto inferior direito: zoom (anda para o lado quando a ficha abre) */}
+      <div data-ui className={cx('absolute z-10 flex items-end gap-2 transition-[right] duration-300', isMobile ? 'right-2 flex-col' : 'bottom-4 flex-col', shiftRight ? 'right-[444px]' : !isMobile && 'right-3')}
         style={isMobile ? { bottom: hud.bottom + 6 } : undefined}>
         {!isMobile && (
           <div className={cx('flex flex-col overflow-hidden rounded-2xl', PANEL)}>
             {[
               { label: 'Aproximar', icon: Plus, run: () => zoomCenter(1.8) },
               { label: 'Afastar', icon: Minus, run: () => zoomCenter(1 / 1.8) },
-              { label: 'Ver Leonida inteira', icon: RotateCcw, run: () => animateTo(camForBounds(boundsRef.current)) },
+              { label: 'Ver Leonida inteira', icon: RotateCcw, run: () => animateTo(camForBounds(enquadreRef.current)) },
             ].map(({ label, icon: BIcon, run }, i) => (
               <button key={i} title={label} aria-label={label} onClick={run}
                 className={cx('grid h-11 w-11 place-items-center text-[#F4F2FF] transition hover:bg-white/10', FOCUS, i > 0 && 'border-t border-white/10')}>
@@ -2418,22 +2476,7 @@ function MapViewport({ ref, markers, completed, selectedId, destaques, layer, on
             ))}
           </div>
         )}
-        <div className={cx('flex gap-1 rounded-2xl p-1', PANEL, isMobile && 'flex-col')} role="radiogroup" aria-label="Camada do mapa">
-          {LAYERS.map(l => {
-            const off = l.id === 'detalhado' && tilesDown;
-            const on = !off && (l.id === layer || (layer === 'detalhado' && tilesDown && l.id === 'poster')), LIcon = l.icon;
-            return (
-              <button key={l.id} role="radio" aria-checked={on} aria-disabled={off || undefined} aria-label={l.label}
-                title={off ? 'Mapa detalhado indisponível aqui (os blocos do mapa não carregaram, ou outra imagem de mapa está em uso).' : l.label}
-                onClick={() => !off && onLayer(l.id)}
-                className={cx('flex h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold transition', FOCUS, off && 'cursor-not-allowed opacity-45', isMobile && 'w-10 justify-center px-0',
-                  on ? 'bg-[#FF2A85]/15 text-[#F4F2FF] shadow-[inset_0_0_0_1px_rgba(255,42,133,.6)]' : 'text-[#C4C2E0] hover:text-[#F4F2FF]')}>
-                <LIcon size={16} className={on ? 'text-[#FF2A85]' : ''} />
-                {!isMobile && <span className="hidden lg:inline">{l.short}</span>}
-              </button>
-            );
-          })}
-        </div>
+        {/* 3.26: o estilo do mapa (Detalhado, Pôster, Neon) saiu daqui e foi para o botão da coluna da direita */}
       </div>
 
       {tiles ? (
@@ -2614,11 +2657,12 @@ interface SearchBoxProps {
   customMarkers: CustomMarker[]; inputRef: RefObject<HTMLInputElement | null>; isMobile: boolean; dataVersion: number;
 }
 /** O desenho do pin em miniatura (lista da busca, ficha): mesmo tipo e cor do mapa. */
-function IconeDoPin({ m, cor, size = 28 }: { m: MapMarker; cor: string; size?: number }) {
-  const tipo = tipoDoPin(m), SIcon = SUB[m.subcategory]?.icon ?? MapPin;
+/** Ícone do ponto nas listas, na busca e na ficha (3.26: o mesmo pin do mapa, formato da família + desenho do tipo). */
+function IconeDoPin({ m, size = 28, cheio }: { m: MapMarker; cor?: string; size?: number; cheio?: boolean }) {
+  if (!SUB[m.subcategory]) return <span className="grid shrink-0 place-items-center" style={{ width: size, height: size }} aria-hidden="true"><MapPin size={Math.round(size * .6)} /></span>;
   return (
-    <span className="grid shrink-0 place-items-center rounded-full" style={{ width: size, height: size, background: cor, color: '#0B0B18', '--c': cor, boxShadow: `0 0 10px ${cor}66` } as CSSProperties} aria-hidden="true">
-      {tipo ? <IconeTipo tipo={tipo} size={Math.round(size * 0.58)} /> : <SIcon size={Math.round(size * 0.52)} />}
+    <span className="grid shrink-0 place-items-center" style={{ width: size, height: size }} aria-hidden="true">
+      <DesenhoPino familia={familiaDoPin(m)} glifo={glifoDoPin(m)} largura={Math.round(size * .88)} cheio={cheio} traco={2.5} />
     </span>
   );
 }
@@ -2808,6 +2852,8 @@ function PlatinaPanel({ completed, manual, onToggle, onShow }: { completed: Set<
 }
 
 interface SidebarProps {
+  /** 3.26: bloco das famílias (o mesmo do painel Camadas), no topo da aba Mapa. */
+  camadas?: ReactNode;
   open: boolean; tab: SidebarTab; onTab(t: SidebarTab): void;
   completed: Set<string>; hiddenSubs: Set<SubcategoryId>; region: RegionId | 'todas'; status: StatusFilter; noteIds: Set<string>;
   onRegion(r: RegionId | 'todas'): void; onStatus(s: StatusFilter): void;
@@ -3305,7 +3351,7 @@ function SwitchRow({ checked, onChange, icon: SIcon, label, hint }: { checked: b
  * Barra de filtros: grupos pelo que o jogador quer ver. Cada chip liga ou desliga o grupo inteiro de camadas;
  * a cor é a da categoria (a mesma dos pins) e o desenho é o do tipo de pin (pinTypesConfig).
  */
-export interface GrupoFiltro { id: string; label: string; tipo: TipoIcone; cor: string; subs: SubcategoryId[] }
+export interface GrupoFiltro { id: string; label: string; tipo: TipoIcone; cor: string; subs: SubcategoryId[]; familia: FamiliaId }
 /** Todas as camadas de uma ou mais categorias (menos as indicadas). */
 const subsDe = (cats: CategoryId[], menos: SubcategoryId[] = []): SubcategoryId[] => cats.flatMap(c => CATEGORY[c].subs.map(x => x.id)).filter(x => !menos.includes(x));
 /*
@@ -3319,30 +3365,33 @@ const subsDe = (cats: CategoryId[], menos: SubcategoryId[] = []): SubcategoryId[
  *  14–18. Operações ilegais, animais, estilo, serviços e WAiNK: pontos de nicho e de consulta.
  */
 export const GRUPOS_FILTRO: GrupoFiltro[] = [
-  { id: 'locais', label: 'Locais principais', tipo: 'pino', cor: '#7FE3F7', subs: [...subsDe(['lugares'], ['predio']), 'esconderijo'] },
-  { id: 'carros', label: 'Carros e veículos', tipo: 'carro-luxo', cor: '#22D3EE', subs: subsDe(['veiculos']) },
-  { id: 'colecao', label: 'Colecionáveis', tipo: 'colecao', cor: '#B15CFF', subs: subsDe(['reliquias', 'cartas', 'midia', 'exploracao'], ['relogio', 'meteorito']) },
-  { id: 'meteoritos', label: 'Meteoritos', tipo: 'meteorito', cor: '#D49BFF', subs: ['meteorito'] },
-  { id: 'relogios', label: 'Relógios de luxo', tipo: 'relogio', cor: '#D49BFF', subs: ['relogio'] },
-  { id: 'eventos', label: 'Eventos aleatórios', tipo: 'evento', cor: '#FF6FB5', subs: subsDe(['acontecimentos']) },
-  { id: 'easter', label: 'Easter eggs', tipo: 'easter', cor: '#E040FB', subs: subsDe(['misterios']) },
-  { id: 'atividades', label: 'Corridas e atividades', tipo: 'bandeira', cor: '#34D399', subs: subsDe(['corridas', 'esportes']) },
-  { id: 'manobras', label: 'Saltos e manobras', tipo: 'salto', cor: '#6C7BFF', subs: subsDe(['manobras']) },
-  { id: 'missoes', label: 'Golpes e contratos', tipo: 'missao', cor: '#FF2A85', subs: ['golpe', 'faccao', 'procurado'] },
-  { id: 'roubos', label: 'Grana e roubos', tipo: 'banco', cor: '#FF7B00', subs: [...subsDe(['roubos'], ['gangue']), 'grana', 'caixa-amarela'] },
-  { id: 'cofres', label: 'Cofres', tipo: 'cofre', cor: '#FFB347', subs: ['cofre', 'computador', 'porta'] },
-  { id: 'armas', label: 'Armas', tipo: 'arma', cor: '#FFB84D', subs: ['arma', 'arma-unica', 'paraquedas', 'protecao', 'loja-armas'] },
-  { id: 'ilegais', label: 'Operações ilegais', tipo: 'caveira', cor: '#FF7B00', subs: ['gangue', 'complexo', 'lab'] },
-  { id: 'animais', label: 'Animais', tipo: 'pata', cor: '#A3E635', subs: subsDe(['fauna']) },
-  { id: 'estilo', label: 'Estilo', tipo: 'cabide', cor: '#FB7185', subs: subsDe(['estilo']) },
-  { id: 'servicos', label: 'Serviços', tipo: 'chave', cor: '#FDE047', subs: [...subsDe(['servicos'], ['loja-armas', 'esconderijo']), ...subsDe(['servicos-auto'])] },
-  { id: 'waink', label: 'WAiNK', tipo: 'camera', cor: '#4CC9F0', subs: subsDe(['turismo']) },
+  /* 3.25 (menos é mais): 12 chips. Meteoritos, relógios e WAiNK entram em Colecionáveis; saltos e manobras, em
+     Atividades; operações ilegais e laboratórios, em Roubos. "Golpes e contratos" saiu (não tinha nenhum ponto).
+     3.26: cada grupo pertence a uma das 6 famílias (cor e formato do pin); as oficinas saíram de "Serviços" e foram
+     para Veículos. */
+  { id: 'locais', label: 'Locais principais', tipo: 'pino', familia: 'lugares', cor: FAMILIA.lugares.cor, subs: [...subsDe(['lugares']), 'esconderijo'] },
+  { id: 'carros', label: 'Carros e veículos', tipo: 'carro-luxo', familia: 'veiculos', cor: FAMILIA.veiculos.cor, subs: subsDe(['veiculos']) },
+  // 3.26: Colecionáveis em 5 tipos, para dar para ligar só as cartas, só as relíquias…
+  { id: 'reliquias', label: 'Relíquias e raridades', tipo: 'relogio', familia: 'colecao', cor: FAMILIA.colecao.cor, subs: subsDe(['reliquias']) },
+  { id: 'cartas', label: 'Cartas', tipo: 'colecao', familia: 'colecao', cor: FAMILIA.colecao.cor, subs: subsDe(['cartas']) },
+  { id: 'midia', label: 'Revistas, livros e músicas', tipo: 'colecao', familia: 'colecao', cor: FAMILIA.colecao.cor, subs: subsDe(['midia']) },
+  { id: 'exploracao', label: 'Exploração', tipo: 'colecao', familia: 'colecao', cor: FAMILIA.colecao.cor, subs: subsDe(['exploracao']) },
+  { id: 'turismo', label: 'Turismo e WAiNK', tipo: 'camera', familia: 'colecao', cor: FAMILIA.colecao.cor, subs: subsDe(['turismo']) },
+  { id: 'eventos', label: 'Eventos aleatórios', tipo: 'evento', familia: 'misterios', cor: FAMILIA.misterios.cor, subs: subsDe(['acontecimentos']) },
+  { id: 'easter', label: 'Easter eggs', tipo: 'easter', familia: 'misterios', cor: FAMILIA.misterios.cor, subs: subsDe(['misterios']) },
+  { id: 'atividades', label: 'Atividades', tipo: 'bandeira', familia: 'atividades', cor: FAMILIA.atividades.cor, subs: subsDe(['corridas', 'esportes', 'manobras']) },
+  { id: 'roubos', label: 'Grana e roubos', tipo: 'banco', familia: 'grana', cor: FAMILIA.grana.cor, subs: [...subsDe(['roubos']), 'grana', 'caixa-amarela', 'complexo', 'lab', 'golpe', 'faccao', 'procurado'] },
+  { id: 'cofres', label: 'Cofres', tipo: 'cofre', familia: 'grana', cor: FAMILIA.grana.cor, subs: ['cofre', 'computador', 'porta'] },
+  { id: 'armas', label: 'Armas', tipo: 'arma', familia: 'grana', cor: FAMILIA.grana.cor, subs: ['arma', 'arma-unica', 'paraquedas', 'protecao', 'loja-armas'] },
+  { id: 'animais', label: 'Animais', tipo: 'pata', familia: 'atividades', cor: FAMILIA.atividades.cor, subs: subsDe(['fauna']) },
+  { id: 'estilo', label: 'Estilo', tipo: 'cabide', familia: 'lugares', cor: FAMILIA.lugares.cor, subs: subsDe(['estilo']) },
+  { id: 'servicos', label: 'Serviços', tipo: 'chave', familia: 'lugares', cor: FAMILIA.lugares.cor, subs: subsDe(['servicos'], ['loja-armas', 'esconderijo']) },
+  { id: 'oficinas', label: 'Oficinas e garagens', tipo: 'chave', familia: 'veiculos', cor: FAMILIA.veiculos.cor, subs: subsDe(['servicos-auto']) },
 ];
 /** Grupos do "Mais ▾" (pontos de consulta: não contam para os 100%). */
 export const GRUPOS_MAIS: GrupoFiltro[] = [
-  { id: 'comida', label: 'Comer e beber', tipo: 'garfo', cor: '#F59E0B', subs: subsDe(['comida']) },
-  { id: 'transporte', label: 'Transporte', tipo: 'onibus', cor: '#94A3B8', subs: subsDe(['transporte']) },
-  { id: 'lugares', label: 'Prédios e endereços', tipo: 'pino', cor: '#7FE3F7', subs: ['predio'] },
+  // 3.25: "Comer e beber" e "Prédios e endereços" saíram do mapa; fica o transporte (é onde aparecem trens, barcos e aeronaves)
+  { id: 'transporte', label: 'Transporte', tipo: 'onibus', familia: 'lugares', cor: FAMILIA.lugares.cor, subs: subsDe(['transporte']) },
 ];
 const TODOS_OS_GRUPOS = [...GRUPOS_FILTRO, ...GRUPOS_MAIS];
 
@@ -3453,7 +3502,7 @@ export function opcoesRefino(g: GrupoFiltro): OpcaoRefino[] {
     valores('faixa').forEach(([x]) => out.push(contar(pins, { id: `faixa-${x}`, label: x === 'Luxo' ? 'Lojas de luxo' : x === 'Popular' ? 'Lojas populares' : x, tipo: 'atributo', teste: m => m.ficha?.faixa === x })));
     valores('destaques').filter(([, n]) => n >= 3).slice(0, 16).forEach(([x]) => out.push(contar(pins, { id: `vende-${x}`, label: `Vende ${x}`, tipo: 'atributo', teste: m => tem(m, 'destaques', x) })));
   }
-  if (g.id === 'ilegais') valores('gangue').forEach(([x]) => out.push(contar(pins, { id: `gangue-${x}`, label: x === 'Independent' ? 'Gangue independente' : x, tipo: 'atributo', teste: m => m.ficha?.gangue === x })));
+  if (g.id === 'roubos') valores('gangue').forEach(([x]) => out.push(contar(pins, { id: `gangue-${x}`, label: x === 'Independent' ? 'Gangue independente' : x, tipo: 'atributo', teste: m => m.ficha?.gangue === x })));
   if (g.id === 'animais') {
     const especies = new Map<string, number>();
     pins.forEach(m => { (Array.isArray(m.ficha?.animais) ? m.ficha!.animais as string[] : []).forEach(x => especies.set(x, (especies.get(x) ?? 0) + 1)); });
@@ -3482,6 +3531,8 @@ export function opcoesRefino(g: GrupoFiltro): OpcaoRefino[] {
 interface BarraFiltrosProps {
   hiddenSubs: Set<SubcategoryId>; status: StatusFilter; style: CSSProperties; barRef: RefObject<HTMLDivElement | null>;
   onGrupo(g: GrupoFiltro, somar: boolean): void; onImportantes(): void; onTudo(): void; onLimpar(): void; onStatus(s: StatusFilter): void;
+  /** 3.26: liga ou desliga várias camadas de uma vez (chips de família). */
+  onSubs(ids: SubcategoryId[], visivel: boolean): void;
   /** Grupo que está sozinho no mapa (mostra a segunda linha, com os filtros finos dele). */
   grupoAtivo: GrupoFiltro | null; opcoes: OpcaoRefino[]; refino: string | null; onRefino(id: string | null): void;
   region: RegionId | 'todas'; onRegion(r: RegionId | 'todas'): void;
@@ -3572,14 +3623,16 @@ export function FaixaRolavel({ children, className, setas = true, corSeta, ...re
     </div>
   );
 }
-function Popover({ ancora, onClose, label, children }: { ancora: HTMLElement | null; onClose(): void; label: string; children: ReactNode }) {
+function Popover({ ancora, onClose, label, children, lado = 'baixo', largura = 360 }: { ancora: HTMLElement | null; onClose(): void; label: string; children: ReactNode; lado?: 'baixo' | 'esquerda'; largura?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
   useLayoutEffect(() => {
     if (!ancora) return;
-    const r = ancora.getBoundingClientRect(), w = Math.min(360, window.innerWidth - 16);
-    setPos({ left: Math.max(8, Math.min(r.left, window.innerWidth - w - 8)), top: r.bottom + 6 });
-  }, [ancora]);
+    const r = ancora.getBoundingClientRect(), w = Math.min(largura, window.innerWidth - 16);
+    // 3.26: os botões da direita abrem a janelinha do lado esquerdo deles
+    if (lado === 'esquerda' && r.left - w - 8 >= 8) setPos({ left: r.left - w - 8, top: Math.max(8, r.top) });
+    else setPos({ left: Math.max(8, Math.min(r.left, window.innerWidth - w - 8)), top: r.bottom + 6 });
+  }, [ancora, lado, largura]);
   useEffect(() => {
     const fora = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node) && !ancora?.contains(e.target as Node)) onClose(); };
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); ancora?.focus(); } };
@@ -3588,8 +3641,8 @@ function Popover({ ancora, onClose, label, children }: { ancora: HTMLElement | n
   }, [ancora, onClose]);
   if (!pos) return null;
   return createPortal(
-    <div ref={ref} role="dialog" aria-label={label} data-popover={label} className="vidro thin-scroll fixed z-[55] max-h-[70vh] w-[min(360px,calc(100vw_-_16px))] overflow-y-auto rounded-2xl p-3"
-      style={{ ...pos, background: 'rgba(13,15,32,.96)' }}>{children}</div>, document.body);
+    <div ref={ref} role="dialog" aria-label={label} data-popover={label} className="vidro thin-scroll fixed z-[55] max-h-[70vh] overflow-y-auto rounded-2xl p-3"
+      style={{ ...pos, width: `min(${largura}px, calc(100vw - 16px))`, background: 'rgba(13,15,32,.96)' }}>{children}</div>, document.body);
 }
 function ChipGrupo({ g, hiddenSubs, visiveis, onGrupo, mini }: { g: GrupoFiltro; hiddenSubs: Set<SubcategoryId>; visiveis: SubcategoryId[]; onGrupo(g: GrupoFiltro, somar: boolean): void; mini?: boolean }) {
   const subs = g.subs.filter(subTemConteudo);
@@ -3626,24 +3679,9 @@ function BarraFiltros(p: BarraFiltrosProps) {
           <button className={cx('chip', FOCUS)} aria-pressed={!!p.novosAtivo} data-filtro="novos" style={{ '--c': '#FFD84D' } as CSSProperties} onClick={p.onNovos}
             title="O que entrou no mapa desde a sua última visita"><span className="chip-ico"><Sparkles size={15} /></span>Novidades{p.novos ? <span className="n">{p.novos}</span> : null}</button>
         ) : null}
-        <button className={cx('chip destaque', FOCUS)} aria-pressed={impOn} data-filtro="importantes" onClick={p.onImportantes}><span className="chip-ico"><Star size={15} /></span>Só os importantes</button>
-        <button className={cx('chip', FOCUS)} aria-pressed={tudoOn} data-filtro="tudo" style={{ '--c': '#00F0FF' } as CSSProperties} onClick={p.onTudo}><span className="chip-ico"><Layers size={15} /></span>Mostrar tudo</button>
-        <button className={cx('chip', FOCUS)} data-filtro="limpar" style={{ '--c': '#C4C2E0' } as CSSProperties} onClick={p.onLimpar} title="Tirar todos os pins do mapa"><span className="chip-ico livre"><Eraser size={17} /></span>Limpar mapa</button>
+        {/* 3.26: no celular, a faixa de cima tem as 6 famílias (cheio = ligado); o resto fica no painel Camadas */}
+        {FAMILIAS.map(f => <ChipFamilia key={f.id} f={f} hiddenSubs={hiddenSubs} onSubs={p.onSubs} />)}
         {sep}
-        {GRUPOS_FILTRO.map(g => g.id === 'carros' && p.raros && p.onRaros ? (
-          <span key={g.id} className="contents">
-            <ChipGrupo g={g} hiddenSubs={hiddenSubs} visiveis={visiveis} onGrupo={p.onGrupo} />
-            <button className={cx('chip chip-raro', FOCUS)} aria-pressed={!!p.rarosAtivo} data-filtro="raros" style={{ '--c': COR_RARIDADE.raro } as CSSProperties} onClick={p.onRaros}
-              title="Carros que ficam em garagens fechadas, galpões e contêineres, que saem por etapas, e as variantes raras"><span className="chip-ico"><Gem size={15} /></span>Carros raros e escondidos<span className="n">{p.raros}</span></button>
-          </span>
-        ) : <ChipGrupo key={g.id} g={g} hiddenSubs={hiddenSubs} visiveis={visiveis} onGrupo={p.onGrupo} />)}
-        <button ref={maisRef} className={cx('chip', FOCUS)} aria-haspopup="dialog" aria-expanded={aberto === 'mais'} aria-pressed={!!maisAtivo} data-filtro="mais"
-          style={{ '--c': maisAtivo?.cor ?? '#C4C2E0' } as CSSProperties} onClick={() => setAberto(x => (x === 'mais' ? null : 'mais'))}>
-          <span className="chip-ico livre">{maisAtivo ? <IconeTipo tipo={maisAtivo.tipo} size={16} /> : <Plus size={17} />}</span>{maisAtivo ? `Mais: ${maisAtivo.label}` : 'Mais'}<ChevronDown size={15} className={cx('transition-transform', aberto === 'mais' && 'rotate-180')} />
-        </button>
-        {sep}
-        <button className={cx('chip', FOCUS)} aria-pressed={p.status === 'faltam'} data-filtro="faltam" style={{ '--c': '#FF2A85' } as CSSProperties}
-          onClick={() => p.onStatus(p.status === 'faltam' ? 'todos' : 'faltam')}><span className="chip-ico livre"><EyeOff size={16} /></span>Esconder o que já fiz</button>
         <button ref={filtrosBtn} className={cx('chip', FOCUS)} aria-haspopup="dialog" aria-expanded={aberto === 'filtros'} aria-pressed={nFiltros > 0} data-filtro="filtros"
           style={{ '--c': '#00F0FF' } as CSSProperties} onClick={() => setAberto(x => (x === 'filtros' ? null : 'filtros'))}>
           <span className="chip-ico livre"><FilterX size={16} /></span>Filtros{nFiltros > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[#00F0FF] px-1 text-[12px] text-[#070913]">{nFiltros}</span>}<ChevronDown size={15} className={cx('transition-transform', aberto === 'filtros' && 'rotate-180')} />
@@ -3700,10 +3738,255 @@ function BarraFiltros(p: BarraFiltrosProps) {
 }
 
 /** Botão de salvar no topo: "Salvar" sem código; com código, a nuvem com o estado (salvo, salvando, falhou). */
+/* ---------- 3.26: botões da direita (estilo do mapa, ferramentas e ajuda) ---------- */
+const AMOSTRA_ESTILO: Record<MapLayer, string> = { detalhado: 'linear-gradient(135deg,#3A4250,#5B6474 55%,#2E6E7A)', poster: 'linear-gradient(135deg,#02AACA,#5FD3C0 60%,#E9D9A6)', neon: 'linear-gradient(135deg,#12142B,#2A1550 60%,#00F0FF)' };
+function ColunaDireita({ topo, direita, isMobile, layer, onLayer, tilesDown, ferramentas, onAjuda }: {
+  topo: number; direita: number; isMobile: boolean; layer: MapLayer; onLayer(l: MapLayer): void; tilesDown: boolean;
+  ferramentas: DockItem[]; onAjuda(): void;
+}) {
+  const [aberto, setAberto] = useState<null | 'estilo' | 'ferramentas'>(null);
+  const estiloRef = useRef<HTMLButtonElement>(null), ferrRef = useRef<HTMLButtonElement>(null);
+  const fechar = useCallback(() => setAberto(null), []);
+  const ativa = ferramentas.some(it => it.on), marca = ferramentas.some(it => it.marca && !it.on);
+  const BTN = cx('relative grid h-11 w-11 place-items-center rounded-[10px] transition hover:bg-white/10', FOCUS);
+  return (
+    <>
+      <div data-ui data-coluna-direita className="vidro absolute z-[43] flex flex-col gap-0.5 rounded-[14px] p-1 transition-[right] duration-300" style={{ right: direita, top: topo }}>
+        <button ref={estiloRef} className={cx(BTN, aberto === 'estilo' && 'bg-white/10')} aria-label="Estilo do mapa" title="Estilo do mapa: detalhado, pôster ou neon"
+          aria-haspopup="dialog" aria-expanded={aberto === 'estilo'} data-estilo-mapa onClick={() => setAberto(a => (a === 'estilo' ? null : 'estilo'))}><MapIcon size={20} /></button>
+        {!isMobile && <>
+          <button ref={ferrRef} className={cx(BTN, (aberto === 'ferramentas' || ativa) && 'bg-white/10')} aria-label="Ferramentas" title="Ferramentas: rota, Achei aqui, comparar, mapa de calor, fotos e mais"
+            aria-haspopup="dialog" aria-expanded={aberto === 'ferramentas'} data-ferramentas onClick={() => setAberto(a => (a === 'ferramentas' ? null : 'ferramentas'))}>
+            <LayoutGrid size={19} />{marca && <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#FFD84D]" />}
+          </button>
+          <button className={BTN} aria-label="Dúvidas e atalhos" title="Dúvidas e atalhos" data-dock="ajuda" onClick={onAjuda}><CircleHelp size={19} /></button>
+        </>}
+      </div>
+      {aberto === 'estilo' && (
+        <Popover ancora={estiloRef.current} onClose={fechar} label="Estilo do mapa" lado="esquerda" largura={276}>
+          <p className="m-0 mb-2 text-[12px] font-extrabold uppercase tracking-[.08em] text-[#9A98BE]">Estilo do mapa</p>
+          <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Estilo do mapa">
+            {LAYERS.map(l => {
+              const off = l.id === 'detalhado' && tilesDown, on = !off && (l.id === layer || (layer === 'detalhado' && tilesDown && l.id === 'poster'));
+              return (
+                <button key={l.id} role="radio" aria-checked={on} aria-disabled={off || undefined} data-camada-mapa={l.id} onClick={() => { if (!off) { onLayer(l.id); fechar(); } }}
+                  title={off ? 'Mapa detalhado indisponível aqui (os blocos do mapa não carregaram).' : l.label}
+                  className={cx('grid gap-1.5 rounded-xl p-1 text-[12.5px] font-bold', FOCUS, off ? 'cursor-not-allowed opacity-45' : on ? 'text-[#F4F2FF]' : 'text-[#C4C2E0] hover:text-[#F4F2FF]')}>
+                  <span className="block h-12 rounded-[10px]" style={{ background: AMOSTRA_ESTILO[l.id], boxShadow: on ? 'inset 0 0 0 2px #F4F2FF' : 'inset 0 0 0 1px rgba(255,255,255,.12)' }} />{l.short}
+                </button>
+              );
+            })}
+          </div>
+        </Popover>
+      )}
+      {aberto === 'ferramentas' && (
+        <Popover ancora={ferrRef.current} onClose={fechar} label="Ferramentas" lado="esquerda" largura={290}>
+          <p className="m-0 mb-1 px-1 text-[12px] font-extrabold uppercase tracking-[.08em] text-[#9A98BE]">Ferramentas</p>
+          {ferramentas.map(it => (
+            <button key={it.id} aria-pressed={it.on} onClick={() => { fechar(); it.run(); }} data-dock={it.id} data-ferramenta={it.ferramenta}
+              className={cx('flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-left text-sm font-semibold text-[#C4C2E0] hover:bg-white/5 hover:text-[#F4F2FF]', FOCUS, it.on && 'bg-white/10 text-[#F4F2FF]')}>
+              <it.icon size={18} />
+              <span className="flex-1">{it.label}</span>
+              {it.on ? <Check size={15} /> : it.marca ? <span className="h-2 w-2 rounded-full bg-[#FFD84D]" /> : null}
+            </button>
+          ))}
+        </Popover>
+      )}
+    </>
+  );
+}
+
+/* ---------- 3.26: painel Camadas (6 famílias, os tipos de cada uma e os filtros) ---------- */
+const gruposDaFamilia = (f: FamiliaId) => TODOS_OS_GRUPOS.filter(g => g.familia === f && g.subs.some(subTemConteudo));
+export const subsDaFamilia = (f: FamiliaId): SubcategoryId[] => [...new Set(gruposDaFamilia(f).flatMap(g => g.subs))].filter(subTemConteudo);
+interface CamadasProps {
+  hiddenSubs: Set<SubcategoryId>; completed: Set<string>;
+  onSubs(ids: SubcategoryId[], visivel: boolean): void;
+  onImportantes(): void; onTudo(): void; onLimpar(): void;
+  status: StatusFilter; onStatus(s: StatusFilter): void;
+  grupoAtivo: GrupoFiltro | null; opcoes: OpcaoRefino[]; refino: string | null; onRefino(id: string | null): void;
+  raros?: number; rarosAtivo?: boolean; onRaros?: () => void;
+  novos?: number; novosAtivo?: boolean; onNovos?: () => void;
+  region: RegionId | 'todas'; onRegion(r: RegionId | 'todas'): void;
+  soComFoto: boolean; onSoComFoto(v: boolean): void; soUltimate: boolean; onSoUltimate(v: boolean): void;
+  /** Abre a lista completa (todas as camadas, uma a uma). */
+  onTodas?: () => void;
+}
+/** Caixinha de marcar na cor da família (cheia, parcial ou vazia). */
+function CaixaFamilia({ cor, estado }: { cor: string; estado: 'tudo' | 'parte' | 'nada' }) {
+  return (
+    <span className="grid h-[18px] w-[18px] shrink-0 place-items-center rounded-[6px]" aria-hidden="true"
+      style={estado === 'tudo' ? { background: cor } : { boxShadow: `inset 0 0 0 1.5px ${estado === 'parte' ? cor : '#4A4F7A'}` }}>
+      {estado === 'tudo' ? <Check size={13} className="text-[#0B0B18]" /> : estado === 'parte' ? <Minus size={13} style={{ color: cor }} /> : null}
+    </span>
+  );
+}
+export function CamadasFamilias(p: CamadasProps) {
+  const { hiddenSubs } = p;
+  const [abertas, setAbertas] = useState<Set<FamiliaId>>(() => new Set(p.grupoAtivo ? [p.grupoAtivo.familia] : []));
+  useEffect(() => { const f = p.grupoAtivo?.familia; if (f) setAbertas(a => (a.has(f) ? a : new Set([...a, f]))); }, [p.grupoAtivo?.familia]);
+  const visiveis = ALL_SUBS.filter(x => !hiddenSubs.has(x) && subTemConteudo(x));
+  const imp = IMPORTANTES.filter(subTemConteudo);
+  const impOn = visiveis.length === imp.length && imp.every(x => !hiddenSubs.has(x));
+  const tudoOn = ALL_SUBS.every(x => !hiddenSubs.has(x)), nadaOn = visiveis.length === 0;
+  const contaFoto = markersData.filter(m => m.midia?.length).length, contaUE = markersData.filter(m => /ultimate/i.test(m.requirements?.notes ?? '')).length;
+  const nFiltros = Number(p.region !== 'todas') + Number(p.soComFoto) + Number(p.soUltimate);
+  const PRESET = 'h-9 rounded-[10px] border text-[12.5px] font-bold transition';
+  const LINHA = 'flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-left text-[13px] hover:bg-white/5';
+  return (
+    <div className="grid gap-3" data-camadas-familias>
+      {p.novos || p.novosAtivo ? (
+        <button onClick={p.onNovos} aria-pressed={!!p.novosAtivo} data-filtro="novos"
+          className={cx('flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-[13px] font-bold', FOCUS, p.novosAtivo ? 'border-[#FFD84D] bg-[#FFD84D] text-[#0B0B18]' : 'border-[#FFD84D]/40 bg-[#FFD84D]/[.08] text-[#FFE9A3]')}>
+          <Sparkles size={15} />Novidades no mapa{p.novos ? <span className="ml-auto tabular-nums">{p.novos}</span> : null}
+        </button>
+      ) : null}
+      <div role="group" aria-label="Atalhos do que mostrar" className="grid grid-cols-3 gap-1.5">
+        <button aria-pressed={impOn} data-preset="importantes" data-filtro="importantes" onClick={p.onImportantes} className={cx(PRESET, FOCUS, impOn ? 'border-[#F4F2FF] bg-[#F4F2FF] text-[#0B0B18]' : 'border-[#272B4D] bg-white/[.04] text-[#F4F2FF] hover:bg-white/10')} title="Só os importantes: roubos, cofres, relíquias, easter eggs, armas únicas, Wyman, encomendas, tesouros e esconderijos">Importantes</button>
+        <button aria-pressed={tudoOn} data-preset="tudo" data-filtro="tudo" onClick={p.onTudo} className={cx(PRESET, FOCUS, tudoOn ? 'border-[#F4F2FF] bg-[#F4F2FF] text-[#0B0B18]' : 'border-[#272B4D] text-[#C4C2E0] hover:bg-white/10 hover:text-[#F4F2FF]')}>Tudo</button>
+        <button aria-pressed={nadaOn} data-preset="nada" data-filtro="limpar" onClick={p.onLimpar} className={cx(PRESET, FOCUS, nadaOn ? 'border-[#F4F2FF] bg-[#F4F2FF] text-[#0B0B18]' : 'border-[#272B4D] text-[#C4C2E0] hover:bg-white/10 hover:text-[#F4F2FF]')}>Nada</button>
+      </div>
+      <ul className="m-0 grid list-none gap-1 p-0">
+        {FAMILIAS.map(f => {
+          const subs = subsDaFamilia(f.id);
+          if (!subs.length) return null;
+          const on = subs.filter(x => !hiddenSubs.has(x)).length, estado = on === subs.length ? 'tudo' : on > 0 ? 'parte' : 'nada';
+          const prog = progressoDe(subs, p.completed), aberto = abertas.has(f.id), grupos = gruposDaFamilia(f.id);
+          const refinoAqui = p.grupoAtivo && p.grupoAtivo.familia === f.id && p.opcoes.length > 0;
+          return (
+            <li key={f.id} data-familia={f.id} className="rounded-xl transition-colors"
+              style={aberto ? { background: corComAlfa(f.cor, .08), boxShadow: `inset 0 0 0 1px ${corComAlfa(f.cor, .28)}` } : undefined}>
+              <div className="flex items-center">
+                <button role="checkbox" aria-checked={estado === 'tudo' ? true : estado === 'parte' ? 'mixed' : false} data-familia-toggle={f.id}
+                  onClick={() => p.onSubs(subs, estado !== 'tudo')} title={estado === 'tudo' ? `Esconder ${f.nome}` : `Mostrar ${f.nome}`}
+                  className={cx('flex min-w-0 flex-1 items-center gap-2.5 rounded-xl py-2.5 pl-2.5 pr-1 text-left', FOCUS)}>
+                  <CaixaFamilia cor={f.cor} estado={estado} />
+                  <span className={cx('min-w-0 flex-1 truncate text-[14px] font-bold', estado === 'nada' ? 'text-[#9A98BE]' : 'text-[#F4F2FF]')}>{f.nome}</span>
+                  <span className="shrink-0 text-[12px] tabular-nums text-[#9A98BE]" title={`${prog.done} de ${prog.total} feitos`}>{prog.done}/{prog.total}</span>
+                </button>
+                <button aria-expanded={aberto} aria-label={`${aberto ? 'Fechar' : 'Ver'} os tipos de ${f.nome}`} data-familia-abrir={f.id}
+                  onClick={() => setAbertas(a => { const n = new Set(a); if (n.has(f.id)) n.delete(f.id); else n.add(f.id); return n; })}
+                  className={cx('grid h-9 w-9 shrink-0 place-items-center rounded-lg text-[#C4C2E0] hover:bg-white/10 hover:text-[#F4F2FF]', FOCUS)}>
+                  <ChevronDown size={16} className={cx('transition-transform', aberto && 'rotate-180')} />
+                </button>
+              </div>
+              {aberto && (
+                <div className="grid gap-2 px-2.5 pb-2.5">
+                  <div className="flex flex-wrap gap-1.5">
+                    {grupos.map(g => {
+                      const gs = g.subs.filter(subTemConteudo), gon = gs.filter(x => !hiddenSubs.has(x)).length, n = gs.reduce((t, x) => t + PINS_POR_SUB_N(x), 0);
+                      const tudo = gon === gs.length, parte = gon > 0 && !tudo;
+                      return (
+                        <button key={g.id} aria-pressed={tudo} data-grupo={g.id} data-parcial={parte || undefined} onClick={() => p.onSubs(gs, !tudo)}
+                          className={cx('chip-tipo', FOCUS)} style={{ '--c': f.cor } as CSSProperties} title={tudo ? `Esconder ${g.label}` : `Mostrar ${g.label}`}>
+                          {!tudo && <i aria-hidden="true" />}{g.label}<span className="n">{n}</span>
+                        </button>
+                      );
+                    })}
+                    {f.id === 'veiculos' && p.raros && p.onRaros ? (
+                      <button aria-pressed={!!p.rarosAtivo} data-filtro="raros" onClick={p.onRaros} className={cx('chip-tipo', FOCUS)} style={{ '--c': COR_RARO } as CSSProperties}
+                        title="Carros que ficam em garagens fechadas, galpões e contêineres, que saem por etapas, e as variantes raras">
+                        {!p.rarosAtivo && <i aria-hidden="true" />}Raros e escondidos<span className="n">{p.raros}</span>
+                      </button>
+                    ) : null}
+                  </div>
+                  {refinoAqui && p.grupoAtivo && (
+                    <div role="group" aria-label={`Filtrar ${p.grupoAtivo.label}`} data-refino={p.grupoAtivo.id} className="grid gap-1.5 border-t border-white/10 pt-2">
+                      <span className="text-[11px] font-extrabold uppercase tracking-[.08em] text-[#9A98BE]">Só {p.grupoAtivo.label.toLowerCase()}:</span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {[{ id: '', label: 'Todos', n: undefined as number | undefined }, ...p.opcoes].map(o => {
+                          const on = (p.refino ?? '') === o.id;
+                          return (
+                            <button key={o.id || 'todos'} aria-pressed={on} data-opcao={o.id || 'todos'} onClick={() => p.onRefino(o.id && !on ? o.id : null)}
+                              className={cx('inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-[12.5px] font-semibold transition', FOCUS, on ? 'text-[#0B0B18]' : 'border-white/10 text-[#C4C2E0] hover:text-[#F4F2FF]')}
+                              style={on ? { borderColor: f.cor, background: f.cor } : undefined}>
+                              {o.label}{o.n !== undefined && <span className="tabular-nums opacity-70">{o.n}</span>}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <button role="switch" aria-checked={p.status === 'faltam'} data-filtro="faltam" onClick={() => p.onStatus(p.status === 'faltam' ? 'todos' : 'faltam')}
+        className={cx('flex items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-left text-[13px] font-bold text-[#C4C2E0] hover:bg-white/5', FOCUS)}>
+        Esconder o que já fiz
+        <span className={cx('relative h-[22px] w-10 shrink-0 rounded-full transition-colors', p.status === 'faltam' ? 'bg-[#F4F2FF]' : 'bg-[#272B4D]')} aria-hidden="true">
+          <span className={cx('absolute top-[3px] h-4 w-4 rounded-full transition-all', p.status === 'faltam' ? 'left-[21px] bg-[#0B0B18]' : 'left-[3px] bg-[#9A98BE]')} />
+        </span>
+      </button>
+      <details className="group rounded-xl border border-white/10 px-2.5 py-1.5" data-mais-filtros>
+        <summary className={cx('flex cursor-pointer list-none items-center gap-2 rounded-lg py-1 text-[13px] font-bold text-[#C4C2E0] [&::-webkit-details-marker]:hidden', FOCUS)}>
+          <FilterX size={15} />Mais filtros{nFiltros > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[#F4F2FF] px-1 text-[12px] text-[#0B0B18]">{nFiltros}</span>}
+          <ChevronDown size={15} className="ml-auto transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="grid gap-1 pb-1.5 pt-2">
+          <span className="text-[11px] font-extrabold uppercase tracking-[.08em] text-[#9A98BE]">Condado</span>
+          <div className="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="Condado">
+            {([{ id: 'todas', label: 'Leonida toda' }, ...REGIONS] as { id: RegionId | 'todas'; label: string }[]).map(r => {
+              const on = p.region === r.id;
+              return (
+                <button key={r.id} role="radio" aria-checked={on} data-regiao={r.id} onClick={() => p.onRegion(r.id)}
+                  className={cx('h-9 truncate rounded-xl border px-2.5 text-left text-[12.5px] font-semibold', FOCUS, on ? 'border-[#F4F2FF] bg-white/10 text-[#F4F2FF]' : 'border-white/10 text-[#C4C2E0] hover:text-[#F4F2FF]')}>{r.label}</button>
+              );
+            })}
+          </div>
+          <button role="checkbox" aria-checked={p.soComFoto} data-filtro-foto onClick={() => p.onSoComFoto(!p.soComFoto)} className={cx(LINHA, 'mt-1', FOCUS)}><CaixaFamilia cor="#F4F2FF" estado={p.soComFoto ? 'tudo' : 'nada'} /><span className="flex-1">Só pins com foto do lugar</span><span className="text-[12px] tabular-nums text-[#9A98BE]">{contaFoto}</span></button>
+          <button role="checkbox" aria-checked={p.soUltimate} data-filtro-ue onClick={() => p.onSoUltimate(!p.soUltimate)} className={cx(LINHA, FOCUS)}><CaixaFamilia cor="#F4F2FF" estado={p.soUltimate ? 'tudo' : 'nada'} /><span className="flex-1">Só da Ultimate Edition</span><span className="text-[12px] tabular-nums text-[#9A98BE]">{contaUE}</span></button>
+        </div>
+      </details>
+      {p.onTodas && (
+        <button onClick={p.onTodas} data-camadas-todas className={cx('flex items-center gap-2 rounded-xl px-2.5 py-2 text-left text-[13px] font-bold text-[#C4C2E0] hover:bg-white/5 hover:text-[#F4F2FF]', FOCUS)}>
+          <ListTree size={15} />Todas as camadas, uma a uma<ChevronRight size={15} className="ml-auto" />
+        </button>
+      )}
+      <p className="m-0 px-1 text-[12px] leading-snug text-[#9A98BE]">A cor e o formato do pin são a família; o desenho de dentro é o tipo. O número no círculo é quantos pontos tem ali.</p>
+    </div>
+  );
+}
+/** Computador: o painel Camadas fica aberto à esquerda (recolhe num botão). */
+function PainelCamadas(p: CamadasProps & { topo: number; aberto: boolean; onAbrir(v: boolean): void; noMapa: number }) {
+  if (!p.aberto) return (
+    <button data-ui data-camadas-abrir onClick={() => p.onAbrir(true)} style={{ left: 12, top: p.topo }}
+      className={cx('vidro absolute z-[44] inline-flex h-11 items-center gap-2 rounded-[14px] px-3.5 text-[14px] font-bold', FOCUS)}>
+      <Layers size={18} />Camadas<span className="text-[12px] font-semibold tabular-nums text-[#9A98BE]">{p.noMapa} no mapa</span><ChevronRight size={15} className="text-[#9A98BE]" />
+    </button>
+  );
+  return (
+    <aside data-ui data-painel-familias aria-label="Camadas do mapa" style={{ left: 12, top: p.topo, maxHeight: `calc(100% - ${p.topo + 16}px)` }}
+      className="vidro absolute z-[44] flex w-[320px] flex-col overflow-hidden rounded-[18px]">
+      <div className="flex items-center gap-2 px-4 pb-2 pt-3.5">
+        <h2 className="ff-display m-0 text-[26px] leading-none tracking-[.03em]">Camadas</h2>
+        <span className="text-[12px] tabular-nums text-[#9A98BE]">{p.noMapa} no mapa</span>
+        <button onClick={() => p.onAbrir(false)} aria-label="Recolher o painel Camadas" data-camadas-recolher
+          className={cx('ml-auto grid h-8 w-8 place-items-center rounded-lg border border-[#272B4D] text-[#C4C2E0] hover:bg-white/10', FOCUS)}><ChevronLeft size={16} /></button>
+      </div>
+      <div className="thin-scroll overflow-y-auto px-3 pb-3"><CamadasFamilias {...p} /></div>
+    </aside>
+  );
+}
+/** Celular: chip de família na faixa de cima (cheio = ligado, neutro = desligado). */
+function ChipFamilia({ f, hiddenSubs, onSubs }: { f: Familia; hiddenSubs: Set<SubcategoryId>; onSubs(ids: SubcategoryId[], v: boolean): void }) {
+  const subs = subsDaFamilia(f.id);
+  if (!subs.length) return null;
+  const on = subs.filter(x => !hiddenSubs.has(x)).length, tudo = on === subs.length;
+  return (
+    <button className={cx('chip chip-familia', FOCUS)} aria-pressed={tudo} data-parcial={(on > 0 && !tudo) || undefined} data-familia-chip={f.id}
+      style={{ '--c': f.cor } as CSSProperties} onClick={() => onSubs(subs, !tudo)}>
+      {!tudo && <i aria-hidden="true" />}{f.curto}
+    </button>
+  );
+}
+
 function BotaoCodigo({ salvo, compacto, onClick }: { salvo: CodigoApi; compacto?: boolean; onClick(): void }) {
   if (!salvo.codigo) return (
     <button onClick={onClick} data-botao-codigo title="Salvar o progresso com um código, para abrir em outro aparelho" aria-label="Salvar o progresso com um código"
-      className={cx('inline-flex h-11 shrink-0 items-center gap-2 rounded-xl border border-[#FFB84D]/55 bg-[#FFB84D]/10 font-bold text-[#FFB84D] transition hover:bg-[#FFB84D]/20', FOCUS, compacto ? 'w-11 justify-center' : 'px-3.5 text-sm')}>
+      className={cx('inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-[#FF2A85] font-bold text-white transition hover:brightness-110', FOCUS, compacto ? 'w-11 justify-center' : 'px-4 text-sm')}>
       <Cloud size={18} />{!compacto && 'Salvar'}
     </button>
   );
@@ -3725,7 +4008,7 @@ function AnelProgresso({ pct, compacto }: { pct: number; compacto?: boolean }) {
   return (
     <span className="flex items-center gap-2.5" aria-hidden="true">
       <svg width={k} height={k} viewBox="0 0 42 42">
-        <defs><linearGradient id={`anel-${id}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFB84D" /><stop offset="1" stopColor="#FF2A85" /></linearGradient></defs>
+        <defs><linearGradient id={`anel-${id}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFD84D" /><stop offset="1" stopColor="#FFB84D" /></linearGradient></defs>
         <circle cx="21" cy="21" r={r} fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="4.5" />
         <circle cx="21" cy="21" r={r} fill="none" stroke={`url(#anel-${id})`} strokeWidth="4.5" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - Math.min(100, pct) / 100)} transform="rotate(-90 21 21)" style={{ transition: 'stroke-dashoffset .6s' }} />
         {compacto && <text x="21" y="25" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#F4F2FF">{pct}</text>}
@@ -3741,63 +4024,48 @@ function AnelProgresso({ pct, compacto }: { pct: number; compacto?: boolean }) {
 }
 
 /** Legenda: o que cada desenho de pin quer dizer (pinTypesConfig). */
+/** 3.26: legenda das 6 famílias (formato + cor) e dos estados do pin. */
 export function Legenda({ noPainel }: { noPainel?: boolean }) {
+  const exemplo = FAMILIA.grana, joia = glifoDaCamada('joalheria');
   return (
     <details className={cx('group text-[13px]', noPainel ? 'rounded-2xl border border-white/10 bg-white/[.03] px-3 py-2.5' : 'vidro max-w-[290px] rounded-[14px] px-3 py-2.5')} data-legenda>
       <summary className={cx('flex cursor-pointer list-none items-center gap-2 rounded-lg font-extrabold [&::-webkit-details-marker]:hidden', FOCUS)}>
-        <Info size={15} className="text-[#00F0FF]" />{noPainel ? 'Legenda dos desenhos' : 'Legenda'}
+        <Info size={15} className="text-[#C4C2E0]" />{noPainel ? 'Legenda dos pins' : 'Legenda'}
         <ChevronUp size={15} className={cx('ml-auto text-[#9A98BE] transition-transform', noPainel ? 'rotate-180 group-open:rotate-0' : 'group-open:rotate-180')} />
       </summary>
-      <div className={cx('mt-2.5 grid gap-3', !noPainel && 'thin-scroll max-h-[52vh] overflow-y-auto pr-1')}>
-        {LEGENDA.map(g => (
-          <div key={g.grupo}>
-            <p className="m-0 mb-1.5 text-[11px] font-bold uppercase tracking-[.08em]" style={{ color: g.cor }}>{g.grupo}</p>
-            <ul className={cx('m-0 grid list-none gap-1.5 p-0', noPainel && 'grid-cols-2')}>
-              {g.itens.map(([t, nome]) => (
-                <li key={t} className="flex items-center gap-2 text-[#C4C2E0]">
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full" style={{ background: g.cor, color: '#0B0B18', '--c': g.cor } as CSSProperties}><IconeTipo tipo={t} size={14} /></span>
-                  <span className="min-w-0 leading-tight">{nome}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <p className="m-0 text-[12px] leading-snug text-[#9A98BE]">O desenho diz o tipo; a cor do pin é a da categoria. Pin apagado com um ✓ é o que você já fez.</p>
+      <div className="mt-2.5 grid gap-3">
+        <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0">
+          {FAMILIAS.map(f => (
+            <li key={f.id} className="flex items-center gap-2 text-[#C4C2E0]" data-legenda-familia={f.id}>
+              <FormaFamilia familia={f} size={20} /><span className="min-w-0 leading-tight"><b className="block text-[12.5px] text-[#F4F2FF]">{f.forma}</b>{f.nome}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="flex items-end gap-4 text-[12px] text-[#C4C2E0]">
+          <span className="grid justify-items-center gap-1"><DesenhoPino familia={exemplo} glifo={joia} largura={26} />Normal</span>
+          <span className="grid justify-items-center gap-1 opacity-50"><DesenhoPino familia={exemplo} glifo={joia} largura={26} />Feito</span>
+          <span className="grid justify-items-center gap-1"><DesenhoPino familia={exemplo} glifo={joia} largura={26} cheio />Aberto</span>
+          <span className="grid justify-items-center gap-1"><BrilhoRaro size={18} />Raro</span>
+        </div>
+        <p className="m-0 text-[12px] leading-snug text-[#9A98BE]">O formato e a cor dizem a família; o desenho de dentro diz o tipo. O número no círculo é quantos pontos tem ali.</p>
       </div>
     </details>
   );
 }
 
-/** Dock tático: na lateral esquerda (computador) ou embaixo (celular). */
+/** Ferramenta do mapa: no computador, no menu Ferramentas da coluna da direita (3.26); no celular, na folha "Mais". */
 interface DockItem { id: string; label: string; curto: string; icon: Icon; on?: boolean; marca?: boolean; ferramenta?: Ferramenta; run(): void }
-function Dock({ itens, isMobile, top }: { itens: (DockItem | 'sep')[]; isMobile: boolean; top: number }) {
-  return (
-    <nav data-ui aria-label="Ferramentas" className={cx('vidro absolute z-40 flex rounded-[18px] p-1.5', isMobile ? 'sem-barra inset-x-2 bottom-2 gap-0.5 overflow-x-auto' : 'left-3 flex-col gap-1')}
-      style={isMobile ? undefined : { top }}>
-      {itens.map((it, i) => it === 'sep'
-        ? (isMobile ? null : <hr key={`sep-${i}`} className="mx-1.5 my-0.5 border-0 border-t border-white/10" />)
-        : (
-          <button key={it.id} aria-pressed={it.on} aria-label={it.label} onClick={it.run} data-dock={it.id} data-ferramenta={it.ferramenta} className={cx('dock-btn', FOCUS)}>
-            <it.icon size={isMobile ? 20 : 22} />
-            <span className="dica" aria-hidden="true">{isMobile ? it.curto : it.label}</span>
-            {it.marca && !it.on && <span className="marca" />}
-          </button>
-        ))}
-    </nav>
-  );
-}
-
 /*
  * Celular: a barra de baixo tem as partes do mapa (Camadas, Roubos, Coleção, Veículos, Easter eggs) a um toque,
  * e as ferramentas ficam na folha "Mais". No topo sobra só o logo, a busca e o progresso.
  */
-interface ItemBarra { id: string; label: string; curto: string; icon: Icon; on: boolean; run(): void; aba?: SidebarTab }
+interface ItemBarra { id: string; label: string; curto: string; icon: Icon; on: boolean; run(): void; aba?: SidebarTab; /** 3.26: cor da família no ícone */ cor?: string }
 function BarraCelular({ itens }: { itens: ItemBarra[] }) {
   return (
     <nav data-ui aria-label="Partes do mapa e ferramentas" className="vidro absolute inset-x-2 bottom-2 z-40 flex gap-0.5 rounded-[18px] p-1.5" data-barra-celular>
       {itens.map(it => (
         <button key={it.id} aria-pressed={it.on} aria-label={it.label} onClick={it.run} data-dock={it.aba ? undefined : it.id} data-aba={it.aba} className={cx('dock-btn', FOCUS)}>
-          <it.icon size={20} />
+          <it.icon size={20} style={it.cor ? { color: it.cor } : undefined} />
           <span className="dica" aria-hidden="true">{it.curto}</span>
         </button>
       ))}
@@ -3888,7 +4156,7 @@ function PainelFerramentas(p: FerramentasProps) {
   return (
     <section data-ui aria-label={nome} data-painel-ferramenta={p.ativa}
       className={cx('vidro thin-scroll absolute z-[45] overflow-y-auto rounded-[20px] p-4', p.isMobile ? 'inset-x-2 max-h-[56%]' : 'w-[360px]')}
-      style={p.isMobile ? { bottom: p.baixo } : { left: 84, top: p.topo, maxHeight: `calc(100% - ${p.topo + 16}px)` }}>
+      style={p.isMobile ? { bottom: p.baixo } : { left: 12, top: p.topo, maxHeight: `calc(100% - ${p.topo + 16}px)` }}>
       <button onClick={() => p.onAtiva(null)} aria-label={`Fechar ${nome}`} className={cx('absolute right-2.5 top-2.5 grid h-9 w-9 place-items-center rounded-lg text-[#C4C2E0] hover:bg-white/10 hover:text-[#F4F2FF]', FOCUS)}><X size={17} /></button>
           {p.ativa === 'rota' && (
             <>
@@ -4093,7 +4361,7 @@ function Sidebar(p: SidebarProps) {
     <aside aria-label="Camadas, listas e filtros" aria-hidden={!open} inert={!open} data-painel-camadas
       className={cx('vidro absolute z-[45] flex flex-col overflow-hidden rounded-[20px] transition-[transform,opacity] duration-300 ease-out', p.isMobile ? 'inset-x-2' : 'w-[360px]',
         open ? 'translate-x-0 opacity-100' : 'pointer-events-none -translate-x-[calc(100%_+_120px)] opacity-0')}
-      style={p.isMobile ? { top: p.topo, bottom: p.baixo } : { left: 84, top: p.topo, bottom: 12 }}>
+      style={p.isMobile ? { top: p.topo, bottom: p.baixo } : { left: 12, top: p.topo, bottom: 12 }}>
       <div className="border-b border-white/10 px-3.5 pb-3 pt-3">
         <div className="flex items-center gap-2">
           <h2 className="ff-display m-0 min-w-0 flex-1 truncate text-[24px] leading-none tracking-[.04em]">{TITULO_PAINEL[tab]}</h2>
@@ -4155,20 +4423,9 @@ function Sidebar(p: SidebarProps) {
             {/* o que mostrar: só as importantes (padrão), tudo ou nada; e os atalhos (só na aba Mapa) */}
             {tab === 'leonida' && (
               <section>
-                <div className="mb-2.5 flex items-baseline justify-between gap-2">
-                  <h2 className={SECTION_H}>O que mostrar</h2>
-                  <span className="text-[13px] text-[#9A98BE]">{ALL_SUBS.filter(s => !hiddenSubs.has(s) && subTemConteudo(s)).length} de {ALL_SUBS.filter(subTemConteudo).length} camadas</span>
-                </div>
-                <div role="group" aria-label="Quais camadas mostrar" className="grid grid-cols-3 gap-1 rounded-xl border border-[#272B4D] bg-[#070913]/60 p-1">
-                  {([['importantes', 'Importantes'], ['tudo', 'Tudo'], ['nada', 'Limpar']] as const).map(([k, label]) => {
-                    const on = k === 'importantes' ? isSolo(IMPORTANTES) : k === 'tudo' ? hiddenSubs.size === 0 : ALL_SUBS.every(s => hiddenSubs.has(s));
-                    return (
-                      <button key={k} aria-pressed={on} data-preset={k}
-                        onClick={() => { if (k === 'tudo') p.onSetSubsVisible(ALL_SUBS, true); else { p.onSetSubsVisible(ALL_SUBS, false); if (k === 'importantes') p.onSetSubsVisible(IMPORTANTES, true); } }}
-                        className={cx('h-9 rounded-lg text-[13px] font-bold transition', FOCUS, on ? 'bg-[#FF2A85] text-[#070913]' : 'text-[#F4F2FF] hover:bg-white/5')}>{label}</button>
-                    );
-                  })}
-                </div>
+                {/* 3.26: as 6 famílias, os tipos de cada uma e os filtros (o mesmo do painel Camadas do computador) */}
+                <h2 className={cx(SECTION_H, 'mb-2.5')}>O que mostrar</h2>
+                {p.camadas}
                 <div className="mt-3"><Legenda noPainel /></div>
                 {favList.length > 0 && <div className="mb-2 mt-4 flex items-center justify-between gap-2">
                   <h2 className={SECTION_H}>Meus atalhos</h2>
@@ -4416,7 +4673,7 @@ function Sidebar(p: SidebarProps) {
           <ContadorAcessos />
           <Apoio onPix={p.onPix} onQr={p.onQr} variante="rodape" />
           <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#9A98BE]">
-            {DATASET_SOURCE === 'editor' ? 'Mostrando a sua cópia de trabalho do modo editor. ' : markersData.every(m => m.status === 'exemplo') ? 'Marcações e troféus de demonstração, não verificados no jogo. ' : ''}Mapa oficial de Leonida © Rockstar Games. Mapa detalhado e prédios: gtadb.org e colaboradores (CC BY 4.0).{FONTES.filter(f => f.id !== 'gtadb').map(f => ` Pontos: ${f.credito}.`).join('')} Bairros e ruas da rota: Open GTA 6 Map (fbritoferreira), CC BY 4.0. Veículos, missões e troféus: GTA Wiki (CC BY-NC-SA 3.0). Os pontos vêm de bases abertas, atualizadas sozinhas, e cada um mostra de onde veio. Gratuito, sem cadastro obrigatório. Projeto de fã, sem afiliação com a Rockstar Games.
+            {DATASET_SOURCE === 'editor' ? 'Mostrando a sua cópia de trabalho do modo editor. ' : markersData.every(m => m.status === 'exemplo') ? 'Marcações e troféus de demonstração, não verificados no jogo. ' : ''}Mapa oficial de Leonida © Rockstar Games. Mapa detalhado e prédios: gtadb.org e colaboradores (CC BY 4.0).{FONTES.filter(f => f.id !== 'gtadb').map(f => ` Pontos: ${f.credito}.`).join('')} Bairros e ruas da rota: Open GTA 6 Map (fbritoferreira), CC BY 4.0. Veículos, missões e troféus: GTA Wiki (CC BY-NC-SA 3.0). Desempenho de carros e armas: <a href="https://gtatown.com" target="_blank" rel="noopener" className="underline decoration-dotted">GTA Town</a>, lido do jogo (o link de cada um fica na ficha). Referências dos easter eggs: GTA Wiki. Os pontos vêm de bases abertas, atualizadas sozinhas, e cada um mostra de onde veio. Gratuito, sem cadastro obrigatório. Projeto de fã, sem afiliação com a Rockstar Games.
           </p>
         </div>
       </div>
@@ -4428,20 +4685,27 @@ function Sidebar(p: SidebarProps) {
 const TOM_COR: Record<FichaTom, string> = { ok: '#00F0FF', alerta: '#FFB84D', perigo: '#FF4D6D', raro: '#B15CFF', info: '#4CC9F0' };
 const tomDe = (c: FichaCampo, v: string) => { const i = c.opcoes?.indexOf(v) ?? -1; return i >= 0 && c.tons?.[i] ? TOM_COR[c.tons[i]] : undefined; };
 
-export function Foto({ m, alt, className }: { m: Midia; alt: string; className?: string }) {
+export function Foto({ m, alt, className, onFalha }: { m: Midia; alt: string; className?: string; onFalha?(src: string): void }) {
   const [erro, setErro] = useState(false);
   useEffect(() => setErro(false), [m.src]);
+  useEffect(() => { if (erro) onFalha?.(m.src); }, [erro]); // eslint-disable-line react-hooks/exhaustive-deps
   if (erro) return <span className={cx('grid place-items-center bg-[#070913] text-sm text-[#9A98BE]', className)}><ImageIcon size={22} className="mb-1" />Imagem indisponível</span>;
   return <img src={imgSrc(m.src)} alt={alt} loading="lazy" decoding="async" draggable={false} onError={() => setErro(true)} className={className} />;
 }
 
 /** Galeria do pin: capa grande, setas, miniaturas e botão de tela cheia. */
-function Galeria({ midia, titulo, cor, onAmpliar }: { midia: Midia[]; titulo: string; cor: string; onAmpliar(i: number): void }) {
+function Galeria({ midia: todas, titulo, cor, onAmpliar }: { midia: Midia[]; titulo: string; cor: string; onAmpliar(i: number): void }) {
+  // 3.26: foto que não carrega sai da galeria; sem nenhuma, a galeria some (nada de quadro preto "Imagem indisponível")
+  const [falhas, setFalhas] = useState<ReadonlySet<string>>(new Set());
+  useEffect(() => setFalhas(new Set()), [todas]);
+  const falhou = useCallback((src: string) => setFalhas(f => (f.has(src) ? f : new Set(f).add(src))), []);
+  const midia = useMemo(() => todas.filter(f => !falhas.has(f.src)), [todas, falhas]);
   const [i, setI] = useState(0);
   useEffect(() => setI(0), [midia]);
   const n = midia.length, cur = midia[Math.min(i, n - 1)];
   const go = (d: number) => setI(v => (v + d + n) % n);
   const sw = useRef<{ x: number; moved: boolean } | null>(null); // arrastar para os lados troca a foto
+  if (!n || !cur) return null;
   const NAV = 'absolute top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm transition hover:bg-black/75 ' + FOCUS;
   return (
     <div>
@@ -4449,7 +4713,7 @@ function Galeria({ midia, titulo, cor, onAmpliar }: { midia: Midia[]; titulo: st
         onPointerDown={e => { sw.current = { x: e.clientX, moved: false }; }}
         onPointerUp={e => { const s0 = sw.current; if (!s0) return; const dx = e.clientX - s0.x; if (n > 1 && Math.abs(dx) > 40) { s0.moved = true; go(dx < 0 ? 1 : -1); } }}>
         <button className={cx('absolute inset-0 h-full w-full cursor-zoom-in', FOCUS)} onClick={() => { if (sw.current?.moved) { sw.current = null; return; } onAmpliar(i); }} aria-label={`Ampliar foto ${i + 1} de ${n}`}>
-          <Foto m={cur} alt={cur.legenda || titulo} className="h-full w-full object-cover" />
+          <Foto m={cur} alt={cur.legenda || titulo} className="h-full w-full object-cover" onFalha={falhou} />
         </button>
         {n > 1 && <>
           <button className={cx(NAV, 'left-2')} onClick={() => go(-1)} aria-label="Foto anterior"><ChevronLeft size={20} /></button>
@@ -4530,14 +4794,15 @@ function VistaDoLocal({ m, tiles, cor }: { m: MapMarker; tiles: TileSet; cor: st
   );
 }
 /** Foto do jogo e vista do mapa, em abas: com foto, abre na foto; sem foto, abre no mapa (e pede uma foto). */
-function MidiaDoPin({ m, cor, tiles, onAmpliar, onReport }: { m: MapMarker; cor: string; tiles: TileSet | null; onAmpliar(i: number): void; onReport(): void }) {
-  const tem = !!m.midia?.length, mapa = !!tiles && !m.pendente && !m.semLocal;
-  const [aba, setAba] = useState<'foto' | 'mapa'>(tem || !mapa ? 'foto' : 'mapa');
+/** 3.26: a foto só aparece quando existe (sem o quadro "Ainda sem foto"); embaixo, o que aparece nela. */
+function MidiaDoPin({ m, cor, onAmpliar }: { m: MapMarker; cor: string; tiles?: TileSet | null; onAmpliar(i: number): void; onReport?: () => void }) {
+  const tem = !!m.midia?.length;
   const [verAdulto, setVerAdulto] = useState(false);
-  useEffect(() => { setAba(tem || !mapa ? 'foto' : 'mapa'); setVerAdulto(false); }, [m.id]); // eslint-disable-line react-hooks/exhaustive-deps
-  const real = tem ? <Galeria midia={m.midia!} titulo={m.title} cor={cor} onAmpliar={onAmpliar} /> : <SemFoto m={m} cor={cor} onReport={onReport} />;
+  useEffect(() => { setVerAdulto(false); }, [m.id]);
+  if (!tem) return null;
+  const real = <Galeria midia={m.midia!} titulo={m.title} cor={cor} onAmpliar={onAmpliar} />;
   // conteúdo adulto (3.13): a foto fica borrada até a pessoa pedir
-  const foto = tem && m.guia?.adulto && !verAdulto ? (
+  const foto = m.guia?.adulto && !verAdulto ? (
     <div className="relative overflow-hidden rounded-xl" data-foto-adulto>
       <div aria-hidden inert className="pointer-events-none select-none blur-2xl">{real}</div>
       <div className="absolute inset-0 grid place-items-center bg-[#070913]/55 p-3 text-center">
@@ -4546,20 +4811,10 @@ function MidiaDoPin({ m, cor, tiles, onAmpliar, onReport }: { m: MapMarker; cor:
       </div>
     </div>
   ) : real;
-  if (!mapa) return foto;
-  const ABA = (on: boolean) => cx('inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-[13px] font-bold transition', FOCUS, on ? 'bg-[#F4F2FF] text-[#0B0B18]' : 'text-[#C4C2E0] hover:text-[#F4F2FF]');
   return (
     <div data-midia-pin>
-      <div role="tablist" aria-label="Imagens do lugar" className="mb-2 inline-flex gap-1 rounded-xl bg-white/[.06] p-1">
-        <button role="tab" aria-selected={aba === 'foto'} onClick={() => setAba('foto')} className={ABA(aba === 'foto')}><ImageIcon size={14} />{tem ? `Foto do jogo${m.midia!.length > 1 ? ` (${m.midia!.length})` : ''}` : 'Foto do jogo'}</button>
-        <button role="tab" aria-selected={aba === 'mapa'} onClick={() => setAba('mapa')} className={ABA(aba === 'mapa')} data-aba-mapa><MapIcon size={14} />Onde fica no mapa</button>
-      </div>
-      {aba === 'foto' ? foto : <VistaDoLocal m={m} tiles={tiles!} cor={cor} />}
-      {aba === 'mapa' && !tem && (
-        <p className="m-0 mt-2 flex flex-wrap items-center gap-2 text-[13px] text-[#9A98BE]">Ainda sem foto real deste lugar.
-          <button onClick={onReport} className={cx(SMALL_BTN, 'h-7')}><ImageOff size={13} className="text-[#FFB84D]" />Enviar uma foto</button>
-        </p>
-      )}
+      {foto}
+      {m.guia?.naFoto ? <p className="m-0 mt-2 text-[13px] leading-snug text-[#9A98BE]" data-na-foto><b className="text-[#C4C2E0]">Na foto: </b>{m.guia.naFoto}</p> : null}
     </div>
   );
 }
@@ -4590,68 +4845,74 @@ function Selo({ icon: I, cor, children, title, ...rest }: { icon: Icon; cor: str
     </span>
   );
 }
-function GuiaInteracaoView({ m, g, H4, onOpen, onIrVarios }: { m: MapMarker; g: GuiaInteracao; H4: string; onOpen?(id: string): void; onIrVarios?(ids: string[]): void }) {
-  const tipo = TIPOS_ATIVACAO[g.tipoAtivacao], TI = ICONE_TIPO[g.tipoAtivacao], cor = COR_TIPO[g.tipoAtivacao], veiculo = ehVeiculo(m.subcategory);
+/** 3.26: "Vá até o ponto marcado no mapa." sai do passo a passo (o mapa já mostra). */
+export const passoGenerico = (x: string) => /^vá até o ponto marcado( no mapa)?\.?$/i.test(x.trim());
+export const passosUteis = (etapas: string[]) => etapas.filter(x => !passoGenerico(x));
+/** 3.26: passo a passo enxuto: o que você precisa, os passos, o que acontece, o que você ganha, dicas e o que ainda não se sabe. */
+function GuiaInteracaoView({ m, g, H4, onOpen, onIrVarios, cor = '#FF2A85' }: { m: MapMarker; g: GuiaInteracao; H4: string; onOpen?(id: string): void; onIrVarios?(ids: string[]): void; cor?: string }) {
   const p = g.prerequisitos, rr = g.recompensaOuReferencia ?? {};
-  const serie = g.cadeia ? membrosDaCadeia(g.cadeia.id) : [];
-  const outros = serie.filter(x => x.id !== m.id);
   const ligados = (g.ligados ?? []).filter(l => markersData.some(x => x.id === l.id));
   const temRecompensa = !!(rr.recompensa?.length || rr.dinheiro || rr.itens?.length);
+  const etapas = passosUteis(g.etapas);
+  const precisa = [...(g.acesso ? [`Como chegar: ${g.acesso}`] : []), ...(p.itens ?? []), ...(p.outros ?? [])];
+  const temAlgo = etapas.length || precisa.length || rr.desfecho?.length || temRecompensa || rr.referencia || g.dicas?.length || (g.faltaSaber ?? []).length;
+  if (!temAlgo) return null;
   return (
     <div data-guia data-guia-tipo={g.tipoAtivacao}>
-      <h4 className={H4}><ListOrdered size={16} />{veiculo ? 'Como conseguir' : m.subcategory === 'easter' ? 'Como desbloquear' : 'Como acontece'} · passo a passo</h4>
-      <div className="mb-3 flex flex-wrap gap-1.5" data-selos>
-        {g.raridade && <Selo icon={g.raridade.nivel === 'secreto' ? KeyRound : Gem} cor={COR_RARIDADE[g.raridade.nivel]} title={g.raridade.motivos.join(' · ')} data-selo="raridade">{g.raridade.nivel === 'secreto' ? 'Raro · escondido' : 'Raro · variante especial'}</Selo>}
-        <Selo icon={TI} cor={cor} title={tipo.dica} data-selo="tipo">{rotuloTipo(g.tipoAtivacao, m.subcategory)}</Selo>
-        {p.horario && <Selo icon={Clock} cor="#B15CFF" data-selo="horario">{p.horario}</Selo>}
-        {p.clima && <Selo icon={CloudSun} cor="#4CC9F0" data-selo="clima">{p.clima}</Selo>}
-        {p.personagem && <Selo icon={User} cor="#00F0FF" data-selo="personagem">Só com {p.personagem}</Selo>}
-        {rr.dinheiro ? <Selo icon={Coins} cor="#FFB84D" data-selo="dinheiro">Rende {fmtMoney(rr.dinheiro)}</Selo> : null}
-        {rr.custo ? <Selo icon={HandCoins} cor="#FF7B00" data-selo="custo">Pedem até {fmtMoney(rr.custo)}</Selo> : null}
-        {g.cadeia && serie.length > 1 && <Selo icon={Route} cor="#D49BFF" data-selo="cadeia">Série: {g.cadeia.nome}</Selo>}
-      </div>
-      {g.raridade && <p className="m-0 -mt-1.5 mb-3 text-[13px] leading-snug text-[#C4C2E0]" data-motivos><b style={{ color: COR_RARIDADE[g.raridade.nivel] }}>Por que é raro: </b>{g.raridade.motivos.join(' · ')}.</p>}
-      {(p.itens?.length || p.outros?.length || g.acesso) ? (
-        <div className="mb-3 rounded-xl border border-[#FFB84D]/35 bg-[#FFB84D]/[.07] px-3 py-2.5" data-antes>
-          <p className="m-0 mb-1 text-[12px] font-bold uppercase tracking-[.08em] text-[#FFB84D]">Antes de ir</p>
-          <ul className="m-0 grid gap-1 pl-4 text-[15px] leading-snug">
-            {g.acesso ? <li data-acesso><b>Como chegar:</b> {g.acesso}</li> : null}
-            {p.itens?.length ? <li><b>Leve:</b> {p.itens.map(x => x.replace(/^\S/, c => c.toLowerCase())).join(' · ')}</li> : null}
-            {p.outros?.map(x => <li key={x}>{x}</li>)}
-          </ul>
+      {(p.horario || p.clima || p.personagem || rr.dinheiro || rr.custo) ? (
+        <div className="mt-4 flex flex-wrap gap-1.5" data-selos>
+          {p.horario && <Selo icon={Clock} cor="#C4C2E0" data-selo="horario">{p.horario}</Selo>}
+          {p.clima && <Selo icon={CloudSun} cor="#C4C2E0" data-selo="clima">{p.clima}</Selo>}
+          {p.personagem && <Selo icon={User} cor="#C4C2E0" data-selo="personagem">Só com {p.personagem}</Selo>}
+          {rr.dinheiro ? <Selo icon={Coins} cor={FAMILIA.grana.cor} data-selo="dinheiro">Rende {fmtMoney(rr.dinheiro)}</Selo> : null}
+          {rr.custo ? <Selo icon={HandCoins} cor={FAMILIA.grana.cor} data-selo="custo">Pedem até {fmtMoney(rr.custo)}</Selo> : null}
         </div>
       ) : null}
-      <ol className="m-0 grid list-none gap-3 p-0" data-passos>
-        {g.etapas.map((x, i) => (
-          <li key={i} className="grid grid-cols-[30px_1fr] items-start gap-3">
-            <span className="ff-display grid h-[30px] w-[30px] place-items-center rounded-full border border-[#FF2A85]/45 bg-[#FF2A85]/15 text-base text-[#FF2A85]">{i + 1}</span>
-            <span className="pt-1 leading-snug">{x}</span>
-          </li>
-        ))}
-      </ol>
+      {g.raridade && <p className="m-0 mt-3 text-[13px] leading-snug text-[#C4C2E0]" data-motivos><b style={{ color: COR_RARO }}>Por que é raro: </b>{g.raridade.motivos.join(' · ')}.</p>}
+      {precisa.length > 0 && (
+        <div data-antes>
+          <h4 className={H4}>O que você precisa</h4>
+          <ul className="m-0 grid list-none gap-1.5 p-0">
+            {precisa.map(x => <li key={x} className="flex gap-2 text-[14.5px] leading-snug"><span className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: cor }} />{x}</li>)}
+          </ul>
+        </div>
+      )}
+      {etapas.length > 0 && <>
+        <h4 className={H4}>Passo a passo</h4>
+        <ol className="m-0 grid list-none gap-2.5 p-0" data-passos>
+          {etapas.map((x, i) => (
+            <li key={i} className="grid grid-cols-[26px_1fr] items-start gap-2.5">
+              <span className="grid h-[26px] w-[26px] place-items-center rounded-full text-[13px] font-extrabold" style={{ background: corComAlfa(cor, .16), color: cor }}>{i + 1}</span>
+              <span className="pt-0.5 text-[15px] leading-snug">{x}</span>
+            </li>
+          ))}
+        </ol>
+      </>}
       {rr.desfecho?.length ? (
-        <div className="m-0 mt-3 rounded-xl border border-[#00F0FF]/35 bg-[#00F0FF]/[.07] px-3 py-2.5 text-[15px] leading-snug" data-desfecho>
-          <b className="text-[#00F0FF]">{m.subcategory === 'evento' ? 'Desfecho: ' : 'O que acontece: '}</b>{rr.desfecho.join(' ')}
+        <div className="mt-3 flex gap-2.5 rounded-xl bg-white/[.05] px-3 py-2.5 text-[14.5px] leading-snug" data-desfecho>
+          <Sparkle size={17} className="mt-0.5 shrink-0" style={{ color: cor }} /><span><b>O que acontece: </b>{rr.desfecho.join(' ')}</span>
         </div>
       ) : null}
       {temRecompensa && (
-        <div className="mt-3 rounded-xl border border-[#FFB84D]/40 bg-[#FFB84D]/[.08] px-3 py-2.5 text-[15px] leading-snug" data-recompensa>
-          <p className="m-0 mb-1 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[.08em] text-[#FFB84D]"><Gift size={14} />Recompensa</p>
-          {rr.recompensa?.map(x => <p key={x} className="m-0">{x}</p>)}
-          {rr.dinheiro && !rr.recompensa?.some(x => x.includes('$')) ? <p className="m-0">Até {fmtMoney(rr.dinheiro)}, segundo a fonte.</p> : null}
+        <div data-recompensa>
+          <h4 className={H4}>O que você ganha</h4>
+          {rr.recompensa?.map(x => <p key={x} className="m-0 text-[14.5px] leading-snug">{x}</p>)}
+          {rr.dinheiro && !rr.recompensa?.some(x => x.includes('$')) ? <p className="m-0 text-[14.5px]">Até {fmtMoney(rr.dinheiro)}, segundo a fonte.</p> : null}
           {rr.itens?.length ? (
-            <div className="mt-1.5 flex flex-wrap gap-1.5">
-              {rr.itens.map(x => { const l = ligados.find(y => y.titulo === x); return l && onOpen
-                ? <button key={x} onClick={() => onOpen(l.id)} className={cx(SMALL_BTN, 'h-auto min-h-8 py-1 text-left')} data-ligado={l.id}><Award size={13} />{x}<ChevronRight size={13} /></button>
-                : <span key={x} className="inline-flex items-center gap-1.5 text-[14px]"><Award size={13} className="text-[#FFB84D]" />{x}</span>; })}
-            </div>
+            <ul className="m-0 mt-1 grid list-none gap-0.5 p-0">
+              {rr.itens.map(x => { const l = ligados.find(y => y.titulo === x), alvo = l ? markersData.find(y => y.id === l.id) : undefined; return alvo && onOpen
+                ? <li key={x}><button onClick={() => onOpen(alvo.id)} className={cx('flex w-full items-center gap-2.5 rounded-xl px-1.5 py-1.5 text-left hover:bg-white/5', FOCUS)} data-ligado={alvo.id}>
+                    <IconeDoPin m={alvo} size={28} /><span className="min-w-0 flex-1"><b className="block truncate text-[14.5px]">{x}</b><small className="block truncate text-[12.5px] text-[#9A98BE]">{SUB[alvo.subcategory].label}</small></span><ChevronRight size={15} className="shrink-0 text-[#9A98BE]" />
+                  </button></li>
+                : <li key={x} className="flex items-center gap-2 px-1.5 py-1 text-[14.5px]"><Award size={15} style={{ color: cor }} />{x}</li>; })}
+            </ul>
           ) : null}
         </div>
       )}
       {rr.referencia && (
         <div className="mt-3 text-[14px] leading-snug text-[#C4C2E0]" data-referencia>
           <p className="m-0"><b className="text-[#F4F2FF]">Referência: </b>{rr.referencia}
-            {rr.confirmada === false && <span className="ml-1.5 inline-block rounded-full border border-[#B15CFF]/50 bg-[#B15CFF]/10 px-2 py-0.5 align-middle text-[12px] font-semibold text-[#D49BFF]">teoria, não confirmada</span>}
+            {rr.confirmada === false && <span className="ml-1.5 inline-block rounded-full border border-white/20 px-2 py-0.5 align-middle text-[12px] font-semibold text-[#C4C2E0]">teoria, não confirmada</span>}
           </p>
           {rr.explicacao && <p className="m-0 mt-1 text-[13px] text-[#9A98BE]">{rr.explicacao}</p>}
         </div>
@@ -4663,44 +4924,23 @@ function GuiaInteracaoView({ m, g, H4, onOpen, onIrVarios }: { m: MapMarker; g: 
         </div>
       ) : null}
       {g.dicas?.length ? <ul className="m-0 mt-3 grid gap-1 pl-4 text-[14px] leading-snug text-[#C4C2E0]">{g.dicas.map(x => <li key={x}><b className="text-[#F4F2FF]">Dica: </b>{x}</li>)}</ul> : null}
-      {g.alertas?.length ? <div className="mt-3 grid gap-1.5" data-alertas>{g.alertas.map(x => <p key={x} className="m-0 flex gap-2 rounded-xl border border-[#FF7B00]/40 bg-[#FF7B00]/[.08] px-3 py-2 text-[14px] leading-snug"><TriangleAlert size={16} className="mt-0.5 shrink-0 text-[#FF7B00]" />{x}</p>)}</div> : null}
-      {g.cadeia && outros.length > 0 && (
-        <div className="mt-3 rounded-xl border border-[#D49BFF]/35 bg-[#B15CFF]/[.07] px-3 py-2.5" data-cadeia>
-          <p className="m-0 flex flex-wrap items-center gap-2 text-[14px]"><Route size={15} className="text-[#D49BFF]" /><span className="min-w-0 flex-1">Faz parte de <b>{g.cadeia.nome}</b> · {serie.length} pontos</span>
-            {onIrVarios && <button onClick={() => onIrVarios(serie.map(x => x.id))} className={cx(SMALL_BTN, 'h-7')}><MapPin size={13} />Ver a série</button>}
-          </p>
-          {onOpen && (
-            <ul className="m-0 mt-1.5 grid list-none gap-0.5 p-0">
-              {outros.slice(0, 6).map(x => (
-                <li key={x.id}><button onClick={() => onOpen(x.id)} className={cx('flex w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left text-[14px] transition hover:bg-white/5', FOCUS)}>
-                  <IconeDoPin m={x} cor={CATEGORY[x.category].color} size={22} /><span className="min-w-0 flex-1 truncate">{x.title}</span><ChevronRight size={14} className="shrink-0 text-[#9A98BE]" />
-                </button></li>
-              ))}
-              {outros.length > 6 && <li className="px-1.5 text-[13px] text-[#9A98BE]">e mais {outros.length - 6}…</li>}
-            </ul>
-          )}
-        </div>
-      )}
       {(() => {
         const outrosLig = ligados.filter(l => !(rr.itens ?? []).includes(l.titulo));
         if (!outrosLig.length || !onOpen) return null;
         return (
-          <div className="mt-3 rounded-xl border border-white/10 bg-white/[.03] px-3 py-2.5" data-ligados>
-            <p className="m-0 flex flex-wrap items-center gap-2 text-[14px]"><LinkIcon size={15} className="text-[#7FE3F7]" /><span className="min-w-0 flex-1"><b>Pontos ligados</b> · {outrosLig.length}</span>
-              {onIrVarios && <button onClick={() => onIrVarios([m.id, ...outrosLig.map(l => l.id)])} className={cx(SMALL_BTN, 'h-7')}><MapPin size={13} />Ver no mapa</button>}
-            </p>
-            <ul className="m-0 mt-1.5 grid list-none gap-0.5 p-0">
-              {outrosLig.slice(0, 8).map(l => { const x = markersData.find(y => y.id === l.id)!; return (
-                <li key={l.id}><button onClick={() => onOpen(l.id)} className={cx('flex w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left text-[14px] transition hover:bg-white/5', FOCUS)}>
-                  <IconeDoPin m={x} cor={CATEGORY[x.category].color} size={22} /><span className="min-w-0 flex-1 truncate">{l.titulo}</span><ChevronRight size={14} className="shrink-0 text-[#9A98BE]" />
+          <div data-ligados>
+            <h4 className={H4}>Pontos ligados</h4>
+            <ul className="m-0 grid list-none gap-0.5 p-0">
+              {outrosLig.slice(0, 6).map(l => { const x = markersData.find(y => y.id === l.id)!; return (
+                <li key={l.id}><button onClick={() => onOpen(l.id)} className={cx('flex w-full items-center gap-2.5 rounded-xl px-1.5 py-1.5 text-left hover:bg-white/5', FOCUS)}>
+                  <IconeDoPin m={x} size={26} /><span className="min-w-0 flex-1 truncate text-[14.5px] font-semibold">{l.titulo}</span><ChevronRight size={15} className="shrink-0 text-[#9A98BE]" />
                 </button></li>); })}
-              {outrosLig.length > 8 && <li className="px-1.5 text-[13px] text-[#9A98BE]">e mais {outrosLig.length - 8}…</li>}
             </ul>
+            {onIrVarios && outrosLig.length > 1 && <button onClick={() => onIrVarios([m.id, ...outrosLig.map(l => l.id)])} className={cx(SMALL_BTN, 'mt-1.5 h-8')}><MapPin size={13} />Ver os {outrosLig.length + 1} no mapa</button>}
           </div>
         );
       })()}
       <ComunidadeConta m={m} perguntas={g.faltaSaber ?? []} />
-      <p className="m-0 mt-2 text-[12px] leading-snug text-[#7E7CA3]">{g.curado ? 'Passo a passo revisado à mão a partir das fontes abertas.' : 'Passo a passo montado frase a frase a partir do texto da fonte, sem inventar o que ela não diz.'}</p>
     </div>
   );
 }
@@ -4714,7 +4954,7 @@ const TEMA: Record<string, { id: string; label: string; dica: string }> = Object
 /** Tema principal do easter egg (o 1º da lista), ou vazio. */
 export const temaDoPin = (m: MapMarker) => m.guia?.temas?.[0] ?? '';
 /* o que só enche a lista "no mesmo lugar": caixa eletrônico, carregador, ponto de ônibus, cesta, ponte, posto, prédio com nome */
-const SO_ENCHE = new Set(['atm', 'recarga', 'onibus', 'basquete', 'ponte', 'posto', 'predio']);
+const SO_ENCHE = new Set(['atm', 'recarga', 'onibus', 'basquete', 'ponte', 'posto', 'predio']); // os que saíram na 3.25 ficam aqui por segurança (cópia antiga dos dados)
 /** Pontos da base colados a este (até 3 unidades do mapa): cartas, cofres, armas, meteoritos, veículos, revistas… */
 export function noMesmoLugar(m: MapMarker, base: MapMarker[] = markersData, raio = 3): MapMarker[] {
   if (m.pendente || m.semLocal) return [];
@@ -4737,14 +4977,13 @@ function maisPerto(m: MapMarker, teste: (x: MapMarker) => boolean): MapMarker | 
  * Onde fica e o que mais tem no lugar (3.13 nos easter eggs; 3.14 em todo ponto com guia: eventos e veículos também).
  * Nos easter eggs vêm ainda o tema, o que aparece na foto, o contexto, os serviços perto e os outros segredos.
  */
+/** 3.26: o que o easter egg tem de próprio: temas, o lugar perto, o equipamento que precisa, a história (aberta) e os segredos por perto. */
 function SobreOPonto({ m, H4, onOpen, onIrVarios }: { m: MapMarker; H4: string; onOpen?(id: string): void; onIrVarios?(ids: string[]): void }) {
   const g = m.guia;
   if (!g || m.pendente || m.semLocal) return null;
-  const ee = m.subcategory === 'easter';
+  const ee = m.subcategory === 'easter', cor = familiaDoPin(m).cor;
   const temas = g.temas ?? [], lugar = g.local?.lugar, lugarNoMapa = !!lugar?.id && markersData.some(x => x.id === lugar.id);
-  // o que já aparece no passo a passo (pontos ligados e a série) não se repete aqui
   const jaNoGuia = new Set([...(g.ligados ?? []).map(l => l.id), ...(g.cadeia ? membrosDaCadeia(g.cadeia.id).map(x => x.id) : []), lugar?.id ?? '']);
-  const junto = noMesmoLugar(m).filter(x => !jaNoGuia.has(x.id));
   const vizinhos = ee ? segredosPerto(m).filter(x => !jaNoGuia.has(x.m.id)).slice(0, 4) : [];
   const submerso = temas.includes('submerso'), arma = (g.prerequisitos.itens ?? []).some(x => /faca|arma/i.test(x));
   const servicos = ([
@@ -4752,80 +4991,80 @@ function SobreOPonto({ m, H4, onOpen, onIrVarios }: { m: MapMarker; H4: string; 
     submerso ? ['marina', 'Marina mais perto', Anchor, maisPerto(m, x => x.subcategory === 'marina')] : null,
     arma ? ['armas', 'Loja de armas mais perto', Target, maisPerto(m, x => x.subcategory === 'loja-armas')] : null,
   ] as ([string, string, Icon, MapMarker | null] | null)[]).filter((x): x is [string, string, Icon, MapMarker] => !!x?.[3]);
-  const LINHA = cx('flex w-full items-center gap-3 rounded-xl px-2 py-1.5 text-left transition hover:bg-white/5', FOCUS);
-  const onde = ondeFica(m);
-  if (!ee && !lugar && !junto.length && !onde) return null;
+  const historia = g.contexto ?? [];
+  if (!temas.length && !lugar && !servicos.length && !historia.length && !vizinhos.length) return null;
   return (
     <div data-sobre-ponto {...(ee ? { 'data-sobre-ee': '' } : {})}>
       {temas.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-1.5" data-temas>
-          {temas.map(t => TEMA[t] && <Selo key={t} icon={ICONE_TEMA[t] ?? Sparkles} cor={COR_TEMA[t] ?? '#E040FB'} title={TEMA[t].dica} data-tema={t}>{TEMA[t].label}</Selo>)}
+          {temas.map(t => TEMA[t] && <Selo key={t} icon={ICONE_TEMA[t] ?? Sparkles} cor={COR_TEMA[t] ?? cor} title={TEMA[t].dica} data-tema={t}>{TEMA[t].label}</Selo>)}
         </div>
       )}
-      <div className="mt-3 rounded-xl border border-[#4CC9F0]/30 bg-[#4CC9F0]/[.06] px-3 py-2.5" data-onde-fica>
-        <p className="m-0 mb-1 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[.08em] text-[#4CC9F0]"><MapPinned size={14} />Onde fica</p>
-        <p className="m-0 text-[15px] leading-snug">{onde || 'Região ainda sem nome na base'}</p>
-        {lugar && (
-          <p className="m-0 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14.5px] leading-snug" data-lugar>
-            <span>{lugar.junto ? 'Fica em: ' : 'Perto de: '}<b>{lugar.nome}</b></span>
-            {lugarNoMapa && onOpen && <button onClick={() => onOpen(lugar.id!)} className={cx(SMALL_BTN, 'h-7')}>Ver o lugar<ChevronRight size={13} /></button>}
-          </p>
-        )}
-        {lugar?.inspirado && <p className="m-0 mt-1 text-[13px] leading-snug text-[#9A98BE]" data-inspirado>Esse lugar é inspirado em <b className="font-semibold text-[#C4C2E0]">{lugar.inspirado}</b>, segundo a Open GTA 6 Map.</p>}
-        {servicos.length > 0 && onOpen && (
-          <div className="mt-2 flex flex-wrap gap-1.5" data-servicos>
-            {servicos.map(([k, label, I, x]) => (
-              <button key={k} onClick={() => onOpen(x.id)} className={cx(SMALL_BTN, 'h-auto min-h-8 py-1 text-left')} data-servico={k}><I size={13} />{label}: {k === 'mergulho' ? (x.ficha?.endereco ? String(x.ficha.endereco) : ondeFica(x)) : x.title}<ChevronRight size={13} /></button>
-            ))}
-          </div>
-        )}
-      </div>
-      {g.naFoto && m.midia?.length ? (
-        <p className="m-0 mt-3 flex gap-2 text-[14.5px] leading-snug text-[#C4C2E0]" data-na-foto><Camera size={16} className="mt-0.5 shrink-0 text-[#7FE3F7]" /><span><b className="text-[#F4F2FF]">Na foto: </b>{g.naFoto}</span></p>
-      ) : null}
-      {g.contexto?.length ? (
-        <div className="mt-3 rounded-xl border border-[#A3E635]/30 bg-[#A3E635]/[.06] px-3 py-2.5" data-contexto>
-          <p className="m-0 mb-1 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[.08em] text-[#A3E635]"><Lightbulb size={14} />Por trás do segredo</p>
-          {g.contexto.map(x => <p key={x} className="m-0 mt-1.5 text-[14.5px] leading-snug first-of-type:mt-0">{x}</p>)}
-          <p className="m-0 mt-2 text-[12px] leading-snug text-[#9A98BE]">Contexto escrito pelo O Corre: o filme, a lenda ou o lugar real por trás do segredo, e o que os pontos ligados da base contam.</p>
+      {(lugar || servicos.length > 0) && (
+        <div className="mt-3 grid gap-1.5" data-onde-fica>
+          {lugar && (
+            <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14.5px] leading-snug" data-lugar>
+              <MapPinned size={15} className="shrink-0" style={{ color: cor }} /><span>{lugar.junto ? 'Fica em ' : 'Perto de '}<b>{lugar.nome}</b></span>
+              {lugarNoMapa && onOpen && <button onClick={() => onOpen(lugar.id!)} className={cx(SMALL_BTN, 'h-7')}>Ver o lugar<ChevronRight size={13} /></button>}
+            </p>
+          )}
+          {lugar?.inspirado && <p className="m-0 text-[13px] leading-snug text-[#9A98BE]" data-inspirado>Inspirado em <b className="font-semibold text-[#C4C2E0]">{lugar.inspirado}</b>, segundo a Open GTA 6 Map.</p>}
+          {servicos.length > 0 && onOpen && (
+            <div className="flex flex-wrap gap-1.5" data-servicos>
+              {servicos.map(([k, label, I, x]) => (
+                <button key={k} onClick={() => onOpen(x.id)} className={cx(SMALL_BTN, 'h-auto min-h-8 py-1 text-left')} data-servico={k}><I size={13} />{label}: {k === 'mergulho' ? (x.ficha?.endereco ? String(x.ficha.endereco) : ondeFica(x)) : x.title}<ChevronRight size={13} /></button>
+              ))}
+            </div>
+          )}
         </div>
-      ) : null}
-      {junto.length > 0 && onOpen && (
-        <div data-mesmo-lugar>
-          <h4 className={H4}><Boxes size={16} />No mesmo lugar · {junto.length}</h4>
+      )}
+      {historia.length > 0 && (
+        <section data-contexto aria-label="A história">
+          <h4 className={H4}>A história</h4>
+          {historia.map(x => <p key={x} className="m-0 mt-2 text-[15px] leading-relaxed text-[#E6E4F5] first-of-type:mt-0">{x}</p>)}
+        </section>
+      )}
+      {vizinhos.length > 0 && onOpen && (
+        <div data-segredos-perto>
+          <h4 className={H4}>Outros segredos por perto</h4>
           <ul className="m-0 grid min-w-0 list-none grid-cols-[minmax(0,1fr)] gap-0.5 p-0">
-            {junto.slice(0, 8).map(x => (
+            {vizinhos.map(({ m: x, d }) => (
               <li key={x.id}>
-                <button onClick={() => onOpen(x.id)} className={LINHA}>
-                  <IconeDoPin m={x} cor={CATEGORY[x.category].color} size={26} />
-                  <span className="min-w-0 flex-1"><b className="block truncate text-[15px] font-semibold">{x.title}</b><small className="block truncate text-[13px] text-[#9A98BE]">{SUB[x.subcategory].label}{x.description ? ` · ${x.description}` : ''}</small></span>
-                  <ChevronRight size={16} className="shrink-0 text-[#9A98BE]" />
+                <button onClick={() => onOpen(x.id)} className={cx('flex w-full items-center gap-2.5 rounded-xl px-1.5 py-1.5 text-left hover:bg-white/5', FOCUS)}>
+                  <IconeDoPin m={x} size={26} />
+                  <span className="min-w-0 flex-1"><b className="block truncate text-[14.5px] font-semibold">{x.title}</b><small className="block truncate text-[12.5px] text-[#9A98BE]">{d <= 16 ? 'Bem perto' : 'Perto'} · {TEMA[temaDoPin(x)]?.label ?? 'Easter egg'}</small></span>
+                  <ChevronRight size={15} className="shrink-0 text-[#9A98BE]" />
                 </button>
               </li>
             ))}
           </ul>
-          <p className="m-0 mt-1.5 flex flex-wrap items-center gap-2 text-[13px] text-[#9A98BE]">
-            {junto.length > 8 ? `Os 8 mais perto de ${junto.length} pontos colados a este.` : `Pontos da base colados a ${ee ? 'este segredo' : 'este ponto'}.`}
-            {onIrVarios && <button onClick={() => onIrVarios([m.id, ...junto.map(x => x.id)])} className={cx(SMALL_BTN, 'h-7')}><MapPin size={13} />Ver no mapa</button>}
-          </p>
+          {onIrVarios && <button onClick={() => onIrVarios([m.id, ...vizinhos.map(x => x.m.id)])} className={cx(SMALL_BTN, 'mt-1.5 h-8')}><MapPin size={13} />Fazer os {vizinhos.length + 1} de uma vez</button>}
         </div>
       )}
-      {vizinhos.length > 0 && onOpen && (
-        <div data-segredos-perto>
-          <h4 className={H4}><Egg size={16} />Outros segredos por perto</h4>
-          <ul className="m-0 grid min-w-0 list-none grid-cols-[minmax(0,1fr)] gap-0.5 p-0">
-            {vizinhos.map(({ m: x, d }) => { const t = temaDoPin(x), I = ICONE_TEMA[t] ?? Egg, c = COR_TEMA[t] ?? '#E040FB'; return (
-              <li key={x.id}>
-                <button onClick={() => onOpen(x.id)} className={LINHA}>
-                  <span className="grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full" style={{ background: `${c}26`, color: c }}><I size={14} /></span>
-                  <span className="min-w-0 flex-1"><b className="block truncate text-[15px] font-semibold">{x.title}</b><small className="block truncate text-[13px] text-[#9A98BE]">{d <= 16 ? 'Bem perto' : 'Perto'} · {TEMA[t]?.label ?? 'Easter egg'}</small></span>
-                  <ChevronRight size={16} className="shrink-0 text-[#9A98BE]" />
-                </button>
-              </li>); })}
-          </ul>
-          {onIrVarios && <p className="m-0 mt-1.5"><button onClick={() => onIrVarios([m.id, ...vizinhos.map(x => x.m.id)])} className={cx(SMALL_BTN, 'h-7')}><MapPin size={13} />Fazer os {vizinhos.length + 1} de uma vez</button></p>}
-        </div>
-      )}
+    </div>
+  );
+}
+/** 3.26: outros pontos colados a este (o mesmo lugar), sem repetir o que já aparece no passo a passo. */
+function AquiTambem({ m, H4, onOpen, onIrVarios }: { m: MapMarker; H4: string; onOpen?(id: string): void; onIrVarios?(ids: string[]): void }) {
+  const g = m.guia;
+  const ja = new Set([...(g?.ligados ?? []).map(l => l.id), ...(g?.cadeia ? membrosDaCadeia(g.cadeia.id).map(x => x.id) : []), g?.local?.lugar?.id ?? '']);
+  const junto = noMesmoLugar(m).filter(x => !ja.has(x.id) && !(x.title === m.title && x.subcategory === m.subcategory));
+  if (!junto.length || !onOpen) return null;
+  return (
+    <div data-mesmo-lugar>
+      <h4 className={H4}>Aqui também</h4>
+      <ul className="m-0 grid min-w-0 list-none grid-cols-[minmax(0,1fr)] gap-0.5 p-0">
+        {junto.slice(0, 4).map(x => (
+          <li key={x.id}>
+            <button onClick={() => onOpen(x.id)} className={cx('flex w-full items-center gap-2.5 rounded-xl px-1.5 py-1.5 text-left hover:bg-white/5', FOCUS)}>
+              <IconeDoPin m={x} size={28} />
+              <span className="min-w-0 flex-1"><b className="block truncate text-[14.5px] font-semibold">{x.title}</b><small className="block truncate text-[12.5px] text-[#9A98BE]">{SUB[x.subcategory].item ?? SUB[x.subcategory].label}</small></span>
+              <ChevronRight size={15} className="shrink-0 text-[#9A98BE]" />
+            </button>
+          </li>
+        ))}
+      </ul>
+      {junto.length > 4 && onIrVarios && <button onClick={() => onIrVarios([m.id, ...junto.map(x => x.id)])} className={cx(SMALL_BTN, 'mt-1.5 h-8')}><MapPin size={13} />Ver os {junto.length + 1} no mapa</button>}
     </div>
   );
 }
@@ -4867,13 +5106,27 @@ function TelaCheia({ midia, inicio, titulo, onClose }: { midia: Midia[]; inicio:
 }
 
 /** Faixa com os números principais da ficha (ex.: venda, registro, rastreador). */
+/** 3.26: campos que sobem para o topo da ficha (só o que se sabe; o código do cofre aparece grande, à parte). */
+function destaquesDe(m: MapMarker) {
+  const ficha = m.ficha ?? {}, primeiro = ['ganho', 'nivel', 'tipo'];
+  const campos = fichaCampos(m.category).filter(c => c.destaque && c.id !== 'codigo' && temValor(ficha[c.id]))
+    .sort((a, b) => Number(primeiro.includes(b.id)) - Number(primeiro.includes(a.id)));
+  const listas = campos.filter(c => c.tipo === 'lista' && Array.isArray(ficha[c.id])), itens = campos.filter(c => !listas.includes(c)).slice(0, 4);
+  return { listas, itens };
+}
+/** 3.26: o que a ficha completa não repete (já está no topo, no código do cofre, no cabeçalho ou no "Rende" do guia). */
+export function camposJaMostrados(m: MapMarker): Set<string> {
+  const { listas, itens } = destaquesDe(m);
+  const fora = new Set<string>([...listas, ...itens].map(c => c.id));
+  fora.add('codigo'); fora.add('endereco');
+  const rr = m.guia ? guiaComFichaDoJogo(m, m.guia).recompensaOuReferencia : undefined;
+  // o guia já diz quanto rende e o que se ganha
+  if (rr?.dinheiro || rr?.recompensa?.length || rr?.itens?.length) for (const c of fichaCampos(m.category)) if (c.tipo === 'dinheiro' || c.id === 'recompensa') fora.add(c.id);
+  return fora;
+}
 function FichaDestaques({ m }: { m: MapMarker }) {
   const ficha = m.ficha ?? {};
-  // roubo sempre diz quanto rende e a segurança (o que não se sabe aparece como "a confirmar")
-  const obrigatorios = m.category === 'roubos' && m.subcategory !== 'receptador' ? ['ganho', 'nivel'] : [];
-  const campos = fichaCampos(m.category).filter(c => c.destaque && (temValor(ficha[c.id]) || obrigatorios.includes(c.id)))
-    .sort((a, b) => Number(obrigatorios.includes(b.id)) - Number(obrigatorios.includes(a.id)));
-  const listas = campos.filter(c => c.tipo === 'lista' && Array.isArray(ficha[c.id])), itens = campos.filter(c => !listas.includes(c)).slice(0, 4);
+  const { listas, itens } = destaquesDe(m);
   if (!itens.length && !listas.length) return null;
   return (
     <>
@@ -4885,7 +5138,7 @@ function FichaDestaques({ m }: { m: MapMarker }) {
         </div>
       </div>
     ))}
-    {itens.length > 0 && <div className={cx('mt-3 grid gap-1.5', itens.length === 1 ? 'grid-cols-1' : itens.length === 3 ? 'grid-cols-3' : 'grid-cols-2')}>
+    {itens.length > 0 && <div className={cx('mt-3 grid gap-1.5', itens.length === 1 ? 'grid-cols-1' : itens.length === 3 && itens.every(c => fichaTexto(c, ficha[c.id]!).length <= 9) ? 'grid-cols-3' : 'grid-cols-2')}>
       {itens.map(c => {
         const v = ficha[c.id];
         if (!temValor(v)) return (
@@ -4897,8 +5150,8 @@ function FichaDestaques({ m }: { m: MapMarker }) {
         const txt = fichaTexto(c, v!), cor = typeof v === 'string' ? tomDe(c, v) : undefined;
         return (
           <div key={c.id} className="min-w-0 rounded-xl border border-[#272B4D] bg-white/[.04] px-3 py-2">
-            <small className="block truncate text-[12px] leading-tight text-[#C4C2E0]">{c.label}</small>
-            <span className="mt-0.5 flex items-center gap-1.5 truncate text-[17px] font-bold tabular-nums" style={cor ? { color: cor } : undefined} title={txt}>
+            <small className="block text-[12px] leading-tight text-[#C4C2E0]">{c.label}</small>
+            <span className="mt-0.5 flex items-center gap-1.5 text-[16px] font-bold leading-tight tabular-nums [overflow-wrap:anywhere]" style={cor ? { color: cor } : undefined} title={txt}>
               {cor && <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: cor }} />}{txt}
             </span>
           </div>
@@ -4924,17 +5177,14 @@ function FichaValorView({ c, v }: { c: FichaCampo; v: FichaValor }) {
 
 /** Ficha completa: grupos com barras de desempenho, campos e o que ainda falta. */
 function FichaView({ m, H4, onReport }: { m: MapMarker; H4: string; onReport(): void }) {
-  const grupos = FICHAS[m.category] ?? [], ficha = m.ficha ?? {};
-  const todos = grupos.flatMap(g => g.campos), feitos = todos.filter(c => temValor(ficha[c.id]));
-  const faltam = todos.filter(c => !temValor(ficha[c.id]));
-  const [verFaltam, setVerFaltam] = useState(false);
-  useEffect(() => setVerFaltam(false), [m.id]);
+  const grupos = gruposDaFicha(m.category, m.subcategory), ficha = m.ficha ?? {};
+  const todos = grupos.flatMap(g => g.campos);
   if (!todos.length) return null;
-  const pct = Math.round((feitos.length / todos.length) * 100);
+  const fora = camposJaMostrados(m);
   return (
     <>
       {grupos.map(g => {
-        const cs = g.campos.filter(c => temValor(ficha[c.id]));
+        const cs = g.campos.filter(c => temValor(ficha[c.id]) && !fora.has(c.id));
         if (!cs.length) return null;
         const barras = cs.filter(c => c.tipo === 'barra' && typeof ficha[c.id] === 'number'), outros = cs.filter(c => !barras.includes(c));
         return (
@@ -4949,7 +5199,7 @@ function FichaView({ m, H4, onReport }: { m: MapMarker; H4: string; onReport(): 
                       <span className="text-[14px] text-[#C4C2E0]">{c.label}</span>
                       <b className="text-[15px] tabular-nums">{DEC1.format(v)}<span className="text-[12px] font-normal text-[#9A98BE]">/{max}</span></b>
                       <span className="col-span-2 h-2 overflow-hidden rounded-full bg-white/10" role="meter" aria-valuemin={0} aria-valuemax={max} aria-valuenow={v} aria-label={c.label}>
-                        <span className="block h-full rounded-full sunset-bg" style={{ width: `${w}%` }} />
+                        <span className="block h-full rounded-full" style={{ width: `${w}%`, background: familiaDoPin(m).cor }} />
                       </span>
                     </div>
                   );
@@ -4969,28 +5219,16 @@ function FichaView({ m, H4, onReport }: { m: MapMarker; H4: string; onReport(): 
                 })}
               </dl>
             )}
+            {g.gtatown && m.dadosGtaTown && barras.length > 0 && (
+              // a licença do GTA Town pede este texto, visível, como link normal para a página do registro (3.24)
+              <p className="m-0 mt-1.5 text-right text-[12px] text-[#9A98BE]" data-credito-gtatown>
+                <a href={m.dadosGtaTown} target="_blank" rel="noopener" referrerPolicy="no-referrer-when-downgrade" className="underline decoration-dotted underline-offset-2 hover:text-[#F4F2FF]">Data: GTA Town</a>
+              </p>
+            )}
           </section>
         );
       })}
-      <div className="mt-4 rounded-xl border border-dashed border-[#272B4D] px-3 py-2.5">
-        <div className="flex items-center justify-between gap-3 text-[13px]">
-          <span className="text-[#C4C2E0]">Ficha: <b className="text-[#F4F2FF] tabular-nums">{feitos.length}</b> de {todos.length} campos</span>
-          {faltam.length > 0 && (
-            <button onClick={() => setVerFaltam(v => !v)} aria-expanded={verFaltam} className={cx('inline-flex items-center gap-1 font-semibold text-[#4CC9F0] hover:text-[#F4F2FF]', FOCUS)}>
-              {verFaltam ? 'Esconder' : 'O que falta'}<ChevronDown size={14} className={cx('transition', verFaltam && 'rotate-180')} />
-            </button>
-          )}
-        </div>
-        <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-white/10"><span className="block h-full rounded-full bg-[#00F0FF]" style={{ width: `${pct}%` }} /></span>
-        {verFaltam && (
-          <div className="mt-2.5">
-            <p className="m-0 flex flex-wrap gap-1">{faltam.map(c => <span key={c.id} className="rounded-full border border-[#272B4D] px-2 py-0.5 text-[12px] text-[#C4C2E0]">{c.label}</span>)}</p>
-            <button onClick={onReport} className={cx('mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#FFB84D] underline underline-offset-4 hover:text-[#F4F2FF]', FOCUS)}>
-              <ClipboardPen size={14} />Sabe algum desses dados? Envie para a gente
-            </button>
-          </div>
-        )}
-      </div>
+      {/* 3.26: o contador "Ficha: X de Y campos" e a lista do que falta foram para "Reportar problema" (menu ⋯) */}
     </>
   );
 }
@@ -5026,13 +5264,10 @@ function VeiculoNoMapa({ m, H4, onOpen, onIr, onIrVarios }: { m: MapMarker; H4: 
   }
   const v = veiculoDoPin(m.id);
   if (!v) return null;
-  const foto = v.midia?.[0];
+  // 3.26: o cartão do catálogo virou um link pequeno
   return (
-    <button onClick={() => onOpen?.(v.id)} className={cx('mt-3 grid w-full grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-[#22D3EE]/40 bg-[#22D3EE]/[.06] p-2 text-left hover:border-[#22D3EE]', FOCUS)}>
-      <span className="grid h-10 w-16 place-items-center overflow-hidden rounded-lg bg-[#22D3EE]/10 text-[#22D3EE]">{foto ? <Foto m={foto} alt="" className="h-full w-full object-cover" /> : <Car size={18} />}</span>
-      <span className="min-w-0"><small className="block text-[12px] text-[#9A98BE]">Ficha no catálogo</small><span className="block truncate text-[15px] font-semibold">{v.title}</span>
-        {v.ficha?.classe ? <span className="block truncate text-[12px] text-[#C4C2E0]">{String(v.ficha.classe)}</span> : null}</span>
-      <ChevronRight size={18} className="text-[#22D3EE]" />
+    <button onClick={() => onOpen?.(v.id)} data-catalogo-link className={cx('mt-3 flex w-full items-center gap-2 rounded-lg text-left text-[13px] font-bold text-[#7FE3F7] underline-offset-4 hover:underline', FOCUS)}>
+      <Car size={15} className="shrink-0" /><span className="min-w-0 flex-1">Ver {v.title} no catálogo de veículos{v.ficha?.classe ? <span className="font-medium text-[#9A98BE]"> · {String(v.ficha.classe)}</span> : null}</span><ChevronRight size={14} className="shrink-0" />
     </button>
   );
 }
@@ -5077,6 +5312,7 @@ function FichaDoJogoCard({ m }: { m: MapMarker }) {
   const marca = String(modelo?.ficha?.fabricante ?? m.ficha?.fabricante ?? '');
   const nome = modelo ? modelo.title : m.title;
   const faltam = CAMPOS_DO_JOGO.filter(([k]) => !temValorJogo(valores[k])).length;
+  if (faltam === CAMPOS_DO_JOGO.length) return null; // 3.26: sem nenhum campo conhecido, a ficha do jogo não aparece (nada de "a conferir")
   return (
     <div className="mt-3 overflow-hidden rounded-xl border border-white/15 bg-[#E9E6DA]/[.06]" data-ficha-jogo data-faltam={faltam}>
       <div className="flex items-center justify-between gap-2 bg-gradient-to-r from-[#4C4F9A] to-[#3A3D7E] px-3 py-2">
@@ -5084,7 +5320,7 @@ function FichaDoJogoCard({ m }: { m: MapMarker }) {
         <span className="shrink-0 rounded-full bg-black/25 px-2 py-0.5 text-[11px] font-bold uppercase tracking-[.08em] text-[#C9CBF4]">Ficha do jogo</span>
       </div>
       <dl className="m-0 divide-y divide-white/10 px-3">
-        {CAMPOS_DO_JOGO.map(([k, label, I]) => {
+        {CAMPOS_DO_JOGO.filter(([k]) => temValorJogo(valores[k])).map(([k, label, I]) => {
           const v = valores[k], ok = temValorJogo(v);
           const perigo = k === 'rastreador' && v === 'Avançado', alerta = (k === 'rastreador' && v === 'Padrão') || (k === 'seguranca' && ok);
           return (
@@ -5098,11 +5334,7 @@ function FichaDoJogoCard({ m }: { m: MapMarker }) {
           );
         })}
       </dl>
-      <p className="m-0 border-t border-white/10 px-3 py-2 text-[12.5px] leading-snug text-[#9A98BE]">
-        {conferido && !faltam ? <>Conferido no jogo em {conferido}.</>
-          : <>{faltam === 5 ? 'Ainda ninguém mandou a ficha deste carro.' : `Faltam ${faltam} de 5 campos.`} Viu ele no jogo? Mande a foto da ficha (a tela ao mirar o carro) para o{' '}
-            <a href={AUTOR.instagram} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#FF6FB5] underline-offset-2 hover:underline">{AUTOR.nome}</a>.</>}
-      </p>
+      {conferido && !faltam ? <p className="m-0 border-t border-white/10 px-3 py-2 text-[12.5px] leading-snug text-[#9A98BE]">Conferido no jogo em {conferido}.</p> : null}
     </div>
   );
 }
@@ -5123,14 +5355,45 @@ interface DrawerProps {
   /** O que falta perto deste ponto e o próximo da mesma camada. */
   perto?: PertoDaqui;
   editor?: { onEdit(): void; onMove?: () => void; onDelete(): void };
+  /** 3.26: o que já foi feito (progresso do tipo e da série). */
+  completed: Set<string>;
 }
-function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, onClose, onCenter, onNote, onReport, onCopyLink, onOpen, onRotaAte, onIrNoMapa, onIrNoMapaVarios, perto, editor }: DrawerProps) {
+/** 3.26: o verbo do botão principal muda conforme o tipo (Peguei, Já roubei, Já abri, Já fiz, Já fui…). */
+export function verboDoPin(m: MapMarker): string {
+  if (m.semLocal) return 'Já dirigi';
+  if (m.pendente) return 'Encontrei';
+  const s = m.subcategory, c = m.category, f = familiaDoPin(m).id;
+  if (['cofre', 'computador', 'porta', 'lab'].includes(s)) return 'Já abri';
+  if ((c === 'roubos' && s !== 'receptador') || c === 'contratos') return 'Já roubei';
+  if (c === 'turismo') return 'Já fotografei';
+  if (s === 'easter') return 'Já fiz';
+  if (c === 'misterios') return 'Já vi';
+  if (f === 'lugares' || c === 'servicos-auto' || ['receptador', 'loja-armas', 'caca-local', 'pesca'].includes(s)) return 'Já fui';
+  if (f === 'atividades' || c === 'acontecimentos') return 'Já fiz';
+  return 'Peguei';
+}
+/** 3.26: a descrição sem o que já aparece em destaque (segurança, valor do roubo, código, estilo…). */
+const ROTULOS_EM_DESTAQUE = /^(Segurança|Valor do roubo|Roubo|Gangue|Código|Estilo|Especialidade|Faixa)\s*:/i;
+export function descricaoDoPin(m: Pick<MapMarker, 'description' | 'ficha'>): string {
+  const d = (m.description ?? '').trim();
+  if (!d) return '';
+  // tira só o "Rótulo: valor" (até o fim da frase: ". " e letra maiúscula; "$8.000" não corta); o resto fica
+  const t = d.split(/;\s+/).map(x => (ROTULOS_EM_DESTAQUE.test(x.trim()) ? x.trim().replace(/^[^:]+:.*?(\.\s+(?=\p{Lu})|$)/u, '') : x.trim())).filter(Boolean).join('; ').trim();
+  return t.replace(/[;,]\s*$/, '');
+}
+/** Descrição que diz onde o item está ("No quarto, na cômoda…"): vira a caixa "Onde exatamente". */
+const PARECE_LUGAR = /^(no|na|nos|nas|em|dentro|atr[aá]s|perto|embaixo|em cima|ao lado|sobre|debaixo|entre|[àa]o?|junto|do lado|no alto|no topo|no fundo|ao fundo|em frente)\b/i;
+function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, onCenter, onNote, onReport, onCopyLink, onOpen, onRotaAte, onIrNoMapa, onIrNoMapaVarios, perto, editor, completed }: DrawerProps) {
   const [armedDel, setArmedDel] = useState(false);
   const [foto, setFoto] = useState<number | null>(null);
+  const [menu, setMenu] = useState(false);
+  const [verNotas, setVerNotas] = useState(false);
+  const [descAberta, setDescAberta] = useState(false);
+  const menuRef = useRef<HTMLButtonElement>(null);
   // celular: a ficha abre baixa (nome + botões, com o mapa à vista) e sobe arrastando ou tocando no nome
   const [folha, setFolha] = useState<'baixo' | 'alto'>('baixo');
   const arrasto = useRef<{ y: number; t: number } | null>(null), arrastou = useRef(false);
-  useEffect(() => { setArmedDel(false); setFoto(null); setFolha('baixo'); }, [marker?.id]);
+  useEffect(() => { setArmedDel(false); setFoto(null); setFolha('baixo'); setMenu(false); setVerNotas(false); setDescAberta(false); }, [marker?.id]);
   const baixa = isMobile && folha === 'baixo';
   const pegaArrasto = {
     onPointerDown: (e: RPointerEvent<HTMLElement>) => { arrasto.current = { y: e.clientY, t: Date.now() }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* sem captura */ } },
@@ -5152,22 +5415,38 @@ function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, on
   useEffect(() => { if (marker) doneBtn.current?.focus({ preventScroll: true }); }, [marker?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const cat = m ? CATEGORY[m.category] : null;
   const req = m?.requirements;
-  const H4 = 'ff-display m-0 mb-2.5 mt-6 flex items-center gap-2 text-[16px] uppercase tracking-[.06em] text-[#00F0FF]';
+  const H4 = 'm-0 mb-2 mt-5 text-[11px] font-extrabold uppercase tracking-[.1em] text-[#9A98BE] [&>svg]:hidden';
   const rolagem = useRef<HTMLDivElement>(null);
   useEffect(() => { rolagem.current?.scrollTo({ top: 0 }); }, [marker?.id]);
-  const guia = m?.guia;
-  const subtitulo = m ? subtituloDoPin(m) : '';
-  const temPassos = !!guia || !!m?.howToSteps.length;
-  const secoes: [string, string][] = [['resumo', 'Resumo'], ...(temPassos ? [['passos', guia ? 'Passo a passo' : 'Como fazer'] as [string, string]] : []), ['ficha', 'Ficha'], ['requisitos', 'Requisitos'], ['notas', 'Notas']];
-  const navSecoes = useRolagemHorizontal<HTMLElement>();
-  const irPara = (id: string) => rolagem.current?.querySelector(`[data-secao="${id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const fam = m ? familiaDoPin(m) : FAMILIA.lugares;
+  const guia = m?.guia ? guiaComFichaDoJogo(m, m.guia) : undefined;
+  const situado = !!m && !m.pendente && !m.semLocal;
+  const brilho = !!m && situado && ehRaroNoMapa(m);
+  const tipoNome = m ? (m.semLocal ? String(m.ficha?.classe ?? 'Catálogo de veículos') : SUB[m.subcategory]?.item ?? SUB[m.subcategory]?.label ?? '') : '';
+  const local = m ? (m.semLocal ? '' : m.pendente ? 'posição ainda desconhecida' : ondeFica(m)) : '';
+  const desc = m ? descricaoDoPin(m) : '';
+  const codigo = m && typeof m.ficha?.codigo === 'string' ? (m.ficha.codigo.match(/[\d-]{3,}/)?.[0] ?? '') : '';
+  const serie = guia?.cadeia ? membrosDaCadeia(guia.cadeia.id) : [];
+  const posSerie = m ? serie.findIndex(x => x.id === m.id) + 1 : 0;
+  const totalSerie = guia?.cadeia ? Math.max(guia.cadeia.total ?? 0, serie.length) : 0;
+  const prog = m && situado && contaNoProgresso(m) ? progressoDe([m.subcategory], completed) : null;
+  const verbo = m ? verboDoPin(m) : '';
+  const passosAntigos = m && !guia ? passosUteis(m.howToSteps) : [];
+  const reqs = m && req ? [
+    ...(req.character !== 'ambos' ? [{ icon: User, k: 'Personagem', v: `Só com ${CHARACTER_LABEL[req.character]}` }] : []),
+    ...(req.timeWindow ? [{ icon: Clock, k: 'Horário no jogo', v: `${req.timeWindow.from} – ${req.timeWindow.to}` }] : []),
+    ...(req.weather?.length ? [{ icon: CloudSun, k: 'Clima', v: req.weather.map(w => WEATHER_LABEL[w]).join(' ou ') }] : []),
+    ...(req.prerequisite ? [{ icon: Lock, k: 'Antes, precisa de', v: req.prerequisite }] : []),
+    ...(req.notes ? [{ icon: Info, k: 'Observação', v: req.notes }] : []),
+  ] : [];
+  const MENU = cx('flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-left text-sm font-semibold text-[#C4C2E0] hover:bg-white/5 hover:text-[#F4F2FF]', FOCUS);
   return (
-    <section aria-labelledby="pin-title" aria-hidden={!open} inert={!open}
+    <section aria-labelledby="pin-title" aria-hidden={!open} inert={!open} data-ficha-nova
       className={cx('vidro absolute z-[48] flex flex-col overflow-hidden rounded-[22px] transition-transform duration-300 ease-out',
-        isMobile ? cx('inset-x-2 bottom-2', folha === 'alto' ? 'max-h-[88%]' : 'max-h-[60%]') : 'bottom-3 right-3 w-[480px]',
+        isMobile ? cx('inset-x-2 bottom-2', folha === 'alto' ? 'max-h-[88%]' : 'max-h-[60%]') : 'bottom-3 right-3 w-[420px]',
         open ? 'translate-x-0 translate-y-0' : isMobile ? 'translate-y-[calc(100%_+_16px)]' : 'translate-x-[calc(100%_+_24px)]')}
-      style={{ ...(cat ? { backgroundImage: `linear-gradient(160deg, ${cat.color}2e, transparent 34%)` } : {}), ...(isMobile ? {} : { top: topo }) }}
-      data-folha={isMobile ? folha : undefined}>
+      style={{ boxShadow: `inset 0 0 0 1px ${corComAlfa(fam.cor, .3)}, 0 16px 40px rgba(0,0,0,.45)`, ...(isMobile ? {} : { top: topo }) }}
+      data-folha={isMobile ? folha : undefined} data-familia={fam.id}>
       {m && cat && req && (
         <>
           {isMobile && (
@@ -5180,46 +5459,37 @@ function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, on
           {baixa ? (
             <div className="flex items-center gap-2 px-3 pb-1">
               <button type="button" {...pegaArrasto} onClick={toque(() => setFolha('alto'))} data-abrir-ficha className={cx('flex min-w-0 flex-1 touch-none items-center gap-2.5 rounded-xl px-1 py-1 text-left', FOCUS)}>
-                <IconeDoPin m={m} cor={cat.color} size={34} />
+                <IconeDoPin m={m} size={36} cheio />
                 <span className="min-w-0 flex-1">
                   <b className="block truncate text-[16px] leading-tight">{m.title}</b>
-                  <small className="block truncate text-[12.5px] text-[#9A98BE]">{SUB[m.subcategory].label}{!m.pendente && !m.semLocal ? ` · ${ondeFica(m)}` : ''}</small>
+                  <small className="block truncate text-[12.5px] text-[#9A98BE]"><b style={{ color: fam.cor }}>{tipoNome}</b>{local ? ` · ${local}` : ''}</small>
                 </span>
                 <ChevronUp size={18} className="shrink-0 text-[#9A98BE]" />
               </button>
               <button className={ICON_BTN} onClick={onClose} aria-label="Fechar detalhes"><X size={18} /></button>
             </div>
           ) : (
-          <div className={cx('flex items-start justify-between gap-3 px-4', isMobile ? 'pt-1' : 'pt-4')}>
-            <div className="flex flex-wrap gap-1.5 pt-1.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[13px] font-semibold" style={{ color: cat.color, borderColor: `${cat.color}88`, background: `${cat.color}1f` }}>
-                <cat.icon size={14} />{cat.label}
+            <div className={cx('flex items-start gap-3 px-4', isMobile ? 'pt-1' : 'pt-4')} data-cabecalho-ficha>
+              <span className="relative shrink-0 pt-0.5"><IconeDoPin m={m} size={44} cheio />{brilho && <span className="absolute -right-1.5 -top-1" title="Raro"><BrilhoRaro size={16} /></span>}</span>
+              <div className="min-w-0 flex-1">
+                <h2 id="pin-title" className="ff-display m-0 text-[30px] leading-[.98] tracking-[.01em] [text-wrap:balance]">{m.title}</h2>
+                <p className="m-0 mt-1 text-[13px] leading-snug text-[#C4C2E0]"><b style={{ color: fam.cor }}>{tipoNome}</b>{local ? ` · ${local}` : ''}</p>
+                {m.tituloOriginal && norm(m.tituloOriginal) !== norm(m.title) && typeof m.ficha?.correcao !== 'string' && <p className="m-0 mt-0.5 truncate text-[12px] text-[#9A98BE]" lang="en" title={m.tituloOriginal}>Em inglês: {m.tituloOriginal}</p>}
+              </div>
+              <span className="flex shrink-0 gap-1.5">
+                <button ref={menuRef} className={ICON_BTN} onClick={() => setMenu(v => !v)} aria-haspopup="dialog" aria-expanded={menu} aria-label="Mais opções: copiar link, notas, enviar foto, reportar" title="Mais opções" data-menu-ficha><MoreHorizontal size={18} /></button>
+                <button className={ICON_BTN} onClick={onClose} aria-label="Fechar detalhes"><X size={18} /></button>
               </span>
-              {m.semLocal ? (
-                <>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#4CC9F0]/50 bg-[#4CC9F0]/10 px-2.5 py-1 text-[13px] font-semibold text-[#4CC9F0]">
-                    <ListTree size={14} />{String(m.ficha?.classe ?? 'Catálogo')}
-                  </span>
-                  {m.estreia && <span className={cx('rounded-full border px-2.5 py-1 text-[13px] font-semibold', m.estreia === 'novo' ? 'border-[#FF2A85]/45 bg-[#FF2A85]/10 text-[#FF7AB8]' : 'border-[#272B4D] text-[#C4C2E0]')}>{m.estreia === 'novo' ? 'Novo no GTA VI' : 'Volta da série'}</span>}
-                </>
-              ) : m.pendente ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFB84D]/50 bg-[#FFB84D]/10 px-2.5 py-1 text-[13px] font-semibold text-[#FFB84D]">
-                  <MapPin size={14} />Sem local no mapa ainda
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#4CC9F0]/50 bg-[#4CC9F0]/10 px-2.5 py-1 text-[13px] font-semibold text-[#4CC9F0]">
-                  <MapPin size={14} />{ondeFica(m)}
-                </span>
-              )}
-              {m.collection && <span className="rounded-full border border-[#B15CFF]/45 bg-[#B15CFF]/10 px-2.5 py-1 text-[13px] font-semibold text-[#D49BFF]">{m.collection}</span>}
-              {m.status === 'exemplo' && <span className="rounded-full border border-[#FFB84D]/45 px-2.5 py-1 text-[13px] font-semibold text-[#FFB84D]">Dado de exemplo</span>}
-              {m.status === 'verificado' && <span className="rounded-full border border-[#00F0FF]/45 px-2.5 py-1 text-[13px] font-semibold text-[#00F0FF]">✓ Verificado</span>}
             </div>
-            <span className="flex shrink-0 gap-1.5">
-              {onCopyLink && <button className={ICON_BTN} onClick={onCopyLink} aria-label="Copiar link deste ponto" title="Copiar link deste ponto"><LinkIcon size={17} /></button>}
-              <button className={ICON_BTN} onClick={onClose} aria-label="Fechar detalhes"><X size={18} /></button>
-            </span>
-          </div>
+          )}
+          {menu && (
+            <Popover ancora={menuRef.current} onClose={() => setMenu(false)} label="Mais opções do ponto" largura={270}>
+              {onCopyLink && <button className={MENU} onClick={() => { setMenu(false); onCopyLink(); }} data-menu="link"><LinkIcon size={17} />Copiar link do ponto</button>}
+              {situado && <button className={MENU} onClick={() => { setMenu(false); onCenter(); }} data-menu="centralizar"><LocateFixed size={17} />Centralizar no mapa</button>}
+              <button className={MENU} onClick={() => { setMenu(false); setVerNotas(true); setFolha('alto'); setTimeout(() => rolagem.current?.querySelector('[data-secao="notas"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); }} data-menu="notas"><NotebookPen size={17} />Minhas notas{note.trim() ? <span className="ml-auto h-2 w-2 rounded-full bg-[#FFB84D]" /> : null}</button>
+              <button className={MENU} onClick={() => { setMenu(false); onReport(); }} data-menu="foto"><ImageIcon size={17} />{m.midia?.length ? 'Enviar outra foto' : 'Enviar uma foto'}</button>
+              <button className={MENU} onClick={() => { setMenu(false); onReport(); }} data-menu="reportar"><TriangleAlert size={17} />Reportar problema</button>
+            </Popover>
           )}
           <div ref={rolagem} className={cx('thin-scroll flex-1 overflow-y-auto px-4 pb-5 pt-3', baixa && 'hidden')}>
             {editor && (
@@ -5231,162 +5501,153 @@ function PinDrawer({ marker, done, note, isMobile, topo, tiles, onToggleDone, on
                   className={cx(SMALL_BTN, armedDel && 'border-[#FF2A85] bg-[#FF2A85] text-white hover:bg-[#FF2A85]')}><Trash2 size={13} />{armedDel ? 'Confirmar exclusão' : 'Excluir'}</button>
               </div>
             )}
-            <MidiaDoPin m={m} cor={cat.color} tiles={tiles} onAmpliar={setFoto} onReport={onReport} />
-            {eNovo(m.id) && (
-              <p className="m-0 mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#FFD84D]/55 bg-[#FFD84D]/10 px-2.5 py-0.5 text-[13px] font-bold text-[#FFE58A]" data-novo-ficha>
-                <Sparkles size={13} />Novo no mapa
-              </p>
+            {(eNovo(m.id) || m.collection || m.status === 'verificado' || m.status === 'exemplo' || m.estreia) && (
+              <div className="mb-3 flex flex-wrap gap-1.5" data-selos-ficha>
+                {eNovo(m.id) && <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFD84D]/55 bg-[#FFD84D]/10 px-2.5 py-0.5 text-[12.5px] font-bold text-[#FFE58A]" data-novo-ficha><Sparkles size={13} />Novo no mapa</span>}
+                {m.collection && <span className="rounded-full border px-2.5 py-0.5 text-[12.5px] font-semibold" style={{ borderColor: corComAlfa(fam.cor, .45), color: fam.cor }}>{m.collection}</span>}
+                {m.estreia && <span className="rounded-full border border-white/15 px-2.5 py-0.5 text-[12.5px] font-semibold text-[#C4C2E0]">{m.estreia === 'novo' ? 'Novo no GTA VI' : 'Volta da série'}</span>}
+                {m.status === 'verificado' && <span className="rounded-full border border-white/20 px-2.5 py-0.5 text-[12.5px] font-semibold text-[#F4F2FF]">✓ Conferido no jogo</span>}
+                {m.status === 'exemplo' && <span className="rounded-full border border-[#FFB84D]/45 px-2.5 py-0.5 text-[12.5px] font-semibold text-[#FFB84D]">Dado de exemplo</span>}
+              </div>
             )}
-            <h3 id="pin-title" className={cx('ff-display m-0 text-[34px] uppercase leading-[1.02] [text-wrap:balance]', eNovo(m.id) ? 'mt-2' : 'mt-4')}>{m.title}</h3>
-            {guia && subtitulo && (
-              <p className="m-0 mt-1.5 inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[13px] font-semibold text-[#F4F2FF]" style={{ borderColor: `${COR_TIPO[guia.tipoAtivacao]}66`, background: `${COR_TIPO[guia.tipoAtivacao]}1a` }} data-subtitulo>
-                {(() => { const I = ICONE_TIPO[guia.tipoAtivacao]; return <I size={13} className="shrink-0" style={{ color: COR_TIPO[guia.tipoAtivacao] }} />; })()}<span className="min-w-0">({subtitulo})</span>
-              </p>
-            )}
+            <MidiaDoPin m={m} cor={fam.cor} onAmpliar={setFoto} />
             {m.guia?.adulto && (
-              <p className="m-0 mt-2 flex gap-2 rounded-xl border border-[#FF2A85]/45 bg-[#FF2A85]/[.08] px-3 py-2 text-[13.5px] leading-snug" data-aviso-adulto>
+              <p className="m-0 mt-3 flex gap-2 rounded-xl border border-[#FF7AB8]/45 bg-[#FF7AB8]/[.08] px-3 py-2 text-[13.5px] leading-snug" data-aviso-adulto>
                 <EyeOff size={16} className="mt-0.5 shrink-0 text-[#FF7AB8]" /><span><b className="text-[#FF7AB8]">Conteúdo adulto (+18): </b>sexo ou nudez neste lugar. A foto fica escondida até você pedir.</span>
               </p>
             )}
-            {typeof m.ficha?.correcao === 'string' ? (
-              <p className="m-0 mt-2 flex gap-2 rounded-xl border border-[#34D399]/40 bg-[#34D399]/[.08] px-3 py-2 text-[13.5px] leading-snug" data-correcao>
-                <CircleCheck size={16} className="mt-0.5 shrink-0 text-[#34D399]" /><span><b className="text-[#34D399]">Corrigido no jogo: </b>{m.ficha.correcao}</span>
+            {typeof m.ficha?.correcao === 'string' && (
+              <p className="m-0 mt-3 flex gap-2 rounded-xl border border-white/15 bg-white/[.04] px-3 py-2 text-[13.5px] leading-snug" data-correcao>
+                <CircleCheck size={16} className="mt-0.5 shrink-0 text-[#A3E635]" /><span><b className="text-[#A3E635]">Corrigido no jogo: </b>{m.ficha.correcao}</span>
               </p>
-            ) : m.tituloOriginal && <p className="m-0 mt-1 text-[13px] text-[#9A98BE]" lang="en">Na fonte: {m.tituloOriginal}</p>}
-            <p className="m-0 mt-2 flex items-center gap-2 text-sm text-[#C4C2E0]">
-              <IconeDoPin m={m} cor={cat.color} size={26} />
-              <span className="min-w-0">{m.semLocal ? 'Catálogo de veículos · sem local fixo no mapa' : m.pendente ? `${SUB[m.subcategory].label} · posição ainda desconhecida` : <>{SUB[m.subcategory].label} · <span className="whitespace-nowrap tabular-nums">[{m.coordinates[0]}, {m.coordinates[1]}]</span></>}</span>
-            </p>
-
-            <nav ref={navSecoes.ref} aria-label="Partes da ficha" className="faixa sem-barra sticky -top-3 z-10 -mx-4 mt-3 flex gap-1.5 overflow-x-auto border-b border-white/10 bg-[rgba(13,15,32,.94)] px-4 py-2" data-secoes>
-              {secoes.map(([id, label]) => (
-                <button key={id} onClick={() => irPara(id)} className={cx('h-8 shrink-0 rounded-full border border-white/10 px-3 text-[13px] font-semibold text-[#C4C2E0] transition hover:border-white/25 hover:text-[#F4F2FF]', FOCUS)}>{label}</button>
-              ))}
-            </nav>
-
-            <div data-secao="resumo" className="scroll-mt-14">
-              {!m.pendente && !m.semLocal && mesmoItem(m).length > 1 && (
-                <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-[#B15CFF]/40 bg-[#B15CFF]/[.08] px-3 py-2.5 text-sm" data-mesmo-item>
-                  <span className="min-w-0 flex-1">Este mesmo título aparece em <b>{mesmoItem(m).length} lugares</b> do mapa.</span>
-                  {onIrNoMapaVarios && <button onClick={() => onIrNoMapaVarios(mesmoItem(m))} className={SMALL_BTN}><MapPin size={13} />Ver os {mesmoItem(m).length}</button>}
-                </div>
-              )}
-              <FichaDestaques m={m} />
-              {m.description && <p className="m-0 mt-3 text-base leading-relaxed">{m.description}</p>}
-              {m.description.includes(MARCA_INGLES) && <TraduzirTexto key={m.id} texto={m.description} />}
-              {m.subcategory === 'easter' && <SobreOPonto m={m} H4={H4} onOpen={onOpen} onIrVarios={onIrNoMapaVarios} />}
-              <FichaDoJogoCard m={m} />
-              <VeiculoNoMapa m={m} H4={H4} onOpen={onOpen} onIr={onIrNoMapa} onIrVarios={onIrNoMapaVarios} />
-              {m.subcategory !== 'easter' && <SobreOPonto m={m} H4={H4} onOpen={onOpen} onIrVarios={onIrNoMapaVarios} />}
-              {perto && perto.perto.length > 0 && onOpen && (
-                <div data-perto-daqui>
-                  <h4 className={H4}><Radar size={16} />Aproveite: falta perto daqui</h4>
-                  <ul className="m-0 grid list-none gap-0.5 p-0">
-                    {perto.perto.map(x => (
-                      <li key={x.id}>
-                        <button onClick={() => onOpen(x.id)} className={cx('flex w-full items-center gap-3 rounded-xl px-2 py-1.5 text-left transition hover:bg-white/5', FOCUS)}>
-                          <IconeDoPin m={x} cor={CATEGORY[x.category].color} size={26} />
-                          <span className="min-w-0 flex-1"><b className="block truncate text-[15px] font-semibold">{x.title}</b><small className="block truncate text-[13px] text-[#9A98BE]">{SUB[x.subcategory].label}</small></span>
-                          <ChevronRight size={16} className="shrink-0 text-[#9A98BE]" />
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="m-0 mt-1.5 flex flex-wrap items-center gap-2 text-[13px] text-[#9A98BE]">
-                    {perto.total > perto.perto.length ? `Os ${perto.perto.length} mais perto de ${perto.total} que faltam em volta.` : 'Tudo o que falta em volta deste ponto.'}
-                    {onIrNoMapaVarios && <button onClick={() => onIrNoMapaVarios([m.id, ...perto.perto.map(x => x.id)])} className={cx(SMALL_BTN, 'h-7')}><MapPin size={13} />Ver no mapa</button>}
-                  </p>
-                </div>
-              )}
-            </div>
-
-            {temPassos && (
-              <div data-secao="passos" className="scroll-mt-14">
-                {guia ? <GuiaInteracaoView m={m} g={guiaComFichaDoJogo(m, guia)} H4={H4} onOpen={onOpen} onIrVarios={onIrNoMapaVarios} /> : (
-                  <>
-                    <h4 className={H4}><ListOrdered size={16} />Guia passo a passo · {cat.guide}</h4>
-                    <ol className="m-0 grid list-none gap-3 p-0" data-passos>
-                      {m.howToSteps.map((x, i) => (
-                        <li key={i} className="grid grid-cols-[30px_1fr] items-start gap-3">
-                          <span className="ff-display grid h-[30px] w-[30px] place-items-center rounded-full border border-[#FF2A85]/45 bg-[#FF2A85]/15 text-base text-[#FF2A85]">{i + 1}</span>
-                          <span className="pt-1">{x}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  </>
-                )}
+            )}
+            {guia?.alertas?.length ? <div className="mt-3 grid gap-1.5" data-alertas>{guia.alertas.map(x => (
+              <p key={x} className="m-0 flex gap-2.5 rounded-xl border border-[#FFD84D]/40 bg-[#FFD84D]/[.1] px-3 py-2.5 text-[14px] leading-snug text-[#FFE9A3]"><TriangleAlert size={17} className="mt-0.5 shrink-0 text-[#FFD84D]" /><span><b>Atenção: </b>{x}</span></p>
+            ))}</div> : null}
+            {codigo && (
+              <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3" style={{ background: corComAlfa(fam.cor, .12), boxShadow: `inset 0 0 0 1px ${corComAlfa(fam.cor, .32)}` }} data-codigo-cofre>
+                <span className="grid gap-0.5"><span className="text-[11px] font-extrabold uppercase tracking-[.1em]" style={{ color: fam.cor }}>Código do cofre</span><b className="ff-display text-[44px] font-normal leading-none tracking-[.16em] tabular-nums">{codigo}</b></span>
+                <button onClick={() => { try { void navigator.clipboard?.writeText(codigo); } catch { /* sem área de transferência */ } }} className={cx('h-10 shrink-0 rounded-xl bg-[#F4F2FF] px-3.5 text-[13px] font-extrabold text-[#0B0B18] hover:brightness-95', FOCUS)} data-copiar-codigo>Copiar</button>
               </div>
             )}
-
-            <div data-secao="ficha" className="scroll-mt-14"><FichaView m={m} H4={H4} onReport={onReport} /></div>
-
-            <div data-secao="requisitos" className="scroll-mt-14">
-              <h4 className={H4}>Requisitos</h4>
-              <div className="grid gap-1.5">
-                {[
-                  { icon: User, k: 'Personagem', v: CHARACTER_LABEL[req.character] },
-                  { icon: Clock, k: 'Horário no jogo', v: req.timeWindow ? `${req.timeWindow.from} – ${req.timeWindow.to}` : guia ? (guia.prerequisitos.horario ?? 'A fonte não diz') : 'Qualquer horário' },
-                  { icon: CloudSun, k: 'Clima', v: req.weather?.length ? req.weather.map(w => WEATHER_LABEL[w]).join(' ou ') : guia ? (guia.prerequisitos.clima ?? 'A fonte não diz') : 'Qualquer clima' },
-                  ...(req.prerequisite ? [{ icon: Lock, k: 'Pré-requisito', v: req.prerequisite }] : []),
-                  ...(req.notes ? [{ icon: Info, k: 'Observação', v: req.notes }] : []),
-                ].map(({ icon: RIcon, k, v }) => (
-                  <div key={k} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[.03] px-3 py-2.5">
-                    <RIcon size={18} className="shrink-0 text-[#4CC9F0]" />
-                    <span><small className="block text-[13px] leading-tight text-[#C4C2E0]">{k}</small>{v}</span>
-                  </div>
-                ))}
+            <FichaDestaques m={m} />
+            {desc && (PARECE_LUGAR.test(desc) && desc.length < 200 ? (
+              <div className="mt-3 flex gap-2.5 rounded-xl bg-white/[.05] px-3 py-2.5" data-onde-exatamente>
+                <MapPinned size={17} className="mt-0.5 shrink-0" style={{ color: fam.cor }} />
+                <span className="grid gap-0.5"><span className="text-[11px] font-extrabold uppercase tracking-[.1em] text-[#9A98BE]">Onde exatamente</span><span className="text-[15px] leading-snug">{desc}</span></span>
               </div>
-            </div>
-
+            ) : (
+              // 3.26: texto longo (quase sempre repete o passo a passo) abre em 4 linhas, com "Ler tudo"
+              <div className="mt-3" data-descricao>
+                <p className={cx('m-0 text-[15px] leading-relaxed text-[#E6E4F5]', desc.length > 240 && !descAberta && 'line-clamp-4')}>{desc}</p>
+                {desc.length > 240 && <button onClick={() => setDescAberta(v => !v)} aria-expanded={descAberta} data-ler-tudo className={cx('mt-1 text-[13px] font-extrabold underline-offset-4 hover:underline', FOCUS)} style={{ color: fam.cor }}>{descAberta ? 'Mostrar menos' : 'Ler tudo'}</button>}
+              </div>
+            ))}
+            {m.description.includes(MARCA_INGLES) && <TraduzirTexto key={m.id} texto={m.description} />}
+            {situado && mesmoItem(m).length > 1 && (
+              <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-white/[.05] px-3 py-2.5 text-sm" data-mesmo-item>
+                <span className="min-w-0 flex-1">Este mesmo título aparece em <b>{mesmoItem(m).length} lugares</b> do mapa.</span>
+                {onIrNoMapaVarios && <button onClick={() => onIrNoMapaVarios(mesmoItem(m))} className={SMALL_BTN}><MapPin size={13} />Ver os {mesmoItem(m).length}</button>}
+              </div>
+            )}
+            {guia?.cadeia && serie.length > 1 && (
+              <div className="mt-3 grid gap-2 rounded-2xl px-3.5 py-3" style={{ background: corComAlfa(fam.cor, .09), boxShadow: `inset 0 0 0 1px ${corComAlfa(fam.cor, .28)}` }} data-cadeia>
+                <span className="flex items-baseline justify-between gap-3"><span className="text-[11px] font-extrabold uppercase tracking-[.1em]" style={{ color: fam.cor }}>Parte de uma série</span>{posSerie > 0 && <b className="ff-display text-[20px] font-normal leading-none">{posSerie} de {totalSerie}</b>}</span>
+                <b className="text-[14.5px]">{guia.cadeia.nome}</b>
+                <span className="flex gap-1" aria-hidden="true">{Array.from({ length: totalSerie }, (_, k) => { const x = serie[k], feito = !!x && completed.has(x.id), aqui = k + 1 === posSerie; return <span key={k} className="h-1.5 flex-1 rounded-full" style={{ background: feito ? fam.cor : aqui ? corComAlfa(fam.cor, .6) : '#34385E' }} />; })}</span>
+                <span className="text-[12.5px] text-[#9A98BE]">{serie.filter(x => completed.has(x.id)).length} de {totalSerie} feitos</span>
+                {onIrNoMapaVarios && <button onClick={() => onIrNoMapaVarios(serie.map(x => x.id))} className={cx('justify-self-start text-[13px] font-extrabold underline-offset-4 hover:underline', FOCUS)} style={{ color: fam.cor }} data-ver-serie>Ver a série inteira no mapa</button>}
+              </div>
+            )}
+            {guia ? <GuiaInteracaoView m={m} g={guia} H4={H4} onOpen={onOpen} onIrVarios={onIrNoMapaVarios} cor={fam.cor} /> : passosAntigos.length > 0 && (
+              <>
+                <h4 className={H4}>Passo a passo</h4>
+                <ol className="m-0 grid list-none gap-2.5 p-0" data-passos>
+                  {passosAntigos.map((x, k) => (
+                    <li key={k} className="grid grid-cols-[26px_1fr] items-start gap-2.5">
+                      <span className="grid h-[26px] w-[26px] place-items-center rounded-full text-[13px] font-extrabold" style={{ background: corComAlfa(fam.cor, .16), color: fam.cor }}>{k + 1}</span>
+                      <span className="pt-0.5 text-[15px] leading-snug">{x}</span>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+            <SobreOPonto m={m} H4={H4} onOpen={onOpen} onIrVarios={onIrNoMapaVarios} />
+            <FichaDoJogoCard m={m} />
+            <FichaView m={m} H4={H4} onReport={onReport} />
+            <VeiculoNoMapa m={m} H4={H4} onOpen={onOpen} onIr={onIrNoMapa} onIrVarios={onIrNoMapaVarios} />
+            <AquiTambem m={m} H4={H4} onOpen={onOpen} onIrVarios={onIrNoMapaVarios} />
+            {reqs.length > 0 && (
+              <div data-secao="requisitos">
+                <h4 className={H4}>Antes de ir</h4>
+                <div className="grid gap-1.5">
+                  {reqs.map(({ icon: RIcon, k, v }) => (
+                    <div key={k} className="flex items-center gap-3 rounded-xl bg-white/[.04] px-3 py-2.5 text-[14px]"><RIcon size={17} className="shrink-0 text-[#C4C2E0]" /><span><small className="block text-[12px] leading-tight text-[#9A98BE]">{k}</small>{v}</span></div>
+                  ))}
+                </div>
+              </div>
+            )}
             {m.rewards.length > 0 && (
               <>
                 <h4 className={H4}>Recompensas</h4>
                 <div className="flex flex-wrap gap-2">
-                  {m.rewards.map(w => (
-                    <span key={w.label} className="inline-flex items-center gap-2 rounded-xl border border-[#FF7B00]/40 bg-[#FF7B00]/10 px-3 py-1.5 text-sm font-semibold"><Gift size={16} className="text-[#FF7B00]" />{w.label}</span>
-                  ))}
+                  {m.rewards.map(w => <span key={w.label} className="inline-flex items-center gap-2 rounded-xl bg-white/[.05] px-3 py-1.5 text-sm font-semibold"><Gift size={16} style={{ color: fam.cor }} />{w.label}</span>)}
                 </div>
               </>
             )}
-
+            {prog && prog.total > 1 && (
+              <div className="mt-5 grid gap-2.5 rounded-2xl border border-white/10 bg-white/[.03] px-3.5 py-3" data-progresso-tipo>
+                <span className="flex items-baseline justify-between gap-3 text-[13.5px]"><b>{SUB[m.subcategory].label}</b><span className="text-[#C4C2E0]"><b className="text-[#F4F2FF]">{prog.done}</b> de {prog.total}</span></span>
+                <span className="block h-1.5 overflow-hidden rounded-full bg-white/10"><span className="block h-full rounded-full" style={{ width: `${prog.pct}%`, background: fam.cor }} /></span>
+                {perto?.proximo && onOpen && (
+                  <button onClick={() => onOpen(perto.proximo!.id)} data-proximo-mais-perto className={cx('h-10 rounded-xl text-[13px] font-extrabold transition hover:brightness-110', FOCUS)} style={{ color: fam.cor, boxShadow: `inset 0 0 0 1px ${corComAlfa(fam.cor, .4)}` }}>
+                    Ir para o próximo mais perto
+                  </button>
+                )}
+              </div>
+            )}
+            {perto && perto.perto.length > 0 && onIrNoMapaVarios && (
+              <button onClick={() => onIrNoMapaVarios([m.id, ...perto.perto.map(x => x.id)])} data-perto-daqui
+                className={cx('mt-3 flex w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[.03] px-3.5 py-3 text-left text-[13.5px] hover:bg-white/[.06]', FOCUS)}>
+                <b>{perto.total === 1 ? 'Falta 1 coisa por perto' : `Faltam ${perto.total} coisas por perto`}</b><span className="font-extrabold" style={{ color: fam.cor }}>Mostrar no mapa</span>
+              </button>
+            )}
+            {(verNotas || note.trim()) && (
+              <div data-secao="notas">
+                <h4 className={H4}>Minhas notas</h4>
+                <textarea value={note} onChange={e => onNote(e.target.value)} maxLength={2000} rows={3}
+                  placeholder="Ex.: voltar à noite com o airboat; falta a foto do lado norte…" aria-label="Minhas notas sobre este ponto"
+                  className="thin-scroll block w-full resize-y rounded-xl border border-white/10 bg-[#070913]/70 px-3 py-2.5 text-[15px] leading-relaxed text-[#F4F2FF] placeholder:text-[#9A98BE] focus:border-[#FFB84D] focus:outline-none" />
+                <p className="m-0 mt-1.5 text-[12px] text-[#9A98BE]">Salvas só neste navegador e incluídas no progresso exportado.</p>
+              </div>
+            )}
             {(m.fonte || m.fonteUrl || m.atualizadoEm) && (
-              <p className="m-0 mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#9A98BE]">
-                {m.fonte && <span className="inline-flex items-center gap-1.5"><BookMarked size={14} />Fonte: {m.fonte}</span>}
-                {m.fonteUrl && <a href={m.fonteUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 underline decoration-dotted hover:text-[#F4F2FF]"><ExternalLink size={14} />Ver na fonte</a>}
-                {m.atualizadoEm && <span className="inline-flex items-center gap-1.5"><Calendar size={14} />Atualizado em {dataBR(m.atualizadoEm)}</span>}
+              <p className="m-0 mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] leading-snug text-[#9A98BE]" data-fonte-ficha>
+                {m.fonte && <span>Fonte: {m.fonte}</span>}
+                {m.fonteUrl && <a href={m.fonteUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted hover:text-[#F4F2FF]">ver na fonte</a>}
+                {m.guia?.curado && <span>· revisado à mão pelo O Corre</span>}
+                {m.atualizadoEm && <span>· atualizado em {dataBR(m.atualizadoEm)}</span>}
               </p>
             )}
-
-            <div data-secao="notas" className="scroll-mt-14">
-              <h4 className={H4}><NotebookPen size={16} />Minhas notas</h4>
-              <textarea value={note} onChange={e => onNote(e.target.value)} maxLength={2000} rows={3}
-                placeholder="Ex.: voltar à noite com o airboat; falta a foto do lado norte…" aria-label="Minhas notas sobre este ponto"
-                className="thin-scroll block w-full resize-y rounded-xl border border-white/10 bg-[#070913]/70 px-3 py-2.5 text-[15px] leading-relaxed text-[#F4F2FF] placeholder:text-[#9A98BE] focus:border-[#FFB84D] focus:outline-none" />
-              <p className="m-0 mt-1.5 text-[13px] text-[#9A98BE]">Salvas só neste navegador e incluídas no progresso exportado (JSON).</p>
-            </div>
-
-            <button onClick={onReport} className={cx('mt-5 inline-flex items-center gap-2 rounded-lg text-sm font-medium text-[#C4C2E0] underline underline-offset-4 hover:text-[#F4F2FF]', FOCUS)}>
-              <TriangleAlert size={16} className="text-[#FF7B00]" />Reportar problema neste ponto
-            </button>
           </div>
-          <div className="flex gap-2 border-t border-white/10 bg-[#070913]/45 px-4 py-3.5">
+          <div className="flex gap-2 border-t border-white/10 bg-[#070913]/45 px-4 py-3">
             <button ref={doneBtn} onClick={onToggleDone} aria-pressed={done} data-acao="visitado" title={done ? 'Toque para desmarcar' : undefined}
-              className={cx('flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl px-2 text-[15px] font-bold transition', FOCUS,
-                done ? 'bg-[#00F0FF]/10 text-[#00F0FF] shadow-[inset_0_0_0_1px_rgba(0,240,255,.6)] hover:bg-[#00F0FF]/15' : 'sunset-bg text-white hover:brightness-110')}>
-              <Check size={19} className="shrink-0" /><span className="truncate">{m.semLocal ? (done ? 'Já dirigi · Desmarcar' : 'Marcar como “já dirigi”') : m.pendente ? (done ? 'Encontrado · Desmarcar' : 'Marcar como encontrado') : done ? (perto?.proximo ? 'Visitado' : 'Visitado · Desmarcar') : 'Marcar como visitado'}</span>
+              className={cx('flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl px-2 text-[15px] font-extrabold transition', FOCUS,
+                done ? 'text-[#F4F2FF] hover:bg-white/5' : 'bg-[#F4F2FF] text-[#0B0B18] hover:brightness-95')}
+              style={done ? { boxShadow: `inset 0 0 0 1.5px ${fam.cor}` } : undefined}>
+              <Check size={19} className="shrink-0" style={done ? { color: fam.cor } : undefined} /><span className="truncate">{done ? `${verbo} ✓` : verbo}</span>
             </button>
             {done && perto?.proximo && onOpen && (
               <button onClick={() => onOpen(perto.proximo!.id)} data-acao="proximo" title={`Próximo que falta em ${SUB[m.subcategory].label}: ${perto.proximo.title} (atalho N)`}
-                className={cx('inline-flex h-12 shrink-0 items-center gap-1.5 rounded-xl px-3.5 text-[14px] font-bold text-white transition sunset-bg hover:brightness-110', FOCUS)}>
+                className={cx('inline-flex h-12 shrink-0 items-center gap-1.5 rounded-xl bg-[#F4F2FF] px-3.5 text-[14px] font-extrabold text-[#0B0B18] transition hover:brightness-95', FOCUS)}>
                 Próximo<ArrowRight size={18} />
               </button>
             )}
-            {onRotaAte && !m.semLocal && !m.pendente && (
-              <button onClick={onRotaAte} data-acao="rota" className={cx('inline-flex h-12 shrink-0 items-center gap-2 rounded-xl border border-[#FFB84D]/55 bg-[#FFB84D]/10 px-3.5 text-[14px] font-bold text-[#FFB84D] transition hover:bg-[#FFB84D]/20', FOCUS)}>
-                <Route size={18} /><span className={isMobile ? 'sr-only' : ''}>Rota até aqui</span>
+            {onRotaAte && situado && (
+              <button onClick={onRotaAte} data-acao="rota" className={cx('inline-flex h-12 shrink-0 items-center gap-2 rounded-xl border border-white/15 px-3.5 text-[14px] font-bold text-[#F4F2FF] transition hover:bg-white/10', FOCUS)}>
+                <Route size={18} /><span className={isMobile ? 'sr-only' : ''}>Rota</span>
               </button>
             )}
-            {!m.semLocal && !m.pendente && <button className={ICON_BTN} onClick={onCenter} aria-label="Centralizar no mapa" title="Centralizar no mapa"><LocateFixed size={18} /></button>}
           </div>
         </>
       )}
@@ -5891,8 +6152,8 @@ export function safeImageSrc(v: unknown): string {
   return src.startsWith('//') ? '' : src;
 }
 /** Fotos, ficha, fonte e data de atualização (todos opcionais). */
-function sanitizeExtras(o: Record<string, unknown>): Pick<MapMarker, 'midia' | 'ficha' | 'fonte' | 'fonteUrl' | 'tituloOriginal' | 'atualizadoEm' | 'guia'> {
-  const out: Pick<MapMarker, 'midia' | 'ficha' | 'fonte' | 'fonteUrl' | 'tituloOriginal' | 'atualizadoEm' | 'guia'> = {};
+function sanitizeExtras(o: Record<string, unknown>): Pick<MapMarker, 'midia' | 'ficha' | 'fonte' | 'fonteUrl' | 'tituloOriginal' | 'atualizadoEm' | 'guia' | 'dadosGtaTown'> {
+  const out: Pick<MapMarker, 'midia' | 'ficha' | 'fonte' | 'fonteUrl' | 'tituloOriginal' | 'atualizadoEm' | 'guia' | 'dadosGtaTown'> = {};
   const guia = sanitizeGuia(o.guia);
   if (guia) out.guia = guia;
   if (Array.isArray(o.midia)) {
@@ -5922,6 +6183,8 @@ function sanitizeExtras(o: Record<string, unknown>): Pick<MapMarker, 'midia' | '
   if (/^https:\/\/(gta\.wiki|gtadb\.org|github\.com|fbritoferreira\.github\.io)\//.test(fonteUrl) && !/[\s"'<>]/.test(fonteUrl)) out.fonteUrl = fonteUrl;
   const tituloOriginal = str(o.tituloOriginal, 160).trim();
   if (tituloOriginal) out.tituloOriginal = tituloOriginal;
+  const gt = urlGtaTown(o.dadosGtaTown);
+  if (gt) out.dadosGtaTown = gt;
   if (typeof o.atualizadoEm === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.atualizadoEm)) out.atualizadoEm = o.atualizadoEm;
   return out;
 }
@@ -6316,12 +6579,9 @@ export function ComunidadeConta({ m, perguntas }: { m: MapMarker; perguntas: str
   if (!perguntas.length) return null;
   return (
     <div className="mt-3" data-comunidade>
-      <p className="m-0 flex items-start gap-1.5 text-[13px] leading-snug text-[#9A98BE]" data-falta-saber><CircleHelp size={14} className="mt-0.5 shrink-0" />A fonte ainda não diz: {perguntas.join(' · ')}.</p>
-      {abrir && (
-        <button onClick={() => abrir(m, perguntas)} className={cx(SMALL_BTN, 'mt-2.5 border-[#A3E635]/40 text-[#D9F99D] hover:bg-[#A3E635]/10')} data-eu-sei>
-          <Lightbulb size={14} />Eu sei como faz
-        </button>
-      )}
+      <p className="m-0 text-[13px] leading-snug text-[#9A98BE]" data-falta-saber>Ainda não se sabe: {perguntas.join(' · ')}.{' '}
+        {abrir && <button onClick={() => abrir(m, perguntas)} className={cx('inline font-bold text-[#C4C2E0] underline underline-offset-2 hover:text-[#F4F2FF]', FOCUS)} data-eu-sei>Sabe? Conte pra gente</button>}
+      </p>
     </div>
   );
 }
@@ -6566,7 +6826,10 @@ export default function App() {
   const abrirDica = useCallback((m: MapMarker, perguntas: string[]) => setDicaPara({ m, perguntas }), []);
   const isMobile = useMediaQuery('(max-width: 767px)');
   const largo = useMediaQuery('(min-width: 1180px)');
-  const [sidebarOpen, setSidebarOpen] = useState(false); // painel de camadas: abre pelo dock
+  const [sidebarOpen, setSidebarOpen] = useState(false); // lista completa de camadas e as listas das abas
+  // 3.26: no computador, o painel Camadas (famílias) fica aberto à esquerda; recolhe num botão
+  const [camadasAberto, setCamadasAberto] = useState(() => { try { return localStorage.getItem('o-corre:camadas:v1') !== 'recolhido'; } catch { return true; } });
+  const abrirCamadas = (v: boolean) => { setCamadasAberto(v); try { localStorage.setItem('o-corre:camadas:v1', v ? 'aberto' : 'recolhido'); } catch { /* sem armazenamento */ } };
   // HUD flutuante: mede a barra do topo e a de filtros para o mapa, os painéis e a ficha começarem logo abaixo
   const topoRef = useRef<HTMLElement>(null);
   const filtrosRef = useRef<HTMLDivElement>(null);
@@ -6574,7 +6837,8 @@ export default function App() {
   useLayoutEffect(() => {
     const medir = () => {
       const t = Math.round(topoRef.current?.getBoundingClientRect().bottom ?? 76);
-      const f = t + 8 + Math.round(filtrosRef.current?.offsetHeight ?? 44);
+      // 3.26: no computador não tem mais a faixa de filtros embaixo do topo (os chips foram para o painel Camadas)
+      const f = filtrosRef.current ? t + 8 + Math.round(filtrosRef.current.offsetHeight) : t;
       setHud(h => (h.topo === t && h.filtros === f ? h : { topo: t, filtros: f }));
     };
     medir();
@@ -7170,7 +7434,8 @@ export default function App() {
   const editingMarker = editorTarget?.id ? MARKER[editorTarget.id] ?? VEICULO[editorTarget.id] : undefined;
   const movingMarker = moving ? MARKER[moving] : undefined;
   const painelAberto = sidebarOpen || (!!ferramenta && !editor && !placing && !moving);
-  const esquerda = isMobile ? 12 : painelAberto ? 84 + 372 : 84, direita = !isMobile && selected ? 504 : 12;
+  const camadasNaTela = !isMobile && !painelAberto && camadasAberto && !editor && !placing && !moving;
+  const esquerda = isMobile ? 12 : painelAberto ? 12 + 372 : camadasNaTela ? 12 + 320 + 8 : 12, direita = !isMobile && selected ? 444 : 12;
   const bannerLeft = isMobile ? 0 : esquerda - direita;
   const DOCK_BAIXO = 84; // celular: espaço do dock no rodapé
   const banner = movingMarker ? { icon: Move, text: <>Clique no novo local de <b className="text-[#00F0FF]">{movingMarker.title}</b></>, actions: null, cancel: () => setMoving(null) }
@@ -7198,6 +7463,22 @@ export default function App() {
       { id: 'ajuda', label: 'Dúvidas e atalhos', curto: 'Ajuda', icon: CircleHelp, run: () => setModal('ajuda') },
     ]),
   ];
+  // 3.26: no computador, as ferramentas ficam num menu da coluna da direita (o dock de ícones saiu)
+  const ferramentasComputador: DockItem[] = [
+    ...dockItens.filter((it): it is DockItem => it !== 'sep' && it.id !== 'camadas' && it.id !== 'ajuda'),
+    { id: 'salvar', label: 'Exportar ou importar progresso', curto: 'Salvar arquivo', icon: FileJson, run: () => setModal('save') },
+    { id: 'tour', label: 'Como usar o mapa (passo a passo)', curto: 'Como usar', icon: Lightbulb, run: abrirTour },
+    { id: 'novidades', label: 'O que mudou no site', curto: 'Versões', icon: Megaphone, marca: novaVersao, run: abrirNovidades },
+  ];
+  /** 3.26: liga ou desliga camadas inteiras (famílias e tipos do painel Camadas, chips do celular). */
+  const ligarSubs = (ids: SubcategoryId[], v: boolean) => { setSubsVisible(ids, v); if (v) mostrar(); setRefino(null); };
+  const propsCamadas: CamadasProps = {
+    hiddenSubs, completed, onSubs: ligarSubs, onImportantes: mostrarImportantes, onTudo: mostrarTudo, onLimpar: limparMapa,
+    status, onStatus: setStatus, grupoAtivo, opcoes: opcoesRefinoAtivas, refino: refinoAtual?.id ?? null, onRefino: escolherRefino,
+    raros: totalRaros, rarosAtivo, onRaros: () => verRaros(), novos: novos.ids.length, novosAtivo, onNovos: verNovos,
+    region, onRegion: changeRegion, soComFoto, onSoComFoto: setSoComFoto, soUltimate, onSoUltimate: setSoUltimate,
+    onTodas: () => { setTab('leonida'); setFerramenta(null); setSidebarOpen(true); },
+  };
   // mapa de calor: o que falta nas camadas ligadas (com o mapa limpo, tudo o que conta para os 100%)
   const pontosCalor = useMemo(() => {
     if (!calor) return null;
@@ -7278,22 +7559,18 @@ export default function App() {
             className={cx('flex shrink-0 items-center rounded-xl px-1 py-0.5 transition hover:bg-white/5', FOCUS)}>
             <AnelProgresso pct={pctAll} compacto={isMobile || !largo} />
           </button>
-          {!isMobile && (
-            <button className={ICON_BTN} onClick={() => setModal('save')} title="Exportar ou importar progresso (JSON)" aria-label="Exportar ou importar progresso">
-              <FileJson size={18} className="text-[#00F0FF]" />
-            </button>
-          )}
+          {/* 3.26: exportar ou importar o progresso (JSON) foi para Ferramentas */}
           {!isMobile && <BotaoCodigo salvo={salvo} compacto={!largo} onClick={() => setModal('codigo')} />}
         </header>
 
-        {/* ---------- HUD: barra de filtros ---------- */}
-        <BarraFiltros barRef={filtrosRef} hiddenSubs={hiddenSubs} status={status} onStatus={setStatus} onGrupo={escolherGrupo}
+        {/* ---------- HUD: barra de filtros (3.26: só no celular, com as 6 famílias; no computador, o painel Camadas) ---------- */}
+        {isMobile && <BarraFiltros barRef={filtrosRef} hiddenSubs={hiddenSubs} status={status} onStatus={setStatus} onGrupo={escolherGrupo} onSubs={ligarSubs}
           grupoAtivo={grupoAtivo} opcoes={opcoesRefinoAtivas} refino={refinoAtual?.id ?? null} onRefino={escolherRefino}
           region={region} onRegion={changeRegion} soComFoto={soComFoto} onSoComFoto={setSoComFoto} soUltimate={soUltimate} onSoUltimate={setSoUltimate}
           onImportantes={mostrarImportantes} onTudo={mostrarTudo} onLimpar={limparMapa}
           novos={novos.ids.length} novosAtivo={novosAtivo} onNovos={verNovos}
           raros={totalRaros} rarosAtivo={rarosAtivo} onRaros={() => verRaros()}
-          style={{ top: hud.topo + 8, left: isMobile ? 8 : 12, right: isMobile ? 8 : direita }} />
+          style={{ top: hud.topo + 8, left: 8, right: 8 }} />}
 
         {banner && (
           <div role="status" style={{ left: `calc(50% + ${bannerLeft / 2}px)`, top: hud.filtros + 8 }}
@@ -7351,10 +7628,10 @@ export default function App() {
           <>
             <BarraCelular itens={[
               { id: 'camadas', label: 'Camadas e listas', curto: 'Camadas', icon: Layers, on: sidebarOpen && tab === 'leonida', run: () => { setMais(false); if (sidebarOpen && tab === 'leonida') setSidebarOpen(false); else { setTab('leonida'); setFerramenta(null); setSidebarOpen(true); } } },
-              { id: 'veiculos', aba: 'veiculos', label: 'Veículos', curto: 'Veículos', icon: Car, on: sidebarOpen && tab === 'veiculos', run: () => { setMais(false); mudarAba('veiculos'); } },
-              { id: 'colecionaveis', aba: 'colecionaveis', label: 'Colecionáveis', curto: 'Coleção', icon: Gem, on: sidebarOpen && tab === 'colecionaveis', run: () => { setMais(false); mudarAba('colecionaveis'); } },
-              { id: 'easter', aba: 'easter', label: 'Easter eggs (segredos)', curto: 'Segredos', icon: Egg, on: sidebarOpen && tab === 'easter', run: () => { setMais(false); mudarAba('easter'); } },
-              { id: 'roubos', aba: 'roubos', label: 'Roubos', curto: 'Roubos', icon: Vault, on: sidebarOpen && tab === 'roubos', run: () => { setMais(false); mudarAba('roubos'); } },
+              { id: 'veiculos', aba: 'veiculos', cor: FAMILIA.veiculos.cor, label: 'Veículos', curto: 'Veículos', icon: Car, on: sidebarOpen && tab === 'veiculos', run: () => { setMais(false); mudarAba('veiculos'); } },
+              { id: 'colecionaveis', aba: 'colecionaveis', cor: FAMILIA.colecao.cor, label: 'Colecionáveis', curto: 'Coleção', icon: Gem, on: sidebarOpen && tab === 'colecionaveis', run: () => { setMais(false); mudarAba('colecionaveis'); } },
+              { id: 'easter', aba: 'easter', cor: FAMILIA.misterios.cor, label: 'Easter eggs (segredos)', curto: 'Segredos', icon: Egg, on: sidebarOpen && tab === 'easter', run: () => { setMais(false); mudarAba('easter'); } },
+              { id: 'roubos', aba: 'roubos', cor: FAMILIA.grana.cor, label: 'Roubos', curto: 'Roubos', icon: Vault, on: sidebarOpen && tab === 'roubos', run: () => { setMais(false); mudarAba('roubos'); } },
               { id: 'mais', label: mais ? 'Fechar o menu Mais' : 'Mais ferramentas', curto: 'Mais', icon: LayoutGrid, on: mais || !!ferramenta || calor, run: () => setMais(v => !v) },
             ]} />
             {mais && <FolhaMais baixo={DOCK_BAIXO} onClose={() => setMais(false)} itens={[
@@ -7368,7 +7645,14 @@ export default function App() {
               { id: 'pix', label: 'Apoiar com Pix', curto: 'Apoiar', icon: Heart, run: () => setModal('pix') },
             ]} />}
           </>
-        ) : <Dock itens={dockItens} isMobile={isMobile} top={hud.filtros + 8} />}
+        ) : (
+          <>
+            {/* 3.26: o dock de ícones saiu; à esquerda fica o painel Camadas e, à direita, estilo do mapa, ferramentas e ajuda */}
+            {!painelAberto && !editor && !placing && !moving ? <PainelCamadas {...propsCamadas} topo={hud.filtros + 8} aberto={camadasAberto} onAbrir={abrirCamadas} noMapa={visibleMarkers.length} /> : null}
+          </>
+        )}
+        <ColunaDireita topo={hud.filtros + 8} direita={isMobile ? 8 : direita} isMobile={isMobile} layer={layer} onLayer={setLayer}
+          tilesDown={!officialBase || tilesStatus === 'falhou'} ferramentas={ferramentasComputador} onAjuda={() => setModal('ajuda')} />
         {!editor && !placing && !moving && ferramenta && (
           <PainelFerramentas ativa={ferramenta} onAtiva={abrirFerramenta} isMobile={isMobile} topo={hud.filtros + 8} baixo={DOCK_BAIXO}
             base={baseFerramentas} baseImportantes={!algumaLigada} onLigar={ids => setSubsVisible(ids, true)} completed={completed} aqui={aqui} toque={toque} onToque={pedirToque}
@@ -7385,6 +7669,7 @@ export default function App() {
         <Sidebar open={sidebarOpen} tab={tab} onTab={mudarAba} completed={completed} hiddenSubs={hiddenSubs} region={region} status={status} noteIds={noteIds}
           isMobile={isMobile} topo={hud.filtros + 8} baixo={DOCK_BAIXO} onClose={() => setSidebarOpen(false)} onSave={() => setModal('save')} conta={conta}
           onRegion={changeRegion} onStatus={setStatus} onToggleSub={toggleSub} onToggleGroup={toggleGroup} onSetSubsVisible={setSubsVisible}
+          camadas={<CamadasFamilias {...propsCamadas} onTodas={undefined} />}
           onToggleDone={toggleDone} onOpenMarker={id => { closeSidebarOnMobile(); openMarker(id); }} onClearFound={clearFound}
           customMarkers={customMarkers} onOpenCustom={openCustom} onAddCustom={startPlacing}
           manualTrophies={manualTrophies} onToggleTrophy={toggleTrophy} onShowTrophy={showTrophy} onHelp={() => setModal('ajuda')} onNovidades={abrirNovidades} onPix={copiarPix} onQr={() => setModal('pix')} onInstalar={onInstalar}
@@ -7402,12 +7687,11 @@ export default function App() {
             },
             onDispensar: () => { const n = novos.ids.length; dispensar(); sairNovidades(); showToast(n ? `Pronto: ${n} ${n === 1 ? 'novidade vista' : 'novidades vistas'}` : 'Pronto'); },
           }} />
-        {!isMobile && !painelAberto && <div data-ui className="absolute bottom-4 z-30" style={{ left: 84 }}><Legenda /></div>}
 
         <PinDrawer marker={selected} done={!!selected && completed.has(selected.id)} isMobile={isMobile} topo={hud.topo + 8} tiles={tiles} note={selected ? notes[selected.id] ?? '' : ''}
           onNote={t => selected && setNote(selected.id, t)} onReport={() => selected && setReportFor(selected.id)} onCopyLink={standalone ? copyLink : undefined}
           onToggleDone={() => selected && toggleDone(selected.id)} onClose={closeDrawer} onCenter={() => selected && mapRef.current?.flyTo(selected)} onOpen={openMarker}
-          onIrNoMapa={irNoMapa} onIrNoMapaVarios={irNoMapaVarios} perto={pertoDaqui}
+          onIrNoMapa={irNoMapa} onIrNoMapaVarios={irNoMapaVarios} perto={pertoDaqui} completed={completed}
           onRotaAte={() => {
             if (!selected) return;
             const inicio = aqui ?? mapRef.current?.center() ?? [500, 698];

@@ -50,7 +50,7 @@ const ESQUEMA = {
   no_mesmo_lugar: 'outros pontos da base colados a este (cartas, cofres, armas, meteoritos, revistas, veículos), com link para o mapa',
 };
 /* o que mais a base marca colado ao ponto (até 3 unidades do mapa), sem o que só enche (o mesmo critério do painel) */
-const SO_ENCHE = new Set(['atm', 'recarga', 'onibus', 'basquete', 'ponte', 'posto', 'predio']);
+const SO_ENCHE = new Set(['basquete', 'ponte']); // 3.25: caixa eletrônico, recarga, ônibus, posto e prédio saíram do mapa
 const noMesmoLugar = m => (Array.isArray(m.coordinates) ? pontos.filter(x => x.id !== m.id && Array.isArray(x.coordinates) && !SO_ENCHE.has(x.subcategory)
   && Math.hypot(x.coordinates[0] - m.coordinates[0], x.coordinates[1] - m.coordinates[1]) <= 3)
   .sort((a, b) => Math.hypot(a.coordinates[0] - m.coordinates[0], a.coordinates[1] - m.coordinates[1]) - Math.hypot(b.coordinates[0] - m.coordinates[0], b.coordinates[1] - m.coordinates[1])).slice(0, 20) : []);

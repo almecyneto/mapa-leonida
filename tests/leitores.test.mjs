@@ -83,10 +83,10 @@ test('mapa do wiki: pins com contexto e conversão por página', () => {
   assert.equal(marcadores.find(m => m.subcategory === 'loja-armas').title, 'Iron & Oak');
   assert.equal(marcadores.find(m => m.subcategory === 'spawn').title, 'Onde achar: Hauler');
   assert.ok(!marcadores.some(m => /Millport/.test(m.title)), 'polígono de cidade fica de fora');
-  // 3.20: página sem regra não some mais: entra em "Outros pontos das bases", com o link, e vai para o relatório
+  // 3.20: página sem regra vai para o relatório (para virar regra); 3.25: mas não entra no mapa ("Outros pontos" saiu)
   assert.equal(relatorio.semRegra['Some Random Page'], 1, 'página sem regra vai para o relatório');
-  const outro = marcadores.find(m => m.subcategory === 'outro' && /Some_Random_Page$/.test(m.fonteUrl));
-  assert.equal(outro.title, 'Some Random Page');
+  assert.ok(!marcadores.some(m => m.subcategory === 'outro'), '3.25: "Outros pontos das bases" saiu do mapa');
+  assert.equal(relatorio.limpeza, 1);
   // 3.20.1: regras novas para páginas que apareceram no wiki
   const r2 = converterPinsWiki([
     { titulo: 'Gyms in GTA VI', texto: '== Zenith ==\n=== Locations ===\n{{LeonidaDayMap|x:1000, y:-1000, title:Zenith}}\n== Ajax Gym ==\n=== Locations ===\n{{LeonidaDayMap|x:1400, y:-900, title:Ajax Gym}}' },
@@ -96,8 +96,8 @@ test('mapa do wiki: pins com contexto e conversão por página', () => {
   assert.deepEqual(r2.marcadores.filter(m => m.subcategory === 'academia').map(m => m.title), ['Zenith', 'Ajax Gym'], 'academias do wiki viram Academias, com o nome');
   const corpo = r2.marcadores.find(m => m.subcategory === 'desaparecidos');
   assert.deepEqual([corpo.title, corpo.id], ['Turistas desaparecidos: 2º corpo', 'gw-turistas-desaparecidos-2'], 'turistas desaparecidos têm camada própria, em ordem');
-  assert.equal(r2.marcadores.find(m => m.subcategory === 'outro')?.title, 'Ilayda', 'seção "Locations" não entra no nome');
-  assert.deepEqual(Object.keys(r2.relatorio.semRegra), ['Ilayda']);
+  assert.deepEqual(Object.keys(r2.relatorio.semRegra), ['Ilayda'], 'página sem regra: no relatório, fora do mapa');
+  assert.ok(!r2.marcadores.some(m => m.title === 'Ilayda'));
   assert.equal(relatorio.ignoradas['Some Random Page'], undefined);
   assert.ok(marcadores.every(m => m.fonteUrl.startsWith('https://gta.wiki/w/') && m.tags.includes('gtawiki')));
 });
@@ -110,15 +110,21 @@ test('totais dos colecionáveis do wiki', () => {
   assert.equal(lerTotalColecionavel("{{Infobox gameplay\n|games = {{Games|V=y}}\n|total = 50\n}}"), null, 'só GTA VI');
 });
 
-test('conversor: nome manda mais que o tipo, nada some', () => {
+test('conversor: nome manda mais que o tipo; tipo novo vai para o relatório; limpeza (3.25)', () => {
   const { marcadores, relatorio } = converterOpenGta6([
     { id: 'a', kind: 'package', name: 'Cocaine Flamingo', x: 600, y: 600 },
     { id: 'b', kind: 'card', name: 'Collectible card', x: 600, y: 600 },
     { id: 'c', kind: 'kenton', name: 'Kenton set', x: 600, y: 600 },
     { id: 'd', kind: 'tipo-novo', name: 'Algo', x: 600, y: 600 },
+    { id: 'shipwreck-001', kind: 'other', type: 'Shipwreck', name: 'Urca de Santa Sierra', x: 600, y: 600 },
+    { id: 'clothing-pickups-001', kind: 'other', type: 'Clothing Pickups', name: 'Surgical Mask', x: 600, y: 600 },
+    { id: 'parking-001', kind: 'other', type: 'Parking Garage', name: 'VCIA Parking Garage', x: 600, y: 600 },
+    { id: 'bus-stop-001', kind: 'transport', type: 'Bus stop', name: 'Bus Stop', x: 600, y: 600 },
   ]);
-  assert.deepEqual(marcadores.map(m => m.subcategory), ['flamingo', 'carta-outras', 'tesouro', 'outro']);
-  assert.equal(relatorio.ignorados['tipo-novo'], 1);
+  assert.deepEqual(marcadores.map(m => m.subcategory), ['flamingo', 'carta-outras', 'tesouro', 'naufragio', 'peca'], 'naufrágio e roupa para pegar têm camada; estacionamento, ponto de ônibus e tipo novo saem');
+  assert.equal(relatorio.ignorados['tipo-novo'], 1, 'tipo novo continua no relatório, para virar regra');
+  assert.equal(relatorio.ignorados['other · Parking Garage'], undefined, 'estacionamento tem regra (sair), não é tipo novo');
+  assert.equal(relatorio.limpeza, 3);
 });
 
 test('tradução pelo dicionário: nomes e frases, original guardado para a busca', () => {
@@ -179,9 +185,9 @@ test('lugares com nome: repetidos e só genéricos ficam de fora; resto vira pin
   ];
   const { marcadores, relatorio } = converterOpenGta6(locais, { lugares });
   const lg = marcadores.filter(m => m.tags.includes('lugar'));
-  assert.deepEqual(lg.map(m => [m.title, m.subcategory]), [['Vice Regal', 'predio'], ['Tola Bay', 'natural']]);
-  assert.match(lg[0].description, /Washington Beach.*Ritz-Carlton/);
-  assert.equal(lg[0].ficha.inspirado, 'The Ritz-Carlton Bal Harbour');
+  // 3.25: prédio sem nada para fazer ("Vice Regal", um hotel) sai do mapa; o lugar natural fica
+  assert.deepEqual(lg.map(m => [m.title, m.subcategory]), [['Tola Bay', 'natural']]);
+  assert.ok(relatorio.limpeza >= 1);
   assert.deepEqual([relatorio.lugares.repetidos, relatorio.lugares.genericos], [2, 1]);
 });
 
@@ -312,8 +318,12 @@ test('rota de coleta: vizinho mais próximo + 2-opt não fica mais longa que a o
 test('camadas: o mapa abre limpo; "Só os importantes" liga a lista certa; Platina saiu das abas', () => {
   const src = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.match(src, /export const IMPORTANTES: SubcategoryId\[\] = \[/);
-  for (const s of ['agencia', 'banco-grande', 'agiota', 'gangue', 'cofre', 'relogio', 'meteorito', 'easter', 'caca', 'especial', 'tatuagem', 'calcado', 'praia', 'evento', 'curiosidade'])
-    assert.ok(new RegExp(`'${s}'`).test(src.slice(src.indexOf('export const IMPORTANTES'), src.indexOf('];', src.indexOf('export const IMPORTANTES')))), s);
+  // 3.25 (menos é mais): só o que dá dinheiro, conta para os 100% ou todo mundo procura primeiro
+  const imp = src.slice(src.indexOf('export const IMPORTANTES'), src.indexOf('];', src.indexOf('export const IMPORTANTES')));
+  for (const s of ['agencia', 'banco-grande', 'agiota', 'gangue', 'cofre', 'relogio', 'meteorito', 'easter', 'arma-unica', 'tesouro'])
+    assert.ok(new RegExp(`'${s}'`).test(imp), s);
+  for (const s of ['evento', 'caca', 'especial', 'tatuagem', 'curiosidade', 'caixa'])
+    assert.ok(!new RegExp(`'${s}'`).test(imp), `${s} tem chip próprio e não abre junto`);
   assert.match(src, /const PADRAO_CAMADAS = 3;/);
   assert.match(src, /useState<Set<SubcategoryId>>\(\(\) => new Set\(ALL_SUBS\)\)/, 'todas as camadas começam escondidas');
   assert.match(src, /const mostrarImportantes = \(\) => \{ setHiddenSubs\(new Set\(OCULTAS_PADRAO\)\)/);
@@ -348,8 +358,13 @@ test('tipos de pin: cada camada e cada chip da barra de filtros têm um desenho 
   for (const m of legenda.matchAll(/\['([a-z-]+)', '/g)) assert.ok(tipos.includes(m[1]), `legenda usa ${m[1]}`);
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const grupos = app.slice(app.indexOf('export const GRUPOS_FILTRO'), app.indexOf('];', app.indexOf('export const GRUPOS_MAIS')));
-  for (const id of ['locais', 'roubos', 'cofres', 'relogios', 'meteoritos', 'colecao', 'easter', 'animais', 'carros', 'armas', 'estilo', 'manobras', 'atividades', 'missoes', 'eventos', 'ilegais', 'servicos', 'waink', 'comida', 'transporte', 'lugares'])
+  // 3.26: 17 tipos em 6 famílias (Colecionáveis em 5 tipos; oficinas em Veículos); o transporte fica no "Mais"
+  for (const id of ['locais', 'carros', 'reliquias', 'cartas', 'midia', 'exploracao', 'turismo', 'eventos', 'easter', 'atividades', 'roubos', 'cofres', 'armas', 'animais', 'estilo', 'servicos', 'oficinas', 'transporte'])
     assert.match(grupos, new RegExp(`id: '${id}'`), id);
+  for (const id of ['relogios', 'meteoritos', 'manobras', 'missoes', 'ilegais', 'waink', 'comida', 'lugares', 'colecao'])
+    assert.doesNotMatch(grupos, new RegExp(`id: '${id}'`), `${id} saiu`);
+  assert.equal([...app.slice(app.indexOf('export const GRUPOS_FILTRO'), app.indexOf('];', app.indexOf('export const GRUPOS_FILTRO'))).matchAll(/\{ id: '/g)].length, 17, 'dezessete tipos');
+  for (const m of grupos.matchAll(/familia: '([a-z]+)'/g)) assert.ok(['grana', 'colecao', 'veiculos', 'misterios', 'atividades', 'lugares'].includes(m[1]), `família ${m[1]}`);
   for (const m of grupos.matchAll(/tipo: '([a-z-]+)'/g)) assert.ok(tipos.includes(m[1]), `chip usa ${m[1]}`);
 });
 
@@ -357,7 +372,7 @@ test('barra de filtros: toda camada está em algum chip (ou no "Mais"), e nenhum
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const grupos = app.slice(app.indexOf('export const GRUPOS_FILTRO'), app.indexOf('];', app.indexOf('export const GRUPOS_MAIS')));
   const viaCategoria = new Set([...grupos.matchAll(/subsDe\(\[([^\]]*)\]/g)].flatMap(m => [...m[1].matchAll(/'([a-z-]+)'/g)].map(x => x[1])));
-  const literais = [...grupos.replace(/subsDe\(\[[^\]]*\](, \[[^\]]*\])?\)/g, '').replace(/(id|tipo|label|cor): '[^']*'/g, '').matchAll(/'([a-z0-9-]+)'/g)].map(m => m[1]);
+  const literais = [...grupos.replace(/subsDe\(\[[^\]]*\](, \[[^\]]*\])?\)/g, '').replace(/(id|tipo|label|cor|familia): '[^']*'/g, '').matchAll(/'([a-z0-9-]+)'/g)].map(m => m[1]);
   const cats = app.slice(app.indexOf('export const CATEGORIES'), app.indexOf('\n];', app.indexOf('export const CATEGORIES')));
   const blocos = cats.split(/\n  cat\(/).slice(1);
   assert.ok(blocos.length > 20);
@@ -889,7 +904,7 @@ test('easter eggs (3.13): os 71 revisados, com tema, foto descrita, contexto, on
   const { GUIAS_EASTER, TEMAS_EASTER } = await import('../src/dados/easter-eggs.js');
   const temas = new Set(TEMAS_EASTER.map(t => t.id));
   assert.equal(temas.size, TEMAS_EASTER.length);
-  assert.equal(Object.keys(GUIAS_EASTER).length, 71, 'os 71 easter eggs da base');
+  assert.equal(Object.keys(GUIAS_EASTER).length, 153, 'os 71 de antes e os 82 novos da 3.24');
   for (const [id, g] of Object.entries(GUIAS_EASTER)) {
     assert.ok(g.temas?.length >= 1 && g.temas.every(t => temas.has(t)), `${id}: tema`);
     assert.equal(!!g.adulto, g.temas.includes('adulto'), `${id}: +18 e tema adulto andam juntos`);
@@ -969,7 +984,9 @@ test('onde fica em tudo (3.14): eventos e veículos com área e lugar, páginas 
     assert.ok(cheetah, 'algum ponto colado à Vercetti Estate');
   }
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.match(app, /m\.subcategory !== 'easter' && <SobreOPonto/, 'Onde fica e No mesmo lugar também nos outros pontos com guia');
+  // 3.26: um painel só para todos os tipos; "Onde fica" e "Aqui também" aparecem em todos (uma vez cada)
+  assert.equal([...app.matchAll(/<SobreOPonto m=\{m\}/g)].length, 1, 'Onde fica em todos os pontos, uma vez');
+  assert.equal([...app.matchAll(/<AquiTambem m=\{m\}/g)].length, 1, 'Aqui também em todos os pontos, uma vez');
   assert.match(app, /onRotaDe=\{rotaDe\}/, 'rota por tema ligada na lista');
   const pg = readFileSync(new URL('../scripts/gerar-paginas.mjs', import.meta.url), 'utf8');
   const slugify = new Function(`${pg.match(/const slugify = [^\n]+/)[0]}; return slugify;`)();
@@ -1322,8 +1339,9 @@ test('fotos (3.21): galeria, prédios sem nome com foto e fotos dos veículos qu
   assert.match(py, /INTERESSA_SEM_NOME = \{'enterable'/);
   const ts = readFileSync(new URL('../src/gtadb-base.ts', import.meta.url), 'utf8');
   const linhas = ts.split('\n').filter(l => /^ {2}\["L/.test(l)).map(l => JSON.parse(l.trim().replace(/,$/, '')));
-  const semNome = linhas.filter(l => /^(Prédio com interior|.+ sem nome)( · |$)/.test(l[2]) && l[1] === 'predio');
-  assert.ok(semNome.length > 10 && semNome.every(l => l[7] & 64), 'prédio sem nome só entra com foto');
+  // 3.25: "Prédios e endereços" saiu do mapa (e o gerador nem põe no site); o resto continua com foto quando tem
+  assert.ok(linhas.length > 300 && !linhas.some(l => l[1] === 'predio'), 'nenhum prédio sem nada para fazer');
+  assert.ok(linhas.some(l => l[7] & 64), 'lugares com foto continuam');
   const sc = readFileSync(new URL('../scripts/baixar-imagens-veiculos.mjs', import.meta.url), 'utf8');
   assert.match(sc, /x\.como === 'pagina' && !temFoto\(x\.id\)/, 'só quem não tem foto e só ligação pela página');
   assert.match(sc, /if \(APLICAR \|\| FALTANDO\) aplicar/);
@@ -1369,7 +1387,9 @@ test('gtadb (3.22): prédio sem nome com foto não engole o prédio com nome ao 
   const r = spawnSync('python3', [new URL('../scripts/gerar_gtadb.py', import.meta.url).pathname, entrada, saida], { cwd: new URL('..', import.meta.url).pathname, encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
   const linhas = readFileSync(saida, 'utf8').split('\n').filter(l => /^ {2}\["L/.test(l)).map(l => JSON.parse(l.trim().replace(/,$/, '')));
-  assert.deepEqual(linhas.map(l => [l[0], l[2]]), [['L2', "Aline's Thrift Store"]], 'fica o com nome; o sem nome sem foto e sem interesse não entra');
+  // 3.25: prédio (com ou sem nome) não vai mais para o site: a limpeza tira, e o log do robô conta
+  assert.deepEqual(linhas, [], 'prédios ficam de fora');
+  assert.match(r.stdout, /fora do mapa \(limpeza\): [1-9]/);
   rmSync(dir, { recursive: true, force: true });
 });
 
@@ -1398,4 +1418,168 @@ test('robô sem commit à toa (3.22.1): índice só regrava quando muda e trofé
   const res = readFileSync(new URL('../scripts/resumir-mudancas.mjs', import.meta.url), 'utf8');
   assert.match(res, /if \(estado && \(estado\.versao \?\? 1\) < 3\) \{ delete antes\.missoes; delete antes\.trofeus; \}/, 'estado antigo: troféus viram base de novo, sem notícia');
   assert.match(res, /delete antes\.missoes;/, '3.23: missões saem do estado do robô');
+});
+
+test('3.24: carros e armas do GTA Town, easter eggs novos revisados e missão disfarçada fora', async () => {
+  const gt = await import('../src/fontes/gtatown.js');
+  // nomes de bases diferentes chegam na mesma chave
+  assert.equal(gt.chaveNome("'90 Willard Lasso", 'Willard'), 'lasso 1990');
+  assert.equal(gt.chaveNome('Lasso (1990)', 'Willard'), 'lasso 1990');
+  assert.equal(gt.chaveNome("'32 Vapid Hustler", 'Vapid'), 'hustler 1932', 'ano de 2 dígitos: até 30 é 20xx, depois 19xx');
+  assert.equal(gt.chaveNome("Pegassi Dante's Vitello"), 'pegassi dantes vitello');
+  const regs = gt.registrosDe({ entries: [
+    { name: 'Pegassi Vitello', manufacturer: 'Pegassi', speed: 8.2, acceleration: 8.4, handling: 8.2, offroad: 3.8, strength: 3, url: 'https://gtatown.com/garage/vehicles/pegassi-vitello' },
+    { name: "Dante's Vitello", manufacturer: 'Pegassi', speed: 8.6, acceleration: 8.9, handling: 8.6, offroad: 3.8, strength: 3, url: 'https://gtatown.com/garage/vehicles/dantes-vitello' },
+    { name: "'67 Vapid Dominator Buggy", manufacturer: 'Vapid', speed: 5, acceleration: 6.1, handling: 3.5, offroad: 6.7, strength: 3, url: 'https://gtatown.com/garage/vehicles/vapid-dominator-buggy-67' },
+    { name: 'Golfer', manufacturer: 'Vapid', speed: null, url: 'https://gtatown.com/garage/vehicles/vapid-golfer' },
+    { name: 'Sem link', speed: 5, url: 'https://outro-site.com/x' },
+    { name: 'Vatra SMG', damage: 4.5, fire_rate: 7.2, range: 3.1, clip: 30, price: 2500, url: 'https://gtatown.com/arsenal/weapons/vatra-smg' },
+  ] });
+  assert.equal(regs.length, 5, 'registro sem link do GTA Town fica de fora (a licença pede o link)');
+  const idx = gt.indice(regs);
+  assert.equal(gt.acharRegistro(idx, "Pegassi Dante's Vitello")?.name, "Dante's Vitello", 'o fabricante na frente do nosso nome sai');
+  assert.equal(gt.acharRegistro(idx, 'Vitello', 'Pegassi')?.name, 'Pegassi Vitello');
+  assert.equal(gt.acharRegistro(idx, 'Dominator Buggy', 'Vapid')?.name, "'67 Vapid Dominator Buggy", 'sem ano do nosso lado, com ano do lado deles');
+  const r = gt.aplicar([
+    { id: 'a', title: 'Vitello do Dante', tituloOriginal: "Pegassi Dante's Vitello", ficha: { endereco: 'Vice City' } },
+    { id: 'b', title: 'Golfer', ficha: {} },
+    { id: 'c', title: 'Carro que não existe', ficha: { velocidade: 9 }, dadosGtaTown: 'https://gtatown.com/garage/vehicles/velho' },
+  ], regs, { tipo: 'veiculo', campoNome: m => [m.tituloOriginal, m.title] });
+  assert.equal(r.casados, 1);
+  assert.deepEqual(r.itens[0].ficha, { endereco: 'Vice City', velocidade: 8.6, aceleracao: 8.9, asfalto: 8.6, offroad: 3.8, resistencia: 3 });
+  assert.equal(r.itens[0].dadosGtaTown, 'https://gtatown.com/garage/vehicles/dantes-vitello', 'cada registro leva o próprio link');
+  assert.equal(r.itens[1].dadosGtaTown, undefined, 'sem números no GTA Town, sem crédito');
+  assert.deepEqual([r.itens[2].ficha, r.itens[2].dadosGtaTown], [{}, undefined], 'número antigo do GTA Town que não casou mais sai junto com o link');
+  assert.deepEqual(gt.desempenhoArma(regs.find(e => e.name === 'Vatra SMG')), { dano: 4.5, cadencia: 7.2, alcance: 3.1, pente: 30, precoArma: 2500 });
+  // o app: link visível "Data: GTA Town" junto das barras, grupo das armas só nas armas, link só para o GTA Town
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, />Data: GTA Town<\/a>/);
+  assert.doesNotMatch(app.slice(app.indexOf('data-credito-gtatown') - 50, app.indexOf('data-credito-gtatown') + 400), /nofollow|sponsored|ugc/, 'a licença pede link normal');
+  assert.match(app, /subs: \['arma', 'arma-unica'\], gtatown: true/);
+  assert.match(app, /const gt = urlGtaTown\(o\.dadosGtaTown\)/);
+  assert.equal(gt.urlGtaTown('https://gtatown.com/garage/vehicles/x'), 'https://gtatown.com/garage/vehicles/x');
+  assert.equal(gt.urlGtaTown('javascript:alert(1)'), '');
+  // o robô roda todo dia (a licença pede dados com menos de 30 dias) e a página estática do catálogo leva o link
+  const wf = readFileSync(new URL('../.github/workflows/atualizar-dados.yml', import.meta.url), 'utf8');
+  assert.match(wf, /node scripts\/importar-gtatown\.mjs/);
+  assert.equal(gt.FONTE_GTATOWN.validadeDias, 30);
+  const pag = readFileSync(new URL('../scripts/gerar-paginas.mjs', import.meta.url), 'utf8');
+  assert.match(pag, /Data: GTA Town<\/a>/);
+  // easter eggs novos: tradução no dicionário e missão de personagem marcada como easter egg fora do mapa
+  const dic = JSON.parse(readFileSync(new URL('../public/data/traducoes/opengta6-pt.json', import.meta.url), 'utf8'));
+  assert.equal(dic.nomes['Pizza on the Roof (Breaking Bad reference)'], 'Pizza no telhado (referência a Breaking Bad)');
+  assert.equal(dic.frases['Set: Ultra-Luxe;'], 'Coleção: Ultraluxo (Ultra-Luxe);', 'coleção traduzida, com o nome do jogo junto');
+  assert.equal(dic.nomes["Pegassi Dante's Vitello"], 'Vitello do Dante');
+  const { ehDaHistoria } = await import('../src/fontes/sem-historia.js');
+  assert.equal(ehDaHistoria({ id: 'og-easter-egg-107', subcategory: 'easter' }), true, '"Buddy? Check on Kyle" é missão: sai');
+  assert.equal(ehDaHistoria({ id: 'og-easter-egg-121', subcategory: 'easter' }), false);
+  const { GUIAS_EASTER } = await import('../src/dados/easter-eggs.js');
+  assert.match(GUIAS_EASTER['og-easter-egg-121'].recompensaOuReferencia.referencia, /Breaking Bad/);
+  assert.equal(GUIAS_EASTER['og-easter-egg-107'], undefined);
+  for (const [id, g] of Object.entries(GUIAS_EASTER)) for (const t of [...(g.etapas ?? []), ...(g.contexto ?? []), g.naFoto ?? '', g.recompensaOuReferencia?.explicacao ?? ''])
+    assert.doesNotMatch(t, /\bmiss[ãa]o\b|cap[íi]tulo|hist[óo]ria principal/i, `${id}: nada da história no guia revisado`);
+});
+
+test('3.25 menos é mais: camadas que só enchem saem de todo lugar; 12 chips; dock enxuto no computador', async () => {
+  const { SUBS_FORA, foraDoMapa } = await import('../src/dados/fora-do-mapa.js');
+  for (const s of ['onibus', 'recarga', 'atm', 'predio', 'cafe', 'bar', 'comida-rua', 'restaurante', 'outro']) assert.ok(SUBS_FORA.has(s), s);
+  for (const s of ['caixa', 'policia', 'hospital', 'bombeiros', 'trem', 'marina', 'heliponto', 'aeroporto', 'bairro', 'natural'])
+    assert.ok(!SUBS_FORA.has(s), `${s} fica (serve para achar veículo ou para se situar)`);
+  assert.equal(foraDoMapa({ subcategory: 'onibus' }), true);
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const cats = app.slice(app.indexOf('export const CATEGORIES'), app.indexOf('\n];', app.indexOf('export const CATEGORIES')));
+  for (const s of SUBS_FORA) assert.doesNotMatch(cats, new RegExp(`\\['${s}', '`), `${s} saiu do catálogo de camadas (o app descarta o ponto)`);
+  assert.doesNotMatch(cats, /cat\('comida'/, '"Comer & beber" saiu');
+  // os dados publicados já vêm sem essas camadas
+  for (const arq of ['opengta6.json', 'gtawiki.json']) {
+    let pins = null;
+    try { pins = JSON.parse(readFileSync(new URL(`../public/data/fontes/${arq}`, import.meta.url), 'utf8')).marcadores; } catch { /* sem o arquivo gerado */ }
+    if (pins) assert.equal(pins.filter(foraDoMapa).length, 0, arq);
+  }
+  // 3.26: o dock da esquerda saiu; as ferramentas ficam num menu da coluna da direita (computador) e na folha "Mais" (celular)
+  assert.doesNotMatch(app, /function DockMais\(|function Dock\(/, 'dock antigo saiu');
+  assert.match(app, /data-ferramentas/);
+  assert.match(app, /function FolhaMais\(/);
+});
+
+/* ---------- 3.26: famílias, desenhos de cada tipo, painel de camadas e ficha enxuta ---------- */
+const importarTs = async (rel) => {
+  const ts = await import('typescript').catch(() => import('/opt/npm-tools/node_modules/typescript/lib/typescript.js')).catch(() => null);
+  if (!ts) return null;
+  const js = ts.default.transpileModule(readFileSync(new URL(rel, import.meta.url), 'utf8'), { compilerOptions: { target: 99, module: 99 } }).outputText;
+  return import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'));
+};
+
+test('3.26 famílias: 6 famílias com cor e formato próprios; toda categoria cai numa família', async () => {
+  const f = await importarTs('../src/dados/familias.ts');
+  if (!f) return;
+  assert.equal(f.FAMILIAS.length, 6);
+  assert.equal(new Set(f.FAMILIAS.map(x => x.cor)).size, 6, 'cores diferentes');
+  assert.equal(new Set(f.FAMILIAS.map(x => x.forma)).size, 6, 'formatos diferentes');
+  assert.ok(!f.FAMILIAS.some(x => x.cor.toUpperCase() === f.COR_MARCA.toUpperCase()), 'o rosa da marca não é cor de família (fica para Salvar e botões principais)');
+  for (const x of f.FAMILIAS) assert.match(x.shape, /^M[\d .,A-Za-z-]+Z$/, `${x.id}: contorno fechado`);
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const cats = app.slice(app.indexOf('export const CATEGORIES'), app.indexOf('\n];', app.indexOf('export const CATEGORIES')));
+  for (const [, id] of cats.matchAll(/\n  cat\('([a-z-]+)'/g)) assert.ok(f.FAMILIA_DA_CATEGORIA[id], `categoria ${id} sem família`);
+  assert.equal(f.familiaDe('cofres').id, 'grana');
+  assert.equal(f.familiaDe('servicos', 'loja-armas').id, 'grana', 'loja de armas fica com as armas');
+  assert.equal(f.corComAlfa('#FF8A1F', 0.5), 'rgba(255,138,31,0.5)');
+});
+
+test('3.26 desenhos: toda camada tem um desenho de tipo (sem cair no pino genérico)', async () => {
+  const g = await importarTs('../src/dados/glifos.ts');
+  if (!g) return;
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const cats = app.slice(app.indexOf('export const CATEGORIES'), app.indexOf('\n];', app.indexOf('export const CATEGORIES')));
+  const subs = [...cats.matchAll(/\['([a-z0-9-]+)', '/g)].map(m => m[1]);
+  assert.ok(subs.length > 100);
+  const semDesenho = subs.filter(s => g.glifoDaCamada(s) === g.GLIFOS.pino && s !== 'pino');
+  assert.deepEqual(semDesenho, [], 'camadas sem desenho próprio');
+  for (const v of ['carro-luxo', 'carro', 'moto', 'barco', 'aviao', 'aereo']) assert.ok(g.GLIFOS[v], `veículo: ${v}`);
+  for (const [id, gl] of Object.entries(g.GLIFOS)) assert.ok(Array.isArray(gl) && typeof gl[0] === 'string' && ((gl[0].length > 4) || (gl[1] ?? '').length > 4), `${id}: desenho válido (traço ou preenchimento)`);
+});
+
+test('3.26 painel de camadas: famílias com presets, tipos, refino dentro da família e "esconder o que já fiz"', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const cf = app.slice(app.indexOf('export function CamadasFamilias('), app.indexOf('\nfunction ', app.indexOf('export function CamadasFamilias(') + 10));
+  for (const x of ['data-preset', 'data-familia-toggle', 'data-familia-abrir', 'data-grupo', 'data-refino', 'data-filtro="faltam"', 'data-camadas-todas', 'role="checkbox"'])
+    assert.ok(cf.includes(x), x);
+  assert.match(app, /function PainelCamadas\(/);
+  assert.match(app, /data-estilo-mapa/, 'estilo do mapa na coluna da direita');
+  assert.match(app, /data-camada-mapa/);
+  assert.doesNotMatch(app.slice(app.indexOf('function MapViewport'), app.indexOf('function MapViewport') + 60000), /role="radiogroup" aria-label="Estilo do mapa"/, 'o seletor de estilo saiu de cima do zoom');
+  assert.match(app, /mp-clu-tip/, 'agrupamento mostra o que tem dentro ao passar o mouse');
+});
+
+test('3.26 ficha enxuta: verbo por tipo, descrição sem repetir os destaques e nada de campo "a confirmar"', async () => {
+  const ts = await import('typescript').catch(() => import('/opt/npm-tools/node_modules/typescript/lib/typescript.js')).catch(() => null);
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const pd = app.slice(app.indexOf('function PinDrawer('), app.indexOf('/* ---------- 7.7 Modais ---------- */'));
+  for (const x of ['data-menu-ficha', 'data-codigo-cofre', 'data-cadeia', 'data-progresso-tipo', 'data-perto-daqui', 'data-acao="visitado"', 'data-acao="rota"', 'data-acao="proximo"', 'w-[420px]', 'data-ler-tudo'])
+    assert.ok(pd.includes(x), x);
+  for (const x of ['data-secao-nav', 'Coordenadas', 'Aproveite']) assert.ok(!pd.includes(x), `${x} saiu da ficha`);
+  assert.doesNotMatch(app.slice(app.indexOf('function FichaView('), app.indexOf('const dataBR')), /de \{todos\.length\} campos|O que falta/, 'contador de campos saiu da ficha');
+  assert.match(app, /camposJaMostrados\(m\)/, 'a ficha completa não repete o que já está no topo');
+  if (!ts) return;
+  // as funções puras do painel, isoladas do App
+  const trecho = (ini, fim) => app.slice(app.indexOf(ini), app.indexOf(fim, app.indexOf(ini)));
+  const fonte = [
+    "const familiaDoPin = m => ({ id: m.f ?? 'colecao' });",
+    trecho('export function verboDoPin(', '\n}\n') + '\n}',
+    trecho('const ROTULOS_EM_DESTAQUE', '\n') ,
+    trecho('export function descricaoDoPin(', '\n}\n') + '\n}',
+  ].join('\n');
+  const js = ts.default.transpileModule(fonte, { compilerOptions: { target: 99, module: 99 } }).outputText;
+  const q = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'));
+  assert.equal(q.verboDoPin({ subcategory: 'cofre', category: 'cofres', f: 'grana' }), 'Já abri');
+  assert.equal(q.verboDoPin({ subcategory: 'joalheria', category: 'roubos', f: 'grana' }), 'Já roubei');
+  assert.equal(q.verboDoPin({ subcategory: 'receptador', category: 'roubos', f: 'grana' }), 'Já fui');
+  assert.equal(q.verboDoPin({ subcategory: 'easter', category: 'misterios', f: 'misterios' }), 'Já fiz');
+  assert.equal(q.verboDoPin({ subcategory: 'ponto', category: 'turismo', f: 'colecao' }), 'Já fotografei');
+  assert.equal(q.verboDoPin({ subcategory: 'carta-ratface', category: 'cartas', f: 'colecao' }), 'Peguei');
+  assert.equal(q.verboDoPin({ semLocal: true, subcategory: 'x', category: 'veiculos' }), 'Já dirigi');
+  assert.equal(q.descricaoDoPin({ description: 'Segurança: alta; Valor do roubo: $8 mil; Fica nos fundos da loja', ficha: {} }), 'Fica nos fundos da loja');
+  assert.equal(q.descricaoDoPin({ description: 'Código: 44017. Atrás do balcão.', ficha: { codigo: '44017' } }), 'Atrás do balcão.');
+  assert.equal(q.descricaoDoPin({ description: 'Valor do roubo: $8.000. Entre pelos fundos', ficha: {} }), 'Entre pelos fundos');
+  assert.equal(q.descricaoDoPin({ description: '', ficha: {} }), '');
 });

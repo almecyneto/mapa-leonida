@@ -114,7 +114,7 @@ ${corpo}
 </main>
 <footer>
 <p>Projeto de fã, gratuito e sem fins comerciais. Não é afiliado à Rockstar Games nem à Take-Two. Grand Theft Auto, GTA VI e Leonida são marcas da Take-Two Interactive.</p>
-<p>Dados: gtadb.org e colaboradores (CC BY 4.0) · Open GTA 6 Map (fbritoferreira, CC BY 4.0) · GTA Wiki e colaboradores (CC BY-NC-SA 3.0) · Rockstar Games. Página gerada em ${HOJE.split('-').reverse().join('/')}.</p>
+<p>Dados: gtadb.org e colaboradores (CC BY 4.0) · Open GTA 6 Map (fbritoferreira, CC BY 4.0) · GTA Wiki e colaboradores (CC BY-NC-SA 3.0) · desempenho de carros: GTA Town (gtatown.com) · Rockstar Games. Página gerada em ${HOJE.split('-').reverse().join('/')}.</p>
 <p>Desenvolvido por <a href="${AUTOR_URL}" rel="noopener">${AUTOR_NOME}</a> · totalmente grátis · <a href="${raiz}privacidade.html">Privacidade e créditos</a></p>
 </footer>
 </body>
@@ -125,7 +125,7 @@ const linkMapa = (prof, id) => `${'../'.repeat(prof)}#${id}`;
 const slugify = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70);
 const distancia = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 /* o que só enche a lista "no mesmo lugar" (o mesmo critério do painel do mapa) */
-const SO_ENCHE = new Set(['atm', 'recarga', 'onibus', 'basquete', 'ponte', 'posto', 'predio']);
+const SO_ENCHE = new Set(['basquete', 'ponte']); // 3.25: caixa eletrônico, recarga, ônibus, posto e prédio saíram do mapa
 
 /* ---------- 3. páginas ---------- */
 async function main() {
@@ -471,15 +471,23 @@ ${tr.map(t => `<tr><td><b>${esc(t.title)}</b></td><td>${esc(graus[t.tier] ?? t.t
   // veículos
   if (veiculos.length) {
     const comFicha = v => ['fabricante', 'estilo', 'lugares', 'preco'].map(k => v.ficha?.[k] === undefined ? '' : k === 'preco' ? `$${num(v.ficha[k])}` : k === 'lugares' ? `${v.ficha[k]} lugares` : esc(v.ficha[k])).filter(Boolean).join(' · ');
+    // 3.24: as barras do jogo (do GTA Town), com o link "Data: GTA Town" que a licença pede em cada registro
+    const BARRAS = [['velocidade', 'velocidade'], ['aceleracao', 'aceleração'], ['asfalto', 'asfalto'], ['offroad', 'fora de estrada'], ['resistencia', 'resistência']];
+    const dec = n => String(n).replace('.', ',');
+    const desempenho = v => {
+      const url = typeof v.dadosGtaTown === 'string' && /^https:\/\/gtatown\.com\//.test(v.dadosGtaTown) ? v.dadosGtaTown : '';
+      const bs = BARRAS.filter(([k]) => typeof v.ficha?.[k] === 'number').map(([k, r]) => `${r} ${dec(v.ficha[k])}`);
+      return url && bs.length ? ` <span class="meta">· ${bs.join(', ')} (de 0 a 10) · <a href="${esc(url)}" rel="noopener">Data: GTA Town</a></span>` : '';
+    };
     const porClasse = new Map();
     for (const v of veiculos) { const k = v.ficha?.classe ?? 'Outros'; (porClasse.get(k) ?? porClasse.set(k, []).get(k)).push(v); }
     let corpo = `<p>${num(veiculos.length)} veículos do GTA VI, por classe, com fabricante, carroceria, lugares e preço quando conhecidos. Toque num nome para abrir a ficha completa no mapa interativo.</p>\n`;
-    for (const [k, vs] of porClasse) corpo += `<h2>${esc(k)} <span class="meta">(${vs.length})</span></h2>\n<ul class="itens">${vs.filter(v => idOk(v.id)).sort((a, b) => a.title.localeCompare(b.title, 'pt-BR')).map(v => `<li><a href="${linkMapa(2, v.id)}">${esc(v.title)}</a>${v.estreia === 'novo' ? ' <span class="meta">(novo)</span>' : ''}${comFicha(v) ? ` <span class="meta">· ${comFicha(v)}</span>` : ''}</li>`).join('')}</ul>\n`;
-    corpo += `<p class="meta">Nomes, classes e fichas: GTA Wiki (CC BY-NC-SA 3.0).</p>`;
+    for (const [k, vs] of porClasse) corpo += `<h2>${esc(k)} <span class="meta">(${vs.length})</span></h2>\n<ul class="itens">${vs.filter(v => idOk(v.id)).sort((a, b) => a.title.localeCompare(b.title, 'pt-BR')).map(v => `<li><a href="${linkMapa(2, v.id)}">${esc(v.title)}</a>${v.estreia === 'novo' ? ' <span class="meta">(novo)</span>' : ''}${comFicha(v) ? ` <span class="meta">· ${comFicha(v)}</span>` : ''}${desempenho(v)}</li>`).join('')}</ul>\n`;
+    corpo += `<p class="meta">Nomes, classes e fichas: GTA Wiki (CC BY-NC-SA 3.0).${veiculos.some(v => v.dadosGtaTown) ? ' Barras de desempenho: <a href="https://gtatown.com" rel="noopener">GTA Town</a>, lidas do jogo (o link de cada carro está ao lado dos números).' : ''}</p>`;
     gravar('guia/catalogo-de-veiculos/', pagina({
       caminho: 'guia/catalogo-de-veiculos/', profundidade: 2, h1: `Todos os veículos do GTA VI (${veiculos.length})`, trilha: [{ nome: 'Catálogo de veículos', caminho: 'guia/catalogo-de-veiculos/' }],
       titulo: `Lista de veículos do GTA VI: ${veiculos.length} carros, motos, barcos e aeronaves`,
-      descricao: `Catálogo com os ${veiculos.length} veículos do GTA VI por classe, com fabricante, carroceria e preço. Em português, gratuito.`, corpo,
+      descricao: `Catálogo com os ${veiculos.length} veículos do GTA VI por classe, com fabricante, carroceria, preço e as barras de desempenho do jogo. Em português, gratuito.`, corpo,
     }));
   }
 

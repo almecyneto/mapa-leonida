@@ -7,6 +7,113 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.26.0 — 03/12/2026 · Cara nova
+
+Inclui tudo da 3.25.0 e da 3.24.0 (e, com elas, das anteriores).
+
+- **Pins novos, um desenho para cada tipo**: o formato e a cor dizem a família, o desenho de dentro diz o tipo.
+  - 6 famílias: **Grana, roubos e armas** (hexágono laranja), **Colecionáveis** (losango roxo), **Veículos** (placa
+    ciano), **Mistérios e easter eggs** (selo rosa), **Atividades e animais** (escudo verde) e **Lugares** (gota cinza).
+  - Cerca de 125 desenhos: cofre, carta, relógio, meteorito, cada animal, as lojas, os eventos… Nos veículos, o desenho
+    muda com a classe (carro de luxo, carro, moto, barco, avião, helicóptero).
+  - Estados: o que você já fez fica apagado; o pin aberto fica cheio e maior; o raro ganha uma estrelinha dourada.
+  - O rosa da marca ficou só para o **Salvar** e os botões principais.
+- **Painel Camadas no computador** (à esquerda, dá para recolher):
+  - "Importantes", "Tudo" e "Nada" no alto;
+  - as 6 famílias com caixinha para ligar ou desligar a família inteira e quanto já foi feito de cada uma;
+  - pela setinha, os tipos de cada família (Colecionáveis agora em 5: Relíquias, Cartas, Revistas e livros, Exploração e
+    Turismo; as oficinas e garagens foram para Veículos). Cada tipo liga e desliga sozinho;
+  - com um tipo só no mapa, os filtros finos dele aparecem ali mesmo, dentro da família;
+  - "Esconder o que já fiz", "Mais filtros" (condado, só com foto) e "Todas as camadas, uma a uma";
+  - a legenda completa fica no fim do painel.
+- **Coluna de botões à direita do mapa**: **Estilo do mapa** (Detalhado, Pôster ou Neon, com miniatura), **Ferramentas**
+  (rota de coleta, Estou aqui, Achei aqui, comparar com amigo, mapa de calor, fotos, marcador, segunda tela, esconder
+  pins, exportar ou importar o progresso, passo a passo e "O que mudou no site") e **Ajuda**. A barra de ferramentas da esquerda e a legenda do canto saíram.
+- **Celular**: chips das famílias embaixo da busca, barra de baixo com as cores das famílias e botão de estilo do mapa.
+- **Agrupamentos**: o círculo tem a cor da família que mais aparece e cresce com a quantidade. No computador, ao passar
+  o mouse, mostra o que tem dentro.
+- **Mapa oficial** abre enquadrado com folga e com o mar do pôster por trás.
+- **Ficha do pin refeita, só com o necessário**:
+  - em cima: o desenho do tipo, o nome, o tipo e o bairro, e o nome em inglês quando é diferente;
+  - menu **⋯**: copiar o link, centralizar no mapa, minhas notas, enviar uma foto e reportar problema;
+  - os avisos importantes vêm primeiro, em amarelo; o **código do cofre** aparece grande, com botão Copiar;
+  - os destaques mostram só o que se sabe (nada de "a confirmar") e a descrição não repete o que já está neles. Texto
+    longo abre em 4 linhas, com "Ler tudo";
+  - easter eggs e eventos: em qual passo da série você está, "O que você precisa", os passos numerados (sem "vá até o
+    ponto marcado"), "O que acontece", "O que você ganha" e "A história";
+  - no fim: "Aqui também", o progresso do tipo com "Ir para o próximo mais perto" e "Faltam N coisas por perto";
+  - o botão principal diz o que fazer com aquele tipo: **Peguei, Já roubei, Já abri, Já fiz, Já fui, Já fotografei,
+    Já vi, Já dirigi**;
+  - saíram as abas da ficha, as coordenadas, o contador de campos da ficha e a lista "Aproveite";
+  - no computador a ficha ficou mais estreita (420 px), e o mapa fica mais à vista. Foto que não carrega some da ficha.
+- Ajuda e passo a passo do primeiro acesso atualizados para o visual novo.
+
+---
+
+## 3.25.0 — 03/12/2026 · Menos é mais
+
+Inclui tudo da 3.24.0 (e, com ela, das anteriores).
+
+- **Limpeza do mapa**: saíram cerca de 3 mil pins que não ajudavam o jogador e só enchiam a tela. Não contam para os
+  100%, não dão dinheiro, não são atividade e não servem para achar outra coisa:
+  - pontos de ônibus, recarga elétrica, caixas eletrônicos comuns (os que dá para rebocar e roubar ficam), postos de
+    gasolina, lava-rápidos e lojas de eletrônicos e de celular;
+  - a categoria **Comer & beber** inteira (cafés, bares, restaurantes e comida de rua);
+  - **Prédios e endereços** (mais de mil prédios sem nada para fazer);
+  - **Outros pontos das bases** (estacionamentos e páginas sem tipo do wiki). Os naufrágios e as roupas para pegar que
+    caíam ali agora têm camada própria (Naufrágios e Roupas para pegar);
+  - ficaram delegacias, hospitais, bombeiros, estações, marinas, helipontos e aeroportos (é onde aparecem viaturas,
+    ambulâncias, trens, barcos e aeronaves do catálogo) e os lugares com nome, que servem para se situar e para a busca;
+  - a lista fica em `src/dados/fora-do-mapa.js`: o robô nem converte esses pontos, e o app descarta se aparecerem. Para
+    trazer uma camada de volta, é só tirar dali.
+- **"Só os importantes" mais enxuto**: roubos e operações ilegais, cofres e laboratórios, relógios, meteoritos, easter
+  eggs, armas únicas, clássicos do Wyman, encomendas, tesouros e esconderijos. Eventos aleatórios, animais, lojas de
+  roupa, cartas e carros especiais continuam a um chip de distância, mas não abrem junto.
+- **Barra de filtros com 12 chips** (eram 18): meteoritos, relógios e WAiNK entraram em Colecionáveis; saltos e manobras,
+  em Atividades; operações ilegais e laboratórios, em Grana e roubos (com o filtro por gangue). "Golpes e contratos",
+  que não tinha nenhum ponto, saiu. No "Mais" fica só o transporte.
+- **Barra de ferramentas do computador mais curta**: à vista ficam Camadas, Rota, Estou aqui, Fotos, Marcador e Ajuda.
+  Mapa de calor, "Achei aqui", "Comparar com amigo", segunda tela e esconder os pins foram para o botão **Mais**, com o
+  nome escrito. No celular nada muda (essas já ficavam no "Mais" de baixo).
+- O site ficou mais leve: o arquivo de pontos encolheu 12% (2,6 MB → 2,3 MB) e o pedaço principal do código, 18%
+  (685 KB → 560 KB), porque os lugares embutidos do gtadb caíram de 1.613 para 394.
+
+---
+
+## 3.24.0 — 03/12/2026 · Carros, armas e easter eggs
+
+Inclui tudo da 3.23.0 (e, com ela, das anteriores), com os dados das bases até 03/12/2026.
+
+- **Desempenho de carros e armas** (fonte nova: [GTA Town](https://gtatown.com), que lê as barras do próprio jogo):
+  - a ficha de cada veículo ganha as 5 barras do jogo (velocidade, aceleração, asfalto, fora de estrada e resistência):
+    347 veículos do mapa (especiais, encomendas e os que aparecem pela rua) e 210 modelos do catálogo. Bicicletas,
+    barcos e aeronaves não têm essas barras no jogo, então ficam sem;
+  - 137 armas (96 das 110 armas únicas e 41 armas para pegar) ganham o grupo "Desempenho da arma": dano, cadência,
+    alcance, precisão, balas no pente e preço na loja, o que a fonte tiver. O grupo só aparece nas armas: caixa amarela e dinheiro escondido não ficam com campo vazio;
+  - cada ficha com esses números mostra **"Data: GTA Town"** com o link da página daquele carro ou arma, como a licença de
+    dados deles pede (link normal, visível). A página estática do catálogo de veículos também mostra os números e o link;
+  - o robô lê os dois arquivos públicos do GTA Town todo dia (`scripts/importar-gtatown.mjs`) e põe os números só na
+    ficha de cada item: nenhum arquivo deles fica guardado no site nem no repositório. Se o GTA Town cair, valem os números
+    da última leitura por até 30 dias; depois disso eles saem (a licença não deixa mostrar dado velho no nome deles);
+  - o casamento de nomes aceita ano escrito de outro jeito ("Annis '95 Hellion" = "'95 Annis Hellion"), palavras em outra
+    ordem e observação entre parênteses; carro especial só pega número de outro especial, nunca do modelo comum.
+- **Os 82 easter eggs novos revisados à mão** (eram 71; agora são 153, todos com guia revisado):
+  - todos em português: nome, descrição, passo a passo, o que aparece na foto e tema;
+  - **referências** conferidas na lista de segredos do GTA Wiki e explicadas: Breaking Bad (a pizza no telhado), Os
+    Caça-Fantasmas, Jurassic Park, Tartarugas Ninja, o tema do GTA Vice City e do GTA IV no piano e no sintetizador, o
+    Tommy Vercetti, a Mansão Braithwaite do Red Dead Redemption 2 e o vídeo do cachorro no jet ski;
+  - **séries novas**, contadas no guia: o portal para a Vice City antiga (4 passos, com a camisa do Tommy e a Zombie Bobber
+    de recompensa), o navio fantasma (farol, diário e a faca amaldiçoada), o gato-fantasma, o cachorro do jet ski e o
+    serial killer de Waning Sands; os novos QR codes entram na série #NoFlushers;
+  - um ponto que a base marcou como easter egg, mas é missão de personagem, saiu do mapa (zero spoiler).
+- **Mais tradução**: 108 nomes e 131 frases de veículos e armas que estavam em inglês. As **coleções** dos veículos
+  especiais aparecem em português com o nome do jogo junto ("Coleção: Ultraluxo (Ultra-Luxe)"), e os carros com dono
+  ficam como "Vitello do Dante", com o nome original embaixo. O que tocava na história continua passando pelo filtro de
+  spoiler (frase com capítulo ou missão vira só o aviso "com o avanço do jogo").
+- Créditos: GTA Town no rodapé do painel, na política de privacidade e nas páginas estáticas.
+
+---
+
 ## 3.23.0 — 02/12/2026 · Zero spoiler
 
 Inclui tudo da 3.22.2 (e, com ela, das anteriores), com os dados das bases até 02/12/2026.

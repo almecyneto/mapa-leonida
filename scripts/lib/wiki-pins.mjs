@@ -12,6 +12,7 @@
  */
 import { lerPinsLeonida } from './wiki.mjs';
 import { semHistoria } from '../../src/fontes/sem-historia.js';
+import { SUBS_FORA } from '../../src/dados/fora-do-mapa.js';
 import { SERIES_CARTAS } from '../../src/fontes/opengta6.js';
 
 export const FONTE_GTAWIKI = {
@@ -126,6 +127,10 @@ export function converterPinsWiki(paginas, ctx = {}) {
       rel.convertidos++; rel.porSub[r.sub] = (rel.porSub[r.sub] || 0) + 1;
     }
   }
+  // 3.25: o que só enche o mapa (e a página do wiki sem tipo, que caía em "Outros pontos") não entra
+  const antesDaLimpeza = out.length;
+  for (let i = out.length - 1; i >= 0; i--) if (SUBS_FORA.has(out[i].subcategory)) out.splice(i, 1);
+  rel.limpeza = antesDaLimpeza - out.length;
   const limpos = semHistoria(out);
   rel.convertidos = limpos.length;
   return { marcadores: limpos, relatorio: rel };

@@ -1,10 +1,13 @@
 /*
  * Zero spoiler (3.23): textos revisados à mão para pontos cuja descrição na base contava a história.
  * Chave: id do pin. Valor: { 'campo' ou 'campo.subcampo': texto novo (ou lista), null para tirar,
- * e 'aviso': 'depois' | 'antes' | 'momento' | '' para escolher o aviso neutro ("com o avanço do jogo") }.
+ * e 'aviso': 'depois' | 'antes' | 'momento' | '' para escolher o aviso neutro ("com o avanço do jogo"),
+ * ou fora: true para tirar o ponto inteiro: missão de personagem que a base marcou como easter egg (3.24) }.
  * Aplicado antes da limpeza automática (src/fontes/sem-historia.js), então o robô não desfaz.
  */
 export const TEXTOS_SEM_HISTORIA = {
+  /* missão de personagem marcada como easter egg na base: sai do mapa (3.24) */
+  'og-easter-egg-107': { fora: true },
   /* esconderijos */
   'og-safehouse-001': { description: 'A casa sobre palafitas de Jason em Key Lento.', aviso: '' },
   'og-safehouse-002': { description: 'Apartamento em Bayside, perto do Jack of Hearts.', aviso: '' },
@@ -50,6 +53,6 @@ export const TEXTOS_SEM_HISTORIA = {
   'og-easter-egg-030': { description: 'O barco do Michael De Santa, de GTA V, ao lado da casa do Jason.' },
   'og-easter-egg-037': { description: 'No banheiro da Ajax Gym: escaneie o panfleto com o WAiNK para começar a sequência secreta #NoFlushers.' },
   /* veículos */
-  'og-standout-vehicle-245': { description: 'Coleção: Ultra-Luxe; Pegassi Tempesta com modificações personalizadas e um acabamento novo de impacto.', 'guia.prerequisitos': {} },
+  'og-standout-vehicle-245': { description: 'Coleção: Ultraluxo (Ultra-Luxe); Pegassi Tempesta com modificações personalizadas e um acabamento novo de impacto.', 'guia.prerequisitos': {} },
   'og-standout-vehicle-287': { description: 'Coleção: Ripped & Shredded; Imponte Phoenix 1977 de um traficante de maconha.', 'guia.etapas': ['Vá até o ponto marcado no mapa.', 'Procure o veículo: Imponte Phoenix 1977 de um traficante de maconha.', 'Entre no veículo e saia com ele.'] },
 };

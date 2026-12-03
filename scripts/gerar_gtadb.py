@@ -20,7 +20,7 @@ O que sai daqui:
   - se o gtadb tem a captura do lugar no jogo, a marca 64 nas flags: o site mostra a foto
     direto do repositório do gtadb no GitHub (só a do jogo; a foto da vida real fica de fora).
 """
-import json, re, sys
+import json, os, re, sys
 from collections import Counter
 
 ENTRADA = sys.argv[1] if len(sys.argv) > 1 else 'landmarks.json'
@@ -252,6 +252,12 @@ for chave, v in d.items():
         extra = next((val for k, val in ESPECIAL.items() if all(p in nome_jogo.lower() for p in k.split('|'))), '')
         linha('roubos', roubo, extra)
 
+# 3.25: as camadas que só enchem o mapa (src/dados/fora-do-mapa.js) nem entram no site
+_fora_js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'dados', 'fora-do-mapa.js'), encoding='utf-8').read()
+FORA = set(re.findall(r"^\s*'([a-z0-9-]+)',", _fora_js, re.M))
+_antes = len(linhas)
+linhas = [r for r in linhas if r[1] not in FORA]
+print('fora do mapa (limpeza):', _antes - len(linhas))
 linhas.sort(key=lambda r: (r[1], r[2]))
 for (c, s), q in sorted(contagem.items()):
     print(f'{c:14s} {s:14s} {q}')

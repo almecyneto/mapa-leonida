@@ -157,7 +157,8 @@ export function tituloSemHistoria(t) {
 /** A própria história (missão, capítulo)? Sai inteiro. */
 export function ehDaHistoria(m) {
   return !!m && (m.category === 'historia' || SUBS_HISTORIA.has(m.subcategory) || String(m.id || '').startsWith('ms-')
-    || (Array.isArray(m.tags) && m.tags.includes('missao')));
+    || (Array.isArray(m.tags) && m.tags.includes('missao'))
+    || TEXTOS_SEM_HISTORIA[m.id]?.fora === true); // ponto que é missão disfarçada (3.24): sai inteiro
 }
 
 /** Aplica o texto revisado à mão (src/dados/sem-historia.js): campo → texto novo, ou null para tirar. */
@@ -166,7 +167,7 @@ function aplicarRevisado(m) {
   if (!r) return m;
   const out = structuredClone(m);
   for (const [caminho, valor] of Object.entries(r)) {
-    if (caminho === 'aviso') continue;
+    if (caminho === 'aviso' || caminho === 'fora') continue;
     const partes = caminho.split('.');
     let alvo = out;
     for (const p of partes.slice(0, -1)) { if (!alvo[p] || typeof alvo[p] !== 'object') alvo[p] = {}; alvo = alvo[p]; }

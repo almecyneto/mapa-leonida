@@ -2,13 +2,13 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-03T11:45:27.865Z",
+  "atualizadoEm": "2026-12-02T18:37:27.471Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
     "licenca": "CC BY-NC-SA 3.0",
     "licencaUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.pt_BR",
-    "data": "2026-12-03",
+    "data": "2026-12-01",
     "nota": "Nomes, variantes e classes vêm do GTA Wiki sob CC BY-NC-SA 3.0; este arquivo segue sob a mesma licença."
   },
   "veiculos": [
@@ -20,7 +20,12 @@
       "ficha": {
         "classe": "Esportivos e supercarros",
         "fabricante": "Reynolds",
-        "estilo": "coupé de 2 portas"
+        "estilo": "coupé de 2 portas",
+        "velocidade": 6,
+        "aceleracao": 6.5,
+        "asfalto": 5.5,
+        "offroad": 3.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -29,7 +34,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/reynolds-kit-car"
     },
     {
       "id": "v-lasso-1990",
@@ -40,7 +46,12 @@
         "classe": "Esportivos e supercarros",
         "fabricante": "Willard",
         "estilo": "conversível de 2 portas",
-        "era": "1990"
+        "era": "1990",
+        "velocidade": 4.7,
+        "aceleracao": 4.9,
+        "asfalto": 3.7,
+        "offroad": 4.2,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -49,7 +60,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/willard-lasso-90"
     },
     {
       "id": "v-mamba-gt-1964",
@@ -61,7 +73,12 @@
         "fabricante": "Declasse",
         "lugares": 2,
         "estilo": "cupê de 2 portas",
-        "era": "1964"
+        "era": "1964",
+        "velocidade": 6.9,
+        "aceleracao": 7.2,
+        "asfalto": 6.3,
+        "offroad": 3.2,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -70,7 +87,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-mamba-gt-64"
     },
     {
       "id": "v-schutzen",
@@ -81,7 +99,12 @@
         "classe": "Esportivos e supercarros",
         "fabricante": "Benefactor",
         "lugares": 2,
-        "estilo": "conversível de 2 portas"
+        "estilo": "conversível de 2 portas",
+        "velocidade": 6.7,
+        "aceleracao": 7.1,
+        "asfalto": 5.9,
+        "offroad": 3.6,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -90,7 +113,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/benefactor-schutzen"
     },
     {
       "id": "v-vitello",
@@ -102,7 +126,12 @@
         "fabricante": "Pegassi",
         "lugares": 2,
         "estilo": "coupé de 2 portas",
-        "era": "2010s"
+        "era": "2010s",
+        "velocidade": 8.2,
+        "aceleracao": 8.4,
+        "asfalto": 8.2,
+        "offroad": 3.8,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -111,7 +140,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/pegassi-vitello"
     },
     {
       "id": "v-arcturus-1993",
@@ -122,7 +152,12 @@
         "classe": "Musculosos e de luxo",
         "fabricante": "Dundreary",
         "estilo": "cupê de 2 portas",
-        "era": "1993"
+        "era": "1993",
+        "velocidade": 4.7,
+        "aceleracao": 5,
+        "asfalto": 3.6,
+        "offroad": 4.4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -131,7 +166,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/dundreary-arcturus-93"
     },
     {
       "id": "v-devanity-1959",
@@ -142,7 +178,12 @@
         "classe": "Musculosos e de luxo",
         "fabricante": "Albany",
         "estilo": "coupé de 2 portas",
-        "era": "1959"
+        "era": "1959",
+        "velocidade": 4.4,
+        "aceleracao": 4.5,
+        "asfalto": 3.2,
+        "offroad": 4.2,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -151,7 +192,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/albany-devanity-59"
     },
     {
       "id": "v-dominator-1965",
@@ -163,7 +205,12 @@
         "fabricante": "Vapid",
         "lugares": 2,
         "estilo": "conversível de 2 portas",
-        "era": "1965"
+        "era": "1965",
+        "velocidade": 5.1,
+        "aceleracao": 5.6,
+        "asfalto": 3.7,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -172,7 +219,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-dominator-65"
     },
     {
       "id": "v-dominator-buggy",
@@ -184,7 +232,12 @@
         "fabricante": "Vapid",
         "lugares": 2,
         "estilo": "cupê de 2 portas",
-        "era": "1967"
+        "era": "1967",
+        "velocidade": 5,
+        "aceleracao": 6.1,
+        "asfalto": 3.5,
+        "offroad": 6.7,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -193,7 +246,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-dominator-buggy-67"
     },
     {
       "id": "v-ganado-1970",
@@ -205,7 +259,12 @@
         "fabricante": "Vapid",
         "estilo": "coupe utility de 2 portas",
         "era": "1970s",
-        "lugares": 2
+        "lugares": 2,
+        "velocidade": 4.7,
+        "aceleracao": 5.3,
+        "asfalto": 3.6,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -214,7 +273,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-ganado-70"
     },
     {
       "id": "v-transgressor-1967",
@@ -225,7 +285,12 @@
         "classe": "Musculosos e de luxo",
         "fabricante": "Sirius",
         "estilo": "cupê de 2 portas",
-        "era": "1967"
+        "era": "1967",
+        "velocidade": 4.5,
+        "aceleracao": 5.1,
+        "asfalto": 3.3,
+        "offroad": 3.1,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -234,7 +299,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/sirius-transgressor-67"
     },
     {
       "id": "v-akane",
@@ -245,7 +311,12 @@
         "classe": "Compactos e hatches",
         "fabricante": "Declasse",
         "estilo": "hatch de 4 portas",
-        "era": "2019 (GTA VI)"
+        "era": "2019 (GTA VI)",
+        "velocidade": 4.3,
+        "aceleracao": 5,
+        "asfalto": 3.5,
+        "offroad": 4.3,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -254,7 +325,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-akane"
     },
     {
       "id": "v-sungrazer-1961",
@@ -264,7 +336,12 @@
       "ficha": {
         "classe": "Compactos e hatches",
         "fabricante": "Sirius",
-        "estilo": "sedã de 2 portas"
+        "estilo": "sedã de 2 portas",
+        "velocidade": 3.6,
+        "aceleracao": 3.6,
+        "asfalto": 3.3,
+        "offroad": 3.4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -273,7 +350,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/sirius-sungrazer-61"
     },
     {
       "id": "v-animus",
@@ -284,7 +362,12 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Obey",
         "estilo": "saloon de 4 portas",
-        "era": "2020"
+        "era": "2020",
+        "velocidade": 4.6,
+        "aceleracao": 5.6,
+        "asfalto": 4.4,
+        "offroad": 4.4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -293,7 +376,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/obey-animus"
     },
     {
       "id": "v-bogan",
@@ -304,7 +388,12 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Bravado",
         "estilo": "sedã de 4 portas",
-        "era": "2000"
+        "era": "2000",
+        "velocidade": 4.2,
+        "aceleracao": 4.1,
+        "asfalto": 3.3,
+        "offroad": 4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -313,7 +402,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-bogan"
     },
     {
       "id": "v-chavos-xs",
@@ -324,7 +414,12 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Dinka",
         "estilo": "sedã de 4 portas",
-        "era": "2018"
+        "era": "2018",
+        "velocidade": 5.2,
+        "aceleracao": 5.7,
+        "asfalto": 3.9,
+        "offroad": 4.2,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -333,7 +428,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/dinka-chavos-xs"
     },
     {
       "id": "v-greta",
@@ -344,7 +440,12 @@
         "classe": "Sedãs e peruas",
         "fabricante": "BF",
         "estilo": "saloon de 4 portas",
-        "era": "2017"
+        "era": "2017",
+        "velocidade": 4.3,
+        "aceleracao": 4.7,
+        "asfalto": 4.1,
+        "offroad": 4.3,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -353,7 +454,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bf-greta"
     },
     {
       "id": "v-grouse-1992",
@@ -364,7 +466,12 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Willard",
         "estilo": "sedã de 4 portas",
-        "era": "1992"
+        "era": "1992",
+        "velocidade": 4.1,
+        "aceleracao": 3.8,
+        "asfalto": 3.1,
+        "offroad": 3.6,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -373,7 +480,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/willard-grouse-92"
     },
     {
       "id": "v-impaler-2020",
@@ -384,7 +492,12 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Declasse",
         "estilo": "sedã de 4 portas",
-        "era": "2020"
+        "era": "2020",
+        "velocidade": 4.6,
+        "aceleracao": 5.3,
+        "asfalto": 3.9,
+        "offroad": 4.3,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -393,7 +506,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-impaler-20"
     },
     {
       "id": "v-lowline",
@@ -404,7 +518,12 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Vapid",
         "estilo": "sedã de 4 portas",
-        "era": "2017"
+        "era": "2017",
+        "velocidade": 4.8,
+        "aceleracao": 5.6,
+        "asfalto": 4.5,
+        "offroad": 4.4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -413,7 +532,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-lowline"
     },
     {
       "id": "v-parkland-1971",
@@ -424,9 +544,15 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Declasse",
         "estilo": "perua de 4 portas",
-        "era": "1971"
+        "era": "1971",
+        "velocidade": 3.5,
+        "aceleracao": 3.3,
+        "asfalto": 3.2,
+        "offroad": 3.1,
+        "resistencia": 3
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-parkland-71"
     },
     {
       "id": "v-pmp-700",
@@ -438,7 +564,12 @@
         "fabricante": "Schyster",
         "lugares": 4,
         "estilo": "sedã de 4 portas",
-        "era": "2010s"
+        "era": "2010s",
+        "velocidade": 5.8,
+        "aceleracao": 6.4,
+        "asfalto": 4.3,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -447,7 +578,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/schyster-pmp-700"
     },
     {
       "id": "v-schafter-s",
@@ -458,7 +590,12 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Benefactor",
         "estilo": "saloon de 4 portas",
-        "era": "2010s"
+        "era": "2010s",
+        "velocidade": 4.8,
+        "aceleracao": 5.7,
+        "asfalto": 4.4,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -467,7 +604,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/benefactor-schafter-s"
     },
     {
       "id": "v-stanier-1955",
@@ -478,7 +616,12 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Vapid",
         "estilo": "sedã de 2 portas",
-        "era": "1955"
+        "era": "1955",
+        "velocidade": 3.9,
+        "aceleracao": 3.7,
+        "asfalto": 3.2,
+        "offroad": 3.7,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -487,7 +630,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-stanier-55"
     },
     {
       "id": "v-stanier-g2",
@@ -499,7 +643,12 @@
         "fabricante": "Vapid",
         "lugares": 4,
         "estilo": "sedã de 4 portas",
-        "era": "2000s"
+        "era": "2000s",
+        "velocidade": 4.5,
+        "aceleracao": 4.7,
+        "asfalto": 4.2,
+        "offroad": 4.3,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -508,7 +657,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-stanier-g2"
     },
     {
       "id": "v-stanier-g2-taxi",
@@ -520,7 +670,12 @@
         "fabricante": "Vapid",
         "lugares": 4,
         "estilo": "sedã de 4 portas",
-        "era": "2000s"
+        "era": "2000s",
+        "velocidade": 4.5,
+        "aceleracao": 4.7,
+        "asfalto": 4.2,
+        "offroad": 4.3,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -529,7 +684,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-stanier-g2"
     },
     {
       "id": "v-transient",
@@ -539,7 +695,12 @@
       "ficha": {
         "classe": "Sedãs e peruas",
         "fabricante": "Willard",
-        "estilo": "sedã de 4 portas"
+        "estilo": "sedã de 4 portas",
+        "velocidade": 4.8,
+        "aceleracao": 5.2,
+        "asfalto": 3.9,
+        "offroad": 4.3,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -548,7 +709,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/willard-transient"
     },
     {
       "id": "v-woodland-1985",
@@ -559,7 +721,12 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Schyster",
         "estilo": "perua de 4 portas",
-        "era": "1985"
+        "era": "1985",
+        "velocidade": 3.8,
+        "aceleracao": 3.4,
+        "asfalto": 3.3,
+        "offroad": 3.4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -568,7 +735,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/schyster-woodland-85"
     },
     {
       "id": "v-allander",
@@ -580,7 +748,12 @@
         "fabricante": "Karin",
         "lugares": 4,
         "estilo": "SUV de 4 portas",
-        "era": "2019"
+        "era": "2019",
+        "velocidade": 3.6,
+        "aceleracao": 4.4,
+        "asfalto": 3.9,
+        "offroad": 4.6,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -589,7 +762,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/karin-allander"
     },
     {
       "id": "v-allander-taxi",
@@ -599,7 +773,12 @@
       "ficha": {
         "classe": "SUVs",
         "fabricante": "Karin",
-        "estilo": "SUV de 4 portas"
+        "estilo": "SUV de 4 portas",
+        "velocidade": 3.6,
+        "aceleracao": 4.4,
+        "asfalto": 3.9,
+        "offroad": 4.6,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -608,7 +787,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/karin-allander"
     },
     {
       "id": "v-granger-taxi",
@@ -618,9 +798,15 @@
       "ficha": {
         "classe": "SUVs",
         "fabricante": "Declasse",
-        "estilo": "SUV de 4 portas"
+        "estilo": "SUV de 4 portas",
+        "velocidade": 3.6,
+        "aceleracao": 4,
+        "asfalto": 3.7,
+        "offroad": 4.2,
+        "resistencia": 3
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-granger"
     },
     {
       "id": "v-montagne",
@@ -631,7 +817,12 @@
         "classe": "SUVs",
         "fabricante": "Vapid",
         "estilo": "SUV de 4 portas",
-        "era": "2010s"
+        "era": "2010s",
+        "velocidade": 4,
+        "aceleracao": 4.6,
+        "asfalto": 4,
+        "offroad": 4.8,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -640,7 +831,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-montagne"
     },
     {
       "id": "v-montagne-xl",
@@ -650,7 +842,12 @@
       "ficha": {
         "classe": "SUVs",
         "fabricante": "Vapid",
-        "estilo": "SUV de 4 portas"
+        "estilo": "SUV de 4 portas",
+        "velocidade": 3.8,
+        "aceleracao": 3.7,
+        "asfalto": 3.5,
+        "offroad": 4.2,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -659,7 +856,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-montagne-xl"
     },
     {
       "id": "v-riata-classic-1970",
@@ -689,7 +887,12 @@
       "ficha": {
         "classe": "SUVs",
         "fabricante": "Bravado",
-        "estilo": "SUV de 4 portas"
+        "estilo": "SUV de 4 portas",
+        "velocidade": 4.3,
+        "aceleracao": 5.6,
+        "asfalto": 4,
+        "offroad": 4.9,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -698,7 +901,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-gresley-xt"
     },
     {
       "id": "v-bison-900-1995",
@@ -709,7 +913,12 @@
         "classe": "Picapes e off-road",
         "fabricante": "Bravado",
         "estilo": "picape de 2 portas",
-        "era": "1995"
+        "era": "1995",
+        "velocidade": 4.1,
+        "aceleracao": 4.6,
+        "asfalto": 2.8,
+        "offroad": 6.7,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -718,7 +927,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-bison-900-95"
     },
     {
       "id": "v-bison-900-monster-truck-1995",
@@ -729,7 +939,12 @@
         "classe": "Picapes e off-road",
         "fabricante": "Bravado",
         "estilo": "caminhão de 2 portas",
-        "era": "1995"
+        "era": "1995",
+        "velocidade": 4.1,
+        "aceleracao": 4.6,
+        "asfalto": 2.8,
+        "offroad": 6.7,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -738,7 +953,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-bison-900-95"
     },
     {
       "id": "v-bison-1800",
@@ -749,7 +965,12 @@
         "classe": "Picapes e off-road",
         "fabricante": "Bravado",
         "estilo": "picape",
-        "era": "2018"
+        "era": "2018",
+        "velocidade": 4,
+        "aceleracao": 4.7,
+        "asfalto": 3.2,
+        "offroad": 4.7,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -758,7 +979,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-bison-1800"
     },
     {
       "id": "v-bison-3800",
@@ -769,7 +991,12 @@
         "classe": "Picapes e off-road",
         "fabricante": "Bravado",
         "estilo": "picape de 4 portas",
-        "era": "2010s"
+        "era": "2010s",
+        "velocidade": 3.5,
+        "aceleracao": 4.1,
+        "asfalto": 3.3,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -778,7 +1005,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-bison-3800"
     },
     {
       "id": "v-blast",
@@ -788,7 +1016,12 @@
       "ficha": {
         "classe": "Picapes e off-road",
         "fabricante": "Mer-Can",
-        "estilo": "side-by-side"
+        "estilo": "side-by-side",
+        "velocidade": 2,
+        "aceleracao": 3.4,
+        "asfalto": 2.5,
+        "offroad": 6.5,
+        "resistencia": 3.5
       },
       "midia": [
         {
@@ -797,7 +1030,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/mer-can-blast"
     },
     {
       "id": "v-bobcat-500-1955",
@@ -808,7 +1042,12 @@
         "classe": "Picapes e off-road",
         "fabricante": "Declasse",
         "estilo": "picape de 2 portas",
-        "era": "1955"
+        "era": "1955",
+        "velocidade": 3,
+        "aceleracao": 2.6,
+        "asfalto": 3.1,
+        "offroad": 2.8,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -817,7 +1056,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-bobcat-500-55"
     },
     {
       "id": "v-crawler-1982",
@@ -828,7 +1068,12 @@
         "classe": "Picapes e off-road",
         "fabricante": "Canis",
         "estilo": "picape de 2 portas",
-        "era": "1982"
+        "era": "1982",
+        "velocidade": 2.7,
+        "aceleracao": 3,
+        "asfalto": 3.3,
+        "offroad": 6.6,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -837,7 +1082,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/canis-crawler-82"
     },
     {
       "id": "v-golfer-1932",
@@ -859,7 +1105,12 @@
       "ficha": {
         "classe": "Picapes e off-road",
         "fabricante": "Vapid",
-        "estilo": "picape"
+        "estilo": "picape",
+        "velocidade": 3.5,
+        "aceleracao": 4.3,
+        "asfalto": 3.8,
+        "offroad": 4.4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -868,7 +1119,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-montagne-pickup"
     },
     {
       "id": "v-reclaimer",
@@ -878,7 +1130,12 @@
       "ficha": {
         "classe": "Picapes e off-road",
         "fabricante": "Vapid",
-        "estilo": "picape"
+        "estilo": "picape",
+        "velocidade": 4,
+        "aceleracao": 5.3,
+        "asfalto": 3.2,
+        "offroad": 6.7,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -887,7 +1144,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-reclaimer"
     },
     {
       "id": "v-reclaimer-1970",
@@ -898,7 +1156,12 @@
         "classe": "Picapes e off-road",
         "fabricante": "Vapid",
         "estilo": "caminhão de 2 portas",
-        "era": "1970"
+        "era": "1970",
+        "velocidade": 2.6,
+        "aceleracao": 2.5,
+        "asfalto": 2.9,
+        "offroad": 3.6,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -907,7 +1170,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-reclaimer-70"
     },
     {
       "id": "v-sandking-xt",
@@ -918,7 +1182,12 @@
         "classe": "Picapes e off-road",
         "fabricante": "Vapid",
         "estilo": "picape",
-        "era": "2021"
+        "era": "2021",
+        "velocidade": 3.6,
+        "aceleracao": 4.3,
+        "asfalto": 3,
+        "offroad": 4.6,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -927,7 +1196,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-sandking-xt"
     },
     {
       "id": "v-swamp-blaster",
@@ -937,7 +1207,12 @@
       "ficha": {
         "classe": "Picapes e off-road",
         "fabricante": "Bravado",
-        "estilo": "caminhão"
+        "estilo": "caminhão",
+        "velocidade": 1.7,
+        "aceleracao": 2.9,
+        "asfalto": 2.1,
+        "offroad": 5.9,
+        "resistencia": 3.5
       },
       "midia": [
         {
@@ -946,7 +1221,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-swamp-blaster"
     },
     {
       "id": "v-moocher-1983",
@@ -957,7 +1233,12 @@
         "classe": "Vans",
         "fabricante": "Willard",
         "estilo": "recreational vehicle",
-        "era": "1983"
+        "era": "1983",
+        "velocidade": 2.5,
+        "aceleracao": 1.4,
+        "asfalto": 2.8,
+        "offroad": 2.6,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -966,7 +1247,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/willard-moocher-83"
     },
     {
       "id": "v-shifter",
@@ -976,7 +1258,12 @@
       "ficha": {
         "classe": "Vans",
         "fabricante": "Vapid",
-        "estilo": "van"
+        "estilo": "van",
+        "velocidade": 3.6,
+        "aceleracao": 4.2,
+        "asfalto": 3.6,
+        "offroad": 3.3,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -985,7 +1272,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-shifter"
     },
     {
       "id": "v-shuttle",
@@ -995,7 +1283,12 @@
       "ficha": {
         "classe": "Vans",
         "fabricante": "Vapid",
-        "estilo": "van"
+        "estilo": "van",
+        "velocidade": 2.9,
+        "aceleracao": 3.1,
+        "asfalto": 3.6,
+        "offroad": 3.1,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -1004,7 +1297,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-shuttle"
     },
     {
       "id": "v-sojourn",
@@ -1014,7 +1308,12 @@
       "ficha": {
         "classe": "Vans",
         "fabricante": "Bravado",
-        "estilo": "minivan de 4 portas"
+        "estilo": "minivan de 4 portas",
+        "velocidade": 4.5,
+        "aceleracao": 4.8,
+        "asfalto": 3.9,
+        "offroad": 4.1,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -1023,7 +1322,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-sojourn"
     },
     {
       "id": "v-sojourn-taxi",
@@ -1033,7 +1333,12 @@
       "ficha": {
         "classe": "Vans",
         "fabricante": "Bravado",
-        "estilo": "minivan de 4 portas"
+        "estilo": "minivan de 4 portas",
+        "velocidade": 4.5,
+        "aceleracao": 4.8,
+        "asfalto": 3.9,
+        "offroad": 4.1,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -1042,7 +1347,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-sojourn"
     },
     {
       "id": "v-spritz",
@@ -1052,7 +1358,12 @@
       "ficha": {
         "classe": "Vans",
         "fabricante": "Benefactor",
-        "estilo": "van"
+        "estilo": "van",
+        "velocidade": 2.3,
+        "aceleracao": 2.2,
+        "asfalto": 2.8,
+        "offroad": 2.7,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -1061,7 +1372,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/benefactor-spritz"
     },
     {
       "id": "v-trotter-1995",
@@ -1072,7 +1384,12 @@
         "classe": "Vans",
         "fabricante": "Willard",
         "estilo": "recreational vehicle",
-        "era": "1995"
+        "era": "1995",
+        "velocidade": 2.4,
+        "aceleracao": 1.6,
+        "asfalto": 2.8,
+        "offroad": 2.6,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -1081,7 +1398,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/willard-trotter-95"
     },
     {
       "id": "v-vivanite-taxi",
@@ -1091,9 +1409,15 @@
       "ficha": {
         "classe": "Vans",
         "fabricante": "Karin",
-        "estilo": "minivan de 5 portas"
+        "estilo": "minivan de 5 portas",
+        "velocidade": 4.5,
+        "aceleracao": 4.2,
+        "asfalto": 4,
+        "offroad": 3.7,
+        "resistencia": 3
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/karin-vivanite"
     },
     {
       "id": "v-youga-xl-1979",
@@ -1104,16 +1428,15 @@
         "classe": "Vans",
         "fabricante": "Bravado",
         "estilo": "van",
-        "era": "1979"
+        "era": "1979",
+        "velocidade": 3.2,
+        "aceleracao": 3.1,
+        "asfalto": 3.2,
+        "offroad": 3.3,
+        "resistencia": 3
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
-      "midia": [
-        {
-          "src": "imagens/veiculos/v-youga-xl-1979.webp",
-          "legenda": "Imagem de divulgação",
-          "credito": "Rockstar Games (via GTA Wiki)"
-        }
-      ]
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-youga-xl-79"
     },
     {
       "id": "v-d7700",
@@ -1123,7 +1446,12 @@
       "ficha": {
         "classe": "Caminhões",
         "fabricante": "Declasse",
-        "estilo": "caminhão de 2 portas"
+        "estilo": "caminhão de 2 portas",
+        "velocidade": 2.9,
+        "aceleracao": 2.6,
+        "asfalto": 2.7,
+        "offroad": 2.9,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -1132,7 +1460,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-d7700"
     },
     {
       "id": "v-guardian-tx2",
@@ -1142,7 +1471,12 @@
       "ficha": {
         "classe": "Caminhões",
         "fabricante": "Vapid",
-        "estilo": "caminhão"
+        "estilo": "caminhão",
+        "velocidade": 2.6,
+        "aceleracao": 2.1,
+        "asfalto": 2.6,
+        "offroad": 3.4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -1151,7 +1485,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-guardian-tx2"
     },
     {
       "id": "v-iota",
@@ -1161,7 +1496,12 @@
       "ficha": {
         "classe": "Caminhões",
         "fabricante": "Maibatsu",
-        "estilo": "caminhão de 2 portas"
+        "estilo": "caminhão de 2 portas",
+        "velocidade": 2.6,
+        "aceleracao": 2.2,
+        "asfalto": 2.6,
+        "offroad": 3,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -1170,7 +1510,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/maibatsu-iota"
     },
     {
       "id": "v-mb2-10",
@@ -1180,7 +1521,12 @@
       "ficha": {
         "classe": "Caminhões",
         "fabricante": "Jobuilt",
-        "estilo": "caminhão de 2 portas"
+        "estilo": "caminhão de 2 portas",
+        "velocidade": 1.8,
+        "aceleracao": 1.4,
+        "asfalto": 2.2,
+        "offroad": 2.2,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -1189,7 +1535,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/jobuilt-mb2-10"
     },
     {
       "id": "v-reboque-de-bagagem",
@@ -1415,7 +1762,12 @@
         "classe": "Emergência, resgate e governo",
         "fabricante": "Bravado",
         "estilo": "picape de 2 portas",
-        "era": "1995"
+        "era": "1995",
+        "velocidade": 4.1,
+        "aceleracao": 4.6,
+        "asfalto": 2.8,
+        "offroad": 6.7,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -1424,7 +1776,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-bison-900-95"
     },
     {
       "id": "v-bison-1800-policia",
@@ -1434,7 +1787,12 @@
       "ficha": {
         "classe": "Emergência, resgate e governo",
         "fabricante": "Bravado",
-        "estilo": "picape"
+        "estilo": "picape",
+        "velocidade": 4,
+        "aceleracao": 4.7,
+        "asfalto": 3.2,
+        "offroad": 4.7,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -1443,7 +1801,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-bison-1800"
     },
     {
       "id": "v-blast-policia",
@@ -1453,7 +1812,12 @@
       "ficha": {
         "classe": "Emergência, resgate e governo",
         "fabricante": "Mer-Can",
-        "estilo": "side-by-side"
+        "estilo": "side-by-side",
+        "velocidade": 2,
+        "aceleracao": 3.4,
+        "asfalto": 2.5,
+        "offroad": 6.5,
+        "resistencia": 3.5
       },
       "midia": [
         {
@@ -1462,7 +1826,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/mer-can-blast"
     },
     {
       "id": "v-brigade",
@@ -1471,9 +1836,15 @@
       "status": "nao-verificado",
       "ficha": {
         "classe": "Emergência, resgate e governo",
-        "fabricante": "Hauners"
+        "fabricante": "Hauners",
+        "velocidade": 1.6,
+        "aceleracao": 1.1,
+        "asfalto": 1.9,
+        "offroad": 5.4,
+        "resistencia": 3.4
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/hauners-brigade"
     },
     {
       "id": "v-buzzard-policia",
@@ -1540,7 +1911,12 @@
       "ficha": {
         "classe": "Emergência, resgate e governo",
         "fabricante": "Declasse",
-        "estilo": "SUV de 4 portas"
+        "estilo": "SUV de 4 portas",
+        "velocidade": 3.6,
+        "aceleracao": 4,
+        "asfalto": 3.7,
+        "offroad": 4.2,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -1549,7 +1925,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-granger"
     },
     {
       "id": "v-l35p-policia",
@@ -1578,7 +1955,12 @@
       "ficha": {
         "classe": "Emergência, resgate e governo",
         "fabricante": "Dundreary",
-        "estilo": "SUV de 4 portas"
+        "estilo": "SUV de 4 portas",
+        "velocidade": 4.4,
+        "aceleracao": 5.2,
+        "asfalto": 3.9,
+        "offroad": 5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -1587,7 +1969,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/dundreary-landstalker-xl"
     },
     {
       "id": "v-maverick-ambulancia-aerea",
@@ -1650,7 +2033,12 @@
       "ficha": {
         "classe": "Emergência, resgate e governo",
         "fabricante": "MTL",
-        "estilo": "fire engine"
+        "estilo": "fire engine",
+        "velocidade": 2.5,
+        "aceleracao": 1.8,
+        "asfalto": 2.1,
+        "offroad": 2.9,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -1659,7 +2047,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/mtl-pumper"
     },
     {
       "id": "v-rhode-policia",
@@ -1699,7 +2088,12 @@
       "ficha": {
         "classe": "Emergência, resgate e governo",
         "fabricante": "Pegassi",
-        "estilo": "cupê de 2 portas"
+        "estilo": "cupê de 2 portas",
+        "velocidade": 7.6,
+        "aceleracao": 7.8,
+        "asfalto": 6.9,
+        "offroad": 3.8,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -1708,7 +2102,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/pegassi-tempesta"
     },
     {
       "id": "v-verus-salva-vidas",
@@ -1718,7 +2113,12 @@
       "ficha": {
         "classe": "Emergência, resgate e governo",
         "fabricante": "Dinka",
-        "estilo": "quad bike"
+        "estilo": "quad bike",
+        "velocidade": 2.8,
+        "aceleracao": 4.6,
+        "asfalto": 3.3,
+        "offroad": 7.1,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -1727,7 +2127,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/dinka-verus"
     },
     {
       "id": "v-montagne-pickup-salva-vidas",
@@ -1737,7 +2138,12 @@
       "ficha": {
         "classe": "Emergência, resgate e governo",
         "fabricante": "Vapid",
-        "estilo": "picape"
+        "estilo": "picape",
+        "velocidade": 3.5,
+        "aceleracao": 4.3,
+        "asfalto": 3.8,
+        "offroad": 4.4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -1746,7 +2152,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-montagne-pickup"
     },
     {
       "id": "v-alvino-v1",
@@ -1756,7 +2163,12 @@
       "ficha": {
         "classe": "Motos",
         "fabricante": "Principe",
-        "estilo": "sports bike"
+        "estilo": "sports bike",
+        "velocidade": 6.9,
+        "aceleracao": 7.9,
+        "asfalto": 7.9,
+        "offroad": 2.3,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -1765,7 +2177,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/principe-alvino-v1"
     },
     {
       "id": "v-aphid",
@@ -1775,7 +2188,12 @@
       "ficha": {
         "classe": "Motos",
         "fabricante": "Bravado",
-        "estilo": "moto"
+        "estilo": "moto",
+        "velocidade": 2.1,
+        "aceleracao": 3.6,
+        "asfalto": 2.9,
+        "offroad": 6.8,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -1784,7 +2202,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-aphid"
     },
     {
       "id": "v-nimbe",
@@ -1794,7 +2213,12 @@
       "ficha": {
         "classe": "Motos",
         "fabricante": "Nagasaki",
-        "estilo": "scooter"
+        "estilo": "scooter",
+        "velocidade": 2.6,
+        "aceleracao": 3.5,
+        "asfalto": 3.6,
+        "offroad": 1.7,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -1803,7 +2227,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/nagasaki-nimbe"
     },
     {
       "id": "v-ragno",
@@ -1813,7 +2238,12 @@
       "ficha": {
         "classe": "Motos",
         "fabricante": "Taci",
-        "estilo": "scooter"
+        "estilo": "scooter",
+        "velocidade": 2.6,
+        "aceleracao": 3.6,
+        "asfalto": 3.6,
+        "offroad": 1.8,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -1822,7 +2252,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/taci-ragno"
     },
     {
       "id": "v-sfb-1000",
@@ -1832,7 +2263,12 @@
       "ficha": {
         "classe": "Motos",
         "fabricante": "Nagasaki",
-        "estilo": "sports bike"
+        "estilo": "sports bike",
+        "velocidade": 7.1,
+        "aceleracao": 8.1,
+        "asfalto": 8.1,
+        "offroad": 2.3,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -1841,7 +2277,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/nagasaki-sfb-1000"
     },
     {
       "id": "v-boomazoom",
@@ -1852,7 +2289,12 @@
         "classe": "Bicicletas e mobilidade",
         "fabricante": "Maibatsu",
         "lugares": 1,
-        "estilo": "scooter"
+        "estilo": "scooter",
+        "velocidade": 0.2,
+        "aceleracao": 0.1,
+        "asfalto": 0.2,
+        "offroad": 0.7,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -1861,7 +2303,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/maibatsu-boomazoom"
     },
     {
       "id": "v-crusher",
@@ -1899,7 +2342,12 @@
       "ficha": {
         "classe": "Bicicletas e mobilidade",
         "fabricante": "Shift-E",
-        "estilo": "scooter"
+        "estilo": "scooter",
+        "velocidade": 0.7,
+        "aceleracao": 0.2,
+        "asfalto": 1.1,
+        "offroad": 1.3,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -1908,7 +2356,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/shift-e-fan-e"
     },
     {
       "id": "v-lombike",
@@ -2417,14 +2866,7 @@
         "fabricante": "Decker",
         "estilo": "helicóptero"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
-      "midia": [
-        {
-          "src": "imagens/veiculos/v-crake.webp",
-          "legenda": "Imagem de divulgação",
-          "credito": "Rockstar Games (via GTA Wiki)"
-        }
-      ]
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
     },
     {
       "id": "v-police-maverick-civil",
@@ -2523,7 +2965,12 @@
       "ficha": {
         "classe": "Esportivos e supercarros",
         "fabricante": "Obey",
-        "estilo": "cupê de 2 portas"
+        "estilo": "cupê de 2 portas",
+        "velocidade": 5.3,
+        "aceleracao": 6.6,
+        "asfalto": 5,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2532,7 +2979,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/obey-8f-drafter"
     },
     {
       "id": "v-apoc",
@@ -2542,7 +2990,12 @@
       "ficha": {
         "classe": "Esportivos e supercarros",
         "fabricante": "Übermacht",
-        "estilo": "conversível de 2 portas"
+        "estilo": "conversível de 2 portas",
+        "velocidade": 4.8,
+        "aceleracao": 5.4,
+        "asfalto": 4.3,
+        "offroad": 4.1,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2551,7 +3004,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/ubermacht-apoc"
     },
     {
       "id": "v-banshee",
@@ -2561,7 +3015,12 @@
       "ficha": {
         "classe": "Esportivos e supercarros",
         "fabricante": "Bravado",
-        "lugares": 2
+        "lugares": 2,
+        "velocidade": 6,
+        "aceleracao": 6.3,
+        "asfalto": 5.8,
+        "offroad": 3.8,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2570,7 +3029,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-banshee"
     },
     {
       "id": "v-carbonizzare",
@@ -2582,7 +3042,12 @@
         "fabricante": "Grotti",
         "lugares": 2,
         "estilo": "cabriolet de 2 portas",
-        "era": "2010s"
+        "era": "2010s",
+        "velocidade": 6.3,
+        "aceleracao": 7.1,
+        "asfalto": 6,
+        "offroad": 3.6,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2591,7 +3056,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/grotti-carbonizzare"
     },
     {
       "id": "v-cheetah-1995",
@@ -2603,7 +3069,12 @@
         "fabricante": "Grotti",
         "lugares": 2,
         "estilo": "coupé de 2 portas",
-        "era": "1995 (GTA VI)"
+        "era": "1995 (GTA VI)",
+        "velocidade": 6.6,
+        "aceleracao": 5.9,
+        "asfalto": 6.5,
+        "offroad": 4.4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2612,7 +3083,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/grotti-cheetah-95"
     },
     {
       "id": "v-comet-1988",
@@ -2623,7 +3095,12 @@
         "classe": "Esportivos e supercarros",
         "fabricante": "Pfister",
         "estilo": "cupê de 2 portas",
-        "era": "1988"
+        "era": "1988",
+        "velocidade": 6.1,
+        "aceleracao": 6.4,
+        "asfalto": 6.5,
+        "offroad": 4,
+        "resistencia": 3.7
       },
       "midia": [
         {
@@ -2632,7 +3109,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/pfister-comet-88"
     },
     {
       "id": "v-comet-s2",
@@ -2642,7 +3120,12 @@
       "ficha": {
         "classe": "Esportivos e supercarros",
         "fabricante": "Pfister",
-        "estilo": "cabriolet de 2 portas"
+        "estilo": "cabriolet de 2 portas",
+        "velocidade": 7.7,
+        "aceleracao": 8,
+        "asfalto": 7.6,
+        "offroad": 3.6,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2651,7 +3134,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/pfister-comet-s2"
     },
     {
       "id": "v-coquette",
@@ -2662,7 +3146,12 @@
         "classe": "Esportivos e supercarros",
         "fabricante": "Invetero",
         "estilo": "cupê de 2 portas",
-        "era": "2010s"
+        "era": "2010s",
+        "velocidade": 6.1,
+        "aceleracao": 6.8,
+        "asfalto": 5.5,
+        "offroad": 3.9,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2671,7 +3160,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/invetero-coquette"
     },
     {
       "id": "v-coquette-1964",
@@ -2683,7 +3173,12 @@
         "fabricante": "Invetero",
         "lugares": 2,
         "estilo": "conversível de 2 portas",
-        "era": "1964"
+        "era": "1964",
+        "velocidade": 5.9,
+        "aceleracao": 5.7,
+        "asfalto": 3.3,
+        "offroad": 4.4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2692,7 +3187,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/invetero-coquette-64"
     },
     {
       "id": "v-coquette-d10",
@@ -2704,7 +3200,12 @@
         "fabricante": "Invetero",
         "lugares": 2,
         "estilo": "cupê de 2 portas",
-        "era": "2020s"
+        "era": "2020s",
+        "velocidade": 7,
+        "aceleracao": 7.5,
+        "asfalto": 6.5,
+        "offroad": 3.6,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2713,7 +3214,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/invetero-coquette-d10"
     },
     {
       "id": "v-elegy-1990",
@@ -2725,7 +3227,12 @@
         "fabricante": "Annis",
         "lugares": 2,
         "estilo": "coupé de 2 portas",
-        "era": "1990 (GTA VI)"
+        "era": "1990 (GTA VI)",
+        "velocidade": 5.5,
+        "aceleracao": 6.4,
+        "asfalto": 4.9,
+        "offroad": 3.9,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2734,7 +3241,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/annis-elegy-90"
     },
     {
       "id": "v-emerus",
@@ -2745,7 +3253,12 @@
         "classe": "Esportivos e supercarros",
         "fabricante": "Progen",
         "lugares": 2,
-        "estilo": "coupé de 2 portas"
+        "estilo": "coupé de 2 portas",
+        "velocidade": 8.3,
+        "aceleracao": 8.3,
+        "asfalto": 8.4,
+        "offroad": 3.4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2754,7 +3267,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/progen-emerus"
     },
     {
       "id": "v-fr36",
@@ -2765,7 +3279,12 @@
         "classe": "Esportivos e supercarros",
         "fabricante": "Fathom",
         "estilo": "cupê de 2 portas",
-        "era": "2003"
+        "era": "2003",
+        "velocidade": 5.3,
+        "aceleracao": 5.8,
+        "asfalto": 4.2,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2774,7 +3293,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/fathom-fr36"
     },
     {
       "id": "v-furia",
@@ -2785,7 +3305,12 @@
         "classe": "Esportivos e supercarros",
         "fabricante": "Piccia",
         "lugares": 2,
-        "estilo": "coupé de 2 portas"
+        "estilo": "coupé de 2 portas",
+        "velocidade": 7.8,
+        "aceleracao": 8.2,
+        "asfalto": 7.3,
+        "offroad": 3.6,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2794,7 +3319,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/piccia-furia"
     },
     {
       "id": "v-growler",
@@ -2804,7 +3330,12 @@
       "ficha": {
         "classe": "Esportivos e supercarros",
         "fabricante": "Pfister",
-        "estilo": "cupê de 2 portas"
+        "estilo": "cupê de 2 portas",
+        "velocidade": 5.5,
+        "aceleracao": 6.3,
+        "asfalto": 6.8,
+        "offroad": 3.9,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2813,7 +3344,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/pfister-growler"
     },
     {
       "id": "v-infernus-1996",
@@ -2824,7 +3356,12 @@
         "classe": "Esportivos e supercarros",
         "fabricante": "Pegassi",
         "estilo": "cupê de 2 portas",
-        "era": "1996"
+        "era": "1996",
+        "velocidade": 7.1,
+        "aceleracao": 7.3,
+        "asfalto": 6.5,
+        "offroad": 4.3,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2833,7 +3370,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/pegassi-infernus-96"
     },
     {
       "id": "v-itali-rsx",
@@ -2843,7 +3381,12 @@
       "ficha": {
         "classe": "Esportivos e supercarros",
         "fabricante": "Grotti",
-        "estilo": "coupé de 2 portas"
+        "estilo": "coupé de 2 portas",
+        "velocidade": 7.5,
+        "aceleracao": 8.1,
+        "asfalto": 7,
+        "offroad": 3.8,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2852,7 +3395,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/grotti-itali-rsx"
     },
     {
       "id": "v-paragon",
@@ -2863,7 +3407,12 @@
         "classe": "Esportivos e supercarros",
         "fabricante": "Ascot",
         "estilo": "coupé de 2 portas",
-        "era": "2018"
+        "era": "2018",
+        "velocidade": 6.2,
+        "aceleracao": 7.2,
+        "asfalto": 5.8,
+        "offroad": 3.9,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2872,7 +3421,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/ascot-paragon"
     },
     {
       "id": "v-tempesta",
@@ -2884,7 +3434,12 @@
         "fabricante": "Pegassi",
         "lugares": 2,
         "estilo": "coupé de 2 portas",
-        "era": "2010s"
+        "era": "2010s",
+        "velocidade": 7.6,
+        "aceleracao": 7.8,
+        "asfalto": 6.9,
+        "offroad": 3.8,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2893,7 +3448,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/pegassi-tempesta"
     },
     {
       "id": "v-thrax",
@@ -2904,7 +3460,12 @@
         "classe": "Esportivos e supercarros",
         "fabricante": "Truffade",
         "lugares": 2,
-        "estilo": "cupê de 2 portas"
+        "estilo": "cupê de 2 portas",
+        "velocidade": 8.7,
+        "aceleracao": 8.6,
+        "asfalto": 7.5,
+        "offroad": 3.8,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2913,7 +3474,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/truffade-thrax"
     },
     {
       "id": "v-vectre",
@@ -2924,7 +3486,12 @@
         "classe": "Esportivos e supercarros",
         "fabricante": "Emperor",
         "lugares": 2,
-        "estilo": "cupê de 2 portas"
+        "estilo": "cupê de 2 portas",
+        "velocidade": 5.6,
+        "aceleracao": 6.5,
+        "asfalto": 5.1,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2933,7 +3500,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/emperor-vectre"
     },
     {
       "id": "v-zorrusso",
@@ -2944,7 +3512,12 @@
         "classe": "Esportivos e supercarros",
         "fabricante": "GranForma",
         "lugares": 2,
-        "estilo": "roadster de 2 portas"
+        "estilo": "roadster de 2 portas",
+        "velocidade": 7.5,
+        "aceleracao": 7.8,
+        "asfalto": 7.1,
+        "offroad": 3.8,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2953,7 +3526,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/granforma-zorrusso"
     },
     {
       "id": "v-buccaneer-1965",
@@ -2965,7 +3539,12 @@
         "fabricante": "Albany",
         "lugares": 2,
         "estilo": "two-door coupé",
-        "era": "1965"
+        "era": "1965",
+        "velocidade": 4.2,
+        "aceleracao": 4.1,
+        "asfalto": 3.2,
+        "offroad": 3.9,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2974,7 +3553,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/albany-buccaneer-65"
     },
     {
       "id": "v-chino-1965",
@@ -2986,7 +3566,12 @@
         "fabricante": "Dundreary",
         "lugares": 2,
         "estilo": "coupé de 2 portas",
-        "era": "1965"
+        "era": "1965",
+        "velocidade": 3.9,
+        "aceleracao": 4.2,
+        "asfalto": 3.3,
+        "offroad": 4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -2995,7 +3580,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/dundreary-chino-65"
     },
     {
       "id": "v-deviant-1972",
@@ -3006,7 +3592,12 @@
         "classe": "Musculosos e de luxo",
         "fabricante": "Schyster",
         "estilo": "cupê de 2 portas",
-        "era": "1972"
+        "era": "1972",
+        "velocidade": 5.1,
+        "aceleracao": 5.2,
+        "asfalto": 3.7,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3015,7 +3606,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/schyster-deviant-72"
     },
     {
       "id": "v-dominator",
@@ -3026,7 +3618,12 @@
         "classe": "Musculosos e de luxo",
         "fabricante": "Vapid",
         "lugares": 2,
-        "estilo": "cupê de 2 portas"
+        "estilo": "cupê de 2 portas",
+        "velocidade": 5.6,
+        "aceleracao": 6,
+        "asfalto": 4.4,
+        "offroad": 3.9,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3035,7 +3632,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-dominator"
     },
     {
       "id": "v-dominator-asp",
@@ -3046,7 +3644,12 @@
         "classe": "Musculosos e de luxo",
         "fabricante": "Vapid",
         "lugares": 2,
-        "estilo": "cupê de 2 portas"
+        "estilo": "cupê de 2 portas",
+        "velocidade": 5.7,
+        "aceleracao": 6.2,
+        "asfalto": 4.6,
+        "offroad": 4.4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3055,7 +3658,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-dominator-asp"
     },
     {
       "id": "v-dominator-gt",
@@ -3065,7 +3669,12 @@
       "ficha": {
         "classe": "Musculosos e de luxo",
         "fabricante": "Vapid",
-        "estilo": "conversível de 2 portas"
+        "estilo": "conversível de 2 portas",
+        "velocidade": 6.3,
+        "aceleracao": 6.8,
+        "asfalto": 5.7,
+        "offroad": 3.9,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3074,7 +3683,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-dominator-gt"
     },
     {
       "id": "v-gauntlet-classic-custom-1969",
@@ -3107,7 +3717,12 @@
         "fabricante": "Bravado",
         "lugares": 2,
         "estilo": "cupê de 2 portas",
-        "era": "2010s"
+        "era": "2010s",
+        "velocidade": 7.8,
+        "aceleracao": 7.8,
+        "asfalto": 5.7,
+        "offroad": 3.6,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3116,7 +3731,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-gauntlet-hellfire"
     },
     {
       "id": "v-hermes-1950",
@@ -3128,7 +3744,12 @@
         "fabricante": "Albany",
         "lugares": 2,
         "estilo": "cupê de 2 portas",
-        "era": "1951"
+        "era": "1951",
+        "velocidade": 5.5,
+        "aceleracao": 6.1,
+        "asfalto": 3.8,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3137,7 +3758,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/albany-hermes-50"
     },
     {
       "id": "v-hustler-1932",
@@ -3149,7 +3771,12 @@
         "fabricante": "Vapid",
         "lugares": 2,
         "estilo": "cupê de 2 portas",
-        "era": "1932 (GTA VI)"
+        "era": "1932 (GTA VI)",
+        "velocidade": 3.2,
+        "aceleracao": 2.7,
+        "asfalto": 3.3,
+        "offroad": 3,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3158,7 +3785,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-hustler-32"
     },
     {
       "id": "v-manana-1977",
@@ -3168,7 +3796,12 @@
       "ficha": {
         "classe": "Musculosos e de luxo",
         "fabricante": "Albany",
-        "lugares": 2
+        "lugares": 2,
+        "velocidade": 3.7,
+        "aceleracao": 3.6,
+        "asfalto": 3.4,
+        "offroad": 3.2,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3177,7 +3810,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/albany-manana-77"
     },
     {
       "id": "v-phoenix-1977",
@@ -3188,7 +3822,12 @@
         "classe": "Musculosos e de luxo",
         "fabricante": "Imponte",
         "estilo": "coupé de 2 portas",
-        "era": "1977"
+        "era": "1977",
+        "velocidade": 4.3,
+        "aceleracao": 4.7,
+        "asfalto": 3.4,
+        "offroad": 4.3,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3197,7 +3836,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/imponte-phoenix-77"
     },
     {
       "id": "v-picador-1972",
@@ -3209,7 +3849,12 @@
         "fabricante": "Declasse",
         "lugares": 2,
         "estilo": "coupé utility de 2 portas",
-        "era": "1972 (GTA VI)"
+        "era": "1972 (GTA VI)",
+        "velocidade": 5.1,
+        "aceleracao": 4.8,
+        "asfalto": 3.4,
+        "offroad": 4.4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3218,7 +3863,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-picador-72"
     },
     {
       "id": "v-ruiner-1982",
@@ -3230,7 +3876,12 @@
         "fabricante": "Imponte",
         "lugares": 2,
         "estilo": "liftback de 2 portas",
-        "era": "1982 (GTA VI)"
+        "era": "1982 (GTA VI)",
+        "velocidade": 4.5,
+        "aceleracao": 4.6,
+        "asfalto": 3.7,
+        "offroad": 4.1,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3239,7 +3890,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/imponte-ruiner-82"
     },
     {
       "id": "v-stallion-1968",
@@ -3250,7 +3902,12 @@
         "classe": "Musculosos e de luxo",
         "lugares": 2,
         "estilo": "conversível de 2 portas",
-        "era": "1968 (GTA VI)"
+        "era": "1968 (GTA VI)",
+        "velocidade": 5.5,
+        "aceleracao": 5.7,
+        "asfalto": 3.7,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3259,7 +3916,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/classique-stallion-68"
     },
     {
       "id": "v-tulip-1972",
@@ -3271,7 +3929,12 @@
         "fabricante": "Declasse",
         "lugares": 4,
         "estilo": "sedã de 4 portas",
-        "era": "1972"
+        "era": "1972",
+        "velocidade": 5.1,
+        "aceleracao": 4.8,
+        "asfalto": 3.4,
+        "offroad": 3.9,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3280,7 +3943,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-tulip-72"
     },
     {
       "id": "v-tulip-m-100-1978",
@@ -3291,7 +3955,12 @@
         "classe": "Musculosos e de luxo",
         "fabricante": "Declasse",
         "estilo": "cupê de 2 portas",
-        "era": "1978"
+        "era": "1978",
+        "velocidade": 3.7,
+        "aceleracao": 3.7,
+        "asfalto": 3.2,
+        "offroad": 3.8,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3300,7 +3969,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-tulip-m-100-78"
     },
     {
       "id": "v-vamos-1974",
@@ -3312,9 +3982,15 @@
         "fabricante": "Declasse",
         "lugares": 2,
         "estilo": "cupê de 2 portas",
-        "era": "1974 (GTA VI)"
+        "era": "1974 (GTA VI)",
+        "velocidade": 4.4,
+        "aceleracao": 3.9,
+        "asfalto": 3.3,
+        "offroad": 3.7,
+        "resistencia": 3
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-vamos-74"
     },
     {
       "id": "v-vigero-zx-convertible",
@@ -3324,7 +4000,12 @@
       "ficha": {
         "classe": "Musculosos e de luxo",
         "fabricante": "Declasse",
-        "estilo": "conversível de 2 portas"
+        "estilo": "conversível de 2 portas",
+        "velocidade": 6.6,
+        "aceleracao": 6.8,
+        "asfalto": 5.4,
+        "offroad": 3.9,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3333,7 +4014,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-vigero-zx-convertible"
     },
     {
       "id": "v-blista-1985",
@@ -3345,7 +4027,12 @@
         "fabricante": "Dinka",
         "lugares": 2,
         "estilo": "hatch de 3 portas",
-        "era": "1985 (GTA VI)"
+        "era": "1985 (GTA VI)",
+        "velocidade": 4.5,
+        "aceleracao": 4.7,
+        "asfalto": 3.8,
+        "offroad": 4.2,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3354,7 +4041,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/dinka-blista-85"
     },
     {
       "id": "v-cypher",
@@ -3365,7 +4053,12 @@
         "classe": "Compactos e hatches",
         "fabricante": "Übermacht",
         "estilo": "cupê de 2 portas",
-        "era": "2023 (GTA VI)"
+        "era": "2023 (GTA VI)",
+        "velocidade": 6.5,
+        "aceleracao": 7.2,
+        "asfalto": 4.9,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3374,7 +4067,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/ubermacht-cypher"
     },
     {
       "id": "v-futo-1985",
@@ -3386,7 +4080,12 @@
         "fabricante": "Karin",
         "lugares": 2,
         "estilo": "cupê de 2 portas",
-        "era": "1985 (GTA VI)"
+        "era": "1985 (GTA VI)",
+        "velocidade": 4.3,
+        "aceleracao": 4.5,
+        "asfalto": 3.5,
+        "offroad": 4.2,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3395,7 +4094,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/karin-futo-85"
     },
     {
       "id": "v-penumbra",
@@ -3406,7 +4106,12 @@
         "classe": "Compactos e hatches",
         "fabricante": "Maibatsu",
         "estilo": "coupé de 2 portas",
-        "era": "2010s"
+        "era": "2010s",
+        "velocidade": 5.3,
+        "aceleracao": 5.7,
+        "asfalto": 4.2,
+        "offroad": 4.3,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3415,7 +4120,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/maibatsu-penumbra"
     },
     {
       "id": "v-penumbra-ff-1997",
@@ -3426,7 +4132,12 @@
         "classe": "Compactos e hatches",
         "fabricante": "Maibatsu",
         "estilo": "cupê de 2 portas",
-        "era": "1997"
+        "era": "1997",
+        "velocidade": 5.1,
+        "aceleracao": 5.5,
+        "asfalto": 4.4,
+        "offroad": 4.3,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3435,7 +4146,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/maibatsu-penumbra-ff-97"
     },
     {
       "id": "v-sentinel-1985",
@@ -3446,7 +4158,12 @@
         "classe": "Compactos e hatches",
         "fabricante": "Übermacht",
         "estilo": "cabriolet de 2 portas",
-        "era": "1985 (GTA VI)"
+        "era": "1985 (GTA VI)",
+        "velocidade": 4.7,
+        "aceleracao": 4.9,
+        "asfalto": 4.2,
+        "offroad": 3.7,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3455,7 +4172,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/ubermacht-sentinel-85"
     },
     {
       "id": "v-sugoi",
@@ -3466,7 +4184,12 @@
         "classe": "Compactos e hatches",
         "fabricante": "Dinka",
         "lugares": 4,
-        "estilo": "hatch de 5 portas"
+        "estilo": "hatch de 5 portas",
+        "velocidade": 5,
+        "aceleracao": 5.8,
+        "asfalto": 4.3,
+        "offroad": 4.3,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3475,7 +4198,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/dinka-sugoi"
     },
     {
       "id": "v-tailgater-s",
@@ -3485,7 +4209,12 @@
       "ficha": {
         "classe": "Compactos e hatches",
         "fabricante": "Obey",
-        "estilo": "sedã de 4 portas"
+        "estilo": "sedã de 4 portas",
+        "velocidade": 4.8,
+        "aceleracao": 5.9,
+        "asfalto": 4.4,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3494,7 +4223,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/obey-tailgater-s"
     },
     {
       "id": "v-asterope-gz",
@@ -3504,7 +4234,12 @@
       "ficha": {
         "classe": "Sedãs e peruas",
         "fabricante": "Karin",
-        "estilo": "sedã de 4 portas"
+        "estilo": "sedã de 4 portas",
+        "velocidade": 4.4,
+        "aceleracao": 4.5,
+        "asfalto": 3.4,
+        "offroad": 4.2,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3513,7 +4248,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/karin-asterope-gz"
     },
     {
       "id": "v-buffalo-2007",
@@ -3525,7 +4261,12 @@
         "fabricante": "Bravado",
         "lugares": 4,
         "estilo": "sedã de 4 portas",
-        "era": "2007"
+        "era": "2007",
+        "velocidade": 5.2,
+        "aceleracao": 5.4,
+        "asfalto": 4.3,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3534,7 +4275,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-buffalo-07"
     },
     {
       "id": "v-buffalo-2019",
@@ -3546,7 +4288,12 @@
         "fabricante": "Bravado",
         "lugares": 4,
         "estilo": "sedã de 4 portas",
-        "era": "2019"
+        "era": "2019",
+        "velocidade": 5.5,
+        "aceleracao": 6.4,
+        "asfalto": 4.7,
+        "offroad": 4.4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3555,7 +4302,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-buffalo-19"
     },
     {
       "id": "v-emperor-1985",
@@ -3567,7 +4315,12 @@
         "fabricante": "Albany",
         "lugares": 4,
         "estilo": "sedã de 4 portas",
-        "era": "1985"
+        "era": "1985",
+        "velocidade": 3.3,
+        "aceleracao": 3,
+        "asfalto": 2.7,
+        "offroad": 3.3,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3576,7 +4329,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/albany-emperor-85"
     },
     {
       "id": "v-feroci-1998",
@@ -3588,7 +4342,12 @@
         "fabricante": "Karin",
         "lugares": 4,
         "estilo": "sedã de 4 portas",
-        "era": "1998 (GTA VI)"
+        "era": "1998 (GTA VI)",
+        "velocidade": 5,
+        "aceleracao": 5.4,
+        "asfalto": 4,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3597,7 +4356,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/karin-feroci-98"
     },
     {
       "id": "v-fortune-sedan",
@@ -3621,7 +4381,12 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Declasse",
         "estilo": "sedã de 4 portas",
-        "era": "1980"
+        "era": "1980",
+        "velocidade": 4.1,
+        "aceleracao": 4,
+        "asfalto": 3.4,
+        "offroad": 3.6,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3630,7 +4395,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-impaler-80"
     },
     {
       "id": "v-impaler-sz-1995",
@@ -3641,7 +4407,12 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Declasse",
         "estilo": "sedã de 4 portas",
-        "era": "1995"
+        "era": "1995",
+        "velocidade": 4.5,
+        "aceleracao": 4.8,
+        "asfalto": 3.8,
+        "offroad": 4.2,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3650,7 +4421,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-impaler-sz-95"
     },
     {
       "id": "v-intruder",
@@ -3662,7 +4434,12 @@
         "fabricante": "Karin",
         "lugares": 4,
         "estilo": "sedã de 4 portas",
-        "era": "2003"
+        "era": "2003",
+        "velocidade": 5.5,
+        "aceleracao": 5.8,
+        "asfalto": 3.8,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3671,7 +4448,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/karin-intruder"
     },
     {
       "id": "v-jugular",
@@ -3682,7 +4460,12 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Ocelot",
         "estilo": "sports saloon de 4 portas",
-        "era": "2019"
+        "era": "2019",
+        "velocidade": 6.5,
+        "aceleracao": 7.3,
+        "asfalto": 5.8,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3691,7 +4474,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/ocelot-jugular"
     },
     {
       "id": "v-neon",
@@ -3701,7 +4485,12 @@
       "ficha": {
         "classe": "Sedãs e peruas",
         "fabricante": "Pfister",
-        "estilo": "saloon de 4 portas"
+        "estilo": "saloon de 4 portas",
+        "velocidade": 7.1,
+        "aceleracao": 7.4,
+        "asfalto": 5.9,
+        "offroad": 3.9,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3710,7 +4499,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/pfister-neon"
     },
     {
       "id": "v-primo",
@@ -3722,7 +4512,12 @@
         "fabricante": "Albany",
         "lugares": 4,
         "estilo": "sedã de 4 portas",
-        "era": "1970s–1980s"
+        "era": "1970s–1980s",
+        "velocidade": 4,
+        "aceleracao": 4.1,
+        "asfalto": 3,
+        "offroad": 4.1,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3731,7 +4526,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/albany-primo"
     },
     {
       "id": "v-raiden",
@@ -3742,7 +4538,12 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Coil",
         "estilo": "sedã de 4 portas",
-        "era": "2010"
+        "era": "2010",
+        "velocidade": 6.7,
+        "aceleracao": 7.7,
+        "asfalto": 4.7,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3751,7 +4552,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/coil-raiden"
     },
     {
       "id": "v-schafter-v12",
@@ -3761,7 +4563,12 @@
       "ficha": {
         "classe": "Sedãs e peruas",
         "fabricante": "Benefactor",
-        "estilo": "saloon de 4 portas"
+        "estilo": "saloon de 4 portas",
+        "velocidade": 6,
+        "aceleracao": 6.6,
+        "asfalto": 4.5,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3770,7 +4577,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/benefactor-schafter-v12"
     },
     {
       "id": "v-stanier-1998",
@@ -3782,7 +4590,12 @@
         "fabricante": "Vapid",
         "lugares": 4,
         "estilo": "sedã de 4 portas",
-        "era": "1998 (GTA VI)"
+        "era": "1998 (GTA VI)",
+        "velocidade": 4.5,
+        "aceleracao": 4.6,
+        "asfalto": 4,
+        "offroad": 4.2,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3791,7 +4604,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-stanier-98"
     },
     {
       "id": "v-sultan",
@@ -3803,7 +4617,12 @@
         "fabricante": "Emperor",
         "lugares": 4,
         "estilo": "sedã de 4 portas",
-        "era": "1990s"
+        "era": "1990s",
+        "velocidade": 4.9,
+        "aceleracao": 6.1,
+        "asfalto": 4.4,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3812,7 +4631,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/emperor-sultan"
     },
     {
       "id": "v-v-str",
@@ -3823,7 +4643,12 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Albany",
         "lugares": 4,
-        "estilo": "sedã de 4 portas"
+        "estilo": "sedã de 4 portas",
+        "velocidade": 7,
+        "aceleracao": 7.2,
+        "asfalto": 4.5,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3832,7 +4657,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/albany-v-str"
     },
     {
       "id": "v-windsor-drop",
@@ -3843,7 +4669,12 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Buckingham",
         "estilo": "cabriolet de 2 portas",
-        "era": "2014"
+        "era": "2014",
+        "velocidade": 6,
+        "aceleracao": 6.9,
+        "asfalto": 4.7,
+        "offroad": 4.3,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3852,7 +4683,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/buckingham-windsor-drop"
     },
     {
       "id": "v-aleutian",
@@ -3862,7 +4694,12 @@
       "ficha": {
         "classe": "SUVs",
         "fabricante": "Vapid",
-        "estilo": "SUV de 4 portas"
+        "estilo": "SUV de 4 portas",
+        "velocidade": 4.3,
+        "aceleracao": 5.1,
+        "asfalto": 4.3,
+        "offroad": 4.8,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3871,7 +4708,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-aleutian"
     },
     {
       "id": "v-astron",
@@ -3881,7 +4719,12 @@
       "ficha": {
         "classe": "SUVs",
         "fabricante": "Pfister",
-        "estilo": "SUV de 5 portas"
+        "estilo": "SUV de 5 portas",
+        "velocidade": 5.3,
+        "aceleracao": 6.5,
+        "asfalto": 5.1,
+        "offroad": 4.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3890,7 +4733,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/pfister-astron"
     },
     {
       "id": "v-baller-2-geracao",
@@ -3901,7 +4745,12 @@
         "classe": "SUVs",
         "fabricante": "Gallivanter",
         "estilo": "SUV de 5 portas",
-        "era": "2011 (GTA VI)"
+        "era": "2011 (GTA VI)",
+        "velocidade": 5.1,
+        "aceleracao": 6.2,
+        "asfalto": 4.4,
+        "offroad": 5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3910,7 +4759,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/gallivanter-baller"
     },
     {
       "id": "v-baller-st-d",
@@ -3920,7 +4770,12 @@
       "ficha": {
         "classe": "SUVs",
         "fabricante": "Gallivanter",
-        "estilo": "SUV de 4 portas"
+        "estilo": "SUV de 4 portas",
+        "velocidade": 5.3,
+        "aceleracao": 6.4,
+        "asfalto": 4.2,
+        "offroad": 5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3929,7 +4784,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/gallivanter-baller-st-d"
     },
     {
       "id": "v-cavalcade-xl",
@@ -3939,7 +4795,12 @@
       "ficha": {
         "classe": "SUVs",
         "fabricante": "Albany",
-        "estilo": "SUV de 4 portas"
+        "estilo": "SUV de 4 portas",
+        "velocidade": 4.7,
+        "aceleracao": 5.8,
+        "asfalto": 4.2,
+        "offroad": 5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3948,7 +4809,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/albany-cavalcade-xl"
     },
     {
       "id": "v-dorado",
@@ -3958,7 +4820,12 @@
       "ficha": {
         "classe": "SUVs",
         "fabricante": "Bravado",
-        "estilo": "SUV de 4 portas"
+        "estilo": "SUV de 4 portas",
+        "velocidade": 3.7,
+        "aceleracao": 3.6,
+        "asfalto": 3.1,
+        "offroad": 6.7,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3967,7 +4834,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-dorado"
     },
     {
       "id": "v-dubsta",
@@ -3978,7 +4846,12 @@
         "classe": "SUVs",
         "fabricante": "Benefactor",
         "estilo": "SUV de 4 portas",
-        "era": "2007"
+        "era": "2007",
+        "velocidade": 4.7,
+        "aceleracao": 5.5,
+        "asfalto": 3.9,
+        "offroad": 5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -3987,7 +4860,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/benefactor-dubsta"
     },
     {
       "id": "v-granger",
@@ -3998,7 +4872,12 @@
         "classe": "SUVs",
         "fabricante": "Declasse",
         "estilo": "SUV de 4 portas",
-        "era": "2007"
+        "era": "2007",
+        "velocidade": 3.6,
+        "aceleracao": 4,
+        "asfalto": 3.7,
+        "offroad": 4.2,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4007,7 +4886,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-granger"
     },
     {
       "id": "v-granger-3600lx",
@@ -4018,7 +4898,12 @@
         "classe": "SUVs",
         "fabricante": "Declasse",
         "estilo": "SUV de 4 portas",
-        "era": "2019"
+        "era": "2019",
+        "velocidade": 4,
+        "aceleracao": 4.5,
+        "asfalto": 3.8,
+        "offroad": 4.4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4027,7 +4912,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-granger-3600lx"
     },
     {
       "id": "v-hellion-1995",
@@ -4038,7 +4924,12 @@
         "classe": "SUVs",
         "fabricante": "Annis",
         "estilo": "SUV de 2 portas",
-        "era": "1995 (GTA VI)"
+        "era": "1995 (GTA VI)",
+        "velocidade": 3.1,
+        "aceleracao": 3.4,
+        "asfalto": 3,
+        "offroad": 6.7,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4047,7 +4938,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/annis-hellion-95"
     },
     {
       "id": "v-jubilee",
@@ -4058,7 +4950,12 @@
         "classe": "SUVs",
         "fabricante": "Buckingham",
         "estilo": "SUV de 4 portas",
-        "era": "2020"
+        "era": "2020",
+        "velocidade": 5.4,
+        "aceleracao": 6.1,
+        "asfalto": 4.4,
+        "offroad": 5.1,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4067,7 +4964,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/buckingham-jubilee"
     },
     {
       "id": "v-landstalker-xl",
@@ -4077,7 +4975,12 @@
       "ficha": {
         "classe": "SUVs",
         "fabricante": "Dundreary",
-        "estilo": "SUV de 4 portas"
+        "estilo": "SUV de 4 portas",
+        "velocidade": 4.4,
+        "aceleracao": 5.2,
+        "asfalto": 3.9,
+        "offroad": 5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4086,7 +4989,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/dundreary-landstalker-xl"
     },
     {
       "id": "v-marshall",
@@ -4097,7 +5001,12 @@
         "classe": "SUVs",
         "fabricante": "Cheval",
         "lugares": 2,
-        "estilo": "caminhão de 2 portas"
+        "estilo": "caminhão de 2 portas",
+        "velocidade": 3.3,
+        "aceleracao": 4.1,
+        "asfalto": 2.7,
+        "offroad": 7.1,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4106,7 +5015,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-marshall"
     },
     {
       "id": "v-mesa",
@@ -4116,7 +5026,12 @@
       "ficha": {
         "classe": "SUVs",
         "fabricante": "Canis",
-        "estilo": "SUV de 4 portas"
+        "estilo": "SUV de 4 portas",
+        "velocidade": 4.4,
+        "aceleracao": 5.4,
+        "asfalto": 3.2,
+        "offroad": 6.7,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4125,7 +5040,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/canis-mesa"
     },
     {
       "id": "v-rebla-gts",
@@ -4137,7 +5053,12 @@
         "fabricante": "Übermacht",
         "lugares": 4,
         "estilo": "SUV de 4 portas",
-        "era": "2019 (GTA VI)"
+        "era": "2019 (GTA VI)",
+        "velocidade": 4.7,
+        "aceleracao": 5.8,
+        "asfalto": 4.5,
+        "offroad": 5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4146,7 +5067,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/ubermacht-rebla-gts"
     },
     {
       "id": "v-toros",
@@ -4156,7 +5078,12 @@
       "ficha": {
         "classe": "SUVs",
         "fabricante": "Pegassi",
-        "estilo": "SUV de 4 portas"
+        "estilo": "SUV de 4 portas",
+        "velocidade": 6,
+        "aceleracao": 7,
+        "asfalto": 4.6,
+        "offroad": 5.1,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4165,7 +5092,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/pegassi-toros"
     },
     {
       "id": "v-xls",
@@ -4175,7 +5103,12 @@
       "ficha": {
         "classe": "SUVs",
         "fabricante": "Benefactor",
-        "estilo": "SUV de 4 portas"
+        "estilo": "SUV de 4 portas",
+        "velocidade": 4.4,
+        "aceleracao": 5.3,
+        "asfalto": 4.2,
+        "offroad": 4.8,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4184,7 +5117,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/benefactor-xls"
     },
     {
       "id": "v-bandito-1977",
@@ -4194,9 +5128,15 @@
       "ficha": {
         "classe": "Picapes e off-road",
         "lugares": 1,
-        "estilo": "sand-rail"
+        "estilo": "sand-rail",
+        "velocidade": 3.6,
+        "aceleracao": 6,
+        "asfalto": 3.5,
+        "offroad": 7.6,
+        "resistencia": 3.5
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bf-bandito-77"
     },
     {
       "id": "v-bison",
@@ -4207,7 +5147,12 @@
         "classe": "Picapes e off-road",
         "fabricante": "Bravado",
         "estilo": "picape",
-        "era": "2004"
+        "era": "2004",
+        "velocidade": 4.2,
+        "aceleracao": 4.6,
+        "asfalto": 3.8,
+        "offroad": 5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4216,7 +5161,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-bison"
     },
     {
       "id": "v-bobcat-xl-1984",
@@ -4228,7 +5174,12 @@
         "fabricante": "Declasse",
         "lugares": 2,
         "estilo": "picape de 2 portas",
-        "era": "1984 (GTA VI)"
+        "era": "1984 (GTA VI)",
+        "velocidade": 4.2,
+        "aceleracao": 4.7,
+        "asfalto": 3.2,
+        "offroad": 4.9,
+        "resistencia": 3.2
       },
       "midia": [
         {
@@ -4237,7 +5188,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-bobcat-xl-84"
     },
     {
       "id": "v-caddy",
@@ -4283,7 +5235,12 @@
         "fabricante": "Vapid",
         "lugares": 4,
         "estilo": "crew cab de 4 portas",
-        "era": "2010s"
+        "era": "2010s",
+        "velocidade": 4.2,
+        "aceleracao": 5.1,
+        "asfalto": 3.3,
+        "offroad": 6.7,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4292,7 +5249,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-caracara-4x4"
     },
     {
       "id": "v-contender",
@@ -4302,7 +5260,12 @@
       "ficha": {
         "classe": "Picapes e off-road",
         "fabricante": "Karin",
-        "era": "2014 (GTA VI)"
+        "era": "2014 (GTA VI)",
+        "velocidade": 4.5,
+        "aceleracao": 5.5,
+        "asfalto": 3.4,
+        "offroad": 6.7,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4311,7 +5274,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/karin-contender"
     },
     {
       "id": "v-injection-1973",
@@ -4323,9 +5287,15 @@
         "fabricante": "BF",
         "lugares": 2,
         "estilo": "cupê de 2 portas",
-        "era": "1973"
+        "era": "1973",
+        "velocidade": 5,
+        "aceleracao": 6,
+        "asfalto": 3.9,
+        "offroad": 7.3,
+        "resistencia": 3
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bf-injection-73"
     },
     {
       "id": "v-kamacho",
@@ -4336,7 +5306,12 @@
         "classe": "Picapes e off-road",
         "fabricante": "Canis",
         "lugares": 4,
-        "estilo": "picape de 4 portas"
+        "estilo": "picape de 4 portas",
+        "velocidade": 3.7,
+        "aceleracao": 4.7,
+        "asfalto": 3.4,
+        "offroad": 6.7,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4345,7 +5320,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/canis-kamacho"
     },
     {
       "id": "v-outlaw",
@@ -4356,7 +5332,12 @@
         "classe": "Picapes e off-road",
         "fabricante": "Mer-Can",
         "lugares": 2,
-        "estilo": "side-by-side de 2 portas"
+        "estilo": "side-by-side de 2 portas",
+        "velocidade": 3.3,
+        "aceleracao": 5.8,
+        "asfalto": 3.2,
+        "offroad": 8.4,
+        "resistencia": 3.5
       },
       "midia": [
         {
@@ -4365,7 +5346,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/mer-can-outlaw"
     },
     {
       "id": "v-patriot-1992",
@@ -4396,7 +5378,12 @@
         "classe": "Picapes e off-road",
         "fabricante": "Declasse",
         "estilo": "picape de 2 portas",
-        "era": "1986"
+        "era": "1986",
+        "velocidade": 3.1,
+        "aceleracao": 3.1,
+        "asfalto": 3.1,
+        "offroad": 6.6,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4405,7 +5392,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-rancher-86"
     },
     {
       "id": "v-rebel-1984",
@@ -4416,7 +5404,12 @@
         "classe": "Picapes e off-road",
         "fabricante": "Karin",
         "estilo": "picape de 2 portas",
-        "era": "1984 (GTA VI)"
+        "era": "1984 (GTA VI)",
+        "velocidade": 3.8,
+        "aceleracao": 4.4,
+        "asfalto": 3.4,
+        "offroad": 6.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4425,7 +5418,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/karin-rebel-84"
     },
     {
       "id": "v-riata",
@@ -4435,9 +5429,15 @@
       "ficha": {
         "classe": "Picapes e off-road",
         "fabricante": "Vapid",
-        "estilo": "picape de 2 portas"
+        "estilo": "picape de 2 portas",
+        "velocidade": 4.4,
+        "aceleracao": 5.7,
+        "asfalto": 3.8,
+        "offroad": 6.6,
+        "resistencia": 3
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-riata"
     },
     {
       "id": "v-sandking-xl",
@@ -4448,7 +5448,12 @@
         "classe": "Picapes e off-road",
         "fabricante": "Vapid",
         "estilo": "picape",
-        "era": "2011"
+        "era": "2011",
+        "velocidade": 3.6,
+        "aceleracao": 4.3,
+        "asfalto": 3.4,
+        "offroad": 4.6,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4457,7 +5462,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-sandking-xl"
     },
     {
       "id": "v-slamvan-1956",
@@ -4469,7 +5475,12 @@
         "fabricante": "Vapid",
         "lugares": 2,
         "estilo": "picape de 2 portas",
-        "era": "1950s"
+        "era": "1950s",
+        "velocidade": 3.2,
+        "aceleracao": 3.1,
+        "asfalto": 3.2,
+        "offroad": 3.4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4478,7 +5489,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-slamvan-56"
     },
     {
       "id": "v-street-blazer",
@@ -4489,9 +5501,15 @@
         "classe": "Picapes e off-road",
         "fabricante": "Nagasaki",
         "lugares": 1,
-        "estilo": "quad bike"
+        "estilo": "quad bike",
+        "velocidade": 2.8,
+        "aceleracao": 5.4,
+        "asfalto": 3.4,
+        "offroad": 7.5,
+        "resistencia": 4
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/nagasaki-street-blazer"
     },
     {
       "id": "v-verus",
@@ -4501,7 +5519,12 @@
       "ficha": {
         "classe": "Picapes e off-road",
         "fabricante": "Dinka",
-        "estilo": "quad bike"
+        "estilo": "quad bike",
+        "velocidade": 2.8,
+        "aceleracao": 4.6,
+        "asfalto": 3.3,
+        "offroad": 7.1,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -4510,7 +5533,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/dinka-verus"
     },
     {
       "id": "v-walton-1981",
@@ -4521,7 +5545,12 @@
         "classe": "Picapes e off-road",
         "fabricante": "Declasse",
         "estilo": "picape de 2 portas",
-        "era": "1981 (GTA VI)"
+        "era": "1981 (GTA VI)",
+        "velocidade": 3.8,
+        "aceleracao": 3.8,
+        "asfalto": 3.6,
+        "offroad": 4.2,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4530,7 +5559,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-walton-81"
     },
     {
       "id": "v-wastelander",
@@ -4540,7 +5570,12 @@
       "ficha": {
         "classe": "Picapes e off-road",
         "fabricante": "HVY",
-        "estilo": "caminhão"
+        "estilo": "caminhão",
+        "velocidade": 3.1,
+        "aceleracao": 3.8,
+        "asfalto": 2.6,
+        "offroad": 7,
+        "resistencia": 3.5
       },
       "midia": [
         {
@@ -4549,7 +5584,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/hvy-wastelander"
     },
     {
       "id": "v-yosemite-1967",
@@ -4561,9 +5597,15 @@
         "fabricante": "Declasse",
         "lugares": 2,
         "estilo": "picape",
-        "era": "1967"
+        "era": "1967",
+        "velocidade": 3.7,
+        "aceleracao": 3.5,
+        "asfalto": 3.4,
+        "offroad": 4.2,
+        "resistencia": 3
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-yosemite-67"
     },
     {
       "id": "v-yosemite-1500",
@@ -4575,7 +5617,12 @@
         "fabricante": "Declasse",
         "lugares": 2,
         "estilo": "picape de 2 portas",
-        "era": "2000s"
+        "era": "2000s",
+        "velocidade": 4.3,
+        "aceleracao": 4.5,
+        "asfalto": 3.7,
+        "offroad": 4.7,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4584,7 +5631,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-yosemite-1500"
     },
     {
       "id": "v-burrito-1998",
@@ -4595,7 +5643,12 @@
         "classe": "Vans",
         "fabricante": "Declasse",
         "estilo": "van",
-        "era": "1998"
+        "era": "1998",
+        "velocidade": 3.4,
+        "aceleracao": 3.8,
+        "asfalto": 3.4,
+        "offroad": 3.3,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4604,7 +5657,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-burrito-98"
     },
     {
       "id": "v-journey-1978",
@@ -4616,7 +5670,12 @@
         "fabricante": "Osprey",
         "lugares": 6,
         "estilo": "class a recreational vehicle",
-        "era": "1978 (GTA VI)"
+        "era": "1978 (GTA VI)",
+        "velocidade": 2.4,
+        "aceleracao": 1.8,
+        "asfalto": 2.5,
+        "offroad": 2.3,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4625,7 +5684,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/osprey-journey-78"
     },
     {
       "id": "v-rumpo",
@@ -4637,7 +5697,12 @@
         "fabricante": "Vapid",
         "lugares": 4,
         "estilo": "van",
-        "era": "2003"
+        "era": "2003",
+        "velocidade": 3.2,
+        "aceleracao": 3.7,
+        "asfalto": 3.1,
+        "offroad": 3.3,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4646,7 +5711,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-rumpo"
     },
     {
       "id": "v-speedo",
@@ -4657,7 +5723,12 @@
         "classe": "Vans",
         "fabricante": "Vapid",
         "estilo": "van de 4 portas",
-        "era": "2015 (GTA VI)"
+        "era": "2015 (GTA VI)",
+        "velocidade": 3.4,
+        "aceleracao": 3.6,
+        "asfalto": 3.1,
+        "offroad": 3.6,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4666,7 +5737,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-speedo"
     },
     {
       "id": "v-taco-van",
@@ -4689,7 +5761,12 @@
       "ficha": {
         "classe": "Vans",
         "fabricante": "Karin",
-        "estilo": "minivan de 5 portas"
+        "estilo": "minivan de 5 portas",
+        "velocidade": 4.5,
+        "aceleracao": 4.2,
+        "asfalto": 4,
+        "offroad": 3.7,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4698,7 +5775,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/karin-vivanite"
     },
     {
       "id": "v-youga-classic-1974",
@@ -4729,7 +5807,12 @@
         "classe": "Caminhões",
         "fabricante": "Interstate",
         "estilo": "caminhão de 2 portas",
-        "era": "1997 (GTA VI)"
+        "era": "1997 (GTA VI)",
+        "velocidade": 2.4,
+        "aceleracao": 1.7,
+        "asfalto": 2.6,
+        "offroad": 2.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4738,7 +5821,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/interstate-benson-97"
     },
     {
       "id": "v-biff",
@@ -4749,7 +5833,12 @@
         "classe": "Caminhões",
         "fabricante": "Cartright",
         "lugares": 2,
-        "estilo": "caminhão de 2 portas"
+        "estilo": "caminhão de 2 portas",
+        "velocidade": 2.2,
+        "aceleracao": 1.7,
+        "asfalto": 2.7,
+        "offroad": 2.7,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4758,7 +5847,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/cartright-biff"
     },
     {
       "id": "v-boxville",
@@ -4769,7 +5859,12 @@
         "classe": "Caminhões",
         "fabricante": "Brute",
         "lugares": 4,
-        "estilo": "caminhão"
+        "estilo": "caminhão",
+        "velocidade": 2.6,
+        "aceleracao": 2.7,
+        "asfalto": 2.7,
+        "offroad": 3.4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4778,7 +5873,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/brute-boxville"
     },
     {
       "id": "v-hauler",
@@ -4789,7 +5885,12 @@
         "classe": "Caminhões",
         "fabricante": "Cartright",
         "lugares": 2,
-        "estilo": "cab-over tractor unit"
+        "estilo": "cab-over tractor unit",
+        "velocidade": 2.1,
+        "aceleracao": 1.4,
+        "asfalto": 2.3,
+        "offroad": 2.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4798,7 +5899,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/cartright-hauler"
     },
     {
       "id": "v-mule",
@@ -4809,7 +5911,12 @@
         "classe": "Caminhões",
         "fabricante": "Maibatsu",
         "lugares": 2,
-        "estilo": "caminhão"
+        "estilo": "caminhão",
+        "velocidade": 2.6,
+        "aceleracao": 1.9,
+        "asfalto": 2.5,
+        "offroad": 2.8,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4818,7 +5925,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/maibatsu-mule"
     },
     {
       "id": "v-packer",
@@ -4828,7 +5936,12 @@
       "ficha": {
         "classe": "Caminhões",
         "fabricante": "MTL",
-        "lugares": 2
+        "lugares": 2,
+        "velocidade": 2.6,
+        "aceleracao": 1.7,
+        "asfalto": 2.2,
+        "offroad": 2.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4837,7 +5950,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/mtl-packer"
     },
     {
       "id": "v-phantom-custom-1981",
@@ -4849,7 +5963,12 @@
         "fabricante": "Jobuilt",
         "lugares": 2,
         "estilo": "tractor unit de 2 portas",
-        "era": "1981 (GTA VI)"
+        "era": "1981 (GTA VI)",
+        "velocidade": 2,
+        "aceleracao": 1.5,
+        "asfalto": 2.2,
+        "offroad": 2.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -4858,7 +5977,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/jobuilt-phantom-custom-81"
     },
     {
       "id": "v-stockade-1999",
@@ -4869,7 +5989,12 @@
         "classe": "Caminhões",
         "fabricante": "Interstate",
         "estilo": "caminhão",
-        "era": "1999"
+        "era": "1999",
+        "velocidade": 2.4,
+        "aceleracao": 1.4,
+        "asfalto": 2.9,
+        "offroad": 2.4,
+        "resistencia": 4.3
       },
       "midia": [
         {
@@ -4878,7 +6003,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/interstate-stockade-99"
     },
     {
       "id": "v-yankee-1980",
@@ -5029,7 +6155,12 @@
       "ficha": {
         "classe": "Industriais, obras e serviço público",
         "fabricante": "Whiffler",
-        "estilo": "ônibus"
+        "estilo": "ônibus",
+        "velocidade": 2.1,
+        "aceleracao": 1.4,
+        "asfalto": 2.1,
+        "offroad": 2.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -5038,7 +6169,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/whiffler-airport-bus"
     },
     {
       "id": "v-airtug",
@@ -5082,7 +6214,12 @@
         "classe": "Industriais, obras e serviço público",
         "fabricante": "Whiffler",
         "lugares": 4,
-        "estilo": "ônibus"
+        "estilo": "ônibus",
+        "velocidade": 2.1,
+        "aceleracao": 1.4,
+        "asfalto": 2.1,
+        "offroad": 2.4,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -5091,7 +6228,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/whiffler-bus"
     },
     {
       "id": "v-dashound",
@@ -5101,7 +6239,12 @@
       "ficha": {
         "classe": "Industriais, obras e serviço público",
         "fabricante": "Whiffler",
-        "estilo": "ônibus"
+        "estilo": "ônibus",
+        "velocidade": 2,
+        "aceleracao": 1.3,
+        "asfalto": 2.1,
+        "offroad": 2.5,
+        "resistencia": 3
       },
       "midia": [
         {
@@ -5110,7 +6253,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/whiffler-dashound"
     },
     {
       "id": "v-dump",
@@ -5309,7 +6453,12 @@
         "classe": "Emergência, resgate e governo",
         "fabricante": "Brute",
         "lugares": 14,
-        "estilo": "caminhão"
+        "estilo": "caminhão",
+        "velocidade": 2.4,
+        "aceleracao": 2,
+        "asfalto": 2.8,
+        "offroad": 2.6,
+        "resistencia": 4.4
       },
       "midia": [
         {
@@ -5318,7 +6467,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/brute-police-riot"
     },
     {
       "id": "v-police-sovereign-107",
@@ -5354,7 +6504,12 @@
       "ficha": {
         "classe": "Motos",
         "fabricante": "Liberty City Cycles",
-        "estilo": "chopper"
+        "estilo": "chopper",
+        "velocidade": 3.6,
+        "aceleracao": 4.7,
+        "asfalto": 4.8,
+        "offroad": 2.7,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -5363,7 +6518,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/lcc-avarus"
     },
     {
       "id": "v-carbon-rs",
@@ -5374,7 +6530,12 @@
         "classe": "Motos",
         "fabricante": "Nagasaki",
         "lugares": 2,
-        "estilo": "sports bike"
+        "estilo": "sports bike",
+        "velocidade": 6.7,
+        "aceleracao": 7.7,
+        "asfalto": 7.6,
+        "offroad": 2.3,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -5383,7 +6544,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/nagasaki-carbon-rs"
     },
     {
       "id": "v-cliffhanger-1972",
@@ -5394,7 +6556,12 @@
         "classe": "Motos",
         "fabricante": "Western Motorcycle Company",
         "estilo": "moto",
-        "era": "1972"
+        "era": "1972",
+        "velocidade": 4.9,
+        "aceleracao": 5.8,
+        "asfalto": 5.4,
+        "offroad": 7.7,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -5403,7 +6570,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/western-cliffhanger-72"
     },
     {
       "id": "v-double-t",
@@ -5414,7 +6582,12 @@
         "classe": "Motos",
         "fabricante": "Dinka",
         "lugares": 2,
-        "estilo": "superbike"
+        "estilo": "superbike",
+        "velocidade": 6.3,
+        "aceleracao": 7.9,
+        "asfalto": 7.4,
+        "offroad": 2.3,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -5423,7 +6596,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/dinka-double-t"
     },
     {
       "id": "v-enduro-1972",
@@ -5435,7 +6609,12 @@
         "fabricante": "Dinka",
         "lugares": 2,
         "estilo": "moto",
-        "era": "1972 (GTA VI)"
+        "era": "1972 (GTA VI)",
+        "velocidade": 3.9,
+        "aceleracao": 5.7,
+        "asfalto": 5.2,
+        "offroad": 7.6,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -5444,7 +6623,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/dinka-enduro-72"
     },
     {
       "id": "v-esskey",
@@ -5455,9 +6635,15 @@
         "classe": "Motos",
         "fabricante": "Principe",
         "lugares": 2,
-        "estilo": "scrambler"
+        "estilo": "scrambler",
+        "velocidade": 5.7,
+        "aceleracao": 6.8,
+        "asfalto": 6.5,
+        "offroad": 3.1,
+        "resistencia": 4
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/principe-esskey"
     },
     {
       "id": "v-fcr-1000",
@@ -5467,7 +6653,12 @@
       "ficha": {
         "classe": "Motos",
         "fabricante": "Übermacht",
-        "estilo": "cafe racer"
+        "estilo": "cafe racer",
+        "velocidade": 5.9,
+        "aceleracao": 7.4,
+        "asfalto": 6.4,
+        "offroad": 3.3,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -5476,7 +6667,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/ubermacht-fcr-1000"
     },
     {
       "id": "v-lectro",
@@ -5486,7 +6678,12 @@
       "ficha": {
         "classe": "Motos",
         "fabricante": "Principe",
-        "estilo": "streetfighter"
+        "estilo": "streetfighter",
+        "velocidade": 6.4,
+        "aceleracao": 7.4,
+        "asfalto": 7.5,
+        "offroad": 2.3,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -5495,7 +6692,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/principe-lectro"
     },
     {
       "id": "v-manchez",
@@ -5506,7 +6704,12 @@
         "classe": "Motos",
         "fabricante": "Maibatsu",
         "lugares": 2,
-        "estilo": "moto"
+        "estilo": "moto",
+        "velocidade": 3.9,
+        "aceleracao": 5.8,
+        "asfalto": 5.2,
+        "offroad": 7.7,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -5515,7 +6718,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/maibatsu-manchez"
     },
     {
       "id": "v-nightblade",
@@ -5526,7 +6730,12 @@
         "classe": "Motos",
         "fabricante": "Western Motorcycle Company",
         "lugares": 2,
-        "estilo": "cruiser"
+        "estilo": "cruiser",
+        "velocidade": 4.4,
+        "aceleracao": 5.9,
+        "asfalto": 5.8,
+        "offroad": 3,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -5535,7 +6744,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/western-nightblade"
     },
     {
       "id": "v-sanchez",
@@ -5546,7 +6756,12 @@
         "classe": "Motos",
         "fabricante": "Maibatsu",
         "lugares": 2,
-        "estilo": "moto"
+        "estilo": "moto",
+        "velocidade": 3.9,
+        "aceleracao": 5.9,
+        "asfalto": 5.2,
+        "offroad": 7.7,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -5555,7 +6770,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/maibatsu-sanchez"
     },
     {
       "id": "v-sovereign-107",
@@ -5566,7 +6782,12 @@
         "classe": "Motos",
         "fabricante": "Western Motorcycle Company",
         "lugares": 2,
-        "estilo": "touring bike"
+        "estilo": "touring bike",
+        "velocidade": 4.9,
+        "aceleracao": 5.8,
+        "asfalto": 5.8,
+        "offroad": 3.1,
+        "resistencia": 4
       },
       "midia": [
         {
@@ -5575,7 +6796,8 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ],
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/western-sovereign-107"
     },
     {
       "id": "v-zombie-bobber",
@@ -5586,9 +6808,15 @@
         "classe": "Motos",
         "fabricante": "Western Motorcycle Company",
         "lugares": 1,
-        "estilo": "bobber"
+        "estilo": "bobber",
+        "velocidade": 4.4,
+        "aceleracao": 5.3,
+        "asfalto": 5.5,
+        "offroad": 2.9,
+        "resistencia": 4
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/western-zombie-bobber"
     },
     {
       "id": "v-aerobike",
@@ -6191,11 +7419,17 @@
       "ficha": {
         "classe": "Emergência, resgate e governo",
         "fabricante": "Interstate",
-        "estilo": "caminhão"
+        "estilo": "caminhão",
+        "velocidade": 2.4,
+        "aceleracao": 1.4,
+        "asfalto": 2.9,
+        "offroad": 2.4,
+        "resistencia": 4.3
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
       "fonteUrl": "https://gta.wiki/w/Stockade_(police)",
-      "atualizadoEm": "2026-11-30"
+      "atualizadoEm": "2026-11-30",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/interstate-stockade-99"
     },
     {
       "id": "v-youga-1974",
@@ -6206,7 +7440,12 @@
         "classe": "Vans",
         "fabricante": "Bravado",
         "estilo": "van",
-        "era": "1974 (GTA VI)"
+        "era": "1974 (GTA VI)",
+        "velocidade": 3,
+        "aceleracao": 2.6,
+        "asfalto": 3.2,
+        "offroad": 3.1,
+        "resistencia": 3
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
       "fonteUrl": "https://gta.wiki/w/Youga_Classic",
@@ -6217,7 +7456,8 @@
           "legenda": "Imagem de divulgação",
           "credito": "Rockstar Games (via GTA Wiki)"
         }
-      ]
+      ],
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-youga-74"
     },
     {
       "id": "v-gauntlet-custom-1969",
@@ -6229,7 +7469,12 @@
         "fabricante": "Bravado",
         "lugares": 2,
         "estilo": "cupê de 2 portas",
-        "era": "1969"
+        "era": "1969",
+        "velocidade": 5.4,
+        "aceleracao": 5,
+        "asfalto": 3.6,
+        "offroad": 3.4,
+        "resistencia": 3
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
       "fonteUrl": "https://gta.wiki/w/Gauntlet_Classic_Custom",
@@ -6240,7 +7485,8 @@
           "legenda": "Imagem de divulgação",
           "credito": "Rockstar Games (via GTA Wiki)"
         }
-      ]
+      ],
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-gauntlet-custom-69"
     },
     {
       "id": "v-aml-205",
@@ -6249,9 +7495,7 @@
       "status": "nao-verificado",
       "ficha": {
         "classe": "Trens",
-        "estilo": "passenger train",
-        "fabricante": "AmLoco",
-        "era": "2013"
+        "estilo": "passenger train"
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
       "fonteUrl": "https://gta.wiki/w/Unnamed_GTA_VI_GE_Genesis-inspired_locomotive",
@@ -6270,12 +7514,9 @@
       "estreia": "novo",
       "status": "nao-verificado",
       "ficha": {
-        "classe": "Trens",
-        "fabricante": "AmLoco",
-        "estilo": "passenger train car",
-        "era": "2013"
+        "classe": "Trens"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0)",
       "fonteUrl": "https://gta.wiki/w/Unnamed_GTA_VI_Viewliner-inspired_railroad_car",
       "atualizadoEm": "2026-12-01",
       "midia": [
@@ -6305,51 +7546,12 @@
           "credito": "Rockstar Games (via GTA Wiki)"
         }
       ]
-    },
-    {
-      "id": "v-riata-1970",
-      "title": "Riata (1970)",
-      "estreia": "novo",
-      "status": "nao-verificado",
-      "ficha": {
-        "classe": "SUVs",
-        "fabricante": "Vapid",
-        "estilo": "SUV de 3 portas",
-        "era": "1970"
-      },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
-      "fonteUrl": "https://gta.wiki/w/Riata_(1970)",
-      "atualizadoEm": "2026-12-03",
-      "midia": [
-        {
-          "src": "imagens/veiculos/v-riata-1970.webp",
-          "legenda": "Imagem de divulgação",
-          "credito": "Rockstar Games (via GTA Wiki)"
-        }
-      ]
-    },
-    {
-      "id": "v-tr5000",
-      "title": "TR5000",
-      "estreia": "retorno",
-      "status": "nao-verificado",
-      "ficha": {
-        "classe": "Trens",
-        "fabricante": "XTRX",
-        "lugares": 1,
-        "estilo": "tanker car",
-        "era": "2010s"
-      },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
-      "fonteUrl": "https://gta.wiki/w/TR5000",
-      "atualizadoEm": "2026-12-03",
-      "midia": [
-        {
-          "src": "imagens/veiculos/v-tr5000.webp",
-          "legenda": "Imagem de divulgação",
-          "credito": "Rockstar Games (via GTA Wiki)"
-        }
-      ]
     }
-  ]
+  ],
+  "gtatown": {
+    "lidoEm": "2026-12-03T03:31:04.538Z",
+    "veiculos": 210,
+    "fonte": "https://gtatown.com",
+    "licenca": "https://gtatown.com/licence/data"
+  }
 }
