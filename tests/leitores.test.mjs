@@ -110,7 +110,7 @@ test('totais dos colecionáveis do wiki', () => {
   assert.equal(lerTotalColecionavel("{{Infobox gameplay\n|games = {{Games|V=y}}\n|total = 50\n}}"), null, 'só GTA VI');
 });
 
-test('conversor: nome manda mais que o tipo; tipo novo vai para o relatório; limpeza (3.25)', () => {
+test('conversor: nome manda mais que o tipo; tipo novo vai para o relatório; limpeza (3.25, revista na 3.28)', () => {
   const { marcadores, relatorio } = converterOpenGta6([
     { id: 'a', kind: 'package', name: 'Cocaine Flamingo', x: 600, y: 600 },
     { id: 'b', kind: 'card', name: 'Collectible card', x: 600, y: 600 },
@@ -121,10 +121,10 @@ test('conversor: nome manda mais que o tipo; tipo novo vai para o relatório; li
     { id: 'parking-001', kind: 'other', type: 'Parking Garage', name: 'VCIA Parking Garage', x: 600, y: 600 },
     { id: 'bus-stop-001', kind: 'transport', type: 'Bus stop', name: 'Bus Stop', x: 600, y: 600 },
   ]);
-  assert.deepEqual(marcadores.map(m => m.subcategory), ['flamingo', 'carta-outras', 'tesouro', 'naufragio', 'peca'], 'naufrágio e roupa para pegar têm camada; estacionamento, ponto de ônibus e tipo novo saem');
+  assert.deepEqual(marcadores.map(m => m.subcategory), ['flamingo', 'carta-outras', 'tesouro', 'naufragio', 'peca', 'onibus'], 'naufrágio e roupa para pegar têm camada; ponto de ônibus voltou (3.28); estacionamento e tipo novo saem');
   assert.equal(relatorio.ignorados['tipo-novo'], 1, 'tipo novo continua no relatório, para virar regra');
   assert.equal(relatorio.ignorados['other · Parking Garage'], undefined, 'estacionamento tem regra (sair), não é tipo novo');
-  assert.equal(relatorio.limpeza, 3);
+  assert.equal(relatorio.limpeza, 2);
 });
 
 test('tradução pelo dicionário: nomes e frases, original guardado para a busca', () => {
@@ -359,11 +359,11 @@ test('tipos de pin: cada camada e cada chip da barra de filtros têm um desenho 
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const grupos = app.slice(app.indexOf('export const GRUPOS_FILTRO'), app.indexOf('];', app.indexOf('export const GRUPOS_MAIS')));
   // 3.26: 17 tipos em 6 famílias (Colecionáveis em 5 tipos; oficinas em Veículos); o transporte fica no "Mais"
-  for (const id of ['locais', 'carros', 'reliquias', 'cartas', 'midia', 'exploracao', 'turismo', 'eventos', 'easter', 'atividades', 'roubos', 'cofres', 'armas', 'animais', 'estilo', 'servicos', 'oficinas', 'transporte'])
+  for (const id of ['locais', 'carros', 'reliquias', 'cartas', 'midia', 'exploracao', 'turismo', 'eventos', 'easter', 'atividades', 'roubos', 'cofres', 'armas', 'animais', 'estilo', 'servicos', 'comida', 'oficinas', 'transporte'])
     assert.match(grupos, new RegExp(`id: '${id}'`), id);
-  for (const id of ['relogios', 'meteoritos', 'manobras', 'missoes', 'ilegais', 'waink', 'comida', 'lugares', 'colecao'])
+  for (const id of ['relogios', 'meteoritos', 'manobras', 'missoes', 'ilegais', 'waink', 'lugares', 'colecao'])
     assert.doesNotMatch(grupos, new RegExp(`id: '${id}'`), `${id} saiu`);
-  assert.equal([...app.slice(app.indexOf('export const GRUPOS_FILTRO'), app.indexOf('];', app.indexOf('export const GRUPOS_FILTRO'))).matchAll(/\{ id: '/g)].length, 17, 'dezessete tipos');
+  assert.equal([...app.slice(app.indexOf('export const GRUPOS_FILTRO'), app.indexOf('];', app.indexOf('export const GRUPOS_FILTRO'))).matchAll(/\{ id: '/g)].length, 18, 'dezoito grupos (3.28: Comer e beber voltou)');
   for (const m of grupos.matchAll(/familia: '([a-z]+)'/g)) assert.ok(['grana', 'colecao', 'veiculos', 'misterios', 'atividades', 'lugares'].includes(m[1]), `família ${m[1]}`);
   for (const m of grupos.matchAll(/tipo: '([a-z-]+)'/g)) assert.ok(tipos.includes(m[1]), `chip usa ${m[1]}`);
 });
@@ -636,8 +636,8 @@ test('créditos e apoio: chave Pix aleatória (nunca CPF, e-mail ou telefone) e 
   assert.ok(!/\[seu /.test(priv), 'nenhum [seu nome]/[seu e-mail] esquecido');
   assert.ok(!/@gmail\.|@hotmail\.|@outlook\./i.test(priv), 'sem e-mail pessoal na página');
   assert.match(priv, /instagram\.com\/eunetomachado/);
-  // A ajuda mora em src/telas/janelas.tsx desde a 3.16 (carrega só quando abre).
-  const app = ['../src/App.tsx', '../src/telas/janelas.tsx'].map(f => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
+  // A ajuda mora em src/telas/ desde a 3.16 (carrega só quando abre); o guia de ajuda, em src/telas/ajuda.tsx (3.27).
+  const app = ['../src/App.tsx', '../src/telas/janelas.tsx', '../src/telas/ajuda.tsx'].map(f => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
   assert.ok((app.match(/<Apoio /g) ?? []).length >= 3, 'crédito na abertura, no rodapé do painel e na ajuda');
 });
 
@@ -1482,14 +1482,16 @@ test('3.24: carros e armas do GTA Town, easter eggs novos revisados e missão di
 
 test('3.25 menos é mais: camadas que só enchem saem de todo lugar; 12 chips; dock enxuto no computador', async () => {
   const { SUBS_FORA, foraDoMapa } = await import('../src/dados/fora-do-mapa.js');
-  for (const s of ['onibus', 'recarga', 'atm', 'predio', 'cafe', 'bar', 'comida-rua', 'restaurante', 'outro']) assert.ok(SUBS_FORA.has(s), s);
-  for (const s of ['caixa', 'policia', 'hospital', 'bombeiros', 'trem', 'marina', 'heliponto', 'aeroporto', 'bairro', 'natural'])
-    assert.ok(!SUBS_FORA.has(s), `${s} fica (serve para achar veículo ou para se situar)`);
-  assert.equal(foraDoMapa({ subcategory: 'onibus' }), true);
+  // 3.28: só fica fora o que não ajuda em nada no jogo (prédios sem nada para fazer e pontos sem tipo)
+  assert.deepEqual([...SUBS_FORA].sort(), ['outro', 'predio']);
+  for (const s of ['onibus', 'recarga', 'atm', 'cafe', 'bar', 'comida-rua', 'restaurante', 'posto', 'lavajato', 'eletronico', 'celular', 'caixa', 'policia', 'hospital', 'bombeiros', 'trem', 'marina', 'heliponto', 'aeroporto', 'bairro', 'natural'])
+    assert.ok(!SUBS_FORA.has(s), `${s} fica (ajuda na gameplay, a achar veículo ou a se situar)`);
+  assert.equal(foraDoMapa({ subcategory: 'predio' }), true);
+  assert.equal(foraDoMapa({ subcategory: 'onibus' }), false);
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const cats = app.slice(app.indexOf('export const CATEGORIES'), app.indexOf('\n];', app.indexOf('export const CATEGORIES')));
   for (const s of SUBS_FORA) assert.doesNotMatch(cats, new RegExp(`\\['${s}', '`), `${s} saiu do catálogo de camadas (o app descarta o ponto)`);
-  assert.doesNotMatch(cats, /cat\('comida'/, '"Comer & beber" saiu');
+  assert.match(cats, /cat\('comida'/, '"Comer & beber" voltou (3.28)');
   // os dados publicados já vêm sem essas camadas
   for (const arq of ['opengta6.json', 'gtawiki.json']) {
     let pins = null;
@@ -1582,4 +1584,136 @@ test('3.26 ficha enxuta: verbo por tipo, descrição sem repetir os destaques e 
   assert.equal(q.descricaoDoPin({ description: 'Código: 44017. Atrás do balcão.', ficha: { codigo: '44017' } }), 'Atrás do balcão.');
   assert.equal(q.descricaoDoPin({ description: 'Valor do roubo: $8.000. Entre pelos fundos', ficha: {} }), 'Entre pelos fundos');
   assert.equal(q.descricaoDoPin({ description: '', ficha: {} }), '');
+});
+
+/* ---------- 3.27: guia de ajuda do visitante ---------- */
+test('3.27 guia de ajuda: partes e respostas com id único, desenhos que existem e busca que acha', async () => {
+  const a = await importarTs('../src/dados/ajuda.ts');
+  if (!a) return;
+  assert.ok(a.SECOES_AJUDA.length >= 8, 'partes');
+  const ids = a.SECOES_AJUDA.flatMap(s => s.itens.map(i => i.id));
+  assert.equal(new Set(ids).size, ids.length, 'id único por resposta (vira âncora na página)');
+  assert.equal(new Set(a.SECOES_AJUDA.map(s => s.id)).size, a.SECOES_AJUDA.length);
+  for (const s of a.SECOES_AJUDA) {
+    assert.ok(s.itens.length > 0 && s.resumo && s.curto, `${s.id} completa`);
+    for (const i of s.itens) assert.ok(i.texto || i.passos?.length || i.lista?.length || i.visual, `${i.id} tem conteúdo`);
+  }
+  const ui = readFileSync(new URL('../src/telas/ajuda.tsx', import.meta.url), 'utf8');
+  for (const v of new Set(a.SECOES_AJUDA.flatMap(s => s.itens.map(i => i.visual)).filter(Boolean))) assert.match(ui, new RegExp(`['\\s]${v}'?: Visual`), `desenho ${v} existe na janela`);
+  // as partes que o visitante mais procura
+  for (const q of ['codigo outro aparelho', 'rota de coleta', 'cofre', 'spoiler', 'instalar app', 'estrelinha dourada'])
+    assert.ok(a.buscarAjuda(q).length > 0, `busca acha "${q}"`);
+  assert.equal(a.buscarAjuda('codigo outro aparelho')[0].item.id, 'codigo', 'o título pesa mais na busca');
+  assert.deepEqual(a.buscarAjuda('x'), [], 'uma letra não busca');
+  // nada do visual antigo
+  const texto = a.SECOES_AJUDA.flatMap(s => s.itens.map(i => a.textoDoItem({ ...i, busca: '' }))).join(' '); // as palavras de busca podem ter os nomes antigos
+  for (const velho of [/\bdock\b/i, /barra de cima/i, /Marcar como visitado/, /canto de baixo/i, /segunda linha/i]) assert.doesNotMatch(texto, velho, `texto antigo: ${velho}`);
+});
+
+test('3.27 ajuda: abre por #ajuda e #ajuda/parte, pelo "?" e pelos botões; a página guia/como-usar/ sai do mesmo texto', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /location\.hash\.match\(\/\^#ajuda/, 'link #ajuda');
+  assert.match(app, /e\.key === '\?'\) \{ e\.preventDefault\(\); abrirAjuda\(\)/);
+  assert.doesNotMatch(app, /setModal\('ajuda'\)\s*[}),]/, 'todos os botões usam abrirAjuda');
+  assert.match(app, /secao=\{ajudaSecao\}/);
+  const jan = readFileSync(new URL('../src/telas/janelas.tsx', import.meta.url), 'utf8');
+  assert.match(jan, /<GuiaAjuda /);
+  assert.doesNotMatch(jan, /const FAQ: \[string, string\]\[\]/, 'a lista solta de perguntas saiu (está organizada em dados/ajuda.ts)');
+  const pg = readFileSync(new URL('../scripts/gerar-paginas.mjs', import.meta.url), 'utf8');
+  assert.ok(pg.includes("gravar('guia/como-usar/'") && pg.includes('SECOES_AJUDA'), 'página gerada do mesmo texto');
+  assert.ok(pg.includes('href="como-usar/"'), 'link no índice do guia');
+});
+
+/* ---------- 3.28: o que ajuda na gameplay volta ao mapa; cada camada liga sozinha ---------- */
+test('3.28 camadas de gameplay de volta: no catálogo, no painel, nos dados, desligadas ao abrir e fora dos 100%', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const cats = app.slice(app.indexOf('export const CATEGORIES'), app.indexOf('\n];', app.indexOf('export const CATEGORIES')));
+  const VOLTA = ['atm', 'posto', 'recarga', 'onibus', 'lavajato', 'cafe', 'bar', 'restaurante', 'comida-rua', 'eletronico', 'celular'];
+  for (const s of VOLTA) {
+    const def = cats.match(new RegExp(`\\['${s}', '[^']+', \\w+(, (\\w+))?`));
+    assert.ok(def, `${s} no catálogo`);
+    assert.ok(!def[2] || def[2] === 'undefined', `${s} sem total: é de consulta, não conta para os 100%`);
+  }
+  const imp = app.slice(app.indexOf('export const IMPORTANTES'), app.indexOf('];', app.indexOf('export const IMPORTANTES')));
+  for (const s of VOLTA) assert.ok(!imp.includes(`'${s}'`), `${s} não abre junto com os importantes`);
+  // cada camada aparece sozinha no painel (ex.: Meditação, dentro de Atividades)
+  const cf = app.slice(app.indexOf('export function CamadasFamilias('), app.indexOf('\nfunction ', app.indexOf('export function CamadasFamilias(') + 10));
+  assert.ok(cf.includes('data-camada={x}') && cf.includes('p.onSubs([x], !ligada)'), 'chip de cada camada');
+  assert.match(app, /\.chip-camada\{/);
+  // os dados publicados já trazem os pontos de volta
+  let pins = null;
+  try { pins = JSON.parse(readFileSync(new URL('../public/data/fontes/opengta6.json', import.meta.url), 'utf8')).marcadores; } catch { /* sem o arquivo gerado */ }
+  if (pins) for (const s of ['atm', 'posto', 'onibus', 'cafe', 'bar', 'restaurante', 'comida-rua', 'meditacao']) assert.ok(pins.some(m => m.subcategory === s), `dados com ${s}`);
+  const gtadb = readFileSync(new URL('../src/gtadb-base.ts', import.meta.url), 'utf8');
+  for (const s of ['posto', 'onibus', 'bar', 'restaurante']) assert.ok(gtadb.includes(`","${s}","`), `gtadb com ${s}`); // os cafés do gtadb são lanchonetes (dá para roubar)
+});
+
+/* ---------- 3.29: a pasta do site se arruma sozinha (limpeza.php + arquivos-do-site.json) ---------- */
+test('3.29 limpeza automática: deixa a pasta igual à lista, nunca toca nos dados e desiste quando algo está estranho', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  try { execFileSync('php', ['-v'], { stdio: 'ignore' }); } catch { return; } // sem PHP aqui: o resto do teste confere o código
+  const LIMPEZA = new URL('../public/limpeza.php', import.meta.url);
+  const montar = (lista, extras, opcoes = {}) => {
+    const raiz = fs.mkdtempSync(path.join(os.tmpdir(), 'limpeza-'));
+    const velho = new Date(Date.now() - 3600e3);
+    const por = (rel, txt = 'x') => { const p = path.join(raiz, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, txt); fs.utimesSync(p, velho, velho); };
+    for (const f of lista) por(f);
+    for (const f of extras) por(f);
+    fs.copyFileSync(LIMPEZA, path.join(raiz, 'limpeza.php'));
+    if (opcoes.semLista !== true) fs.writeFileSync(path.join(raiz, 'arquivos-do-site.json'), JSON.stringify({ versao: '9.9.9', gerado: 'agora', arquivos: [...lista, 'limpeza.php', 'arquivos-do-site.json'] }));
+    return raiz;
+  };
+  const rodar = raiz => execFileSync('php', ['-r', "require 'limpeza.php'; o_corre_limpar();"], { cwd: raiz });
+  const existe = (raiz, rel) => fs.existsSync(path.join(raiz, rel));
+  const site = ['index.html', 'contador.php', 'sw.js', ...Array.from({ length: 60 }, (_, i) => `guia/p${i}/index.html`), 'assets/index-NOVO.js'];
+  const dados = ['contador-dados/visitas.json', 'progresso-dados/abc.json', '.well-known/acme', 'error_log', 'google1a2b3c.html'];
+  const lixo = ['assets/index-VELHO.js', 'guia/pagina-que-saiu/index.html', 'jogo/api/admin.php', 'o-corre-v1.0.0-site.zip', 'site.css'];
+
+  // 1. caso normal: sai o lixo (e as pastas vazias), ficam o site e os dados
+  let r = montar(site, [...dados, ...lixo]);
+  const fora = fs.mkdtempSync(path.join(os.tmpdir(), 'fora-')); fs.writeFileSync(path.join(fora, 'nao-apague.txt'), 'x');
+  fs.symlinkSync(fora, path.join(r, 'atalho'));
+  rodar(r);
+  for (const f of lixo) assert.ok(!existe(r, f), `apagou ${f}`);
+  assert.ok(!existe(r, 'jogo'), 'pasta vazia some');
+  for (const f of [...site, ...dados]) assert.ok(existe(r, f), `manteve ${f}`);
+  assert.ok(fs.existsSync(path.join(fora, 'nao-apague.txt')), 'não segue atalho para fora da pasta');
+  const feito = JSON.parse(fs.readFileSync(path.join(r, '.limpeza-feita'), 'utf8'));
+  assert.equal(feito.apagados, lixo.length); assert.ok(feito.assinatura, 'marcou a versão como limpa');
+  // de novo: não faz nada
+  fs.writeFileSync(path.join(r, 'novo-lixo.txt'), 'x'); fs.utimesSync(path.join(r, 'novo-lixo.txt'), new Date(0), new Date(0));
+  rodar(r); assert.ok(existe(r, 'novo-lixo.txt'), 'roda uma vez por versão');
+
+  // 2. arquivo mexido agora há pouco (envio em andamento) espera
+  r = montar(site, ['o-corre-v2.0.0-site.zip']);
+  fs.utimesSync(path.join(r, 'o-corre-v2.0.0-site.zip'), new Date(), new Date());
+  rodar(r);
+  assert.ok(existe(r, 'o-corre-v2.0.0-site.zip'), 'zip recém-enviado fica para a próxima visita');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(r, '.limpeza-feita'), 'utf8')).esperando, 1);
+
+  // 3. sem lista, ou lista curta: não apaga nada
+  r = montar(site, lixo, { semLista: true }); rodar(r);
+  for (const f of lixo) assert.ok(existe(r, f), `sem lista não apaga ${f}`);
+  r = montar(['index.html', 'contador.php'], lixo); rodar(r);
+  for (const f of lixo) assert.ok(existe(r, f), `lista curta não apaga ${f}`);
+
+  // 4. apagaria mais da metade da pasta: desiste
+  r = montar(site, Array.from({ length: 80 }, (_, i) => `outro-site/${i}.html`)); rodar(r);
+  assert.ok(existe(r, 'outro-site/0.html'), 'desiste se for apagar demais');
+  assert.match(JSON.parse(fs.readFileSync(path.join(r, '.limpeza-feita'), 'utf8')).desistiu, /apagaria 80/);
+});
+
+test('3.29 limpeza automática: ligada no contador, lista gerada no fim da montagem e protegida no .htaccess', () => {
+  const contador = readFileSync(new URL('../public/contador.php', import.meta.url), 'utf8');
+  assert.match(contador, /require_once __DIR__ \. '\/limpeza\.php'/);
+  assert.ok(contador.indexOf("require_once __DIR__ . '/limpeza.php'") > contador.lastIndexOf("echo json_encode(array('total'"), 'limpa depois de responder');
+  const lp = readFileSync(new URL('../public/limpeza.php', import.meta.url), 'utf8');
+  for (const p of ["'contador-dados'", "'progresso-dados'", "'.well-known'", "'error_log'"]) assert.ok(lp.includes(p), `protege ${p}`);
+  const pg = readFileSync(new URL('../scripts/gerar-paginas.mjs', import.meta.url), 'utf8');
+  assert.ok(pg.indexOf('escreverListaDoSite();') > pg.indexOf("writeFileSync(join(DIST, 'sitemap.xml')"), 'a lista é a última coisa da montagem');
+  assert.match(readFileSync(new URL('../public/.htaccess', import.meta.url), 'utf8'), /FilesMatch "\^\\\.limpeza"/);
+  assert.match(readFileSync(new URL('../.github/workflows/gerar-site.yml', import.meta.url), 'utf8'), /arquivos-do-site\.json limpeza\.php/);
 });

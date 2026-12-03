@@ -10,6 +10,8 @@
  *   dist/guia/easter-eggs/             os easter eggs por tema e uma página por segredo (passo a passo, onde fica, contexto)
  *   dist/guia/carros-raros/            os carros raros e escondidos por grupo e uma página por carro (3.15)
  *   dist/guia/eventos/                 os eventos mais procurados (séries, com recompensa, referências) e uma página por evento ou série (3.16)
+ *   dist/guia/como-usar/               o guia de ajuda do visitante, o mesmo texto da janela "Ajuda" (src/dados/ajuda.ts, 3.27)
+ *   dist/arquivos-do-site.json         a lista de todos os arquivos do site, para a limpeza automática no servidor (3.29)
  *   dist/sitemap.xml                     o mapa do site com todas essas páginas
  *
  * HTML puro, leve, sem JavaScript: o Google lê tudo, e cada item tem link que abre o mapa
@@ -53,7 +55,7 @@ async function carregarApp() {
   const cache = join(RAIZ, '.cache'); mkdirSync(cache, { recursive: true });
   const saida = join(cache, 'seo-app.mjs');
   await esbuild.build({
-    stdin: { contents: "export { CATEGORIES, REGIONS, TOTAL_DO_JOGO, trophiesData, itensDaSub, subTemConteudo, montarConjunto, setVeiculos, sanitizeVeiculos, raridadeDoPin, GRUPOS_RAROS, fichaDoJogoDe, guiaComFichaDoJogo, CAMPOS_DO_JOGO, textoCampoJogo, bairroDe, SUB } from './src/App';\nexport { WIKI_FONTE } from './src/wiki-base';", resolveDir: RAIZ, loader: 'ts' },
+    stdin: { contents: "export { CATEGORIES, REGIONS, TOTAL_DO_JOGO, trophiesData, itensDaSub, subTemConteudo, montarConjunto, setVeiculos, sanitizeVeiculos, raridadeDoPin, GRUPOS_RAROS, fichaDoJogoDe, guiaComFichaDoJogo, CAMPOS_DO_JOGO, textoCampoJogo, bairroDe, SUB } from './src/App';\nexport { WIKI_FONTE } from './src/wiki-base';\nexport { SECOES_AJUDA, ATALHOS_TECLADO, VERBOS_AJUDA, FAMILIAS_AJUDA } from './src/dados/ajuda';\nexport { FAMILIAS, VIEWBOX_PIN } from './src/dados/familias';", resolveDir: RAIZ, loader: 'ts' },
     bundle: true, platform: 'node', format: 'esm', outfile: saida, jsx: 'automatic', logLevel: 'error',
     define: { 'process.env.NODE_ENV': '"production"', 'import.meta.env': '{"VITE_FONTES_REMOTAS":"0"}' },
     loader: { '.css': 'empty', '.png': 'empty', '.webp': 'empty', '.svg': 'empty' },
@@ -84,7 +86,10 @@ nav.trilha{font-size:14px;color:#9A98BE}nav.trilha a{color:#C4C2E0}.grade{displa
 .grade li{border:1px solid #272B4D;border-radius:14px;padding:12px;background:rgba(255,255,255,.02)}.grade b{display:block}.grade span{color:#9A98BE;font-size:14px}
 ul.itens{columns:2 260px;column-gap:28px;padding-left:18px}ul.itens li{break-inside:avoid;margin:2px 0}.meta{color:#9A98BE;font-size:14px}
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid #272B4D;padding:8px 6px;text-align:left;vertical-align:top}th{color:#9A98BE;font-weight:600}
-code{background:rgba(255,255,255,.07);border-radius:4px;padding:0 4px;font-size:14px}.selo{display:inline-block;border:1px solid #272B4D;border-radius:999px;padding:1px 9px;font-size:13px;color:#C4C2E0}footer{border-top:1px solid #272B4D;font-size:13px;color:#9A98BE;margin-top:40px}footer p{color:#9A98BE}`;
+code{background:rgba(255,255,255,.07);border-radius:4px;padding:0 4px;font-size:14px}.selo{display:inline-block;border:1px solid #272B4D;border-radius:999px;padding:1px 9px;font-size:13px;color:#C4C2E0}
+.ajuda-it{border:1px solid #272B4D;border-radius:14px;padding:4px 16px 8px;margin:10px 0;background:rgba(255,255,255,.02)}.ajuda-it h3{color:#F4F2FF}.ajuda-it li{color:#C4C2E0;margin:4px 0}.ajuda-it b{color:#F4F2FF}
+ul.fams{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}ul.fams li{display:flex;gap:10px;align-items:center;border:1px solid #272B4D;border-radius:12px;padding:8px 10px}
+ol.indice li{margin:4px 0}footer{border-top:1px solid #272B4D;font-size:13px;color:#9A98BE;margin-top:40px}footer p{color:#9A98BE}`;
 function pagina({ caminho, titulo, descricao, h1, trilha = [], corpo, profundidade }) {
   const raiz = '../'.repeat(profundidade);
   const canon = `${SITE}/${caminho}`;
@@ -125,7 +130,7 @@ const linkMapa = (prof, id) => `${'../'.repeat(prof)}#${id}`;
 const slugify = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70);
 const distancia = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 /* o que só enche a lista "no mesmo lugar" (o mesmo critério do painel do mapa) */
-const SO_ENCHE = new Set(['basquete', 'ponte']); // 3.25: caixa eletrônico, recarga, ônibus, posto e prédio saíram do mapa
+const SO_ENCHE = new Set(['atm', 'recarga', 'onibus', 'basquete', 'ponte', 'posto']); // 3.28: os de consulta que voltaram não enchem a lista
 
 /* ---------- 3. páginas ---------- */
 async function main() {
@@ -540,6 +545,37 @@ ${versoes.map(v => `<h2 id="v${v.versao.replace(/\./g, '-')}">${esc(v.versao)}${
     }));
   }
 
+  // 3.27: como usar o mapa (o mesmo texto da janela "Ajuda" do app)
+  const secoesAjuda = app.SECOES_AJUDA ?? [];
+  if (secoesAjuda.length) {
+    const VERSAO_TS = readFileSync(new URL('../src/versao.ts', import.meta.url), 'utf8');
+    const vNum = (VERSAO_TS.match(/VERSAO = '([\d.]+)'/) ?? [])[1] ?? '', vData = (VERSAO_TS.match(/VERSAO_DATA = '([\d-]+)'/) ?? [])[1] ?? '';
+    const rico = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    const svgFamilia = f => `<svg width="26" height="30" viewBox="${esc(app.VIEWBOX_PIN)}" aria-hidden="true" style="vertical-align:middle;flex:none"><path d="${esc(f.shape)}" fill="${esc(f.cor)}" stroke="${esc(f.cor)}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+    const visual = v => {
+      if (v === 'familias') return `<ul class="fams">${app.FAMILIAS.map(f => `<li>${svgFamilia(f)}<span><b style="color:${esc(f.cor)}">${esc(f.nome)}</b><br><span class="meta">${esc(f.forma)} · ${esc(app.FAMILIAS_AJUDA[f.id] ?? '')}</span></span></li>`).join('')}</ul>`;
+      if (v === 'verbos') return `<table><tbody>${app.VERBOS_AJUDA.map(([a, b]) => `<tr><th scope="row"><span class="selo">✓ ${esc(a)}</span></th><td>${esc(b)}</td></tr>`).join('')}</tbody></table>`;
+      if (v === 'atalhos') return `<table><tbody>${app.ATALHOS_TECLADO.map(([a, b]) => `<tr><th scope="row"><code>${esc(a)}</code></th><td>${esc(b)}</td></tr>`).join('')}</tbody></table>`;
+      return '';
+    };
+    const item = it => `<section class="ajuda-it" id="${esc(it.id)}">
+<h3>${esc(it.titulo)}</h3>
+${it.visual ? visual(it.visual) : ''}${it.intro ? `<p>${rico(it.intro)}</p>` : ''}${it.passos?.length ? `<ol>${it.passos.map(p => `<li>${rico(p)}</li>`).join('')}</ol>` : ''}${it.lista?.length ? `<ul>${it.lista.map(([a, b]) => `<li><b>${esc(a)}:</b> ${rico(b)}</li>`).join('')}</ul>` : ''}${it.texto ? `<p>${rico(it.texto.replace('{versao}', vNum ? `É a ${vNum}, de ${vData.split('-').reverse().join('/')}.` : ''))}</p>` : ''}
+</section>`;
+    const total = secoesAjuda.reduce((n, x) => n + x.itens.length, 0);
+    gravar('guia/como-usar/', pagina({
+      caminho: 'guia/como-usar/', profundidade: 2, h1: 'Como usar o O Corre, o mapa 100% do GTA VI', trilha: [{ nome: 'Como usar', caminho: 'guia/como-usar/' }],
+      titulo: 'Como usar o mapa interativo do GTA VI: guia completo',
+      descricao: `Como funciona o O Corre, o mapa gratuito do GTA VI em português: as camadas, o que quer dizer cada pin, a ficha de cada ponto, como salvar o progresso com um código, as listas e as ferramentas. ${total} respostas.`,
+      corpo: `<p>Tudo o que dá para fazer no mapa, organizado em ${secoesAjuda.length} partes. No mapa, este mesmo guia abre no botão <b>Ajuda</b> (o “?”), com busca. Link direto: <a href="../../#ajuda">abrir a ajuda no mapa</a>.</p>
+<nav aria-label="Partes deste guia"><ol class="indice">${secoesAjuda.map(x => `<li><a href="#${esc(x.id)}">${esc(x.titulo)}</a> <span class="meta">${esc(x.resumo)}</span></li>`).join('')}</ol></nav>
+${secoesAjuda.map(x => `<h2 id="${esc(x.id)}">${esc(x.titulo)}</h2>
+<p class="meta">${esc(x.resumo)}</p>
+${x.itens.map(item).join('\n')}`).join('\n')}
+<p><a class="abrir" href="../../">Abrir o mapa</a></p>`,
+    }));
+  }
+
   // índice
   const totalJogo = app.TOTAL_DO_JOGO;
   gravar('guia/', pagina({
@@ -554,6 +590,7 @@ ${ees.length ? `<li><a href="easter-eggs/"><b>Easter eggs</b></a><span>${ees.len
 ${raros.length ? `<li><a href="carros-raros/"><b>Carros raros e escondidos</b></a><span>${raros.length} carros, cada um com página própria</span></li>` : ''}
 ${evGrupos.length ? `<li><a href="eventos/"><b>Eventos mais procurados</b></a><span>${evGrupos.length} guias: séries, recompensas e referências</span></li>` : ''}
 ${veiculos.length ? `<li><a href="catalogo-de-veiculos/"><b>Catálogo de veículos</b></a><span>${num(veiculos.length)} veículos com ficha</span></li>` : ''}
+${secoesAjuda.length ? `<li><a href="como-usar/"><b>Como usar o mapa</b></a><span>o guia de ajuda: camadas, pins, ficha, progresso e ferramentas</span></li>` : ''}
 ${versoes.length ? `<li><a href="novidades/"><b>Novidades</b></a><span>${versoes.length} versões · atual ${esc(versoes[0].versao)}</span></li>` : ''}
 </ul>`,
   }));
@@ -570,5 +607,29 @@ ${urls.map(u => `  <url><loc>${esc(`${SITE}/${u}`)}</loc><lastmod>${HOJE}</lastm
   const kb = urls.reduce((a, u) => a + readFileSync(join(DIST, u, 'index.html')).length, 0) / 1024;
   console.log(`Páginas do guia: ${urls.length} (${Math.round(kb)} KB) · sitemap com ${urls.length + 2} endereços · site: ${SITE}`);
   if (SITE.includes('seu-dominio')) console.log('Aviso: defina VITE_SITE_URL (endereço público do site) para os links canônicos e o sitemap.');
+  escreverListaDoSite();
+}
+
+/*
+ * 3.29: a lista de todos os arquivos do site, a última coisa da montagem. Vai no zip; no servidor, o limpeza.php
+ * (chamado pelo contador.php na primeira visita depois de subir a versão) apaga da pasta o que não está nela.
+ * Assim, extrair o zip por cima já deixa a pasta igual ao pacote: sem lista de arquivos para apagar à mão.
+ */
+function escreverListaDoSite() {
+  const NOME = 'arquivos-do-site.json';
+  const arquivos = [];
+  const andar = (pasta, prefixo) => {
+    for (const e of readdirSync(pasta, { withFileTypes: true })) {
+      const rel = prefixo ? `${prefixo}/${e.name}` : e.name;
+      if (e.isDirectory()) andar(join(pasta, e.name), rel);
+      else if (e.isFile()) arquivos.push(rel);
+    }
+  };
+  andar(DIST, '');
+  if (!arquivos.includes(NOME)) arquivos.push(NOME);
+  arquivos.sort();
+  const versao = JSON.parse(readFileSync(join(RAIZ, 'package.json'), 'utf8')).version;
+  writeFileSync(join(DIST, NOME), JSON.stringify({ versao, gerado: new Date().toISOString(), arquivos }));
+  console.log(`Lista do site: ${arquivos.length} arquivos (a limpeza automática apaga do servidor o que não estiver nela)`);
 }
 main().catch(e => { console.error('Erro ao gerar as páginas do guia:', e.message); process.exit(1); });

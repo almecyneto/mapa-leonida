@@ -39,3 +39,16 @@
   AddType application/manifest+json .webmanifest
   AddType image/webp .webp
 </IfModule>
+
+# 4) (3.29) O resultado da limpeza automática e a trava dela não abrem pelo navegador
+<IfModule mod_authz_core.c>
+  <FilesMatch "^\.limpeza">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  <FilesMatch "^\.limpeza">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>

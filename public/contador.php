@@ -15,6 +15,8 @@
  * O número fica em contador-dados/visitas.json, criado sozinho na primeira visita. Essa pasta não vem no
  * zip do site: subir uma versão nova por cima não zera o contador (só não apague a pasta contador-dados).
  * Funciona em PHP 7.0 ou mais novo (o comum em hospedagem compartilhada).
+ *
+ * 3.29: depois de responder, chama a limpeza automática (limpeza.php), que deixa a pasta igual ao zip da versão nova.
  */
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, max-age=0');
@@ -94,3 +96,15 @@ if ($acao === 'dias') {
   exit;
 }
 echo json_encode(array('total' => max($BASE, (int) $dados['total'])));
+
+// 3.29: depois de responder, arruma a pasta do site se uma versão nova acabou de subir (roda uma vez por versão).
+// Erro aqui nunca atrapalha o contador.
+if (is_file(__DIR__ . '/limpeza.php')) {
+  try {
+    if (function_exists('fastcgi_finish_request')) @fastcgi_finish_request();
+    @ignore_user_abort(true);
+    @set_time_limit(120);
+    require_once __DIR__ . '/limpeza.php';
+    if (function_exists('o_corre_limpar')) o_corre_limpar();
+  } catch (Throwable $e) { /* segue a vida */ }
+}

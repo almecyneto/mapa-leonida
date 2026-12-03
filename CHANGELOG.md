@@ -7,6 +7,66 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.29.0 — 03/12/2026 · Se arruma sozinho
+
+Inclui tudo da 3.28.0 e da 3.27.0.
+
+- **Atualizar ficou só extrair o zip.** Não precisa mais apagar nada à mão no servidor:
+  - o zip traz a lista de todos os seus arquivos (`arquivos-do-site.json`, feita no fim da montagem do site);
+  - na primeira vez que o mapa abre depois de subir a versão, o `contador.php` chama a limpeza (`limpeza.php`), que
+    apaga da pasta o que não está na lista: o código antigo de `assets/`, páginas do guia que mudaram de endereço,
+    arquivos de outro site extraídos ali por engano e o próprio zip enviado;
+  - roda uma vez por versão; nas outras visitas só confere um arquivinho e para.
+- **O que a limpeza nunca apaga**: `contador-dados/` e `progresso-dados/` (acessos e progresso dos jogadores),
+  `.well-known/`, `cgi-bin/`, `error_log`, `.user.ini`, `php.ini`, arquivos de verificação do Google, atalhos e nada
+  fora da pasta do mapa. Arquivo mexido nos últimos 10 minutos espera a próxima visita (pode ser um envio em andamento).
+  Se a lista vier estranha ou se fosse apagar mais da metade da pasta, ela desiste sem apagar nada.
+- O resultado (o que apagou e quando) fica em `.limpeza-feita`, que o `.htaccess` não deixa abrir pelo navegador.
+
+---
+
+## 3.28.0 — 03/12/2026 · Tudo que ajuda no jogo
+
+Inclui tudo da 3.27.0.
+
+- **Cada camada liga sozinha no painel Camadas.** Abrindo uma família, aparece cada grupo e, embaixo dele, cada camada
+  com quantos pontos tem: dá para ligar só a **Meditação** (os 11 pontos), só a Sinuca, só os Postos, sem ligar o grupo
+  inteiro. Antes, a Meditação ficava escondida dentro de "Atividades", junto com quase 900 pontos.
+- **Voltaram as camadas que ajudam na gameplay** (tinham saído na limpeza da 3.25):
+  - **Comer e beber**: restaurantes, cafés, comida de rua e bares;
+  - **caixas eletrônicos** (sacar dinheiro), em Serviços;
+  - **postos de gasolina, lava-rápidos e recarga elétrica**, em Veículos (o grupo virou "Oficinas, postos e
+    garagens");
+  - **pontos de ônibus**, em Transporte (é onde passa o ônibus do catálogo de veículos);
+  - **eletrônicos e lojas de celular**, em Estilo.
+  - São cerca de 1.200 pontos. Ficam **desligados ao abrir** e **não contam para os 100%**: é só ligar quando precisar.
+  - Continuam fora só os prédios sem nada para fazer e os pontos sem tipo (estacionamentos). A lista fica em
+    `src/dados/fora-do-mapa.js`; o robô de dados já volta a converter essas camadas sozinho.
+- Desenhos novos de pin para essas camadas (posto, lava-rápido, recarga, restaurante, café, comida de rua, bar, caixa
+  eletrônico, ônibus, eletrônicos e celular).
+- Ajuda atualizada: "Comer, sacar dinheiro, abastecer: onde ficam?" e como ligar só uma camada.
+
+---
+
+## 3.27.0 — 03/12/2026 · Como funciona
+
+- **Guia de ajuda novo**: a janela **Ajuda** (o “?”) virou um guia organizado de como o mapa funciona, com 10 partes e
+  50 respostas:
+  - Primeiros passos, Conhecendo a tela, Os pins, Escolher o que aparece, A ficha de cada ponto, Progresso e salvar,
+    Listas e busca, Ferramentas, Atalhos de teclado e Outras dúvidas;
+  - **busca dentro da ajuda** (“código”, “rota”, “cofre”…), que entende sem acento e em qualquer ordem;
+  - no computador, um índice ao lado que acompanha a leitura; no celular, as partes em chips no alto;
+  - com os desenhos de verdade: as 6 famílias de pin, os tipos, os estados (feito, aberto, raro), o agrupamento, a tela
+    do computador e a do celular com cada parte numerada, os estilos do mapa e os verbos do botão da ficha;
+  - o passo a passo na tela, as novidades, instalar o app e o apoio ficam na própria ajuda.
+- **Link direto para a ajuda**: `#ajuda` no fim do endereço abre o guia (e `#ajuda/ficha`, `#ajuda/progresso`… abrem
+  numa parte). Bom para mandar para quem está começando.
+- **Página “Como usar o mapa”** (`guia/como-usar/`): o mesmo guia em página aberta, para o Google e para compartilhar.
+  Fica no índice do guia e no mapa do site. O texto é um só (`src/dados/ajuda.ts`): mudou na janela, muda na página.
+- O convite que aparece ao abrir o mapa e o fim do passo a passo agora apontam para o painel Camadas e para o guia.
+
+---
+
 ## 3.26.0 — 03/12/2026 · Cara nova
 
 Inclui tudo da 3.25.0 e da 3.24.0 (e, com elas, das anteriores).

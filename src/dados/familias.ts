@@ -53,7 +53,7 @@ export const FAMILIA_DA_CATEGORIA: Record<string, FamiliaId> = {
   veiculos: 'veiculos', 'servicos-auto': 'veiculos',
   misterios: 'misterios', acontecimentos: 'misterios',
   fauna: 'atividades', esportes: 'atividades', manobras: 'atividades', corridas: 'atividades',
-  lugares: 'lugares', transporte: 'lugares', servicos: 'lugares', estilo: 'lugares',
+  lugares: 'lugares', transporte: 'lugares', servicos: 'lugares', estilo: 'lugares', comida: 'lugares',
   cem: 'cem',
 };
 /** Camadas que ficam numa família diferente da categoria (a Ammu-Nation é das armas). */

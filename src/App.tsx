@@ -284,14 +284,16 @@ export const CATEGORIES: Category[] = [
     ['moto', 'Motos', Bike], ['barco', 'Barcos e airboats', Sailboat], ['aereo', 'Aviões e helicópteros', Plane], ['gratis', 'Carros e garagens grátis', Gift]]),
   cat('servicos-auto', 'garagem', 'Serviços automotivos', '#7DD3FC', Wrench, 'Como Encontrar', [
     ['repintura', "Pay 'n' Spray", PaintBucket, 19, "Pay 'n' Spray"], ['tuning', 'Oficinas de personalização', Wrench, 14, 'Oficina'],
-    ['garagem', 'Garagens', Warehouse, 21, 'Garagem'], // 3.25: postos, lava-rápidos e recarga elétrica saíram
-    ['aluguel', 'Aluguel de veículos', KeyRound, 7, 'Aluguel de veículos']]),
+    ['garagem', 'Garagens', Warehouse, 21, 'Garagem'], ['aluguel', 'Aluguel de veículos', KeyRound, 7, 'Aluguel de veículos'],
+    // 3.28: voltaram (abastecer, lavar, recarregar). Sem total: são de consulta, não contam para os 100%
+    ['posto', 'Postos de gasolina', Fuel], ['lavajato', 'Lava-rápidos', Droplets], ['recarga', 'Recarga elétrica', PlugZap]]),
   cat('transporte', 'lugares', 'Transporte', '#94A3B8', Bus, 'Como Encontrar', [
-    ['trem', 'Estações de trem e metrô', TrainFront, 31, 'Estação'], // 3.25: pontos de ônibus saíram
-    ['balsa', 'Terminais de balsa', Ship, 2, 'Terminal de balsa'], ['marina', 'Marinas', Sailboat, 17, 'Marina'], ['heliponto', 'Helipontos', Target, 50, 'Heliponto']]),
+    ['trem', 'Estações de trem e metrô', TrainFront, 31, 'Estação'],
+    ['balsa', 'Terminais de balsa', Ship, 2, 'Terminal de balsa'], ['marina', 'Marinas', Sailboat, 17, 'Marina'], ['heliponto', 'Helipontos', Target, 50, 'Heliponto'],
+    ['onibus', 'Pontos de ônibus', Bus]]), // 3.28: voltou (é onde passa o ônibus do catálogo)
   /* Cidade & Lazer */
   cat('servicos', 'cidade', 'Serviços da cidade', '#FDE047', Building2, 'Como Encontrar', [
-    ['academia', 'Academias', Dumbbell, 9, 'Academia'], // 3.25: caixas eletrônicos comuns saíram (os de rebocar ficam em Roubos)
+    ['academia', 'Academias', Dumbbell, 9, 'Academia'], ['atm', 'Caixas eletrônicos', CreditCard], // 3.28: voltaram (sacar dinheiro); os de rebocar ficam em Roubos
     ['boate', 'Boates', PartyPopper, 5, 'Boate'], ['loja-armas', 'Ammu-Nation (lojas de armas)', Crosshair, 24, 'Ammu-Nation'],
     ['esconderijo', 'Esconderijos', House, 5, 'Esconderijo'], ['negocio', 'Negócios à venda', Building2],
     ['hospital', 'Hospitais', Hospital, 8, 'Hospital'], ['policia', 'Delegacias', ShieldAlert, 19, 'Delegacia'],
@@ -301,8 +303,12 @@ export const CATEGORIES: Category[] = [
     ['social', 'Roupa social', Briefcase, 10, 'Loja de roupa social'], ['praia', 'Lembranças e moda praia', TreePalm, 24, 'Loja de praia'],
     ['brecho', 'Brechós', Recycle, 5, 'Brechó'], ['calcado', 'Calçados', Footprints, 17, 'Loja de calçados'],
     ['beleza', 'Cabelo e beleza', Scissors, 18, 'Salão'], ['tatuagem', 'Tatuagem', PenTool, 11, 'Estúdio de tatuagem'],
-    ['peca', 'Roupas para pegar', Shirt, 13, 'Peça de roupa']]), // 3.25: lojas de eletrônicos e de celular saíram
-  /* 3.25: "Comer & beber" (cafés, bares, restaurantes, comida de rua) saiu: não conta para nada e enchia o mapa */
+    ['peca', 'Roupas para pegar', Shirt, 13, 'Peça de roupa'],
+    ['eletronico', 'Eletrônicos', Smartphone], ['celular', 'Loja de celulares', Smartphone]]), // 3.28: voltaram
+  /* 3.28: "Comer & beber" voltou (comer cura e bebida é atividade). Sem total: de consulta, fora dos 100% */
+  cat('comida', 'cidade', 'Comer & beber', '#F59E0B', UtensilsCrossed, 'Como Encontrar', [
+    ['restaurante', 'Restaurantes', ChefHat, undefined, 'Restaurante'], ['cafe', 'Cafés e para viagem', Coffee, undefined, 'Café'],
+    ['comida-rua', 'Comida de rua', Pizza, undefined, 'Comida de rua'], ['bar', 'Bares', Beer, undefined, 'Bar']]),
   cat('esportes', 'cidade', 'Esportes & jogos', '#34D399', Volleyball, 'Como Fazer', [
     ['basquete', 'Basquete', CircleDot, 100, 'Quadra de basquete'], ['golfe', 'Golfe', Goal, 3, 'Campo de golfe'],
     ['minigolfe', 'Minigolfe', FlagTriangleRight, 3, 'Minigolfe'], ['sinuca', 'Sinuca', Dices, 17, 'Mesa de sinuca'],
@@ -1572,6 +1578,9 @@ const GLOBAL_CSS = `
 .chip-tipo{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:999px;border:1px solid #34385E;background:transparent;color:#C4C2E0;font-size:12.5px;font-weight:700;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
 .chip-tipo:hover{color:#F4F2FF;border-color:#4A4F7A}.chip-tipo>i{width:7px;height:7px;border-radius:99px;background:var(--c);flex:none}.chip-tipo .n{font-weight:600;font-size:11.5px;opacity:.7;font-variant-numeric:tabular-nums}
 .chip-tipo[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#0B0B18}.chip-tipo[data-parcial]{border-color:var(--c);color:#F4F2FF;background:color-mix(in srgb,var(--c) 16%,transparent)}
+.chip-camada{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 8px;border-radius:8px;border:1px solid transparent;background:rgba(255,255,255,.04);color:#9A98BE;font-size:12px;font-weight:600;white-space:nowrap;transition:background .15s,color .15s}
+.chip-camada:hover{color:#F4F2FF;background:rgba(255,255,255,.08)}.chip-camada .n{font-size:11px;opacity:.65;font-variant-numeric:tabular-nums}
+.chip-camada[aria-pressed=true]{color:#F4F2FF;border-color:color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 18%,transparent)}
 .chip:disabled{opacity:.45;cursor:default}
 .dock-btn{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:13px;color:#F4F2FF;transition:background .15s,color .15s}
 .dock-btn:hover{background:rgba(255,255,255,.08)}
@@ -3386,7 +3395,9 @@ export const GRUPOS_FILTRO: GrupoFiltro[] = [
   { id: 'animais', label: 'Animais', tipo: 'pata', familia: 'atividades', cor: FAMILIA.atividades.cor, subs: subsDe(['fauna']) },
   { id: 'estilo', label: 'Estilo', tipo: 'cabide', familia: 'lugares', cor: FAMILIA.lugares.cor, subs: subsDe(['estilo']) },
   { id: 'servicos', label: 'Serviços', tipo: 'chave', familia: 'lugares', cor: FAMILIA.lugares.cor, subs: subsDe(['servicos'], ['loja-armas', 'esconderijo']) },
-  { id: 'oficinas', label: 'Oficinas e garagens', tipo: 'chave', familia: 'veiculos', cor: FAMILIA.veiculos.cor, subs: subsDe(['servicos-auto']) },
+  // 3.28: comer e beber voltou (cura e bebida); desligado ao abrir, fora dos 100%
+  { id: 'comida', label: 'Comer e beber', tipo: 'loja', familia: 'lugares', cor: FAMILIA.lugares.cor, subs: subsDe(['comida']) },
+  { id: 'oficinas', label: 'Oficinas, postos e garagens', tipo: 'chave', familia: 'veiculos', cor: FAMILIA.veiculos.cor, subs: subsDe(['servicos-auto']) },
 ];
 /** Grupos do "Mais ▾" (pontos de consulta: não contam para os 100%). */
 export const GRUPOS_MAIS: GrupoFiltro[] = [
@@ -3872,17 +3883,36 @@ export function CamadasFamilias(p: CamadasProps) {
               </div>
               {aberto && (
                 <div className="grid gap-2 px-2.5 pb-2.5">
+                  {/* 3.28: cada grupo e, embaixo, cada camada dele (Meditação, Sinuca, Postos…), que liga e desliga sozinha */}
+                  {grupos.map(g => {
+                    const gs = g.subs.filter(subTemConteudo), gon = gs.filter(x => !hiddenSubs.has(x)).length, n = gs.reduce((t, x) => t + PINS_POR_SUB_N(x), 0);
+                    const tudo = gon === gs.length, parte = gon > 0 && !tudo;
+                    const camadas = gs.filter(x => PINS_POR_SUB_N(x) > 0);
+                    return (
+                      <div key={g.id} className="grid gap-1.5" data-grupo-bloco={g.id}>
+                        <div>
+                          <button aria-pressed={tudo} data-grupo={g.id} data-parcial={parte || undefined} onClick={() => p.onSubs(gs, !tudo)}
+                            className={cx('chip-tipo', FOCUS)} style={{ '--c': f.cor } as CSSProperties} title={tudo ? `Esconder ${g.label}` : `Mostrar ${g.label}`}>
+                            {!tudo && <i aria-hidden="true" />}{g.label}<span className="n">{n}</span>
+                          </button>
+                        </div>
+                        {camadas.length > 1 && (
+                          <div className="ml-2 flex flex-wrap gap-1 border-l border-white/10 pl-2" role="group" aria-label={`Camadas de ${g.label}`}>
+                            {camadas.map(x => {
+                              const ligada = !hiddenSubs.has(x);
+                              return (
+                                <button key={x} aria-pressed={ligada} data-camada={x} onClick={() => p.onSubs([x], !ligada)}
+                                  className={cx('chip-camada', FOCUS)} style={{ '--c': f.cor } as CSSProperties} title={ligada ? `Esconder ${SUB[x].label}` : `Mostrar ${SUB[x].label}`}>
+                                  {SUB[x].label}<span className="n">{PINS_POR_SUB_N(x)}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                   <div className="flex flex-wrap gap-1.5">
-                    {grupos.map(g => {
-                      const gs = g.subs.filter(subTemConteudo), gon = gs.filter(x => !hiddenSubs.has(x)).length, n = gs.reduce((t, x) => t + PINS_POR_SUB_N(x), 0);
-                      const tudo = gon === gs.length, parte = gon > 0 && !tudo;
-                      return (
-                        <button key={g.id} aria-pressed={tudo} data-grupo={g.id} data-parcial={parte || undefined} onClick={() => p.onSubs(gs, !tudo)}
-                          className={cx('chip-tipo', FOCUS)} style={{ '--c': f.cor } as CSSProperties} title={tudo ? `Esconder ${g.label}` : `Mostrar ${g.label}`}>
-                          {!tudo && <i aria-hidden="true" />}{g.label}<span className="n">{n}</span>
-                        </button>
-                      );
-                    })}
                     {f.id === 'veiculos' && p.raros && p.onRaros ? (
                       <button aria-pressed={!!p.rarosAtivo} data-filtro="raros" onClick={p.onRaros} className={cx('chip-tipo', FOCUS)} style={{ '--c': COR_RARO } as CSSProperties}
                         title="Carros que ficam em garagens fechadas, galpões e contêineres, que saem por etapas, e as variantes raras">
@@ -4954,7 +4984,7 @@ const TEMA: Record<string, { id: string; label: string; dica: string }> = Object
 /** Tema principal do easter egg (o 1º da lista), ou vazio. */
 export const temaDoPin = (m: MapMarker) => m.guia?.temas?.[0] ?? '';
 /* o que só enche a lista "no mesmo lugar": caixa eletrônico, carregador, ponto de ônibus, cesta, ponte, posto, prédio com nome */
-const SO_ENCHE = new Set(['atm', 'recarga', 'onibus', 'basquete', 'ponte', 'posto', 'predio']); // os que saíram na 3.25 ficam aqui por segurança (cópia antiga dos dados)
+const SO_ENCHE = new Set(['atm', 'recarga', 'onibus', 'basquete', 'ponte', 'posto', 'predio']); // de consulta: não enchem "Aqui também"
 /** Pontos da base colados a este (até 3 unidades do mapa): cartas, cofres, armas, meteoritos, veículos, revistas… */
 export function noMesmoLugar(m: MapMarker, base: MapMarker[] = markersData, raio = 3): MapMarker[] {
   if (m.pendente || m.semLocal) return [];
@@ -7391,8 +7421,21 @@ export default function App() {
     window.addEventListener('leonida:fontes', f);
     return () => window.removeEventListener('leonida:fontes', f);
   }, []);
+  // 3.27: #ajuda (ou #ajuda/ficha, #ajuda/progresso…) abre o guia de ajuda; dá para mandar o link
+  const [ajudaSecao, setAjudaSecao] = useState<string | undefined>(undefined);
+  const abrirAjuda = useCallback((secao?: string) => { setAjudaSecao(secao); setModal('ajuda'); }, []);
+  const fecharAjuda = useCallback(() => {
+    setModal(null); setAjudaSecao(undefined);
+    if (/^#ajuda(\/|$)/.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch { /* sandbox */ } }
+  }, []);
   useEffect(() => {
-    const onHash = () => { const h = location.hash.slice(1); if (MARKER[h] || VEICULO[h] || PENDENTE[h]) { if (selectedRef.current !== h) openMarker(h); } else if (selectedRef.current) setSelectedId(null); };
+    const ver = () => { const m = location.hash.match(/^#ajuda(?:\/([a-z-]+))?$/); if (m) abrirAjuda(m[1]); };
+    ver();
+    window.addEventListener('hashchange', ver);
+    return () => window.removeEventListener('hashchange', ver);
+  }, [abrirAjuda]);
+  useEffect(() => {
+    const onHash = () => { const h = location.hash.slice(1); if (/^ajuda(\/|$)/.test(h)) return; if (MARKER[h] || VEICULO[h] || PENDENTE[h]) { if (selectedRef.current !== h) openMarker(h); } else if (selectedRef.current) setSelectedId(null); };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, [openMarker]);
@@ -7415,7 +7458,7 @@ export default function App() {
       const tag = (document.activeElement as HTMLElement | null)?.tagName;
       if (modal || customEdit || reportFor || editorTarget || dicaPara || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === '/') { e.preventDefault(); searchRef.current?.focus(); }
-      else if (e.key === '?') { e.preventDefault(); setModal('ajuda'); }
+      else if (e.key === '?') { e.preventDefault(); abrirAjuda(); }
       else if ((e.key === 'n' || e.key === 'N') && selectedRef.current && proximoRef.current) { e.preventDefault(); openMarker(proximoRef.current.id); }
     };
     window.addEventListener('keydown', onKey);
@@ -7460,7 +7503,7 @@ export default function App() {
     { id: 'segunda', label: 'Segunda tela', curto: 'Segunda tela', icon: MonitorSmartphone, on: segundaTela, run: toggleSegundaTela },
     ...(isMobile ? [] : [
       { id: 'pins', label: pinsHidden ? 'Mostrar os pins' : 'Esconder os pins', curto: 'Pins', icon: pinsHidden ? EyeOff : Eye, on: pinsHidden, run: () => setPinsHidden(h => !h) },
-      { id: 'ajuda', label: 'Dúvidas e atalhos', curto: 'Ajuda', icon: CircleHelp, run: () => setModal('ajuda') },
+      { id: 'ajuda', label: 'Ajuda: como funciona o mapa', curto: 'Ajuda', icon: CircleHelp, run: () => abrirAjuda() },
     ]),
   ];
   // 3.26: no computador, as ferramentas ficam num menu da coluna da direita (o dock de ícones saiu)
@@ -7513,7 +7556,7 @@ export default function App() {
                 <button onClick={() => setConvite(false)} aria-label="Fechar e ver só o mapa" className={cx('absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-lg text-[#C4C2E0] hover:bg-white/10 hover:text-[#F4F2FF]', FOCUS)}><X size={18} /></button>
                 <span className="[@media(max-height:700px)]:hidden"><LogoCorre size={54} /></span>
                 <h2 className="ff-display m-0 text-[30px] leading-none tracking-[.04em] [@media(max-height:700px)]:pr-8 [@media(max-height:700px)]:text-[26px]">O QUE VOCÊ QUER VER?</h2>
-                <p className="m-0 max-w-[330px] text-[14px] leading-snug text-[#C4C2E0] [@media(max-height:700px)]:hidden">O mapa começa limpo. Ligue só o que interessa agora: pela barra de cima, pela busca ou pelas ferramentas{isMobile ? ' de baixo' : ' do lado'}.</p>
+                <p className="m-0 max-w-[330px] text-[14px] leading-snug text-[#C4C2E0] [@media(max-height:700px)]:hidden">O mapa começa limpo. Ligue só o que interessa agora: {isMobile ? 'pelos chips de cima, pela busca ou pelo Camadas, embaixo' : 'pelo painel Camadas, à esquerda, ou pela busca'}.</p>
                 <div className="mt-1 grid w-full gap-2">
                   <button className={cx(PRIMARY, 'h-12 w-full text-[15px]')} onClick={mostrarImportantes} data-convite-acao="importantes"><Star size={18} />Só os importantes</button>
                   {ultimaSelecao && <button className={cx(navBtn, 'h-12 w-full justify-center')} onClick={continuarDeOndeParei} data-convite-acao="continuar"><RotateCcw size={17} className="text-[#00F0FF]" />Continuar de onde parei <span className="font-medium text-[#9A98BE]">· {ultimaSelecao.filter(subTemConteudo).length} camadas</span></button>}
@@ -7636,7 +7679,7 @@ export default function App() {
             ]} />
             {mais && <FolhaMais baixo={DOCK_BAIXO} onClose={() => setMais(false)} itens={[
               ...dockItens.filter((it): it is DockItem => it !== 'sep' && it.id !== 'camadas'),
-              { id: 'ajuda', label: 'Dúvidas e atalhos', curto: 'Ajuda', icon: CircleHelp, run: () => setModal('ajuda') },
+              { id: 'ajuda', label: 'Ajuda: como funciona o mapa', curto: 'Ajuda', icon: CircleHelp, run: () => abrirAjuda() },
               { id: 'tour', label: 'Como usar o mapa (passo a passo)', curto: 'Como usar', icon: Lightbulb, run: abrirTour },
               { id: 'novos', label: 'Novidades no mapa', curto: 'Novidades', icon: Sparkles, marca: novos.ids.length > 0, run: verNovidadesMapa },
               { id: 'novidades', label: 'O que mudou no site', curto: 'Versões', icon: Megaphone, marca: novaVersao, run: abrirNovidades },
@@ -7652,7 +7695,7 @@ export default function App() {
           </>
         )}
         <ColunaDireita topo={hud.filtros + 8} direita={isMobile ? 8 : direita} isMobile={isMobile} layer={layer} onLayer={setLayer}
-          tilesDown={!officialBase || tilesStatus === 'falhou'} ferramentas={ferramentasComputador} onAjuda={() => setModal('ajuda')} />
+          tilesDown={!officialBase || tilesStatus === 'falhou'} ferramentas={ferramentasComputador} onAjuda={() => abrirAjuda()} />
         {!editor && !placing && !moving && ferramenta && (
           <PainelFerramentas ativa={ferramenta} onAtiva={abrirFerramenta} isMobile={isMobile} topo={hud.filtros + 8} baixo={DOCK_BAIXO}
             base={baseFerramentas} baseImportantes={!algumaLigada} onLigar={ids => setSubsVisible(ids, true)} completed={completed} aqui={aqui} toque={toque} onToque={pedirToque}
@@ -7672,7 +7715,7 @@ export default function App() {
           camadas={<CamadasFamilias {...propsCamadas} onTodas={undefined} />}
           onToggleDone={toggleDone} onOpenMarker={id => { closeSidebarOnMobile(); openMarker(id); }} onClearFound={clearFound}
           customMarkers={customMarkers} onOpenCustom={openCustom} onAddCustom={startPlacing}
-          manualTrophies={manualTrophies} onToggleTrophy={toggleTrophy} onShowTrophy={showTrophy} onHelp={() => setModal('ajuda')} onNovidades={abrirNovidades} onPix={copiarPix} onQr={() => setModal('pix')} onInstalar={onInstalar}
+          manualTrophies={manualTrophies} onToggleTrophy={toggleTrophy} onShowTrophy={showTrophy} onHelp={() => abrirAjuda()} onNovidades={abrirNovidades} onPix={copiarPix} onQr={() => setModal('pix')} onInstalar={onInstalar}
           activeFilters={activeFilters} onClearFilters={() => clearFilters()} clustering={clustering} onClustering={setClustering} stress={stress} onStress={toggleStress}
           favSubs={favSubs} onToggleFav={toggleFav} onSolo={solo} editor={editor} onEditor={toggleEditor}
           onAddVeiculo={() => setEditorTarget({ coordinates: [0, 0], catalogo: true })} selectedId={selectedId} onIrNoMapa={irNoMapa}
@@ -7715,7 +7758,7 @@ export default function App() {
         <SaveModal exportText={exportText} completedCount={done} downloads={downloads} toast={showToast} onClose={() => setModal(null)}
           onImport={importSave} onReset={resetProgress} conta={conta} />
       )}
-      {modal === 'ajuda' && <HelpModal onClose={() => setModal(null)} onNovidades={abrirNovidades} onPix={copiarPix} onQr={() => setModal('pix')} onInstalar={onInstalar} onTour={abrirTour} />}
+      {modal === 'ajuda' && <HelpModal onClose={fecharAjuda} onNovidades={abrirNovidades} onPix={copiarPix} onQr={() => setModal('pix')} onInstalar={onInstalar} onTour={abrirTour} secao={ajudaSecao} />}
       {modal === 'pix' && <PixModal onClose={() => setModal(null)} toast={showToast} />}
       {modal === 'instalar' && <InstalarIphoneModal onClose={() => setModal(null)} />}
       {tour && <TourPrimeiroAcesso isMobile={isMobile} onFim={fimTour} onImportantes={mostrarImportantes} />}

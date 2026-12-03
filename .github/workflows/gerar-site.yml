@@ -79,7 +79,7 @@ jobs:
       - name: Conferir o site montado
         if: steps.mudou.outputs.pular != '1'
         run: |
-          for f in index.html sw.js robots.txt sitemap.xml privacidade.html guia/index.html guia/novidades/index.html data/novidades.json data/fontes/index.json data/ruas.json; do
+          for f in index.html sw.js robots.txt sitemap.xml privacidade.html guia/index.html guia/novidades/index.html data/novidades.json data/fontes/index.json data/ruas.json arquivos-do-site.json limpeza.php contador.php; do
             test -s "dist/$f" || { echo "Faltou dist/$f"; exit 1; }
           done
           ls dist/assets/*.js dist/assets/*.css > /dev/null
