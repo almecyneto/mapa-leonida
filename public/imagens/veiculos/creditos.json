@@ -1,6 +1,6 @@
 {
  "sobre": "Créditos das imagens dos veículos. Capturas e artes © Rockstar Games, usadas no GTA Wiki como uso justo (fair use); não cobertas pela licença CC do wiki. Convertidas para WebP (até 1280 px).",
- "geradoEm": "2026-12-04T12:42:48.959Z",
+ "geradoEm": "2026-12-04T18:08:24.686Z",
  "imagens": [
   {
    "id": "v-kit-car",
@@ -2719,6 +2719,15 @@
    "enviadoPor": "Monkeypolice188",
    "credito": "Rockstar Games (via GTA Wiki)",
    "arquivo": "imagens/veiculos/v-p-996-lazer.webp"
+  },
+  {
+   "id": "v-bagga",
+   "titulo": "Bagga",
+   "arquivoNoWiki": "UnnamedBaggageTrailer-GTAVI-AnExtendedLook.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:UnnamedBaggageTrailer-GTAVI-AnExtendedLook.png",
+   "enviadoPor": "Monkeypolice188",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-bagga.webp"
   }
  ]
 }

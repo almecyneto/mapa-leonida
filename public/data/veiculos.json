@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-04T12:42:48.957Z",
+  "atualizadoEm": "2026-12-04T18:08:24.683Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -3150,6 +3150,7 @@
         "fabricante": "Pfister",
         "estilo": "cupê de 2 portas",
         "era": "1988",
+        "lugares": 2,
         "velocidade": 6.1,
         "aceleracao": 6.4,
         "asfalto": 6.5,
@@ -7479,7 +7480,14 @@
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
       "fonteUrl": "https://gta.wiki/w/Bagga",
-      "atualizadoEm": "2026-11-30"
+      "atualizadoEm": "2026-11-30",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-bagga.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-stockade-policia",
@@ -7761,7 +7769,7 @@
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-04T12:42:49.019Z",
+    "lidoEm": "2026-12-04T18:08:24.739Z",
     "veiculos": 214,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"
