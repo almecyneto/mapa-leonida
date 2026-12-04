@@ -55,7 +55,7 @@ async function carregarApp() {
   const cache = join(RAIZ, '.cache'); mkdirSync(cache, { recursive: true });
   const saida = join(cache, 'seo-app.mjs');
   await esbuild.build({
-    stdin: { contents: "export { CATEGORIES, REGIONS, TOTAL_DO_JOGO, trophiesData, itensDaSub, subTemConteudo, montarConjunto, setVeiculos, sanitizeVeiculos, raridadeDoPin, GRUPOS_RAROS, fichaDoJogoDe, guiaComFichaDoJogo, CAMPOS_DO_JOGO, textoCampoJogo, bairroDe, SUB } from './src/App';\nexport { WIKI_FONTE } from './src/wiki-base';\nexport { SECOES_AJUDA, ATALHOS_TECLADO, VERBOS_AJUDA, FAMILIAS_AJUDA } from './src/dados/ajuda';\nexport { FAMILIAS, VIEWBOX_PIN } from './src/dados/familias';", resolveDir: RAIZ, loader: 'ts' },
+    stdin: { contents: "export { CATEGORIES, REGIONS, TOTAL_DO_JOGO, trophiesData, itensDaSub, subTemConteudo, montarConjunto, setVeiculos, sanitizeVeiculos, raridadeDoPin, GRUPOS_RAROS, fichaDoJogoDe, guiaComFichaDoJogo, CAMPOS_DO_JOGO, textoCampoJogo, bairroDe, SUB } from './src/App';\nexport { WIKI_FONTE } from './src/wiki-base';\nexport { SECOES_AJUDA, ATALHOS_TECLADO, VERBOS_AJUDA, FAMILIAS_AJUDA } from './src/dados/ajuda';\nexport { FAMILIAS, VIEWBOX_PIN } from './src/dados/familias';\nexport { BAIRROS } from './src/bairros-base';\nexport { MARCAS_REAIS } from './src/dados/marcas.js';", resolveDir: RAIZ, loader: 'ts' },
     bundle: true, platform: 'node', format: 'esm', outfile: saida, jsx: 'automatic', logLevel: 'error',
     define: { 'process.env.NODE_ENV': '"production"', 'import.meta.env': '{"VITE_FONTES_REMOTAS":"0"}' },
     loader: { '.css': 'empty', '.png': 'empty', '.webp': 'empty', '.svg': 'empty' },
@@ -607,7 +607,31 @@ ${urls.map(u => `  <url><loc>${esc(`${SITE}/${u}`)}</loc><lastmod>${HOJE}</lastm
   const kb = urls.reduce((a, u) => a + readFileSync(join(DIST, u, 'index.html')).length, 0) / 1024;
   console.log(`Páginas do guia: ${urls.length} (${Math.round(kb)} KB) · sitemap com ${urls.length + 2} endereços · site: ${SITE}`);
   if (SITE.includes('seu-dominio')) console.log('Aviso: defina VITE_SITE_URL (endereço público do site) para os links canônicos e o sitemap.');
+  escreverVocabularioIa(app);
   escreverListaDoSite();
+}
+
+/*
+ * 3.31: o vocabulário que a IA da busca (public/ia-busca.php) pode usar: os nomes que existem no mapa. A IA só traduz a
+ * pergunta para estas palavras; quem acha os pontos é a busca do site. Vai em data/vocabulario-ia.json.
+ */
+function escreverVocabularioIa(app) {
+  const uniq = xs => [...new Set(xs.filter(Boolean).map(x => String(x).trim()).filter(Boolean))];
+  let veiculos = [];
+  try { veiculos = JSON.parse(readFileSync(join(DIST, 'data', 'veiculos.json'), 'utf8')).veiculos ?? []; } catch { /* sem catálogo */ }
+  const vocab = {
+    'Camadas do mapa': uniq(app.CATEGORIES.flatMap(c => [c.label, ...c.subs.map(x => x.label)])),
+    'Marcas de veículos do jogo': uniq(veiculos.map(v => v.ficha?.fabricante).filter(f => typeof f === 'string' && !f.includes('*'))),
+    'Veículos do catálogo': uniq(veiculos.map(v => v.title)),
+    'Classes de veículos': uniq(veiculos.map(v => v.ficha?.classe)),
+    'Marcas da vida real e a do jogo inspirada nelas': (app.MARCAS_REAIS ?? []).map(([gta, real]) => `${real} → ${veiculos.find(v => String(v.ficha?.fabricante ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() === gta)?.ficha?.fabricante ?? gta}`),
+    'Bairros e regiões': uniq([...(app.BAIRROS ?? []).map(b => b[0]), ...Object.values(app.REGIONS ?? {}).map(r => r.label)]),
+    'Visual (revistas de estilo)': ['cabelo', 'barba', 'bigode', 'maquiagem', 'tatuagem', 'Jason', 'Lucia', 'platinado', 'loiro', 'raspado', 'coque'],
+  };
+  mkdirSync(join(DIST, 'data'), { recursive: true });
+  writeFileSync(join(DIST, 'data', 'vocabulario-ia.json'), JSON.stringify(vocab));
+  const n = Object.values(vocab).reduce((t, l) => t + l.length, 0);
+  console.log(`Vocabulário da IA da busca: ${n} nomes (data/vocabulario-ia.json)`);
 }
 
 /*
@@ -617,6 +641,9 @@ ${urls.map(u => `  <url><loc>${esc(`${SITE}/${u}`)}</loc><lastmod>${HOJE}</lastm
  */
 function escreverListaDoSite() {
   const NOME = 'arquivos-do-site.json';
+  // o resultado de uma limpeza (de um teste local) nunca vai no zip: no servidor, faria a limpeza achar que já rodou
+  for (const f of ['.limpeza-feita', '.limpeza-trava']) rmSync(join(DIST, f), { force: true });
+  for (const d of ['contador-dados', 'progresso-dados', 'ia-dados']) if (existsSync(join(DIST, d))) throw new Error(`a pasta ${d} (dados do servidor) não pode ir no zip do site`);
   const arquivos = [];
   const andar = (pasta, prefixo) => {
     for (const e of readdirSync(pasta, { withFileTypes: true })) {

@@ -16,6 +16,8 @@ export function normBusca(s) {
 /** Texto do índice de um ponto: com espaço nas pontas, para achar começo de palavra. */
 export const indiceBusca = partes => ` ${normBusca(partes.filter(Boolean).join(' '))} `;
 
+import { CORES, MARCAS_REAIS } from './dados/marcas.js';
+
 /** Palavras que não ajudam a achar nada (só saem se a busca tiver outras). */
 const PARADAS = new Set(['de', 'da', 'do', 'das', 'dos', 'o', 'a', 'os', 'as', 'em', 'no', 'na', 'nos', 'nas', 'e', 'um', 'uma',
   'com', 'para', 'pra', 'onde', 'fica', 'tem', 'achar', 'acho', 'como', 'qual', 'the', 'of']);
@@ -69,7 +71,44 @@ export const APELIDOS = [
   ['corrida', 'corridas', 'racha', 'race', 'races'],
   ['salto', 'saltos', 'rampa', 'stunt', 'stunts', 'manobra', 'manobras'],
   ['dinheiro', 'grana', 'cash', 'money'],
+  // 3.30: visual (o que as revistas de estilo liberam), em português e no nome original
+  ['cabelo', 'cabelos', 'penteado', 'penteados', 'cabeleira', 'hair', 'hairstyle'],
+  ['platinado', 'platinada', 'platinum'],
+  ['loiro', 'loira', 'loiros', 'loiras', 'blonde', 'blond'],
+  ['raspado', 'raspada', 'careca', 'buzz cut', 'maquina zero'],
+  ['coque', 'coques', 'bun', 'buns'],
+  ['cavanhaque', 'goatee', 'van dyke'],
+  ['bigode', 'bigodes', 'mustache', 'moustache'],
+  ['barba', 'barbas', 'beard', 'barbudo'],
+  ['costeleta', 'costeletas', 'mutton chops', 'suicas'],
+  ['maquiagem', 'maquiagens', 'make up', 'makeup'],
+  ['moicano', 'mohawk'],
+  ['franja', 'bangs', 'fringe'],
+  ['visual', 'visuais', 'look', 'looks'],
+  ['oncinha', 'leopardo', 'leopard'],
+  ['arco iris', 'rainbow', 'colorido', 'colorida'],
+  ['rosa', 'pink'],
+  ['caveira', 'caveiras', 'skull', 'skulls'],
+  ['sereia', 'sereias', 'mermaid'],
+  ['zumbi', 'zumbis', 'zombie', 'zombies'],
+  ['gnomo', 'gnomos', 'gnome'],
+  ['taro', 'tarot'],
+  // 3.31: tipos de veículo como as pessoas falam (o catálogo usa "Esportivos e supercarros", "conversível de 2 portas"…)
+  ['esportivo', 'esportivos', 'superesportivo', 'superesportivos', 'supercarro', 'supercarros', 'sports car', 'supercar'],
+  ['conversivel', 'conversiveis', 'cabriolet', 'cabrio', 'conversible'],
+  ['picape', 'picapes', 'caminhonete', 'caminhonetes', 'pickup', 'pick up'],
+  ['suv', 'suvs', 'utilitario esportivo'],
+  ['classico', 'classicos', 'classica', 'antigo', 'antigos', 'antiga', 'retro', 'vintage', 'old school'],
+  ['musculoso', 'musculosos', 'muscle', 'muscle car'],
+  ['luxo', 'luxuoso', 'luxuosa', 'luxury'],
+  ['hatch', 'hatches', 'compacto', 'compactos', 'popular'],
+  ['sedan', 'seda', 'sedas'],
+  ['caminhao', 'caminhoes', 'truck', 'trucks'],
+  ['bicicleta', 'bicicletas', 'bike', 'bikes', 'bmx'],
 ];
+// 3.31: marca da vida real acha a marca do GTA inspirada nela ("ferrari" acha os Grotti)
+for (const [gta, , nomes] of MARCAS_REAIS) APELIDOS.push([...nomes, gta]);
+// 3.33: "esporte" saiu do grupo de "esportivo": achava as 181 atividades de Esportes & jogos como se fossem carros
 const GRUPO_DE = new Map();
 for (const g of APELIDOS) for (const t of g) if (!GRUPO_DE.has(t)) GRUPO_DE.set(t, g);
 const FRASES = [...GRUPO_DE.keys()].filter(t => t.includes(' ')).sort((a, b) => b.length - a.length);
@@ -89,8 +128,8 @@ export function singular(p) {
  * Prepara a busca: cada parte vira uma "cláusula" com o que o jogador digitou e os apelidos.
  * Um ponto aparece se TODAS as cláusulas baterem. Sem nada para buscar: null.
  */
-export function prepararBusca(texto) {
-  const n = normBusca(texto);
+export function prepararBusca(texto, existe) {
+  const { texto: n, trocas } = corrigirMarcas(normBusca(texto), existe);
   if (!n) return null;
   let resto = ` ${n} `;
   const clausulas = [];
@@ -103,7 +142,32 @@ export function prepararBusca(texto) {
     const sing = singular(p);
     clausulas.push({ termo: p, sing, apelidos: GRUPO_DE.get(p) ?? GRUPO_DE.get(sing) ?? null });
   }
-  return { texto: n, clausulas };
+  return trocas.length ? { texto: n, clausulas, corrigidas: trocas } : { texto: n, clausulas };
+}
+
+/*
+ * 3.33: marca da vida real escrita errado ("porche", "lamborgini", "ferari", "mercedez") vira a marca certa, comparando
+ * com os nomes da lista de marcas (src/dados/marcas.js), sem lista de erros feita à mão. Só nomes de 6 letras ou mais e
+ * palavras de 5 ou mais: "ford", "audi", "honda" e "tesla" ficam de fora porque viram "fora", "audio", "onda" e "tela".
+ * Uma letra de diferença (duas nos nomes de 9 letras ou mais, como "lamborghini" e "chevrolet"), com a primeira letra
+ * igual. `existe(palavra)` diz se a palavra já existe no mapa: palavra do mapa ("hammer", "summer") nunca é trocada.
+ */
+const MARCAS_PARECIDAS = MARCAS_REAIS.flatMap(([, , nomes]) => nomes.filter(n => !n.includes(' ') && n.length >= 6));
+export function corrigirMarcas(textoNormalizado, existe) {
+  const trocas = [];
+  const texto = String(textoNormalizado ?? '').split(' ').map(p => {
+    if (p.length < 5 || PARADAS.has(p) || GRUPO_DE.has(p) || MARCAS_PARECIDAS.includes(p) || existe?.(p)) return p;
+    let melhor = null, menor = 9;
+    for (const n of MARCAS_PARECIDAS) {
+      if (n[0] !== p[0]) continue;
+      const max = n.length >= 9 ? 2 : 1, d = distancia(p, n, max);
+      if (d <= max && d < menor) { menor = d; melhor = n; }
+    }
+    if (!melhor) return p;
+    trocas.push([p, melhor]);
+    return melhor;
+  }).join(' ');
+  return { texto, trocas };
 }
 
 /** O apelido bate só como palavra inteira (aceita o plural: "ovni" acha "ovnis"; "gato" não acha "gator"). */
@@ -180,4 +244,37 @@ export function vocabularioDe(docs) {
   const v = new Set();
   for (const d of docs) for (const p of d.split(' ')) if (p.length >= 4) v.add(p);
   return v;
+}
+
+/**
+ * 3.30: busca "quase lá". Quando nenhum ponto tem todas as palavras, tira a que está travando e diz qual foi:
+ *   • a palavra que não bate em nada sozinha sai primeiro (ex.: um nome que o mapa não tem);
+ *   • se todas batem sozinhas mas não juntas, sai a que deixa o resultado mais certeiro (o menor que não é vazio).
+ * Ex.: "cabelo platinado do jason": o mullet platinado não diz de quem é; sem "jason", ele aparece.
+ * contar(consulta) diz quantos pontos batem. Devolve a consulta com `sem` (as palavras tiradas) ou null.
+ */
+/** Palavras que a busca "quase lá" tira primeiro: cor (o catálogo não guarda) e personagem (nem sempre a fonte diz). */
+export const SOLTAR_PRIMEIRO = new Set([...CORES, 'jason', 'lucia']);
+
+export function buscaSemUma(consulta, contar) {
+  if (!consulta || consulta.clausulas.length < 2) return null;
+  // 3.31: "ferrari vermelha": tira a cor antes de pensar em tirar a marca
+  const soltas = consulta.clausulas.filter(c => SOLTAR_PRIMEIRO.has(c.termo));
+  if (soltas.length && soltas.length < consulta.clausulas.length) {
+    const resto = { ...consulta, clausulas: consulta.clausulas.filter(c => !soltas.includes(c)) };
+    if (contar(resto) > 0) return { ...resto, sem: soltas.map(c => c.termo) };
+  }
+  const sozinhas = consulta.clausulas.map(c => contar({ ...consulta, clausulas: [c] }));
+  const zeradas = consulta.clausulas.filter((_, i) => sozinhas[i] === 0);
+  if (zeradas.length && zeradas.length < consulta.clausulas.length) {
+    const resto = { ...consulta, clausulas: consulta.clausulas.filter(c => !zeradas.includes(c)) };
+    if (contar(resto) > 0) return { ...resto, sem: zeradas.map(c => c.termo) };
+  }
+  let melhor = null;
+  consulta.clausulas.forEach((c, i) => {
+    const resto = { ...consulta, clausulas: consulta.clausulas.filter((_, j) => j !== i) };
+    const n = contar(resto);
+    if (n > 0 && (!melhor || n < melhor.n || (n === melhor.n && sozinhas[i] > melhor.sozinha))) melhor = { n, sozinha: sozinhas[i], resto, termo: c.termo };
+  });
+  return melhor ? { ...melhor.resto, sem: [melhor.termo] } : null;
 }

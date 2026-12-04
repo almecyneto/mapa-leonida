@@ -1018,7 +1018,7 @@ test('site mais leve e carros raros (3.15): conversor só sob demanda, .htaccess
     else assert.ok(nivel > 0, `fora de <IfModule>: ${l.trim()}`);
   }
   assert.equal(nivel, 0);
-  assert.match(ht, /sw\\\.js/); assert.match(ht, /no-cache/); assert.match(ht, /\(contador\|progresso\)\\\.php[\s\S]*no-store/);
+  assert.match(ht, /sw\\\.js/); assert.match(ht, /no-cache/); assert.match(ht, /\(contador\|progresso\|ia-busca\)\\\.php[\s\S]*no-store/);
   // páginas dos carros raros
   const pg = readFileSync(new URL('../scripts/gerar-paginas.mjs', import.meta.url), 'utf8');
   assert.ok(pg.includes('guia/carros-raros/${sl}/') && pg.includes("gravar('guia/carros-raros/'"), 'página de cada carro raro e o índice');
@@ -1714,6 +1714,429 @@ test('3.29 limpeza automática: ligada no contador, lista gerada no fim da monta
   for (const p of ["'contador-dados'", "'progresso-dados'", "'.well-known'", "'error_log'"]) assert.ok(lp.includes(p), `protege ${p}`);
   const pg = readFileSync(new URL('../scripts/gerar-paginas.mjs', import.meta.url), 'utf8');
   assert.ok(pg.indexOf('escreverListaDoSite();') > pg.indexOf("writeFileSync(join(DIST, 'sitemap.xml')"), 'a lista é a última coisa da montagem');
+  assert.ok(pg.includes("['.limpeza-feita', '.limpeza-trava']") && pg.includes("'contador-dados', 'progresso-dados'"), 'nem o resultado da limpeza nem os dados dos jogadores vão no zip');
   assert.match(readFileSync(new URL('../public/.htaccess', import.meta.url), 'utf8'), /FilesMatch "\^\\\.limpeza"/);
   assert.match(readFileSync(new URL('../.github/workflows/gerar-site.yml', import.meta.url), 'utf8'), /arquivos-do-site\.json limpeza\.php/);
+});
+
+/* ---------- 3.30: a busca entende visual; "quase lá"; Monte o visual ---------- */
+test('3.30 visuais: cada revista de estilo diz o que libera e de quem é (só quando a fonte diz)', async () => {
+  const { visualDe, termosVisual, tipoNaBusca, personagemNaBusca, buscaDeVisual } = await import('../src/dados/visuais.js');
+  const og = JSON.parse(readFileSync(new URL('../public/data/fontes/opengta6.json', import.meta.url), 'utf8')).marcadores.filter(m => m.subcategory === 'revista-estilo');
+  assert.ok(og.length >= 40);
+  const vs = og.map(m => ({ m, v: visualDe(m) }));
+  assert.equal(vs.filter(x => x.v.tipo === 'tatuagem').length, 17, '17 tatuagens, como no GTA Wiki');
+  const por = id => vs.find(x => x.m.id === id).v;
+  assert.deepEqual(por('og-style-magazine-014'), { tipo: 'cabelo', personagem: null, nome: 'Mullet platinado com undercut' }, 'o cabelo platinado: a fonte não diz de quem é');
+  assert.equal(por('og-magazine-080').personagem, 'jason', 'loiro-claro: "A revista do Jason"');
+  assert.equal(por('og-magazine-034').tipo, 'barba');
+  assert.equal(por('og-magazine-082').personagem, 'lucia', 'maquiagem é da Lucia');
+  for (const { m, v } of vs) assert.ok(!/^(\(|da |de )/i.test(v.nome), `${m.id}: nome limpo (${v.nome})`);
+  assert.equal(visualDe({ subcategory: 'cofre', title: 'Cofre' }), null);
+  assert.match(termosVisual(por('og-magazine-080')), /cabelo .*jason/);
+  assert.equal(tipoNaBusca(['cabelo', 'platinado', 'do', 'jason']), 'cabelo');
+  assert.equal(personagemNaBusca(['cabelo', 'platinado', 'do', 'jason']), 'jason');
+  assert.ok(buscaDeVisual(['tatuagem', 'caveira']) && !buscaDeVisual(['cofre', 'vice']));
+  // nenhum nome de revista de estilo fica em inglês no mapa
+  for (const { m } of vs) assert.doesNotMatch(m.title, /: (Rainbow|Zombie|Spiky|Rose High|Platinum|Men From|Hipster|Green &|Fairyland|Blonde-Brown|80s)/, `${m.id} traduzido`);
+  const tr = JSON.parse(readFileSync(new URL('../public/data/traducoes/opengta6-pt.json', import.meta.url), 'utf8'));
+  assert.equal(tr.nomes['Styling Magazine: Platinum Undercut Mullet'], 'Revista de estilo: mullet platinado com undercut', 'o robô traduz igual nas próximas vezes');
+});
+
+test('3.30 busca: "cabelo platinado do jason" acha o mullet (sem "jason"); apelidos de visual; quase lá', async () => {
+  const b = await import('../src/busca.js');
+  const { visualDe, termosVisual } = await import('../src/dados/visuais.js');
+  const og = JSON.parse(readFileSync(new URL('../public/data/fontes/opengta6.json', import.meta.url), 'utf8')).marcadores;
+  const docs = og.map(m => ({ m, d: b.indiceBusca([m.title, m.tituloOriginal ?? '', m.description ?? '', termosVisual(visualDe(m))]) }));
+  const achar = q => { const c = b.prepararBusca(q); return docs.filter(x => b.bateBusca(c, x.d)).map(x => x.m.id); };
+  const contar = c => docs.filter(x => b.bateBusca(c, x.d)).length;
+  assert.deepEqual(achar('cabelo platinado'), ['og-style-magazine-014']);
+  assert.deepEqual(achar('cabelo platinado do jason'), [], 'a fonte não diz que é do Jason');
+  const quase = b.buscaSemUma(b.prepararBusca('cabelo platinado do jason'), contar);
+  assert.deepEqual(quase.sem, ['jason'], 'tira o "jason" e avisa');
+  assert.deepEqual(docs.filter(x => b.bateBusca(quase, x.d)).map(x => x.m.id), ['og-style-magazine-014']);
+  assert.ok(achar('cabelo loiro do jason').includes('og-magazine-080'));
+  assert.ok(achar('barba jason').length >= 5, 'barbas do Jason');
+  assert.ok(achar('maquiagem lucia').length >= 5);
+  assert.ok(achar('tatuagem caveira').length >= 1);
+  assert.ok(achar('platinum mullet').includes('og-style-magazine-014'), 'o nome em inglês continua valendo');
+  // palavra que não existe em lugar nenhum sai primeiro
+  const z = b.buscaSemUma(b.prepararBusca('cofre xyzw'), contar);
+  assert.deepEqual(z?.sem, ['xyzw']);
+  assert.equal(b.buscaSemUma(b.prepararBusca('cofre'), contar), null, 'uma palavra só não tem o que tirar');
+});
+
+test('3.30 Monte o visual: catálogo, cartão na busca, quadro "Libera" na ficha e link #visual', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /data-busca-visual/, 'cartão de resposta na busca');
+  assert.match(app, /data-busca-quase/, 'aviso da palavra tirada');
+  assert.match(app, /return buscaSemUma\(c, contar\)/);
+  assert.match(app, /data-libera/, 'a ficha diz o que a revista libera');
+  assert.match(app, /#visual\(\?:/, 'link #visual');
+  assert.match(app, /id: 'visual', label: 'Monte o visual/, 'nas Ferramentas');
+  const v = readFileSync(new URL('../src/telas/visual.tsx', import.meta.url), 'utf8');
+  for (const x of ['data-monte-o-visual', 'data-visual-filtro', 'data-visual-tipo', 'data-visual-faltam', 'data-visual-peguei', 'data-visual-ver-todos', 'A fonte não diz de quem'])
+    assert.ok(v.includes(x), x);
+  assert.match(readFileSync(new URL('../src/telas/janelas.tsx', import.meta.url), 'utf8'), /export \{ VisualModal \} from '\.\/visual'/);
+});
+
+/* ---------- 3.31: a busca entende a vida real (marcas, tipos); IA opcional pelo servidor ---------- */
+test('3.31 busca: "ferrari vermelha" acha os Grotti e avisa da cor; marcas e tipos da vida real', async () => {
+  const b = await import('../src/busca.js');
+  const { marcaRealNaBusca, MARCAS_REAIS, CORES } = await import('../src/dados/marcas.js');
+  const vs = JSON.parse(readFileSync(new URL('../public/data/veiculos.json', import.meta.url), 'utf8')).veiculos;
+  const epoca = m => { const a = Number((`${m.ficha?.era ?? ''} ${m.title}`.match(/\b(19[0-9]{2}|20[0-2][0-9])/) ?? [])[1] ?? 0); return a && a < 1990 ? 'classico' : ''; };
+  const docs = vs.map(m => ({ m, d: b.indiceBusca([m.title, 'veiculo', epoca(m), ...Object.values(m.ficha ?? {}).flatMap(v => (typeof v === 'string' ? [v] : Array.isArray(v) ? v : []))]) }));
+  const contar = c => docs.filter(x => b.bateBusca(c, x.d)).length;
+  const achar = q => { let c = b.prepararBusca(q); if (!contar(c)) c = b.buscaSemUma(c, contar) ?? c; return { c, fabs: [...new Set(docs.filter(x => b.bateBusca(c, x.d)).map(x => x.m.ficha?.fabricante))] }; };
+  const fv = achar('ferrari vermelha');
+  assert.deepEqual(fv.fabs, ['Grotti']); assert.deepEqual(fv.c.sem, ['vermelha'], 'tira a cor, não a marca');
+  assert.deepEqual(achar('lamborghini').fabs, ['Pegassi']);
+  assert.deepEqual(achar('porsche').fabs, ['Pfister']);
+  assert.deepEqual(achar('moto harley').fabs, ['Western Motorcycle Company']);
+  assert.deepEqual(achar('suv mercedes').fabs, ['Benefactor']);
+  assert.ok(achar('carro classico').fabs.length > 5, 'clássico pelo ano do modelo');
+  assert.ok(achar('conversivel').fabs.length >= 3);
+  assert.deepEqual(marcaRealNaBusca(b.normBusca('Ferrari vermelha')), { real: 'Ferrari', gta: 'grotti' });
+  assert.equal(marcaRealNaBusca('cofre vice beach'), null);
+  assert.ok(CORES.has('vermelha') && !CORES.has('rosa') && !CORES.has('dourado'), 'rosa e dourado têm significado no mapa');
+  // toda marca do GTA da lista existe no catálogo (nada de marca adivinhada)
+  const fabricantes = new Set(vs.map(v => b.normBusca(String(v.ficha?.fabricante ?? ''))));
+  for (const [gta, real] of MARCAS_REAIS) assert.ok(fabricantes.has(gta), `${real} → ${gta}: marca do catálogo`);
+});
+
+test('3.31 IA na busca: desligada sem chave; com chave, traduz, guarda no cache, limita e nunca devolve a chave', async () => {
+  const { execFileSync, spawn } = await import('node:child_process');
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  try { execFileSync('php', ['-v'], { stdio: 'ignore' }); } catch { return; }
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'ia-'));
+  const site = path.join(base, 'home', 'public_html', 'mapa'); fs.mkdirSync(path.join(site, 'data'), { recursive: true });
+  fs.copyFileSync(new URL('../public/ia-busca.php', import.meta.url), path.join(site, 'ia-busca.php'));
+  fs.writeFileSync(path.join(site, 'data', 'vocabulario-ia.json'), JSON.stringify({ 'Marcas de veículos do jogo': ['Grotti'], 'Marcas da vida real e a do jogo inspirada nelas': ['Ferrari → Grotti'] }));
+  // IA de mentira: devolve um JSON e guarda o que recebeu
+  const falsa = path.join(base, 'falsa'); fs.mkdirSync(falsa);
+  fs.writeFileSync(path.join(falsa, 'r.php'), `<?php
+file_put_contents(__DIR__ . '/pedido.json', json_encode(['chave' => $_SERVER['HTTP_X_API_KEY'] ?? '', 'versao' => $_SERVER['HTTP_ANTHROPIC_VERSION'] ?? '', 'corpo' => json_decode(file_get_contents('php://input'), true)]));
+$n = (int) @file_get_contents(__DIR__ . '/n.txt'); file_put_contents(__DIR__ . '/n.txt', $n + 1);
+if (strpos(file_get_contents('php://input'), 'quebra') !== false) { http_response_code(401); echo '{"error":{"message":"invalid x-api-key: TESTE-SECRETO"}}'; exit; }
+header('Content-Type: application/json');
+echo json_encode(['content' => [['type' => 'text', 'text' => 'Aqui: {"buscas": ["grotti", "<script>x</script>", "esportivos", "quarta"], "resposta": "Ferrari não existe no GTA; procurei a <b>Grotti</b>."}']]]);`);
+  const sobe = (dir, porta, rota) => { const p = spawn('php', ['-S', `127.0.0.1:${porta}`, '-t', dir, ...(rota ? [rota] : [])], { stdio: 'ignore' }); return p; };
+  const pIa = sobe(falsa, 8941, path.join(falsa, 'r.php')), pSite = sobe(site, 8942);
+  await new Promise(r => setTimeout(r, 700));
+  const get = async (u, init) => { const r = await fetch(`http://127.0.0.1:8942/${u}`, init); return { status: r.status, j: await r.json().catch(() => null) }; };
+  const post = q => get('ia-busca.php', { method: 'POST', body: JSON.stringify({ q }), headers: { 'content-type': 'application/json' } });
+  try {
+    // 1. sem o arquivo da chave: desligada, nada é enviado
+    assert.deepEqual((await get('ia-busca.php?acao=status')).j, { ligada: false });
+    assert.equal((await post('ferrari vermelha')).status, 404);
+    // 2. com a chave fora da pasta pública
+    fs.writeFileSync(path.join(base, 'home', 'o-corre-ia.php'), "<?php return ['chave' => 'TESTE-SECRETO', 'limite_por_hora' => 3, 'url' => 'http://127.0.0.1:8941/v1/messages'];");
+    assert.deepEqual((await get('ia-busca.php?acao=status')).j, { ligada: true, provedor: 'anthropic', foto: true }, 'sem provedor: a URL /v1/messages é da Anthropic');
+    const r1 = await post('ferrari vermelha');
+    assert.equal(r1.status, 200);
+    assert.deepEqual(r1.j.buscas, ['grotti', 'script x script', 'esportivos'], 'no máximo 3 buscas, sem HTML');
+    assert.equal(r1.j.resposta, 'Ferrari não existe no GTA; procurei a Grotti.', 'sem HTML na resposta');
+    const pedido = JSON.parse(fs.readFileSync(path.join(falsa, 'pedido.json'), 'utf8'));
+    assert.equal(pedido.chave, 'TESTE-SECRETO'); assert.equal(pedido.versao, '2023-06-01');
+    assert.equal(pedido.corpo.messages[0].content, '<pergunta>ferrari vermelha</pergunta>', 'só o texto da pergunta vai');
+    assert.match(pedido.corpo.system, /Ferrari → Grotti/, 'manda o vocabulário do mapa');
+    // 3. a mesma pergunta sai do cache (não chama a IA de novo)
+    const r2 = await post('Ferrari vermelha');
+    assert.equal(r2.j.cache, true); assert.equal(fs.readFileSync(path.join(falsa, 'n.txt'), 'utf8'), '1');
+    // 4. erro da IA: não repassa a mensagem (que pode citar a chave)
+    const r3 = await post('quebra tudo');
+    assert.equal(r3.status, 502); assert.ok(!JSON.stringify(r3.j).includes('TESTE-SECRETO'));
+    // 5. limite por hora (3 perguntas novas por aparelho)
+    await post('outra pergunta');
+    const r5 = await post('mais uma pergunta');
+    assert.equal(r5.status, 429); assert.equal(r5.j.erro, 'limite-por-hora');
+    // 6. a pasta de dados nasce protegida
+    assert.ok(fs.existsSync(path.join(site, 'ia-dados', '.htaccess')));
+  } finally { pIa.kill(); pSite.kill(); }
+});
+
+test('3.31 IA na busca: botão só com a IA ligada, resultados pela busca do site, privacidade e limpeza', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  for (const x of ['data-perguntar-ia', 'data-ia-resposta', "fetchComPrazo('ia-busca.php?acao=status'", 'data-busca-marca', 'termosDeEpoca(m)', 'o catálogo não guarda a cor dos veículos'])
+    assert.ok(app.includes(x), x);
+  assert.match(app, /iaOn && !comIa/, 'o botão só aparece com a IA ligada');
+  assert.match(app, /const c = consultaDe\(b\)/, 'quem acha os pontos é a busca do site');
+  assert.match(readFileSync(new URL('../public/privacidade.html', import.meta.url), 'utf8'), /IA na busca/);
+  assert.match(readFileSync(new URL('../public/limpeza.php', import.meta.url), 'utf8'), /'ia-dados'/, 'a limpeza não apaga os dados da IA');
+  const pg = readFileSync(new URL('../scripts/gerar-paginas.mjs', import.meta.url), 'utf8');
+  assert.ok(pg.includes("'vocabulario-ia.json'") && pg.includes("'ia-dados'"));
+});
+
+test('3.32 IA grátis: Cloudflare (Qwen3 sem "pensar", troca de modelo, cota esgotada) e Gemini (pula o raciocínio)', async () => {
+  const { execFileSync, spawn } = await import('node:child_process');
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  try { execFileSync('php', ['-v'], { stdio: 'ignore' }); } catch { return; }
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'ia332-'));
+  const vocab = JSON.stringify({ 'Marcas de veículos do jogo': ['Grotti', 'Pegassi'], 'Marcas da vida real e a do jogo inspirada nelas': ['Ferrari → Grotti'] });
+  const novoSite = nome => {
+    const home = path.join(base, nome), site = path.join(home, 'public_html', 'mapa');
+    fs.mkdirSync(path.join(site, 'data'), { recursive: true });
+    fs.copyFileSync(new URL('../public/ia-busca.php', import.meta.url), path.join(site, 'ia-busca.php'));
+    fs.writeFileSync(path.join(site, 'data', 'vocabulario-ia.json'), vocab);
+    return { home, site };
+  };
+  const cf = novoSite('cf'), gm = novoSite('gm');
+  // serviços de mentira: Cloudflare (chat completions) e Gemini (generateContent); guardam cada pedido
+  const falsa = path.join(base, 'falsa'); fs.mkdirSync(falsa);
+  fs.writeFileSync(path.join(falsa, 'r.php'), `<?php
+$cab = array_change_key_case(getallheaders(), CASE_LOWER);
+$corpo = json_decode(file_get_contents('php://input'), true);
+$uri = $_SERVER['REQUEST_URI'];
+$todos = json_decode((string) @file_get_contents(__DIR__ . '/pedidos.json'), true) ?: [];
+$todos[] = ['uri' => $uri, 'cab' => $cab, 'corpo' => $corpo];
+file_put_contents(__DIR__ . '/pedidos.json', json_encode($todos));
+header('Content-Type: application/json');
+if (strpos($uri, '/accounts/') !== false) {
+  $u = $corpo['messages'][1]['content'];
+  if (strpos($u, 'cota') !== false) { http_response_code(429); echo '{"errors":[{"message":"you have used up your daily free allocation of 10,000 neurons"}]}'; exit; }
+  if (strpos($u, 'sumiu') !== false && strpos($corpo['model'], 'qwen3') !== false) { http_response_code(404); echo '{"errors":[{"message":"No such model"}]}'; exit; }
+  $txt = strpos($corpo['model'], 'qwen3') !== false ? '<think>a pessoa quer {algo}</think>{"buscas": ["grotti"], "resposta": "Procurei a Grotti."}' : '{"buscas": ["pegassi"], "resposta": "Reserva."}';
+  echo json_encode(['choices' => [['message' => ['role' => 'assistant', 'content' => $txt]]]]); exit;
+}
+if (strpos($uri, ':generateContent') !== false) {
+  if (($cab['x-goog-api-key'] ?? '') === 'AIza-ERRADA') { http_response_code(400); echo '{"error":{"message":"API key not valid: AIza-ERRADA"}}'; exit; }
+  echo json_encode(['candidates' => [['content' => ['parts' => [['text' => 'pensando {x}', 'thought' => true], ['text' => '{"buscas": ["pegassi"], "resposta": "Lamborghini não existe no GTA; procurei a Pegassi."}']]]]]]); exit;
+}
+http_response_code(500);`);
+  const sobe = (dir, porta, rota) => spawn('php', ['-S', `127.0.0.1:${porta}`, '-t', dir, ...(rota ? [rota] : [])], { stdio: 'ignore' });
+  const procs = [sobe(falsa, 8944, path.join(falsa, 'r.php')), sobe(cf.site, 8945), sobe(gm.site, 8946)];
+  await new Promise(r => setTimeout(r, 800));
+  const pedidos = () => JSON.parse(fs.readFileSync(path.join(falsa, 'pedidos.json'), 'utf8'));
+  const chamar = async (porta, u, init) => { const r = await fetch(`http://127.0.0.1:${porta}/${u}`, init); return { status: r.status, j: await r.json().catch(() => null) }; };
+  const perguntar = (porta, q) => chamar(porta, 'ia-busca.php', { method: 'POST', body: JSON.stringify({ q }), headers: { 'content-type': 'application/json' } });
+  const configurar = (home, php) => fs.writeFileSync(path.join(home, 'o-corre-ia.php'), `<?php return ${php};`);
+  try {
+    // configuração errada não liga nada
+    configurar(cf.home, "['provedor' => 'cloudflare', 'chave' => 'CF-SECRETO']");
+    assert.deepEqual((await chamar(8945, 'ia-busca.php?acao=status')).j, { ligada: false }, 'Cloudflare sem o ID da conta');
+    configurar(cf.home, "['provedor' => 'inventado', 'chave' => 'X']");
+    assert.deepEqual((await chamar(8945, 'ia-busca.php?acao=status')).j, { ligada: false }, 'serviço desconhecido');
+    // Cloudflare: sem 'provedor', o ID da conta já diz qual é
+    configurar(cf.home, "['conta' => 'abc123def456', 'chave' => 'CF-SECRETO', 'url' => 'http://127.0.0.1:8944/client/v4/accounts/abc123def456/ai/v1/chat/completions']");
+    assert.deepEqual((await chamar(8945, 'ia-busca.php?acao=status')).j, { ligada: true, provedor: 'cloudflare', foto: true });
+    const r1 = await perguntar(8945, 'ferrari <b>vermelha</b>');
+    assert.equal(r1.status, 200); assert.deepEqual(r1.j, { buscas: ['grotti'], resposta: 'Procurei a Grotti.' }, 'ignora o <think> do Qwen3');
+    let p = pedidos().at(-1);
+    assert.equal(p.cab.authorization, 'Bearer CF-SECRETO');
+    assert.equal(p.corpo.model, '@cf/qwen/qwen3-30b-a3b-fp8');
+    assert.equal(p.corpo.messages[0].role, 'system'); assert.match(p.corpo.messages[0].content, /Ferrari → Grotti/);
+    assert.equal(p.corpo.messages[1].content, '<pergunta>ferrari b vermelha /b</pergunta> /no_think', 'sem < >, e o Qwen3 responde sem pensar');
+    // modelo fora do ar: tenta o próximo
+    const r2 = await perguntar(8945, 'modelo sumiu');
+    assert.equal(r2.status, 200); assert.deepEqual(r2.j.buscas, ['pegassi']);
+    assert.deepEqual(pedidos().slice(-2).map(x => x.corpo.model), ['@cf/qwen/qwen3-30b-a3b-fp8', '@cf/google/gemma-4-26b-a4b-it']);
+    // cota grátis esgotada: avisa e descansa sem chamar de novo; o cache continua respondendo
+    const r3 = await perguntar(8945, 'acabou a cota');
+    assert.equal(r3.status, 429); assert.equal(r3.j.erro, 'ia-descansando');
+    const antes = pedidos().length;
+    const r4 = await perguntar(8945, 'pergunta nova');
+    assert.equal(r4.status, 429); assert.equal(r4.j.erro, 'ia-descansando'); assert.equal(pedidos().length, antes, 'não chamou o serviço');
+    const r5 = await perguntar(8945, 'Ferrari <b>vermelha</b>');
+    assert.equal(r5.status, 200); assert.equal(r5.j.cache, true);
+    // Gemini: chave do AI Studio sem 'provedor'; pula a parte "thought"
+    configurar(gm.home, "['chave' => 'AIza-TESTE', 'url' => 'http://127.0.0.1:8944/v1beta/models/{modelo}:generateContent']");
+    assert.deepEqual((await chamar(8946, 'ia-busca.php?acao=status')).j, { ligada: true, provedor: 'gemini', foto: true });
+    const g1 = await perguntar(8946, 'lamborghini');
+    assert.equal(g1.status, 200); assert.deepEqual(g1.j.buscas, ['pegassi']); assert.match(g1.j.resposta, /Pegassi/);
+    p = pedidos().at(-1);
+    assert.equal(p.uri, '/v1beta/models/gemini-3.1-flash-lite:generateContent');
+    assert.equal(p.cab['x-goog-api-key'], 'AIza-TESTE');
+    assert.match(p.corpo.systemInstruction.parts[0].text, /Ferrari → Grotti/);
+    assert.equal(p.corpo.contents[0].parts[0].text, '<pergunta>lamborghini</pergunta>');
+    assert.equal(p.corpo.generationConfig.responseMimeType, 'application/json');
+    // chave errada (o Gemini responde 400): não tenta os outros modelos e nunca devolve a chave
+    configurar(gm.home, "['provedor' => 'gemini', 'chave' => 'AIza-ERRADA', 'url' => 'http://127.0.0.1:8944/v1beta/models/{modelo}:generateContent']");
+    const n = pedidos().length;
+    const g2 = await perguntar(8946, 'outra coisa');
+    assert.equal(g2.status, 502); assert.ok(!JSON.stringify(g2.j).includes('AIza'));
+    assert.equal(pedidos().length, n + 1, 'chave errada: não tenta os outros modelos');
+  } finally { for (const x of procs) x.kill(); }
+});
+
+test('3.32 IA grátis: o botão diz para onde vai o texto; privacidade e ajuda falam dos serviços grátis', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  for (const x of ["cloudflare: 'IA da Cloudflare (Workers AI)'", "gemini: 'IA do Google (Gemini)'", "'ia-descansando'", "NOME_IA[iaOn]"]) assert.ok(app.includes(x), x);
+  const priv = readFileSync(new URL('../public/privacidade.html', import.meta.url), 'utf8');
+  assert.match(priv, /Cloudflare Workers AI/); assert.match(priv, /Google Gemini \(plano gratuito\)/);
+  assert.match(readFileSync(new URL('../src/dados/ajuda.ts', import.meta.url), 'utf8'), /Cloudflare ou Google Gemini/);
+  const php = readFileSync(new URL('../public/ia-busca.php', import.meta.url), 'utf8');
+  assert.ok(php.includes("'/ai/v1/chat/completions'") && php.includes('generativelanguage.googleapis.com/v1beta/models/'), 'endereços oficiais');
+});
+
+test('3.33 marcas com erro de digitação: porche, ferari, lamborgini viram a marca certa; palavras do mapa e nomes curtos não', async () => {
+  const b = await import('../src/busca.js');
+  const troca = (q, existe) => b.corrigirMarcas(b.normBusca(q), existe).texto;
+  assert.equal(troca('carro porche'), 'carro porsche');
+  assert.equal(troca('ferari vermelha'), 'ferrari vermelha');
+  assert.equal(troca('lamborgini'), 'lamborghini');
+  assert.equal(troca('mercedez'), 'mercedes');
+  assert.equal(troca('chevrolé'), 'chevrolet');
+  for (const q of ['fora do mapa', 'audio', 'onda', 'tela', 'porque', 'corveta', 'missao', 'ford', 'honda']) assert.equal(troca(q), b.normBusca(q), q);
+  assert.equal(troca('summer'), 'summer', 'primeira letra diferente');
+  assert.equal(troca('hammer', p => p === 'hammer'), 'hammer', 'palavra que existe no mapa nunca é trocada');
+  assert.deepEqual(b.prepararBusca('carro porche').corrigidas, [['porche', 'porsche']]);
+  assert.ok(!b.APELIDOS.find(g => g.includes('esportivo')).includes('esporte'), '"esportivo" (carro) não acha as atividades de esporte');
+  assert.equal(b.prepararBusca('carro porsche').corrigidas, undefined);
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes('prepararBusca(texto, p => vocabulario().has(p))'), 'a busca do site passa o vocabulário do mapa');
+});
+
+test('3.33 resposta direta: frases só com os dados (ponto, visual, veículo, grupo, marca) e texto para a voz', async () => {
+  const r = await import('../src/resposta.js');
+  assert.deepEqual(r.respostaPonto({ titulo: 'Revista', onde: 'Port Gellhorn · Kelly County', visual: { nome: 'Mullet platinado com undercut', personagem: null, tatuagem: false } }), {
+    titulo: 'Você libera “Mullet platinado com undercut” pegando uma revista de estilo em Port Gellhorn, Kelly County.',
+    detalhe: 'A fonte não diz se é do Jason ou da Lucia.',
+  });
+  assert.equal(r.respostaPonto({ titulo: 'R', onde: 'Key Lento', visual: { nome: 'Estilo de barba', personagem: 'Jason', tatuagem: false } }).detalhe, 'É um visual do Jason.');
+  assert.equal(r.respostaPonto({ titulo: 'R', onde: 'X', visual: { nome: 'Maquiagem', personagem: 'Lucia', tatuagem: false } }).detalhe, 'É um visual da Lucia.');
+  const casa = r.respostaPonto({ titulo: 'A casa do fantasma', onde: 'Lummox County', camada: 'Easter eggs', descricao: 'Depois dos fantasmas do farol de St. Andrews, volte às 22h. Outra frase.', feito: true });
+  assert.equal(casa.titulo, 'A casa do fantasma fica em Lummox County.');
+  assert.equal(casa.detalhe, 'Easter eggs. Depois dos fantasmas do farol de St. Andrews, volte às 22h. Você já marcou este como feito.');
+  assert.equal(r.primeiraFrase('An old lady yells. (texto da fonte, em inglês)'), '', 'inglês fica de fora da resposta falada');
+  assert.equal(r.primeiraFrase('Custa $8.000 no cofre. Depois.'), 'Custa $8.000 no cofre.');
+  assert.equal(r.primeiraFrase('x'.repeat(200)), '', 'frase longa demais fica de fora');
+  assert.deepEqual(r.respostaGrupo({ n: 167, busca: 'ester egg', camadas: [['Mistérios & easter eggs', 164], ['Acontecimentos', 3]], feitos: 12 }), {
+    titulo: 'Achei 167 pontos no mapa para “ester egg”.', detalhe: 'A maioria (164) é do tipo Mistérios & easter eggs. Você já marcou 12 de 167.',
+  });
+  assert.equal(r.respostaGrupo({ n: 5, busca: 'barba', camadas: [['Revista de estilo', 5]], feitos: 0 }).detalhe, 'Todos do tipo Revista de estilo.');
+  assert.equal(r.respostaGrupo({ n: 45, busca: 'x', camadas: [['A', 8], ['B', 8], ['C', 5]], feitos: 0 }).detalhe, 'Os tipos mais comuns: A (8) e B (8).');
+  assert.deepEqual(r.respostaMarca({ real: 'Porsche', gta: 'Pfister', digitado: 'porche', veiculos: 5, lugares: 16 }), {
+    titulo: 'Porsche não existe no GTA. A marca inspirada nela é a Pfister.',
+    detalhe: 'Entendi “porche” como Porsche. São 5 veículos no catálogo e 16 lugares marcados no mapa.',
+  });
+  assert.equal(r.respostaMarca({ real: 'Tesla', gta: 'Coil', veiculos: 2, lugares: 0 }).detalhe, 'São 2 veículos no catálogo; nenhum tem lugar fixo no mapa ainda.');
+  assert.equal(r.respostaVeiculo({ titulo: 'Pfister Comet', classe: 'Esportivos', pins: 3 }).detalhe, 'Tem lugar marcado em 3 pontos do mapa.');
+  assert.equal(r.respostaVeiculo({ titulo: 'Sedan', pins: 0 }).detalhe, 'Carro de trânsito: aparece andando pelas ruas, sem lugar fixo.');
+  assert.equal(r.paraFala('Achei “x” em Port Gellhorn · Kelly County.'), 'Achei x em Port Gellhorn, Kelly County.');
+  assert.equal(r.contagem(1234, 'ponto', 'pontos'), '1.234 pontos');
+});
+
+test('3.33 resposta direta na busca: cartão no topo, Mostrar os N no mapa, Ouvir com a voz do aparelho e ajuda', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  for (const x of ['data-resposta={resposta.tipo}', 'data-resposta-abrir', 'data-resposta-todos', 'onVerVarios={irNoMapaVarios}',
+    'data-ouvir', 'respostaDoGrupo(todos', "data-busca-marca={resposta.tipo === 'marca' ? '' : undefined}"])
+    assert.ok(app.includes(x), x);
+  const voz = readFileSync(new URL('../src/voz.ts', import.meta.url), 'utf8');
+  for (const x of ['new SpeechSynthesisUtterance(paraFala(texto))', "u.lang = 'pt-BR'", 'v.localService']) assert.ok(voz.includes(x), x);
+  assert.ok(app.indexOf('{resposta && (') < app.indexOf('{ehVisual && ('), 'a resposta vem antes do "Monte o visual"');
+  assert.match(readFileSync(new URL('../src/dados/ajuda.ts', import.meta.url), 'utf8'), /id: 'resposta', titulo: 'A busca responde/);
+});
+
+test('3.34 Onde estou?: só diz o lugar quando o nome lido existe no mapa e fica num lugar só', async () => {
+  const o = await import('../src/onde-estou.js');
+  const P = (id, titulo, endereco, x, y) => ({ id, titulo, endereco, coords: [x, y] });
+  const idx = o.indiceDeLugares([
+    P('a', 'Loja A', 'Thompson Ave, Ocean Beach, Vice Beach', 300, 500), P('b', 'Loja B', 'Thompson Ave, Ocean Beach, Vice Beach', 305, 520),
+    P('c', 'Bar C', 'Ocean Beach, Vice Beach', 310, 510), P('d', 'Posto', 'Route 1, Hamlet', 500, 900), P('e', 'Posto 2', 'Route 1, Ambrosia', 700, 300),
+    P('f', 'Vice City Mall', 'Downtown, Vice City', 400, 600), P('g', 'Ammu-Nation', 'Downtown, Vice City', 402, 602), P('h', 'Ammu-Nation', 'Hamlet', 520, 950),
+  ], [['Key Lento', [585, 1175], [[580, 1170], [590, 1180]]]]);
+  const r1 = o.acharLugar(['THOMPSON AVENUE', '12'], idx);
+  assert.equal(r1.tipo, 'certo'); assert.deepEqual(r1.ids, ['a', 'b']);
+  assert.equal(o.fraseDoLugar(r1).titulo, 'Você está na Thompson Ave, em Ocean Beach, Vice Beach.', 'placa por extenso = abreviação do mapa');
+  assert.equal(o.fraseDoLugar(o.acharLugar(['Vice City Mall'], idx)).titulo, 'Você está perto de Vice City Mall, em Downtown, Vice City.', 'nome de ponto único');
+  assert.equal(o.fraseDoLugar(o.acharLugar(['KEY LENTO'], idx)).titulo, 'Você está em Key Lento.', 'bairro do mapa');
+  const r4 = o.acharLugar(['ROUTE 1'], idx);
+  assert.equal(r4.tipo, 'varios'); assert.equal(r4.n, 2, 'a mesma rua em lugares longe um do outro: sem certeza');
+  assert.equal(o.acharLugar(['AMMU-NATION'], idx).tipo, 'varios', 'loja que se repete não diz qual é');
+  assert.equal(o.acharLugar(['VICE', 'BEACH', 'GAME OVER'], idx).tipo, 'nada', 'palavras soltas não dizem lugar');
+  assert.equal(o.acharLugar([], idx).tipo, 'nada');
+  assert.match(o.fraseDoLugar({ tipo: 'nada' }, ['XYZ'], 'uma praia.').detalhe, /A IA leu: “XYZ”, mas nenhum desses nomes está no mapa\. Ela viu: uma praia\./);
+  assert.equal(o.normLugar('S.W. 4th Street'), 's w 4th st');
+});
+
+test('3.34 Onde estou? no servidor: a IA só lê o print (Cloudflare e Gemini), limite próprio, cache e imagem conferida', async () => {
+  const { execFileSync, spawn } = await import('node:child_process');
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const zlib = await import('node:zlib');
+  const crypto = await import('node:crypto');
+  try { execFileSync('php', ['-v'], { stdio: 'ignore' }); } catch { return; }
+  // um PNG de verdade (20×20, pixels sorteados: cada chamada é um print diferente)
+  const png = () => {
+    const crc = b => { let c, t = []; for (let n = 0; n < 256; n++) { c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } let x = 0xffffffff; for (const v of b) x = t[(x ^ v) & 0xff] ^ (x >>> 8); return (x ^ 0xffffffff) >>> 0; };
+    const bloco = (tipo, dados) => { const l = Buffer.alloc(4); l.writeUInt32BE(dados.length); const td = Buffer.concat([Buffer.from(tipo), dados]); const c = Buffer.alloc(4); c.writeUInt32BE(crc(td)); return Buffer.concat([l, td, c]); };
+    const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(20, 0); ihdr.writeUInt32BE(20, 4); ihdr[8] = 8; ihdr[9] = 2;
+    const ruido = crypto.randomBytes(1200), linhas = []; for (let y = 0; y < 20; y++) { linhas.push(0); for (let i = 0; i < 60; i++) linhas.push(ruido[y * 60 + i]); }
+    return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), bloco('IHDR', ihdr), bloco('IDAT', zlib.deflateSync(Buffer.from(linhas))), bloco('IEND', Buffer.alloc(0))]).toString('base64');
+  };
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'ia334-'));
+  const novoSite = nome => {
+    const home = path.join(base, nome), site = path.join(home, 'public_html', 'mapa');
+    fs.mkdirSync(path.join(site, 'data'), { recursive: true });
+    fs.copyFileSync(new URL('../public/ia-busca.php', import.meta.url), path.join(site, 'ia-busca.php'));
+    fs.writeFileSync(path.join(site, 'data', 'vocabulario-ia.json'), '{}');
+    return { home, site };
+  };
+  const cf = novoSite('cf'), gm = novoSite('gm');
+  const falsa = path.join(base, 'falsa'); fs.mkdirSync(falsa);
+  fs.writeFileSync(path.join(falsa, 'r.php'), `<?php
+$corpo = json_decode(file_get_contents('php://input'), true);
+$todos = json_decode((string) @file_get_contents(__DIR__ . '/pedidos.json'), true) ?: [];
+$todos[] = ['uri' => $_SERVER['REQUEST_URI'], 'corpo' => $corpo];
+file_put_contents(__DIR__ . '/pedidos.json', json_encode($todos));
+header('Content-Type: application/json');
+$j = '{"textos": ["THOMPSON AVE", "<b>OCEAN</b> BEACH", "", "1", "2", "3", "4", "5", "6", "7"], "descricao": "rua com prédios <i>art déco</i>"}';
+if (strpos($_SERVER['REQUEST_URI'], ':generateContent') !== false) { echo json_encode(['candidates' => [['content' => ['parts' => [['text' => $j]]]]]]); exit; }
+echo json_encode(['choices' => [['message' => ['content' => $j]]]]);`);
+  const sobe = (dir, porta, rota) => spawn('php', ['-S', `127.0.0.1:${porta}`, '-t', dir, ...(rota ? [rota] : [])], { stdio: 'ignore' });
+  const procs = [sobe(falsa, 8947, path.join(falsa, 'r.php')), sobe(cf.site, 8948), sobe(gm.site, 8949)];
+  await new Promise(r => setTimeout(r, 800));
+  const pedidos = () => JSON.parse(fs.readFileSync(path.join(falsa, 'pedidos.json'), 'utf8'));
+  const chamar = async (porta, u, init) => { const r = await fetch(`http://127.0.0.1:${porta}/${u}`, init); return { status: r.status, j: await r.json().catch(() => null) }; };
+  const foto = (porta, imagem) => chamar(porta, 'ia-busca.php?acao=foto', { method: 'POST', body: JSON.stringify({ imagem }), headers: { 'content-type': 'application/json' } });
+  const configurar = (home, php) => fs.writeFileSync(path.join(home, 'o-corre-ia.php'), `<?php return ${php};`);
+  try {
+    configurar(cf.home, "['provedor' => 'cloudflare', 'conta' => 'abc123def456', 'chave' => 'CF', 'fotos_por_hora' => 2, 'url' => 'http://127.0.0.1:8947/client/v4/accounts/abc123def456/ai/v1/chat/completions']");
+    assert.deepEqual((await chamar(8948, 'ia-busca.php?acao=status')).j, { ligada: true, provedor: 'cloudflare', foto: true });
+    const b64 = png(), img = `data:image/png;base64,${b64}`;
+    const r1 = await foto(8948, img);
+    assert.equal(r1.status, 200);
+    assert.deepEqual(r1.j.textos, ['THOMPSON AVE', 'OCEAN BEACH', '1', '2', '3', '4', '5', '6'], 'sem HTML, sem vazio, no máximo 8');
+    assert.equal(r1.j.descricao, 'rua com prédios art déco');
+    const p = pedidos().at(-1);
+    assert.equal(p.corpo.model, '@cf/meta/llama-4-scout-17b-16e-instruct', 'modelo que enxerga imagem');
+    assert.match(p.corpo.messages[0].content, /Transcreva EXATAMENTE/);
+    assert.equal(p.corpo.messages[1].content[1].type, 'image_url');
+    assert.equal(p.corpo.messages[1].content[1].image_url.url, img, 'a imagem vai como chegou (já reduzida no aparelho)');
+    assert.ok(!JSON.stringify(p.corpo).includes('VOCABUL'), 'a foto não leva o vocabulário: a IA só lê');
+    const n = pedidos().length;
+    assert.equal((await foto(8948, img)).j.cache, true); assert.equal(pedidos().length, n, 'o mesmo print sai do cache');
+    assert.equal((await foto(8948, 'data:image/png;base64,AAAA')).status, 400, 'imagem pequena demais / inválida');
+    assert.equal((await foto(8948, 'data:text/html;base64,PGI+')).status, 400, 'só imagem');
+    assert.equal((await foto(8948, `data:image/jpeg;base64,${png()}`)).status, 400, 'o tipo tem de bater com o arquivo');
+    assert.equal((await foto(8948, `data:image/png;base64,${png()}`)).status, 200);
+    const r6 = await foto(8948, `data:image/png;base64,${png()}`);
+    assert.equal(r6.status, 429); assert.equal(r6.j.erro, 'limite-por-hora', 'limite de prints por hora, separado das perguntas');
+    assert.ok(!fs.readdirSync(path.join(cf.site, 'ia-dados', 'cache')).some(f => fs.readFileSync(path.join(cf.site, 'ia-dados', 'cache', f), 'utf8').includes('base64')), 'a imagem não fica guardada');
+    // Gemini: a imagem vai como inlineData
+    configurar(gm.home, "['provedor' => 'gemini', 'chave' => 'AIza-T', 'url' => 'http://127.0.0.1:8947/v1beta/models/{modelo}:generateContent']");
+    const g = await foto(8949, img);
+    assert.equal(g.status, 200); assert.equal(g.j.textos[0], 'THOMPSON AVE');
+    const pg = pedidos().at(-1).corpo;
+    assert.equal(pg.contents[0].parts[0].inlineData.mimeType, 'image/png'); assert.equal(pg.contents[0].parts[0].inlineData.data, b64);
+    // desligar as fotos no arquivo de configuração
+    configurar(gm.home, "['provedor' => 'gemini', 'chave' => 'AIza-T', 'foto' => false]");
+    assert.deepEqual((await chamar(8949, 'ia-busca.php?acao=status')).j, { ligada: true, provedor: 'gemini', foto: false });
+    assert.equal((await foto(8949, img)).status, 404);
+  } finally { for (const x of procs) x.kill(); }
+});
+
+test('3.34 Onde estou? no site: câmera na busca só com a IA que enxerga, imagem reduzida no aparelho, privacidade e ajuda', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  for (const x of ['data-onde-estou-busca', 'const comFoto = fotoOn && !!onFoto', "...(fotoIa.foto ? [{ id: 'onde'", "{modal === 'onde' && <OndeEstouModal"]) assert.ok(app.includes(x), x);
+  const tela = readFileSync(new URL('../src/telas/onde-estou.tsx', import.meta.url), 'utf8');
+  for (const x of ["c.toDataURL('image/jpeg', q)", '1280 / Math.max', "fetchComPrazo('ia-busca.php?acao=foto'", 'acharLugar(textos, indice)', "addEventListener('paste'"]) assert.ok(tela.includes(x), x);
+  assert.match(readFileSync(new URL('../public/privacidade.html', import.meta.url), 'utf8'), /Onde estou\?.*pelo print/);
+  assert.match(readFileSync(new URL('../src/dados/ajuda.ts', import.meta.url), 'utf8'), /id: 'onde-estou'/);
 });

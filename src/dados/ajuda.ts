@@ -357,13 +357,48 @@ export const SECOES_AJUDA: SecaoAjuda[] = [
       },
       {
         id: 'busca', titulo: 'Como funciona a busca?',
-        texto: 'Digite do seu jeito: as palavras podem vir em qualquer ordem, sem acento e no plural. Apelidos e nomes em inglês também valem (OVNI, pé grande, carro de ouro, Miami, ATM), e o bairro também (“cofre vice beach”). Errou uma letra? O mapa mostra o que tiver o nome parecido. Atalho no computador: tecla **/**.',
+        texto: 'Digite do seu jeito: as palavras podem vir em qualquer ordem, sem acento e no plural. Apelidos e nomes em inglês também valem (OVNI, pé grande, carro de ouro, Miami, ATM, cabelo platinado), e o bairro também (“cofre vice beach”). Errou uma letra? O mapa mostra o que tiver o nome parecido. Nenhum ponto tem todas as palavras? A busca tira a que está travando e avisa qual foi. Marca da vida real também vale: “ferrari” acha os carros da **Grotti**, a marca do jogo inspirada nela, e “carro clássico”, “conversível” e “picape” acham pelo tipo. Atalho no computador: tecla **/**.',
         busca: 'procurar pesquisar encontrar buscar',
+      },
+      {
+        id: 'resposta', titulo: 'A busca responde: onde fica, quantos tem e Ouvir',
+        intro: 'No topo da busca aparece uma resposta numa frase, escrita com os dados do mapa (nada é adivinhado):',
+        lista: [
+          ['Um ponto só', '“cabelo platinado” → onde fica a revista de estilo que libera o mullet platinado (Port Gellhorn) e se é do Jason ou da Lucia. **Ver no mapa** abre o ponto.'],
+          ['Marca da vida real', '“carro porche” → “Porsche não existe no GTA. A marca inspirada nela é a Pfister”. Vale com erro de digitação: porche, ferari, lamborgini, mercedez.'],
+          ['Muitos pontos', '“easter egg” → “Achei N pontos no mapa”, de que tipo são e quantos você já marcou. **Mostrar os N no mapa** acende todos.'],
+          ['Ouvir', 'lê a resposta em voz alta com a voz do seu próprio aparelho. Tocando de novo, para. Não gasta nada e o texto não sai do aparelho quando ele tem voz em português instalada.'],
+        ],
+        texto: 'Sem som no Ouvir? O botão avisa o motivo: navegador sem voz instalada (no computador com Linux é comum; no celular costuma funcionar) ou volume baixo. No iPhone, tire do modo silencioso.',
+        busca: 'resposta onde fica onde encontrar quantos ouvir audio voz falar ler em voz alta sem som mudo porsche porche erro digitacao',
       },
       {
         id: 'novidades', titulo: 'A aba Novidades',
         texto: 'É tudo o que entrou no mapa desde as suas visitas anteriores: pontos e veículos (as bases são conferidas 4 vezes por dia). Quando tem novidade, o site avisa ao abrir. O mapa mostra só o que é novo e a lista fica do lado. Abriu a ficha, ela sai da aba; **Já vi todas** limpa de uma vez. Nada sai do seu aparelho.',
         busca: 'novo novos pontos recentes atualizacao',
+      },
+      {
+        id: 'visual', titulo: 'Monte o visual: cabelo, barba, maquiagem e tatuagem',
+        intro: 'Cortes de cabelo, barbas, maquiagens e tatuagens são liberados pelas **revistas de estilo** espalhadas pelo mapa: pegou a revista, o estilo fica liberado. Em Ferramentas › **Monte o visual** estão todos:',
+        lista: [
+          ['Jason ou Lucia', 'de quem é cada estilo. Barba e bigode são do Jason; maquiagem, da Lucia. Quando a fonte não diz de quem é, aparece assim.'],
+          ['Tipo', 'cabelo, barba e bigode, maquiagem ou tatuagem.'],
+          ['Só o que falta', 'esconde o que você já pegou.'],
+          ['Ver no mapa', 'leva até a revista; “Ver os N no mapa” mostra todas as do filtro.'],
+        ],
+        texto: 'A busca também entende: “cabelo platinado”, “barba do jason”, “maquiagem da lucia”, “tatuagem de caveira”. Link direto: **#visual** (ou #visual/jason, #visual/lucia).',
+        busca: 'visual look cabelo platinado loiro barba bigode cavanhaque maquiagem tatuagem revista de estilo corte penteado jason lucia',
+      },
+      {
+        id: 'onde-estou', titulo: 'Onde estou? (pelo print do jogo)',
+        intro: 'Quando a IA do site está ligada, aparece uma câmera na busca (e em Ferramentas). Mande um print da tela do jogo:',
+        lista: [
+          ['A IA lê', 'as placas de rua, o nome do bairro na tela e os letreiros. Ela não adivinha o lugar.'],
+          ['O mapa confere', 'se o nome lido existe no mapa. Só aí diz “Você está na Thompson Ave, em Ocean Beach”, com **Ver no mapa** e **Marcar “Estou aqui”**.'],
+          ['Sem certeza', 'se o nome aparece em vários lugares, mostra todos; se não achou nome nenhum, diz isso e pede outro print.'],
+        ],
+        texto: 'Funciona melhor com placa de rua ou nome do lugar na tela. A imagem é reduzida no seu aparelho (sem GPS nem dados da foto) e não fica guardada. Tem limite de prints por hora e por dia.',
+        busca: 'onde estou foto print imagem camera localizar onde eu to perdido placa rua',
       },
       {
         id: 'fotos', titulo: 'Achar um lugar pela foto',
@@ -385,6 +420,7 @@ export const SECOES_AJUDA: SecaoAjuda[] = [
           ['Comparar com amigo', 'um link que mostra o que só um ou só o outro achou.'],
           ['Mapa de calor', 'pinta o mapa onde mais falta coisa: quanto mais quente, mais itens faltando.'],
           ['Explorar por fotos', 'as fotos do jogo dos lugares e veículos.'],
+          ['Monte o visual', 'todos os cortes, barbas, maquiagens e tatuagens das revistas de estilo, do Jason e da Lucia.'],
           ['Criar marcador pessoal', 'um pin só seu, com nome, cor e nota (no computador).'],
           ['Segunda tela', 'deixa a tela acesa e os pins maiores, para usar ao lado da TV.'],
           ['Esconder os pins', 'mostra só o mapa, sem nenhum pin (no computador).'],
@@ -446,6 +482,11 @@ export const SECOES_AJUDA: SecaoAjuda[] = [
         id: 'versao', titulo: 'Qual versão do site estou usando?',
         texto: '{versao} A versão só muda quando o site ganha funções novas; os pontos são atualizados todo dia. O número também aparece no rodapé do painel Camadas.',
         busca: 'versao atualizacao numero',
+      },
+      {
+        id: 'ia', titulo: 'O que é o “Perguntar à IA” da busca?',
+        texto: 'Quando ligado no site, aparece na busca para perguntas que ela não entende sozinha. Tocando nele, só o texto da pergunta vai para um serviço de IA gratuito (o botão diz qual: Cloudflare ou Google Gemini), que traduz o pedido para o que existe no mapa; quem acha os pontos é a própria busca, então ela não inventa lugar nem item. Tem limite de perguntas por hora e por dia, e pergunta repetida não gasta de novo. Se a cota grátis do dia acabar, a busca normal continua funcionando. Não escreva dados pessoais na busca.',
+        busca: 'ia inteligencia artificial perguntar gemini cloudflare chat gratis',
       },
       {
         id: 'acessos', titulo: 'O que é o número de acessos?',

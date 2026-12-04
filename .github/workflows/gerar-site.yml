@@ -84,6 +84,7 @@ jobs:
           done
           ls dist/assets/*.js dist/assets/*.css > /dev/null
           if grep -q "seu-dominio" dist/index.html dist/sitemap.xml; then echo "Endereço do site não configurado"; exit 1; fi
+          if ls -a dist | grep -q '^\.limpeza'; then echo "O resultado da limpeza não pode ir no zip"; exit 1; fi
           echo "Páginas do guia: $(find dist/guia -name index.html | wc -l)"
 
       - name: Montar o zip

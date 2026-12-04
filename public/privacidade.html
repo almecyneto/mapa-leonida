@@ -65,6 +65,27 @@
   misturado com um código sorteado que muda todo dia. Esse resumo não permite descobrir o IP e é apagado depois. No seu navegador fica só o último
   total visto (para mostrar o número na hora). O servidor também soma quantos acessos houve em cada dia (só o número do dia, sem nada sobre quem acessou).</p>
 
+  <h2>IA na busca (quando estiver ligada)</h2>
+  <p>Quando a busca não entende uma pergunta, pode aparecer o botão “Perguntar à IA”. Só se você tocar nele, o texto da pergunta vai do nosso
+  servidor para um serviço de IA, que devolve as palavras para procurar no mapa. O próprio botão diz qual serviço está em uso. Não vai seu nome,
+  e-mail, IP, progresso nem nada além do texto que você digitou: por isso, não escreva dados pessoais na busca.</p>
+  <ul>
+    <li><strong>Cloudflare Workers AI</strong>: a Cloudflare usa o texto só para responder; não guarda nem treina IA com ele.</li>
+    <li><strong>Google Gemini (plano gratuito)</strong>: o Google pode usar o texto para melhorar os produtos e a IA dele, e pessoas treinadas
+    podem lê-lo (separado da nossa conta). Valem as regras de privacidade do Google.</li>
+    <li><strong>Anthropic (Claude)</strong>: valem as regras de privacidade da Anthropic.</li>
+  </ul>
+  <p>No nosso servidor fica só a resposta, guardada por até 30 dias para a mesma pergunta não ser feita de novo, ligada a um resumo (hash) da
+  pergunta, e um contador para limitar quantas perguntas cada aparelho faz por hora (o mesmo resumo do IP com o navegador do contador de
+  acessos, que muda todo dia e é apagado depois de 1 hora). Sem o botão, nada é enviado.</p>
+
+  <h2>“Onde estou?” pelo print (quando estiver ligado)</h2>
+  <p>Se você mandar um print em “Onde estou?”, a imagem é reduzida no seu próprio aparelho antes de sair dele: isso tira a localização GPS
+  e os outros dados da foto. Depois ela vai do nosso servidor para o mesmo serviço de IA da busca (o aviso na janela diz qual), que só lê
+  os textos da imagem (placas, nomes de lugares). Nós não guardamos a imagem: no nosso servidor fica só o que a IA leu, por até 30 dias,
+  ligado a um resumo (hash) da imagem, para o mesmo print não ser lido de novo. Prefira print da tela do jogo, sem pessoas nem nada pessoal.
+  Quem compara o que foi lido com o mapa é o próprio site, no seu aparelho.</p>
+
   <h2>Seus direitos</h2>
   <p>Você pode apagar o seu código do servidor pelo próprio site, a qualquer momento, ou pedir ajuda mandando mensagem para o contato acima (Instagram).
   Para levar uma cópia do progresso, use “Exportar progresso” (arquivo JSON). Respondemos em até 15 dias.</p>

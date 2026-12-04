@@ -3837,7 +3837,22 @@
   "you get $500.": "você ganha $500.",
   "you get a trespassing call.": "você recebe uma ligação de invasão de propriedade.",
   "Übermacht Cypher with a white, blue and red track livery.": "Übermacht Cypher com pintura de pista branca, azul e vermelha.",
-  "Übermacht FCR 1000 with an unusual gold frame and extra-thick tires.": "Übermacht FCR 1000 com quadro dourado incomum e pneus extragrossos."
+  "Übermacht FCR 1000 with an unusual gold frame and extra-thick tires.": "Übermacht FCR 1000 com quadro dourado incomum e pneus extragrossos.",
+  "A hairstyle from a style magazine (Jason), in Bayside.": "Um penteado de revista de estilo (Jason), em Bayside.",
+  "A tattoo design from a style magazine, in Lummox County.": "Um desenho de tatuagem de revista de estilo, em Lummox County.",
+  "Part of the pet cemetery easter egg: spot the black cat in Grayson several times (7-10 PM, at the Pay 'n' Spray, the bike shop or the bait store), sleeping a few days between sightings;": "Faz parte do easter egg do cemitério de bichos: veja o gato preto em Grayson várias vezes (das 19h às 22h, no Pay 'n' Spray, na loja de bicicletas ou na loja de iscas), dormindo alguns dias entre uma vez e outra; aí a loja abandonada abre.",
+  "then the abandoned shop opens.": "",
+  "A style from a style magazine, in Ocean Beach.": "Um estilo de revista de estilo, em Ocean Beach.",
+  "On the rooftop of the Annabelle skyscraper: enter from the side of the building on Thompson Avenue, through a white door that leads to the elevator.": "No terraço do arranha-céu Annabelle: entre pela lateral do prédio, na Thompson Avenue, por uma porta branca que leva ao elevador.",
+  "A style from a style magazine, in La Perle.": "Um estilo de revista de estilo, em La Perle.",
+  "A style from a style magazine, in Port Gellhorn.": "Um estilo de revista de estilo, em Port Gellhorn.",
+  "A tattoo design from a style magazine, in Ambrosia.": "Um desenho de tatuagem de revista de estilo, em Ambrosia.",
+  "A style from a style magazine, in Tequesta.": "Um estilo de revista de estilo, em Tequesta.",
+  "On the hotel's terrace level, on an elevated wooden platform.": "No andar do terraço do hotel, numa plataforma de madeira elevada.",
+  "A style from a style magazine, in Southside.": "Um estilo de revista de estilo, em Southside.",
+  "A style from a style magazine, in Vice Beach.": "Um estilo de revista de estilo, em Vice Beach.",
+  "On the roof of the Emerald Hotel by the pool: go in the front entrance and take the elevator to the roof.": "No terraço do Emerald Hotel, perto da piscina: entre pela frente e pegue o elevador até o terraço.",
+  "A style from a style magazine, in Little Cuba.": "Um estilo de revista de estilo, em Little Cuba."
  },
  "nomes": {
   "#NoFlushers Flyer (toilet)": "Panfleto #NoFlushers (privada)",
@@ -5935,6 +5950,17 @@
   "coquette 1964": "Invetero Coquette '64",
   "Übermacht '85 Sentinel": "Übermacht Sentinel '85",
   "Übermacht Apoc (Mandy's house)": "Übermacht Apoc (casa da Mandy)",
-  "Übermacht Cypher (track livery)": "Übermacht Cypher (pintura de pista)"
+  "Übermacht Cypher (track livery)": "Übermacht Cypher (pintura de pista)",
+  "Styling Magazine: Rainbow Leopard Buzz Cut": "Revista de estilo: raspado de oncinha arco-íris",
+  "Tattoo Magazine: Zombie Deer": "Revista de tatuagem: cervo zumbi",
+  "Styling Magazine: Spiky Bun & Framing": "Revista de estilo: coque espetado com mechas soltas",
+  "Styling Magazine: Rose High Twin Buns": "Revista de estilo: coques altos duplos rosa",
+  "Styling Magazine: Platinum Undercut Mullet": "Revista de estilo: mullet platinado com undercut",
+  "Tattoo Magazine: Men From Mars / Women From Venus": "Revista de tatuagem: Homens São de Marte, Mulheres São de Vênus",
+  "Styling Magazine: Hipster Mustache": "Revista de estilo: bigode hipster",
+  "Styling Magazine: Green & Red Shards Buzz Cut": "Revista de estilo: raspado com estilhaços verde e vermelho",
+  "Tattoo Magazine: Fairyland Forest Gnome": "Revista de tatuagem: gnomo da floresta encantada",
+  "Styling Magazine: Blonde-Brown Side Part Curtains": "Revista de estilo: cortininha loiro-castanha repartida de lado",
+  "Styling Magazine: 80s Pop Shimmer": "Revista de estilo: brilho pop anos 80"
  }
 }

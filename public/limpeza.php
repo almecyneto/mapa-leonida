@@ -9,7 +9,7 @@
  * está na lista. Roda uma vez por versão; nas outras visitas só lê um arquivinho e para.
  *
  * NUNCA mexe em:
- *   contador-dados/ e progresso-dados/  (os acessos e o progresso salvo dos jogadores)
+ *   contador-dados/ e progresso-dados/  (os acessos e o progresso salvo dos jogadores) e ia-dados/ (limites e cache da IA)
  *   .well-known/, cgi-bin/, error_log, .user.ini, php.ini e arquivos de verificação do Google (googleXXXX.html)
  *   atalhos (links) e o que estiver fora desta pasta
  *   arquivo mexido nos últimos 10 minutos (pode ser um envio ou uma extração em andamento): fica para a próxima visita
@@ -46,7 +46,7 @@ if (!function_exists('o_corre_limpar')) {
       flock($trava, LOCK_UN); fclose($trava); return;
     }
 
-    $protegidas = array('contador-dados', 'progresso-dados', '.well-known', 'cgi-bin');
+    $protegidas = array('contador-dados', 'progresso-dados', 'ia-dados', '.well-known', 'cgi-bin');
     $nomesProtegidos = array('error_log', '.user.ini', 'php.ini', '.limpeza-feita', '.limpeza-trava');
     $agora = time();
     $apagar = array(); $esperar = 0; $total = 0;

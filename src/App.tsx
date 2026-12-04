@@ -31,7 +31,11 @@ import { REGIOES } from './dados/regioes';
 import { ICONE_DA_CAMADA, CAMADAS_DE_CARRO, IconeTipo, type TipoIcone } from './dados/tipos-de-pin';
 import { ORDEM_TIPOS, TIPOS_ATIVACAO, ehVeiculo, rotuloTipo, subtituloDe } from './fontes/guias-rotulos.js';
 import type { GuiaInteracao, TipoAtivacao } from './fontes/guias';
-import { bateBusca, buscaParecida, indiceBusca, notaBusca, prepararBusca, vocabularioDe, type Consulta } from './busca.js';
+import { bateBusca, buscaParecida, buscaSemUma, indiceBusca, notaBusca, normBusca, prepararBusca, vocabularioDe, type Consulta } from './busca.js';
+import { respostaGrupo, respostaMarca, respostaPonto, respostaVeiculo } from './resposta.js';
+import { AVISO_VOZ, ehIphone, falar, pararDeFalar, vozDisponivel, type ProblemaVoz } from './voz';
+import { PERSONAGENS_VISUAL, TIPOS_VISUAL, buscaDeVisual, personagemNaBusca, termosVisual, tipoNaBusca, visualDe, type PersonagemVisual, type TipoVisual } from './dados/visuais.js';
+import { CORES, MARCAS_REAIS, marcaRealNaBusca } from './dados/marcas.js';
 import { CHAVE_NOVOS, CHAVE_VISTOS_ANTIGA, atualizarNovos, dispensarNovos, lerEstado, ordenarNovos, serializar, type EstadoNovos } from './novos.js';
 import { CODIGO_KEY, codigoDoLink, codigoValido, gerarCodigo, mascararCodigo, normalizarCodigo } from './codigo-salvo.js';
 import { createPortal } from 'react-dom';
@@ -39,7 +43,7 @@ import type { ComponentType, CSSProperties, HTMLAttributes, MouseEvent as RMouse
 // Ícones Lucide. No seu projeto use o pacote oficial:
 //   import { Search, Eye, EyeOff, ... } from 'lucide-react'   (type Icon = LucideIcon)
 import {
-  LuSearch as Search, LuEye as Eye, LuEyeOff as EyeOff, LuTrophy as Trophy, LuFileJson as FileJson, LuDownload as Download, LuX as X, LuEllipsis as MoreHorizontal, LuCheck as Check, LuPlus as Plus, LuMinus as Minus, LuRotateCcw as RotateCcw, LuChevronDown as ChevronDown, LuMapPin as MapPin, LuClock as Clock, LuCloudSun as CloudSun, LuUser as User, LuGift as Gift, LuShuffle as Shuffle, LuBanknote as Banknote, LuGem as Gem, LuPlane as Plane, LuSprayCan as SprayCan, LuPackage as Package, LuBird as Bird, LuCar as Car, LuSailboat as Sailboat, LuRadar as Radar, LuCassetteTape as CassetteTape, LuFootprints as Footprints, LuHouse as House, LuCrosshair as Crosshair, LuWrench as Wrench, LuSparkles as Sparkles, LuDrama as Drama, LuWalletCards as WalletCards, LuBriefcase as Briefcase, LuMic as Mic, LuSpline as Spline, LuWind as Wind, LuGauge as Gauge, LuTimer as Timer, LuBike as Bike, LuContainer as Container, LuFlagTriangleRight as FlagTriangleRight, LuWaves as Waves, LuSwords as Swords, LuTarget as Target, LuVolleyball as Volleyball, LuStore as Store, LuPawPrint as PawPrint, LuClapperboard as Clapperboard, LuPuzzle as Puzzle, LuFish as Fish, LuGhost as Ghost, LuAnchor as Anchor, LuBuilding2 as Building2, LuShirt as Shirt, LuBoxes as Boxes, LuActivity as Activity, LuFilterX as FilterX, LuZap as Zap, LuGamepad2 as Gamepad2, LuSiren as Siren, LuHandshake as Handshake, LuUserX as UserX, LuSandwich as Sandwich, LuWine as Wine, LuScale as Scale, LuLandmark as Landmark, LuHandCoins as HandCoins, LuTruck as Truck, LuVault as Vault, LuMonitor as Monitor, LuDoorClosed as DoorClosed, LuFlaskConical as FlaskConical, LuCoins as Coins, LuSword as Sword, LuShield as Shield, LuWatch as Watch, LuOrbit as Orbit, LuNewspaper as Newspaper, LuBookOpen as BookOpen, LuMusic as Music, LuCompass as Compass, LuShip as Ship, LuShovel as Shovel, LuCamera as Camera, LuShapes as Shapes, LuSignpost as Signpost, LuSparkle as Sparkle, LuRabbit as Rabbit, LuDog as Dog, LuTurtle as Turtle, LuBug as Bug, LuCarFront as CarFront, LuClipboardList as ClipboardList, LuPaintBucket as PaintBucket, LuFuel as Fuel, LuDroplets as Droplets, LuPlugZap as PlugZap, LuWarehouse as Warehouse, LuKeyRound as KeyRound, LuBus as Bus, LuTrainFront as TrainFront, LuCreditCard as CreditCard, LuDumbbell as Dumbbell, LuPartyPopper as PartyPopper, LuTreePalm as TreePalm, LuRecycle as Recycle, LuScissors as Scissors, LuPenTool as PenTool, LuSmartphone as Smartphone, LuUtensilsCrossed as UtensilsCrossed, LuCoffee as Coffee, LuBeer as Beer, LuPizza as Pizza, LuCircleDot as CircleDot, LuGoal as Goal, LuDices as Dices, LuFlower2 as Flower2, LuUmbrella as Umbrella, LuFan as Fan, LuHourglass as Hourglass, LuRocket as Rocket, LuFocus as Focus, LuMove as Move, LuDatabase as Database, LuImage as ImageIcon, LuCloudOff as CloudOff, LuCloud as Cloud, LuRefreshCw as RefreshCw, LuPencilLine as PencilLine, LuTrendingUp as TrendingUp, LuLocateFixed as LocateFixed, LuMap as MapIcon, LuTrash2 as Trash2, LuLock as Lock, LuListChecks as ListChecks, LuMousePointer2 as MousePointer2, LuInfo as Info, LuArrowRight as ArrowRight, LuMegaphone as Megaphone, LuHeart as Heart, LuQrCode as QrCode, LuLayoutGrid as LayoutGrid, LuEgg as Egg, LuZoomIn as ZoomIn, LuZoomOut as ZoomOut, LuLayers as Layers, LuChevronUp as ChevronUp, LuImageOff as ImageOff, LuListOrdered as ListOrdered, LuEraser as Eraser, LuNotebookPen as NotebookPen, LuMapPinPlus as MapPinPlus, LuRoute as Route, LuUsers as Users, LuMonitorSmartphone as MonitorSmartphone, LuStar as Star, LuLightbulb as Lightbulb, LuCircleHelp as CircleHelp, LuLink as LinkIcon, LuTriangleAlert as TriangleAlert, LuMedal as Medal, LuAward as Award, LuCircle as CircleIcon, LuCircleCheck as CircleCheck, LuPencil as Pencil, LuChevronRight as ChevronRight, LuCrown as Crown, LuChevronLeft as ChevronLeft, LuMaximize2 as Maximize2, LuArrowUp as ArrowUp, LuArrowDown as ArrowDown, LuScanLine as ScanLine, LuCalendar as Calendar, LuBookMarked as BookMarked, LuMapPinned as MapPinned, LuCircleX as CircleX, LuClipboardPen as ClipboardPen, LuListTree as ListTree, LuBuilding as Building, LuSkull as Skull, LuHospital as Hospital, LuShieldAlert as ShieldAlert, LuChefHat as ChefHat, LuShieldEllipsis as ShieldEllipsis, LuBriefcaseBusiness as BriefcaseBusiness, LuMailOpen as MailOpen, LuFlame as Flame, LuExternalLink as ExternalLink, LuLanguages as Languages,
+  LuSearch as Search, LuEye as Eye, LuEyeOff as EyeOff, LuTrophy as Trophy, LuFileJson as FileJson, LuDownload as Download, LuX as X, LuEllipsis as MoreHorizontal, LuCheck as Check, LuPlus as Plus, LuMinus as Minus, LuRotateCcw as RotateCcw, LuChevronDown as ChevronDown, LuMapPin as MapPin, LuClock as Clock, LuCloudSun as CloudSun, LuUser as User, LuGift as Gift, LuShuffle as Shuffle, LuBanknote as Banknote, LuGem as Gem, LuPlane as Plane, LuSprayCan as SprayCan, LuPackage as Package, LuBird as Bird, LuCar as Car, LuSailboat as Sailboat, LuRadar as Radar, LuCassetteTape as CassetteTape, LuFootprints as Footprints, LuHouse as House, LuCrosshair as Crosshair, LuWrench as Wrench, LuSparkles as Sparkles, LuDrama as Drama, LuWalletCards as WalletCards, LuBriefcase as Briefcase, LuMic as Mic, LuSpline as Spline, LuWind as Wind, LuGauge as Gauge, LuTimer as Timer, LuBike as Bike, LuContainer as Container, LuFlagTriangleRight as FlagTriangleRight, LuWaves as Waves, LuSwords as Swords, LuTarget as Target, LuVolleyball as Volleyball, LuStore as Store, LuPawPrint as PawPrint, LuClapperboard as Clapperboard, LuPuzzle as Puzzle, LuFish as Fish, LuGhost as Ghost, LuAnchor as Anchor, LuBuilding2 as Building2, LuShirt as Shirt, LuBoxes as Boxes, LuActivity as Activity, LuFilterX as FilterX, LuZap as Zap, LuGamepad2 as Gamepad2, LuSiren as Siren, LuHandshake as Handshake, LuUserX as UserX, LuSandwich as Sandwich, LuWine as Wine, LuScale as Scale, LuLandmark as Landmark, LuHandCoins as HandCoins, LuTruck as Truck, LuVault as Vault, LuMonitor as Monitor, LuDoorClosed as DoorClosed, LuFlaskConical as FlaskConical, LuCoins as Coins, LuSword as Sword, LuShield as Shield, LuWatch as Watch, LuOrbit as Orbit, LuNewspaper as Newspaper, LuBookOpen as BookOpen, LuMusic as Music, LuCompass as Compass, LuShip as Ship, LuShovel as Shovel, LuCamera as Camera, LuShapes as Shapes, LuSignpost as Signpost, LuSparkle as Sparkle, LuRabbit as Rabbit, LuDog as Dog, LuTurtle as Turtle, LuBug as Bug, LuCarFront as CarFront, LuClipboardList as ClipboardList, LuPaintBucket as PaintBucket, LuFuel as Fuel, LuDroplets as Droplets, LuPlugZap as PlugZap, LuWarehouse as Warehouse, LuKeyRound as KeyRound, LuBus as Bus, LuTrainFront as TrainFront, LuCreditCard as CreditCard, LuDumbbell as Dumbbell, LuPartyPopper as PartyPopper, LuTreePalm as TreePalm, LuRecycle as Recycle, LuScissors as Scissors, LuPenTool as PenTool, LuSmartphone as Smartphone, LuUtensilsCrossed as UtensilsCrossed, LuCoffee as Coffee, LuBeer as Beer, LuPizza as Pizza, LuCircleDot as CircleDot, LuGoal as Goal, LuDices as Dices, LuFlower2 as Flower2, LuUmbrella as Umbrella, LuFan as Fan, LuHourglass as Hourglass, LuRocket as Rocket, LuFocus as Focus, LuMove as Move, LuDatabase as Database, LuImage as ImageIcon, LuCloudOff as CloudOff, LuCloud as Cloud, LuRefreshCw as RefreshCw, LuPencilLine as PencilLine, LuTrendingUp as TrendingUp, LuLocateFixed as LocateFixed, LuMap as MapIcon, LuTrash2 as Trash2, LuLock as Lock, LuListChecks as ListChecks, LuMousePointer2 as MousePointer2, LuInfo as Info, LuArrowRight as ArrowRight, LuMegaphone as Megaphone, LuHeart as Heart, LuQrCode as QrCode, LuLayoutGrid as LayoutGrid, LuEgg as Egg, LuZoomIn as ZoomIn, LuZoomOut as ZoomOut, LuLayers as Layers, LuChevronUp as ChevronUp, LuImageOff as ImageOff, LuListOrdered as ListOrdered, LuEraser as Eraser, LuNotebookPen as NotebookPen, LuMapPinPlus as MapPinPlus, LuRoute as Route, LuUsers as Users, LuMonitorSmartphone as MonitorSmartphone, LuStar as Star, LuLightbulb as Lightbulb, LuCircleHelp as CircleHelp, LuLink as LinkIcon, LuTriangleAlert as TriangleAlert, LuMedal as Medal, LuAward as Award, LuCircle as CircleIcon, LuCircleCheck as CircleCheck, LuPencil as Pencil, LuChevronRight as ChevronRight, LuCrown as Crown, LuChevronLeft as ChevronLeft, LuMaximize2 as Maximize2, LuArrowUp as ArrowUp, LuArrowDown as ArrowDown, LuScanLine as ScanLine, LuCalendar as Calendar, LuBookMarked as BookMarked, LuMapPinned as MapPinned, LuCircleX as CircleX, LuClipboardPen as ClipboardPen, LuListTree as ListTree, LuBuilding as Building, LuSkull as Skull, LuHospital as Hospital, LuShieldAlert as ShieldAlert, LuChefHat as ChefHat, LuShieldEllipsis as ShieldEllipsis, LuBriefcaseBusiness as BriefcaseBusiness, LuMailOpen as MailOpen, LuFlame as Flame, LuExternalLink as ExternalLink, LuLanguages as Languages, LuVolume2 as Volume2, LuSquare as Square,
 } from 'react-icons/lu';
 import type { IconType } from 'react-icons';
 import { CLASSES_VEICULO, VEICULOS_BASE, VEICULOS_FONTE } from './veiculos-base';
@@ -1250,6 +1254,7 @@ export function setDataset(list: MapMarker[]) {
   gerarPendentes();
   SEARCH_INDEX = new Map(list.map(m => [m.id,
     indiceBusca([m.title, m.tituloOriginal ?? '', REGION[m.region].label, bairroDe(m), CATEGORY[m.category].label, SUB[m.subcategory].label, m.description, m.collection ?? '',
+      termosVisual(visualDe(m)), // 3.30: o que a revista de estilo libera (cabelo, barba…) e para quem
       ...Object.values(m.ficha ?? {}).flatMap(v => (typeof v === 'string' ? [v] : Array.isArray(v) ? v : []))])]));
   VOCAB = null;
 }
@@ -1258,10 +1263,14 @@ let VOCAB: Set<string> | null = null;
 const vocabulario = () => (VOCAB ??= vocabularioDe([...SEARCH_INDEX.values(), ...VEIC_INDEX.values()]));
 /** A busca do jeito que o mapa e a lista usam: se nada bate, tenta as palavras parecidas que existem no mapa. */
 export function consultaDe(texto: string): Consulta | null {
-  const c = prepararBusca(texto);
+  const c = prepararBusca(texto, p => vocabulario().has(p)); // 3.33: "porche" vira "porsche" (palavra do mapa nunca é trocada)
   if (!c) return null;
-  const algum = markersData.some(m => bateBusca(c, SEARCH_INDEX.get(m.id) ?? '')) || veiculosData.some(m => bateBusca(c, VEIC_INDEX.get(m.id) ?? ''));
-  return algum ? c : buscaParecida(c, vocabulario()) ?? c;
+  const contar = (x: Consulta) => markersData.filter(m => bateBusca(x, SEARCH_INDEX.get(m.id) ?? '')).length + veiculosData.filter(m => bateBusca(x, VEIC_INDEX.get(m.id) ?? '')).length;
+  if (contar(c) > 0) return c;
+  const parecida = buscaParecida(c, vocabulario());
+  if (parecida && contar(parecida) > 0) return parecida;
+  // 3.30: "quase lá": tira a palavra que trava (ex.: "jason" num estilo que a fonte não diz de quem é) e avisa
+  return buscaSemUma(c, contar) ?? parecida ?? c;
 }
 setDataset(DEFAULT_MARKERS);
 
@@ -1299,11 +1308,16 @@ function comFichaDoJogo(list: MapMarker[]): MapMarker[] {
     return { ...v, ficha };
   });
 }
+/** 3.31: "clássico"/"antigo" pelo ano do modelo (na ficha ou no nome, como "Dominator (1965)"): antes de 1990. */
+export function termosDeEpoca(m: Pick<MapMarker, 'title' | 'ficha'>): string {
+  const ano = Number((`${m.ficha?.era ?? ''} ${m.title}`.match(/\b(19[0-9]{2}|20[0-2][0-9])/) ?? [])[1] ?? 0);
+  return ano && ano < 1990 ? 'classico' : '';
+}
 export function setVeiculos(list0: MapMarker[]) {
   const list = comFichaDoJogo(list0);
   veiculosData = list;
   VEICULO = Object.fromEntries(list.map(m => [m.id, m]));
-  VEIC_INDEX = new Map(list.map(m => [m.id, indiceBusca([m.title, 'veiculo', ...Object.values(m.ficha ?? {}).flatMap(v => (typeof v === 'string' ? [v] : Array.isArray(v) ? v : []))])]));
+  VEIC_INDEX = new Map(list.map(m => [m.id, indiceBusca([m.title, 'veiculo', termosDeEpoca(m), ...Object.values(m.ficha ?? {}).flatMap(v => (typeof v === 'string' ? [v] : Array.isArray(v) ? v : []))])]));
   VOCAB = null;
 }
 setVeiculos(DEFAULT_VEICULOS);
@@ -2661,9 +2675,53 @@ function highlight(text: string, q: string): ReactNode {
 }
 
 type SearchHit = { kind: 'marker'; m: MapMarker } | { kind: 'custom'; c: CustomMarker };
+/*
+ * 3.31: IA na busca (public/ia-busca.php). Só aparece se o servidor tiver a chave; só pergunta quando a pessoa toca em
+ * "Perguntar à IA". A IA devolve palavras para procurar; quem acha os pontos é a busca do site (nada inventado).
+ * 3.32: IAs gratuitas (Cloudflare Workers AI, Google Gemini). O status diz qual serviço está ligado, e o botão mostra
+ * para quem vai o texto. '' = desligada.
+ */
+/* 3.34: o status diz também se a IA enxerga foto ("Onde estou?"). */
+export interface StatusIa { provedor: string; foto: boolean }
+let iaStatus: Promise<StatusIa> | null = null;
+export const statusIa = () => (iaStatus ??= fetchComPrazo('ia-busca.php?acao=status', 4000, { cache: 'no-store' })
+  .then(r => (r.ok ? r.json() : null))
+  .then(j => (j?.ligada ? { provedor: typeof j.provedor === 'string' && j.provedor ? j.provedor : 'ia', foto: !!j.foto } : { provedor: '', foto: false }))
+  .catch(() => ({ provedor: '', foto: false })));
+export const iaLigada = () => statusIa().then(x => x.provedor);
+/** Para quem vai o texto da pergunta, como aparece no botão (e na página de privacidade). */
+export const NOME_IA: Record<string, string> = {
+  cloudflare: 'IA da Cloudflare (Workers AI)',
+  gemini: 'IA do Google (Gemini)',
+  anthropic: 'IA da Anthropic (Claude)',
+};
+type RespostaIa = { q: string; estado: 'pensando' | 'pronto' | 'erro'; buscas?: string[]; resposta?: string; erro?: string };
+async function perguntarIa(q: string): Promise<{ buscas: string[]; resposta: string }> {
+  const r = await fetchComPrazo('ia-busca.php', 25000, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q }), cache: 'no-store' });
+  const j = await r.json().catch(() => null);
+  if (!r.ok || !j) throw new Error(j?.erro ?? 'ia-indisponivel');
+  return { buscas: Array.isArray(j.buscas) ? j.buscas.filter((x: unknown) => typeof x === 'string').slice(0, 3) : [], resposta: typeof j.resposta === 'string' ? j.resposta : '' };
+}
+export const ERRO_IA: Record<string, string> = {
+  'limite-por-hora': 'Você já fez muitas perguntas à IA nesta hora. Tente de novo mais tarde.',
+  'limite-do-dia': 'A IA já respondeu o máximo de perguntas de hoje no site. Volte amanhã.',
+  'ia-descansando': 'A IA grátis chegou no limite por agora. Tente de novo daqui a alguns minutos; a busca normal continua funcionando.',
+};
+/** 3.30: "Libera cabelo · Jason" (ou "· a fonte não diz de quem") para as revistas de estilo. */
+export function rotuloVisual(m: MapMarker): string {
+  const v = visualDe(m);
+  if (!v) return '';
+  return `Libera ${TIPOS_VISUAL[v.tipo].nome.toLowerCase()}${v.personagem ? ` · ${PERSONAGENS_VISUAL[v.personagem]}` : v.tipo === 'tatuagem' ? '' : ' · a fonte não diz de quem'}`;
+}
 interface SearchBoxProps {
   query: string; setQuery(q: string): void; onPick(hit: SearchHit): void; completed: Set<string>;
   customMarkers: CustomMarker[]; inputRef: RefObject<HTMLInputElement | null>; isMobile: boolean; dataVersion: number;
+  /** 3.30: abre "Monte o visual" (com o personagem e o tipo que a busca citou) */
+  onVisual?: (filtro: { personagem?: PersonagemVisual | null; tipo?: TipoVisual | null }) => void;
+  /** 3.33: "Mostrar os N no mapa" da resposta direta */
+  onVerVarios?: (ids: string[]) => void;
+  /** 3.34: "Onde estou?" pelo print do jogo (só aparece se a IA do servidor enxerga imagem) */
+  onFoto?: () => void;
 }
 /** O desenho do pin em miniatura (lista da busca, ficha): mesmo tipo e cor do mapa. */
 /** Ícone do ponto nas listas, na busca e na ficha (3.26: o mesmo pin do mapa, formato da família + desenho do tipo). */
@@ -2675,24 +2733,170 @@ function IconeDoPin({ m, size = 28, cheio }: { m: MapMarker; cor?: string; size?
     </span>
   );
 }
-function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef, isMobile, dataVersion }: SearchBoxProps) {
+/*
+ * 3.33: Ouvir. Lê a resposta com a voz do próprio aparelho (src/voz.ts): de graça, sem chave e sem gastar a cota da IA.
+ * 3.33.1: o som não saía em vários aparelhos; agora espera as vozes, contorna as manias do Chrome e avisa quando não sai.
+ */
+export function BotaoOuvir({ texto }: { texto: string }) {
+  const [estado, setEstado] = useState<'parado' | 'preparando' | 'falando'>('parado');
+  const [aviso, setAviso] = useState<ProblemaVoz | null>(null);
+  const pode = vozDisponivel();
+  useEffect(() => { if (pode) window.speechSynthesis.getVoices(); }, [pode]); // o Chrome começa a carregar as vozes aqui
+  useEffect(() => { setAviso(null); setEstado(e => { if (e !== 'parado') pararDeFalar(); return 'parado'; }); }, [texto]);
+  useEffect(() => () => pararDeFalar(), []);
+  if (!pode) return null;
+  const tocar = () => {
+    if (estado !== 'parado') { pararDeFalar(); setEstado('parado'); return; }
+    setAviso(null); setEstado('preparando');
+    falar(texto, {
+      comecar: () => setEstado('falando'),
+      terminar: () => setEstado('parado'),
+      problema: p => { setEstado('parado'); setAviso(p); },
+    });
+  };
+  return (
+    <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+      <button onClick={tocar} aria-pressed={estado !== 'parado'} data-ouvir={estado}
+        className={cx('inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/15 bg-white/[.05] px-3 text-[13px] font-bold text-[#F4F2FF] transition hover:bg-white/10', FOCUS)}>
+        {estado === 'parado' ? <Volume2 size={15} /> : <Square size={14} />}
+        {estado === 'parado' ? 'Ouvir' : estado === 'preparando' ? 'Preparando…' : 'Parar'}
+      </button>
+      {aviso && <small className="basis-full text-[12px] leading-snug text-[#FFD84D]" role="status" data-ouvir-aviso={aviso}>{AVISO_VOZ[aviso]}</small>}
+      {estado === 'falando' && ehIphone() && <small className="basis-full text-[12px] leading-snug text-[#9A98BE]">Sem som? Tire o iPhone do modo silencioso.</small>}
+    </span>
+  );
+}
+/** 3.33: a resposta direta do topo da busca (uma frase escrita com os dados do mapa). */
+interface RespostaBusca {
+  tipo: 'ponto' | 'veiculo' | 'grupo' | 'marca';
+  titulo: string; detalhe: string; cor: string;
+  /** "Ver no mapa": abre este ponto */
+  abrir?: SearchHit;
+  /** "Mostrar os N no mapa" */
+  ids?: string[];
+}
+const comLugar = (ms: MapMarker[]) => [...new Set(ms.filter(m => !m.semLocal && !m.pendente && Array.isArray(m.coordinates)).map(m => m.id))];
+function respostaDoPonto(m: MapMarker, completed: Set<string>): RespostaBusca {
+  if (m.semLocal) {
+    const ps = pinsDoVeiculo(m.id), op = ps.length ? null : ondeProcurar(m);
+    const f = respostaVeiculo({ titulo: m.title, classe: String(m.ficha?.classe ?? ''), pins: ps.length, ondeProcurar: op?.texto ?? null });
+    return { tipo: 'veiculo', ...f, cor: FAMILIA.veiculos.cor, abrir: { kind: 'marker', m }, ids: comLugar(ps.length ? ps : op?.pins ?? []) };
+  }
+  const v = visualDe(m);
+  const f = respostaPonto({
+    titulo: m.title, onde: ondeFica(m), camada: SUB[m.subcategory]?.label, descricao: v ? '' : descricaoDoPin(m), feito: completed.has(m.id),
+    visual: v ? { nome: v.nome, personagem: v.personagem ? PERSONAGENS_VISUAL[v.personagem] : null, tatuagem: v.tipo === 'tatuagem' } : null,
+  });
+  return { tipo: 'ponto', ...f, cor: familiaDoPin(m).cor, abrir: { kind: 'marker', m } };
+}
+function respostaDoGrupo(ms: MapMarker[], busca: string, completed: Set<string>): RespostaBusca {
+  const porSub = new Map<string, number>(), porCat = new Map<string, number>(), porFam = new Map<string, number>();
+  for (const m of ms) {
+    porSub.set(m.subcategory, (porSub.get(m.subcategory) ?? 0) + 1);
+    porCat.set(m.category, (porCat.get(m.category) ?? 0) + 1);
+    const f = familiaDoPin(m).cor; porFam.set(f, (porFam.get(f) ?? 0) + 1);
+  }
+  const camadas: [string, number][] = porSub.size === 1
+    ? [[SUB[ms[0].subcategory]?.label ?? '', ms.length]]
+    : [...porCat].map(([c, n]): [string, number] => [CATEGORY[c as CategoryId]?.label ?? c, n]).sort((a, b) => b[1] - a[1]);
+  const f = respostaGrupo({ n: ms.length, busca, camadas, feitos: ms.filter(m => completed.has(m.id)).length });
+  return { tipo: 'grupo', ...f, cor: [...porFam].sort((a, b) => b[1] - a[1])[0]?.[0] ?? COR_MARCA, ids: comLugar(ms) };
+}
+function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef, isMobile, dataVersion, onVisual, onVerVarios, onFoto }: SearchBoxProps) {
   const [open, setOpen] = useState(false);
   const [idx, setIdx] = useState(0);
   const boxRef = useRef<HTMLDivElement>(null);
   const q = norm(query.trim());
   const consulta = useMemo(() => consultaDe(query), [query, dataVersion]); // eslint-disable-line react-hooks/exhaustive-deps
+  // 3.33: todos os pontos que batem (a lista mostra 8; a resposta direta conta todos)
+  const todos = useMemo(() => (consulta ? markersData.filter(m => bateBusca(consulta, SEARCH_INDEX.get(m.id) ?? '')) : []), [consulta, dataVersion]); // eslint-disable-line react-hooks/exhaustive-deps
   const results = useMemo<SearchHit[]>(() => {
     if (!consulta) return [];
     const nota = (m: MapMarker) => notaBusca(consulta, m.title, `${SUB[m.subcategory]?.label ?? ''} ${m.tituloOriginal ?? ''}`);
     const porNota = (a: MapMarker, b: MapMarker) => nota(b) - nota(a) || a.title.localeCompare(b.title, 'pt-BR', { numeric: true });
-    const ms = markersData.filter(m => bateBusca(consulta, SEARCH_INDEX.get(m.id) ?? '')).sort(porNota).slice(0, 8)
+    const ms = [...todos].sort(porNota).slice(0, 8)
       .map(m => ({ kind: 'marker' as const, m }));
     const vs = veiculosData.filter(m => bateBusca(consulta, VEIC_INDEX.get(m.id) ?? '')).sort(porNota).slice(0, 6)
       .map(m => ({ kind: 'marker' as const, m }));
     const cs = customMarkers.filter(c => bateBusca(consulta, indiceBusca([c.title, c.note]))).slice(0, 4).map(c => ({ kind: 'custom' as const, c }));
     return [...ms, ...vs, ...cs];
-  }, [consulta, customMarkers, dataVersion]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [consulta, todos, customMarkers, dataVersion]); // eslint-disable-line react-hooks/exhaustive-deps
+  // 3.31: IA (só se o servidor tiver a chave)
+  const [iaOn, setIaOn] = useState('');
+  const [fotoOn, setFotoOn] = useState(false);
+  const [ia, setIa] = useState<RespostaIa | null>(null);
+  useEffect(() => { let vivo = true; statusIa().then(v => { if (vivo) { setIaOn(v.provedor); setFotoOn(v.foto); } }); return () => { vivo = false; }; }, []);
+  const comFoto = fotoOn && !!onFoto;
+  useEffect(() => { if (ia && ia.q !== query) setIa(null); }, [query]); // eslint-disable-line react-hooks/exhaustive-deps
+  const perguntar = () => {
+    const pergunta = query.trim();
+    if (!pergunta || ia?.estado === 'pensando') return;
+    setIa({ q: query, estado: 'pensando' });
+    perguntarIa(pergunta)
+      .then(r => setIa(atual => (atual?.q === query ? { q: query, estado: 'pronto', ...r } : atual)))
+      .catch((e: Error) => setIa(atual => (atual?.q === query ? { q: query, estado: 'erro', erro: ERRO_IA[e.message] ?? 'A IA não respondeu agora. Tente de novo daqui a pouco.' } : atual)));
+  };
+  const iaAchou = useMemo<{ hits: SearchHit[]; pontos: MapMarker[]; busca: string }>(() => {
+    if (ia?.estado !== 'pronto' || !ia.buscas?.length) return { hits: [], pontos: [], busca: '' };
+    const vistos = new Set<string>(), out: SearchHit[] = [];
+    // 3.33: a resposta é da primeira busca da IA que acha algo (a mais certeira); a lista mostra as de todas
+    let pontos: MapMarker[] = [], busca = '';
+    for (const b of ia.buscas) {
+      const c = consultaDe(b);
+      if (!c) continue;
+      const nota = (m: MapMarker) => notaBusca(c, m.title, `${SUB[m.subcategory]?.label ?? ''} ${m.tituloOriginal ?? ''}`);
+      const doMapa = markersData.filter(m => bateBusca(c, SEARCH_INDEX.get(m.id) ?? ''));
+      if (!busca && doMapa.length) { pontos = doMapa; busca = b; }
+      const achados = [...doMapa, ...veiculosData.filter(m => bateBusca(c, VEIC_INDEX.get(m.id) ?? ''))]
+        .sort((x, y) => nota(y) - nota(x)).slice(0, 8);
+      for (const m of achados) if (!vistos.has(m.id)) { vistos.add(m.id); out.push({ kind: 'marker', m }); }
+    }
+    return { hits: out.slice(0, 14), pontos, busca };
+  }, [ia, dataVersion]); // eslint-disable-line react-hooks/exhaustive-deps
+  const daIa = iaAchou.hits;
+  const comIa = ia?.estado === 'pronto';
+  const lista = comIa ? daIa : results;
   const parecidas = consulta?.parecida ? [...new Set(consulta.clausulas.flatMap(c => c.parecidas ?? []))].slice(0, 3) : [];
+  // 3.30: a busca entende visual (cabelo, barba, maquiagem, tatuagem) e mostra a resposta no topo
+  const palavras = useMemo(() => normBusca(query).split(' ').filter(Boolean), [query]);
+  const ehVisual = !!onVisual && (buscaDeVisual(palavras) || results.some(h => h.kind === 'marker' && h.m.subcategory === 'revista-estilo'));
+  const quemBusca = personagemNaBusca(palavras), tipoBusca = tipoNaBusca(palavras);
+  const semPersonagem = !!consulta?.sem?.some(t => t === 'jason' || t === 'lucia');
+  // 3.31: marca da vida real ("ferrari") e cor ("vermelha"): a busca explica em vez de sumir com tudo
+  const marca = useMemo(() => marcaRealNaBusca(consulta?.texto ?? normBusca(query)), [consulta, query]);
+  const daMarca = marca ? veiculosData.filter(v => normBusca(String(v.ficha?.fabricante ?? '')) === marca.gta) : [];
+  const semCor = !!consulta?.sem?.some(t => CORES.has(t));
+  /*
+   * 3.33: resposta direta no topo. Um ponto só (ou um nome que bate certinho) → onde fica; marca da vida real → a do
+   * jogo; 3 pontos ou mais → quantos e de que tipo, com "Mostrar os N no mapa". Tudo dos dados: nada é adivinhado.
+   */
+  const resposta = useMemo<RespostaBusca | null>(() => {
+    if (comIa) {
+      if (iaAchou.pontos.length === 1) return respostaDoPonto(iaAchou.pontos[0], completed);
+      if (iaAchou.pontos.length >= 2) return respostaDoGrupo(iaAchou.pontos, iaAchou.busca, completed);
+      const m = daIa[0]?.kind === 'marker' ? daIa[0].m : null; // só veículo do catálogo
+      return m && daIa.length === 1 ? respostaDoPonto(m, completed) : null;
+    }
+    if (!consulta) return null;
+    if (marca) {
+      const gta = daMarca[0] ? String(daMarca[0].ficha?.fabricante) : marca.gta;
+      const lugares = comLugar(daMarca.flatMap(v => pinsDoVeiculo(v.id)));
+      const nomes = MARCAS_REAIS.find(([g]) => g === marca.gta)?.[2] ?? [];
+      const digitado = consulta.corrigidas?.find(([, certa]) => nomes.includes(certa))?.[0] ?? null; // "porche" → Porsche
+      const f = respostaMarca({ real: marca.real, gta, digitado, veiculos: daMarca.length, lugares: lugares.length });
+      return { tipo: 'marca', ...f, cor: FAMILIA.veiculos.cor, ids: lugares };
+    }
+    const candidatos = results.flatMap(h => (h.kind === 'marker' ? [h.m] : []));
+    if (!candidatos.length) return null;
+    if (candidatos.length === 1 && todos.length <= 1) return respostaDoPonto(candidatos[0], completed);
+    // um nome que bate certinho com um só título ("casa do fantasma") também é um ponto só
+    const nota = (m: MapMarker) => notaBusca(consulta, m.title, `${SUB[m.subcategory]?.label ?? ''} ${m.tituloOriginal ?? ''}`);
+    const notas = candidatos.map(m => [nota(m), m] as const).sort((a, b) => b[0] - a[0]);
+    if (notas[0][0] >= 120 && (notas[1]?.[0] ?? 0) < 120) return respostaDoPonto(notas[0][1], completed);
+    if (todos.length >= 3) return respostaDoGrupo(todos, query.trim(), completed);
+    return null;
+  }, [comIa, iaAchou, daIa, consulta, marca, daMarca, results, todos, completed, query]);
+  const verVarios = (ids: string[]) => { setOpen(false); if (isMobile) inputRef.current?.blur(); onVerVarios?.(ids); };
   useEffect(() => setIdx(0), [q]);
   useEffect(() => {
     const close = (e: PointerEvent) => { if (!boxRef.current?.contains(e.target as Node)) setOpen(false); };
@@ -2702,28 +2906,101 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
   const hitId = (h: SearchHit) => (h.kind === 'marker' ? h.m.id : h.c.id);
   const pick = (h: SearchHit) => { setOpen(false); if (isMobile) inputRef.current?.blur(); onPick(h); };
   const showList = open && !!q;
+  // 3.33: no celular a lista usa a largura da tela (a resposta direta precisa de espaço), logo abaixo da busca
+  const topoLista = showList && isMobile ? Math.round((inputRef.current?.getBoundingClientRect().bottom ?? 56) + 8) : 0;
   return (
     <div ref={boxRef} className="relative mx-auto w-full max-w-[560px]" role="search">
       <Search size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#C4C2E0]" />
       <input ref={inputRef} type="search" value={query} placeholder={isMobile ? 'Buscar em Leonida…' : 'O que você procura em Leonida?'}
         role="combobox" aria-expanded={showList} aria-controls="search-results" aria-autocomplete="list"
-        aria-activedescendant={showList && results[idx] ? `res-${hitId(results[idx])}` : undefined} aria-label="Buscar no mapa"
+        aria-activedescendant={showList && lista[idx] ? `res-${hitId(lista[idx])}` : undefined} aria-label="Buscar no mapa"
         onChange={e => { setQuery(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)}
         onKeyDown={e => {
-          if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setIdx(i => (results.length ? (i + 1) % results.length : 0)); }
-          else if (e.key === 'ArrowUp') { e.preventDefault(); setIdx(i => (results.length ? (i - 1 + results.length) % results.length : 0)); }
-          else if (e.key === 'Enter') { e.preventDefault(); if (results[idx]) pick(results[idx]); }
+          if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setIdx(i => (lista.length ? (i + 1) % lista.length : 0)); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); setIdx(i => (lista.length ? (i - 1 + lista.length) % lista.length : 0)); }
+          else if (e.key === 'Enter') { e.preventDefault(); if (lista[idx]) pick(lista[idx]); }
           else if (e.key === 'Escape') { e.stopPropagation(); if (showList) setOpen(false); else if (query) setQuery(''); else inputRef.current?.blur(); }
         }}
-        className="h-11 w-full appearance-none rounded-xl border border-white/10 bg-[#070913]/55 pl-11 pr-12 text-base text-[#F4F2FF] placeholder:text-[#9A98BE] focus:border-[#00F0FF]/60 focus:shadow-[0_0_0_3px_rgba(0,240,255,.18)] focus:outline-none [&::-webkit-search-cancel-button]:hidden" />
+        className={cx('h-11 w-full appearance-none rounded-xl border border-white/10 bg-[#070913]/55 pl-11 text-base text-[#F4F2FF] placeholder:text-[#9A98BE] focus:border-[#00F0FF]/60 focus:shadow-[0_0_0_3px_rgba(0,240,255,.18)] focus:outline-none [&::-webkit-search-cancel-button]:hidden', comFoto && (query || !isMobile) ? 'pr-20' : 'pr-12')} />
+      {comFoto && (
+        <button aria-label="Onde estou? Mande um print do jogo" title="Onde estou? (pelo print do jogo)" onClick={() => { setOpen(false); onFoto?.(); }} data-onde-estou-busca
+          className={cx('absolute top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-[#C4C2E0] hover:bg-white/10 hover:text-[#F4F2FF]', query || !isMobile ? 'right-10' : 'right-2', FOCUS)}><Camera size={17} /></button>
+      )}
       {query
         ? <button aria-label="Limpar busca" onClick={() => { setQuery(''); inputRef.current?.focus(); }} className={cx('absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-[#C4C2E0] hover:bg-white/10', FOCUS)}><X size={16} /></button>
         : <kbd className="absolute right-2.5 top-1/2 hidden h-6 w-6 -translate-y-1/2 place-items-center rounded-md border border-[#272B4D] text-[13px] text-[#9A98BE] sm:grid">/</kbd>}
       {showList && (
-        <div id="search-results" role="listbox" className="vidro thin-scroll absolute inset-x-0 top-[52px] z-50 max-h-[min(440px,60vh)] overflow-auto rounded-2xl p-1.5" style={{ background: 'rgba(13,15,32,.94)' }}>
-          {results.length === 0 && <p className="m-0 p-3.5 text-[#C4C2E0]">Nada encontrado para “{query.trim()}”.</p>}
-          {results.length > 0 && parecidas.length > 0 && <p className="m-0 px-2.5 pb-1 pt-1.5 text-[13px] text-[#9A98BE]" data-busca-parecida>Mostrando resultados parecidos com <b className="text-[#F4F2FF]">{parecidas.join(', ')}</b></p>}
-          {results.map((h, i) => {
+        <div id="search-results" role="listbox" className={cx('vidro thin-scroll z-50 overflow-auto rounded-2xl p-1.5', isMobile ? 'fixed inset-x-2.5' : 'absolute inset-x-0 top-[52px] max-h-[min(440px,60vh)]')}
+          style={isMobile ? { background: 'rgba(13,15,32,.96)', top: topoLista, maxHeight: `calc(100dvh - ${topoLista + 96}px)` } : { background: 'rgba(13,15,32,.94)' }}>
+          {resposta && (
+            <div className="mb-1.5 rounded-xl border px-3 py-2.5" style={{ borderColor: `${resposta.cor}70`, background: `${resposta.cor}17` }}
+              data-resposta={resposta.tipo} data-busca-marca={resposta.tipo === 'marca' ? '' : undefined} data-ia-resposta={comIa ? '' : undefined}>
+              {comIa && (
+                <div className="mb-1.5 flex items-start gap-2 text-[13px] leading-snug text-[#C4C2E0]">
+                  <Sparkles size={16} className="mt-px shrink-0 text-[#FFD84D]" />
+                  <p className="m-0 min-w-0 flex-1"><b className="text-[#F4F2FF]">A IA entendeu: </b>{ia?.resposta || 'procurei o que o mapa tem de parecido.'}</p>
+                  <button onClick={() => setIa(null)} className={cx('shrink-0 text-[12.5px] font-bold text-[#9A98BE] underline-offset-4 hover:text-[#F4F2FF] hover:underline', FOCUS)} data-ia-voltar>Voltar</button>
+                </div>
+              )}
+              <div className="flex items-start gap-2.5">
+                {resposta.abrir?.kind === 'marker'
+                  ? <IconeDoPin m={resposta.abrir.m} size={30} />
+                  : resposta.tipo === 'marca' ? <Car size={20} className="mt-0.5 shrink-0" style={{ color: resposta.cor }} /> : <MapPinned size={20} className="mt-0.5 shrink-0" style={{ color: resposta.cor }} />}
+                <div className="min-w-0 flex-1">
+                  <p className="m-0 text-[14.5px] font-bold leading-snug text-[#F4F2FF]" data-resposta-titulo>{resposta.titulo}</p>
+                  {resposta.detalhe && <p className="m-0 mt-0.5 text-[13px] leading-snug text-[#C4C2E0]" data-resposta-detalhe>{resposta.detalhe}</p>}
+                </div>
+              </div>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {resposta.abrir && (
+                  <button onClick={() => pick(resposta.abrir as SearchHit)} data-resposta-abrir
+                    className={cx('inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-[13px] font-extrabold text-[#0B0B18] transition hover:brightness-110', FOCUS)} style={{ background: resposta.cor }}>
+                    <MapPin size={15} />{resposta.tipo === 'veiculo' ? 'Ver o veículo' : 'Ver no mapa'}
+                  </button>
+                )}
+                {resposta.ids && resposta.ids.length > (resposta.abrir ? 1 : 0) && (
+                  <button onClick={() => verVarios(resposta.ids as string[])} data-resposta-todos
+                    className={cx('inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-[13px] font-extrabold transition', FOCUS,
+                      resposta.abrir ? 'border border-white/15 bg-white/[.05] text-[#F4F2FF] hover:bg-white/10' : 'text-[#0B0B18] hover:brightness-110')}
+                    style={resposta.abrir ? undefined : { background: resposta.cor }}>
+                    <MapPinned size={15} />{resposta.ids.length === 1 ? 'Ver no mapa' : `Mostrar os ${resposta.ids.length.toLocaleString('pt-BR')} no mapa`}
+                  </button>
+                )}
+                <BotaoOuvir texto={`${comIa && ia?.resposta ? `${ia.resposta} ` : ''}${resposta.titulo} ${resposta.detalhe}`} />
+              </div>
+            </div>
+          )}
+          {ehVisual && (
+            <button onClick={() => { setOpen(false); onVisual?.({ personagem: quemBusca, tipo: tipoBusca }); }} data-busca-visual
+              className="mb-1 flex w-full items-center gap-3 rounded-xl border border-[#B15CFF]/40 bg-[#B15CFF]/[.1] px-3 py-2.5 text-left hover:bg-[#B15CFF]/[.16]">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#B15CFF]/20 text-[#D9B3FF]"><Scissors size={18} /></span>
+              <span className="min-w-0 flex-1">
+                <b className="block text-[14.5px]">Monte o visual{quemBusca ? ` do ${PERSONAGENS_VISUAL[quemBusca]}` : ''}{tipoBusca ? `: ${TIPOS_VISUAL[tipoBusca].plural}` : ''}</b>
+                {!resposta && <small className="block text-[12.5px] leading-snug text-[#C4C2E0]">Cortes, barbas, maquiagens e tatuagens são liberados pelas revistas de estilo. Pegue a revista no mapa para liberar.</small>}
+              </span>
+              <ChevronRight size={16} className="shrink-0 text-[#9A98BE]" />
+            </button>
+          )}
+          {comIa && !resposta && (
+            <div className="mb-1 flex items-start gap-3 rounded-xl border border-[#FFD84D]/40 bg-[#FFD84D]/[.08] px-3 py-2.5" data-ia-resposta>
+              <Sparkles size={18} className="mt-0.5 shrink-0 text-[#FFD84D]" />
+              <p className="m-0 min-w-0 flex-1 text-[13.5px] leading-snug text-[#C4C2E0]">
+                <b className="text-[#F4F2FF]">A IA entendeu: </b>{ia?.resposta || 'procurei o que o mapa tem de parecido.'}
+                {daIa.length === 0 && <span className="block pt-1 text-[#9A98BE]">O mapa não tem nada disso ainda.</span>}
+              </p>
+              <button onClick={() => setIa(null)} className={cx('shrink-0 text-[12.5px] font-bold text-[#9A98BE] underline-offset-4 hover:text-[#F4F2FF] hover:underline', FOCUS)} data-ia-voltar>Voltar</button>
+            </div>
+          )}
+          {ia?.estado === 'erro' && <p className="m-0 mb-1 rounded-xl border border-white/10 px-3 py-2.5 text-[13.5px] text-[#C4C2E0]" data-ia-erro>{ia.erro}</p>}
+          {!comIa && results.length > 0 && consulta?.sem?.length ? (
+            <p className="m-0 px-2.5 pb-1 pt-1.5 text-[13px] leading-snug text-[#9A98BE]" data-busca-quase>
+              Nenhum ponto tem todas as palavras. Mostrando sem <b className="text-[#F4F2FF]">{consulta.sem.map(t => `“${t}”`).join(', ')}</b>
+              {semPersonagem && ehVisual ? ': a fonte não diz de quem é este estilo.' : semCor ? ': o catálogo não guarda a cor dos veículos.' : '.'}
+            </p>
+          ) : null}
+          {!comIa && results.length === 0 && <p className="m-0 p-3.5 text-[#C4C2E0]">Nada encontrado para “{query.trim()}”.</p>}
+          {!comIa && results.length > 0 && parecidas.length > 0 && <p className="m-0 px-2.5 pb-1 pt-1.5 text-[13px] text-[#9A98BE]" data-busca-parecida>Mostrando resultados parecidos com <b className="text-[#F4F2FF]">{parecidas.join(', ')}</b></p>}
+          {lista.map((h, i) => {
             const id = hitId(h), color = h.kind === 'marker' ? CATEGORY[h.m.category].color : h.c.color;
             return (
               <button key={id} id={`res-${id}`} role="option" aria-selected={i === idx} tabIndex={-1} onMouseEnter={() => setIdx(i)} onClick={() => pick(h)}
@@ -2734,13 +3011,24 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
                 <span className="min-w-0 flex-1">
                   <b className="block truncate text-[15px] font-semibold">{highlight(h.kind === 'marker' ? h.m.title : h.c.title, q)}</b>
                   <small className="block truncate text-[13px] text-[#C4C2E0]">
-                    {h.kind === 'marker' ? (h.m.semLocal ? `Catálogo de veículos · ${String(h.m.ficha?.classe ?? '')}` : `${ondeFica(h.m)} · ${subtituloDoPin(h.m) || SUB[h.m.subcategory].label}`) : 'Meu marcador'}
+                    {h.kind === 'marker' ? (h.m.semLocal ? `Catálogo de veículos · ${String(h.m.ficha?.classe ?? '')}` : `${ondeFica(h.m)} · ${rotuloVisual(h.m) || subtituloDoPin(h.m) || SUB[h.m.subcategory].label}`) : 'Meu marcador'}
                   </small>
                 </span>
                 {h.kind === 'marker' && completed.has(h.m.id) && <Check size={16} className="text-[#00F0FF]" />}
               </button>
             );
           })}
+          {!!iaOn && !comIa && query.trim().length >= 3 && (
+            <button onClick={perguntar} disabled={ia?.estado === 'pensando'} data-perguntar-ia
+              className={cx('mt-1 flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition disabled:opacity-70', FOCUS,
+                results.length === 0 ? 'border-[#FFD84D]/45 bg-[#FFD84D]/[.08] hover:bg-[#FFD84D]/[.14]' : 'border-white/10 hover:bg-white/5')}>
+              <Sparkles size={17} className="shrink-0 text-[#FFD84D]" />
+              <span className="min-w-0 flex-1">
+                <b className="block text-[14px]">{ia?.estado === 'pensando' ? 'A IA está pensando…' : results.length === 0 ? 'Perguntar à IA' : 'Não era isso? Perguntar à IA'}</b>
+                <small className="block text-[12px] leading-snug text-[#9A98BE]">Ela traduz a pergunta para o que existe no mapa. Só o texto vai para a {NOME_IA[iaOn] ?? 'IA'}; não escreva dados pessoais.</small>
+              </span>
+            </button>
+          )}
         </div>
       )}
     </div>
@@ -5387,6 +5675,8 @@ interface DrawerProps {
   editor?: { onEdit(): void; onMove?: () => void; onDelete(): void };
   /** 3.26: o que já foi feito (progresso do tipo e da série). */
   completed: Set<string>;
+  /** 3.30: abre "Monte o visual" */
+  onVisual?: (filtro: { personagem?: PersonagemVisual | null; tipo?: TipoVisual | null }) => void;
 }
 /** 3.26: o verbo do botão principal muda conforme o tipo (Peguei, Já roubei, Já abri, Já fiz, Já fui…). */
 export function verboDoPin(m: MapMarker): string {
@@ -5413,7 +5703,7 @@ export function descricaoDoPin(m: Pick<MapMarker, 'description' | 'ficha'>): str
 }
 /** Descrição que diz onde o item está ("No quarto, na cômoda…"): vira a caixa "Onde exatamente". */
 const PARECE_LUGAR = /^(no|na|nos|nas|em|dentro|atr[aá]s|perto|embaixo|em cima|ao lado|sobre|debaixo|entre|[àa]o?|junto|do lado|no alto|no topo|no fundo|ao fundo|em frente)\b/i;
-function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, onCenter, onNote, onReport, onCopyLink, onOpen, onRotaAte, onIrNoMapa, onIrNoMapaVarios, perto, editor, completed }: DrawerProps) {
+function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, onCenter, onNote, onReport, onCopyLink, onOpen, onRotaAte, onIrNoMapa, onIrNoMapaVarios, perto, editor, completed, onVisual }: DrawerProps) {
   const [armedDel, setArmedDel] = useState(false);
   const [foto, setFoto] = useState<number | null>(null);
   const [menu, setMenu] = useState(false);
@@ -5455,6 +5745,7 @@ function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, 
   const tipoNome = m ? (m.semLocal ? String(m.ficha?.classe ?? 'Catálogo de veículos') : SUB[m.subcategory]?.item ?? SUB[m.subcategory]?.label ?? '') : '';
   const local = m ? (m.semLocal ? '' : m.pendente ? 'posição ainda desconhecida' : ondeFica(m)) : '';
   const desc = m ? descricaoDoPin(m) : '';
+  const visual = m ? visualDe(m) : null; // 3.30: o que a revista de estilo libera
   const codigo = m && typeof m.ficha?.codigo === 'string' ? (m.ficha.codigo.match(/[\d-]{3,}/)?.[0] ?? '') : '';
   const serie = guia?.cadeia ? membrosDaCadeia(guia.cadeia.id) : [];
   const posSerie = m ? serie.findIndex(x => x.id === m.id) + 1 : 0;
@@ -5561,6 +5852,17 @@ function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, 
               </div>
             )}
             <FichaDestaques m={m} />
+            {visual && (
+              <div className="mt-3 flex items-center gap-3 rounded-2xl px-3.5 py-3" style={{ background: corComAlfa(fam.cor, .1), boxShadow: `inset 0 0 0 1px ${corComAlfa(fam.cor, .3)}` }} data-libera>
+                <Scissors size={20} className="shrink-0" style={{ color: fam.cor }} />
+                <span className="min-w-0 flex-1 leading-snug">
+                  <span className="block text-[11px] font-extrabold uppercase tracking-[.1em]" style={{ color: fam.cor }}>Libera {TIPOS_VISUAL[visual.tipo].nome.toLowerCase()}</span>
+                  <b className="block text-[15px]">{visual.nome}</b>
+                  <span className="block text-[13px] text-[#C4C2E0]">{visual.personagem ? `Para ${PERSONAGENS_VISUAL[visual.personagem]}` : visual.tipo === 'tatuagem' ? 'Pegue a revista para liberar a tatuagem' : 'A fonte não diz se é do Jason ou da Lucia'}</span>
+                </span>
+                {onVisual && <button onClick={() => onVisual({ personagem: visual.personagem, tipo: visual.tipo })} className={cx(SMALL_BTN, 'shrink-0')} data-ver-visuais>Ver todos</button>}
+              </div>
+            )}
             {desc && (PARECE_LUGAR.test(desc) && desc.length < 200 ? (
               <div className="mt-3 flex gap-2.5 rounded-xl bg-white/[.05] px-3 py-2.5" data-onde-exatamente>
                 <MapPinned size={17} className="mt-0.5 shrink-0" style={{ color: fam.cor }} />
@@ -5804,6 +6106,8 @@ const janela = <K extends keyof typeof import('./telas/janelas')>(nome: K) =>
   lazy(() => janelas().then(m => ({ default: m[nome] as never as ComponentType<any> })).catch(() => ({ default: SemJanela as ComponentType<any> })));
 const HelpModal = janela('HelpModal') as unknown as typeof import('./telas/janelas').HelpModal;
 const FotosModal = janela('FotosModal') as unknown as typeof import('./telas/janelas').FotosModal;
+const VisualModal = janela('VisualModal') as unknown as typeof import('./telas/janelas').VisualModal;
+const OndeEstouModal = janela('OndeEstouModal') as unknown as typeof import('./telas/janelas').OndeEstouModal;
 const TourPrimeiroAcesso = janela('TourPrimeiroAcesso') as unknown as typeof import('./telas/janelas').TourPrimeiroAcesso;
 const CodigoModal = janela('CodigoModal') as unknown as typeof import('./telas/janelas').CodigoModal;
 const DatasetModal = janela('DatasetModal') as unknown as typeof import('./telas/janelas').DatasetModal;
@@ -5930,7 +6234,7 @@ if (typeof window !== 'undefined') {
   window.addEventListener('appinstalled', () => { AVISO_INSTALAR = null; window.dispatchEvent(new Event('o-corre:instalar')); });
 }
 export const appInstalado = () => { try { return matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true; } catch { return false; } };
-const ehIphone = () => typeof navigator !== 'undefined' && (/iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+// 3.33.1: ehIphone() vem de src/voz.ts (o mesmo teste)
 /** 'aviso' = o navegador instala direto; 'iphone' = mostra o caminho; null = já instalado ou o navegador não oferece. */
 function useInstalar(): { modo: 'aviso' | 'iphone' | null; instalar(): Promise<'instalou' | 'cancelou' | 'iphone' | null> } {
   const [, setTick] = useState(0);
@@ -6376,7 +6680,7 @@ async function loadBaseDataset() {
   setDataset(DEFAULT_MARKERS); DATASET_MAP = null; DATASET_SOURCE = 'exemplos';
 }
 const comFonte = (ms: MapMarker[], id: string) => ms.map(m => ({ ...m, tags: [...new Set([...(m.tags ?? []), 'fonte-externa', id])] }));
-async function fetchComPrazo(url: string, ms: number, init?: RequestInit) {
+export async function fetchComPrazo(url: string, ms: number, init?: RequestInit) {
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms);
   try { return await fetch(url, { ...init, signal: ctl.signal }); } finally { clearTimeout(t); }
 }
@@ -6820,7 +7124,13 @@ export default function App() {
   const [calor, setCalor] = useState(false); // mapa de calor do que ainda falta
   const [pinsHidden, setPinsHidden] = useState(false);
   const [mais, setMais] = useState(false); // celular: folha "Mais" com as ferramentas
-  const [modal, setModal] = useState<null | 'progresso' | 'save' | 'ajuda' | 'dados' | 'conta' | 'novidades' | 'pix' | 'instalar' | 'codigo' | 'fotos'>(null);
+  const [modal, setModal] = useState<null | 'progresso' | 'save' | 'ajuda' | 'dados' | 'conta' | 'novidades' | 'pix' | 'instalar' | 'codigo' | 'fotos' | 'visual' | 'onde'>(null);
+  // 3.34: "Onde estou?" pelo print (só quando a IA do servidor enxerga imagem)
+  const [fotoIa, setFotoIa] = useState<StatusIa>({ provedor: '', foto: false });
+  useEffect(() => { let vivo = true; statusIa().then(v => { if (vivo) setFotoIa(v); }); return () => { vivo = false; }; }, []);
+  // 3.30: "Monte o visual" (cortes, barbas, maquiagens e tatuagens das revistas de estilo)
+  const [filtroVisual, setFiltroVisual] = useState<{ personagem?: PersonagemVisual | null; tipo?: TipoVisual | null }>({});
+  const abrirVisual = useCallback((f: { personagem?: PersonagemVisual | null; tipo?: TipoVisual | null } = {}) => { setFiltroVisual(f); setModal('visual'); }, []);
   // quem já usava o site e voltou numa versão nova vê o aviso de novidades (quem chega pela primeira vez, não)
   const [novaVersao, setNovaVersao] = useState(() => {
     try {
@@ -7429,13 +7739,16 @@ export default function App() {
     if (/^#ajuda(\/|$)/.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch { /* sandbox */ } }
   }, []);
   useEffect(() => {
-    const ver = () => { const m = location.hash.match(/^#ajuda(?:\/([a-z-]+))?$/); if (m) abrirAjuda(m[1]); };
+    const ver = () => {
+      const m = location.hash.match(/^#ajuda(?:\/([a-z-]+))?$/); if (m) abrirAjuda(m[1]);
+      const v = location.hash.match(/^#visual(?:\/(jason|lucia))?$/); if (v) abrirVisual({ personagem: (v[1] as PersonagemVisual | undefined) ?? null }); // 3.30
+    };
     ver();
     window.addEventListener('hashchange', ver);
     return () => window.removeEventListener('hashchange', ver);
-  }, [abrirAjuda]);
+  }, [abrirAjuda, abrirVisual]);
   useEffect(() => {
-    const onHash = () => { const h = location.hash.slice(1); if (/^ajuda(\/|$)/.test(h)) return; if (MARKER[h] || VEICULO[h] || PENDENTE[h]) { if (selectedRef.current !== h) openMarker(h); } else if (selectedRef.current) setSelectedId(null); };
+    const onHash = () => { const h = location.hash.slice(1); if (/^(ajuda|visual)(\/|$)/.test(h)) return; if (MARKER[h] || VEICULO[h] || PENDENTE[h]) { if (selectedRef.current !== h) openMarker(h); } else if (selectedRef.current) setSelectedId(null); };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, [openMarker]);
@@ -7498,6 +7811,8 @@ export default function App() {
     { id: 'calor', label: calor ? 'Esconder o mapa de calor' : 'Mapa de calor: onde falta mais coisa', curto: 'Calor', icon: Flame, on: calor,
       run: () => { const v = !calor; setCalor(v); setConvite(false); if (v) showToast(algumaLigada ? 'Mapa de calor: quanto mais quente, mais coisa faltando nas camadas ligadas' : 'Mapa de calor: quanto mais quente, mais coisa faltando para os 100%'); } },
     { id: 'fotos', label: 'Explorar por fotos', curto: 'Fotos', icon: ImageIcon, on: modal === 'fotos', run: () => { setMais(false); setModal('fotos'); } },
+    { id: 'visual', label: 'Monte o visual: cabelo, barba, maquiagem, tatuagem', curto: 'Visual', icon: Scissors, on: modal === 'visual', run: () => { setMais(false); abrirVisual(); } },
+    ...(fotoIa.foto ? [{ id: 'onde', label: 'Onde estou? (pelo print do jogo)', curto: 'Onde estou', icon: Camera, on: modal === 'onde', run: () => { setMais(false); setModal('onde'); } }] : []),
     'sep',
     ...(isMobile ? [] : [{ id: 'marcador', label: placing ? 'Cancelar marcador pessoal' : 'Criar marcador pessoal', curto: 'Marcador', icon: Star, on: placing, run: () => (placing ? setPlacing(false) : startPlacing()) }]),
     { id: 'segunda', label: 'Segunda tela', curto: 'Segunda tela', icon: MonitorSmartphone, on: segundaTela, run: toggleSegundaTela },
@@ -7594,7 +7909,7 @@ export default function App() {
           <div className={isMobile ? 'flex min-w-0 flex-1 gap-1.5' : 'min-w-0 flex-1'}>
             <div className="min-w-0 flex-1" data-tour="busca">
               <SearchBox query={query} setQuery={setQuery} completed={completed} customMarkers={customMarkers} inputRef={searchRef} isMobile={isMobile} dataVersion={dataVersion}
-                onPick={h => (h.kind === 'marker' ? openMarker(h.m.id) : openCustom(h.c.id))} />
+                onPick={h => (h.kind === 'marker' ? openMarker(h.m.id) : openCustom(h.c.id))} onVisual={abrirVisual} onVerVarios={irNoMapaVarios} onFoto={() => setModal('onde')} />
             </div>
             {isMobile && <BotaoCodigo salvo={salvo} compacto onClick={() => setModal('codigo')} />}
           </div>
@@ -7734,7 +8049,7 @@ export default function App() {
         <PinDrawer marker={selected} done={!!selected && completed.has(selected.id)} isMobile={isMobile} topo={hud.topo + 8} tiles={tiles} note={selected ? notes[selected.id] ?? '' : ''}
           onNote={t => selected && setNote(selected.id, t)} onReport={() => selected && setReportFor(selected.id)} onCopyLink={standalone ? copyLink : undefined}
           onToggleDone={() => selected && toggleDone(selected.id)} onClose={closeDrawer} onCenter={() => selected && mapRef.current?.flyTo(selected)} onOpen={openMarker}
-          onIrNoMapa={irNoMapa} onIrNoMapaVarios={irNoMapaVarios} perto={pertoDaqui} completed={completed}
+          onIrNoMapa={irNoMapa} onIrNoMapaVarios={irNoMapaVarios} perto={pertoDaqui} completed={completed} onVisual={abrirVisual}
           onRotaAte={() => {
             if (!selected) return;
             const inicio = aqui ?? mapRef.current?.center() ?? [500, 698];
@@ -7763,6 +8078,12 @@ export default function App() {
       {modal === 'instalar' && <InstalarIphoneModal onClose={() => setModal(null)} />}
       {tour && <TourPrimeiroAcesso isMobile={isMobile} onFim={fimTour} onImportantes={mostrarImportantes} />}
       {modal === 'fotos' && <FotosModal completed={completed} onClose={() => setModal(null)} onOpen={id => { setModal(null); closeSidebarOnMobile(); openMarker(id); }} />}
+      {modal === 'onde' && <OndeEstouModal provedor={fotoIa.provedor} onClose={() => setModal(null)}
+        onVerArea={cs => { setModal(null); closeSidebarOnMobile(); closeDrawer(); fitPontos(cs); }}
+        onVerVarios={ids => { setModal(null); closeSidebarOnMobile(); irNoMapaVarios(ids); }}
+        onAqui={c => { setModal(null); closeSidebarOnMobile(); closeDrawer(); setAqui(c); fitPontos([[c[0] - 30, c[1] - 30], [c[0] + 30, c[1] + 30]]); showToast('Marcado: você está aqui. A rota de coleta sai daqui.'); }} />}
+      {modal === 'visual' && <VisualModal completed={completed} inicial={filtroVisual} onClose={() => setModal(null)} onToggle={toggleDone}
+        onOpen={id => { setModal(null); closeSidebarOnMobile(); openMarker(id); }} onVerNoMapa={ids => { setModal(null); closeSidebarOnMobile(); irNoMapaVarios(ids); }} />}
       {modal === 'novidades' && <NovidadesModal onClose={() => setModal(null)} onAbrir={id => openMarker(id)} />}
       {modal === 'dados' && (
         <DatasetModal count={soProprios(markersData).length} baseImage={baseImage} downloads={downloads} toast={showToast} getExport={exportDataset}

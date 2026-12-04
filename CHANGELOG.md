@@ -7,6 +7,127 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.34.0 — 03/12/2026 · Onde estou?
+
+Inclui tudo da 3.33.0, 3.32.0, 3.31.0, 3.30.0, 3.29.0, 3.28.0 e 3.27.0.
+
+- **Onde estou? pelo print do jogo.** Câmera na busca (e em Ferramentas), quando a IA do site está ligada:
+  - a imagem é reduzida no aparelho (no máximo 1280 px; isso tira a localização GPS e os dados da foto). No computador,
+    dá para colar o print com Ctrl+V;
+  - a IA só **lê** os textos (placa de rua, nome do bairro na tela, letreiro). Ela não adivinha o lugar;
+  - o site compara com os nomes do mapa (ruas e áreas dos endereços dos pontos, bairros, nomes de pontos únicos) e só
+    diz "Você está na Thompson Ave, em Ocean Beach, Vice Beach" quando o nome existe e fica num lugar só. Botões
+    **Ver no mapa** e **Marcar “Estou aqui”** (a rota de coleta sai dali);
+  - nome que aparece em vários lugares: "Li “Route 1”, mas esse nome aparece em 2 lugares", com **Mostrar os N no mapa**;
+    nada legível: diz que não teve certeza e pede outro print;
+  - `ia-busca.php?acao=foto`: Cloudflare (Llama 4 Scout, que enxerga imagem), Gemini (Flash-Lite) e Anthropic. Limite
+    próprio, menor que o das perguntas (40 prints por dia e 4 por hora por aparelho; muda no `o-corre-ia.php`), porque
+    uma foto gasta bem mais cota grátis. A imagem não fica no servidor; o mesmo print sai do cache.
+- **Correção do Ouvir (3.33)**: em vários aparelhos o som não saía. Agora espera as vozes carregarem, contorna as manias
+  do Chrome (fala ignorada logo depois de parar, fala que "some" no meio, leitor pausado), manda sempre "pt-BR" e, quando
+  não sai som, **avisa o motivo** (navegador sem voz instalada, sem voz em português, volume/modo silencioso no iPhone).
+- Privacidade e Ajuda: "Onde estou?" e o que fazer quando o Ouvir não tem som.
+
+---
+
+## 3.33.0 — 03/12/2026 · Pergunte ao mapa
+
+Inclui tudo da 3.32.0, 3.31.0, 3.30.0, 3.29.0, 3.28.0 e 3.27.0.
+
+- **A busca responde numa frase**, no topo, escrita só com os dados do mapa (nada é adivinhado):
+  - **um ponto só**: onde fica, o tipo e a primeira frase da descrição. "cabelo platinado" → "Você libera “Mullet
+    platinado com undercut” pegando uma revista de estilo em Port Gellhorn", e se a fonte diz de quem é o visual.
+    Botão **Ver no mapa**;
+  - **veículo do catálogo**: a classe e em quantos lugares do mapa ele aparece (ou onde procurar);
+  - **marca da vida real**: "Porsche não existe no GTA. A marca inspirada nela é a Pfister. São 5 veículos no catálogo
+    e N lugares marcados no mapa", com **Mostrar os N no mapa**;
+  - **muitos pontos**: "Achei N pontos no mapa para “easter egg”", de que tipo são e quantos você já marcou, com
+    **Mostrar os N no mapa** (a lista continua mostrando os 8 primeiros, mas a conta é de todos).
+- **Erro de digitação nas marcas**: "porche", "ferari", "lamborgini", "mercedez", "chevrolé", "volksvagem" viram a marca
+  certa, comparando com os nomes da lista (sem lista de erros feita à mão). "Entendi “porche” como Porsche." Palavra que
+  existe no mapa nunca é trocada, e nomes curtos (Ford, Audi, Honda, Tesla) ficam de fora para "fora", "áudio", "onda" e
+  "tela" não virarem marca. Antes, "carro porche" mostrava "Acidente de carro".
+- **Ouvir**: a resposta pode ser lida em voz alta com a voz do próprio aparelho, de graça e sem gastar a cota da IA.
+  Prefere voz em português do Brasil instalada no aparelho; tocando de novo, para.
+- A resposta da IA (quando ligada) também vira frase, da primeira busca dela que acha algo: a IA só entende a pergunta,
+  e quem diz onde fica é o mapa.
+- Correção: "esportivo" achava também as 181 atividades de Esportes & jogos (o apelido "esporte" saiu do grupo dos
+  carros esportivos).
+- Ajuda: "A busca responde: onde fica, quantos tem e Ouvir".
+
+---
+
+## 3.32.0 — 03/12/2026 · IA de graça
+
+Inclui tudo da 3.31.0, 3.30.0, 3.29.0, 3.28.0 e 3.27.0.
+
+- **A IA da busca pode ser de graça.** O `ia-busca.php` agora fala com serviços que têm cota gratuita, sem cartão:
+  - **Cloudflare Workers AI** (recomendado): 10.000 "neurons" por dia de graça, umas 400 perguntas novas; a Cloudflare
+    não guarda o texto nem treina IA com ele. Modelo Qwen3 30B, com o Gemma 4 de reserva;
+  - **Google Gemini** (plano gratuito do Google AI Studio): Gemini 3.1 Flash-Lite, com 2.5 Flash-Lite e 2.5 Flash de
+    reserva. No grátis o Google pode usar o texto para treinar, e os termos têm regras de idade e de região;
+  - continua aceitando a Anthropic (paga) e qualquer serviço no formato da OpenAI (Groq, OpenRouter, Mistral…).
+- Se um modelo sair do ar, a IA tenta o próximo sozinha. Se a cota grátis acabar, ela descansa 5 minutos sem chamar o
+  serviço e avisa: "A IA grátis chegou no limite por agora"; a busca normal continua funcionando.
+- O botão "Perguntar à IA" diz para qual serviço vai o texto. A privacidade explica o que cada um faz com ele.
+- A pergunta perde `<` e `>` antes de ir para a IA (não dá para "fechar" a marcação da pergunta).
+
+---
+
+## 3.31.0 — 03/12/2026 · Busca que entende
+
+Inclui tudo da 3.30.0, 3.29.0, 3.28.0 e 3.27.0.
+
+- **A busca entende a vida real.** No GTA não tem Ferrari: tem a Grotti, inspirada nela. Agora "ferrari" acha os carros
+  da Grotti, e um aviso no topo explica: "Ferrari não existe no GTA. A marca inspirada nela é a Grotti: 3 veículos no
+  catálogo." Valem 28 marcas: Lamborghini → Pegassi, Porsche → Pfister, Mercedes → Benefactor, BMW → Übermacht,
+  Ford → Vapid, Chevrolet → Declasse, Dodge → Bravado, Toyota → Karin, Harley-Davidson → Western Motorcycle Company,
+  Tesla → Coil, Bugatti → Truffade… Só entram as inspirações conhecidas da série e só marcas que existem no catálogo.
+- **Tipos de veículo como as pessoas falam**: "esportivo", "superesportivo", "conversível", "picape", "SUV", "muscle",
+  "luxo", "hatch", "caminhão", "bicicleta" e **"clássico"/"antigo"** (modelos de antes de 1990, pelo ano na ficha ou
+  no nome).
+- **Cor**: o catálogo não guarda a cor dos veículos. "Ferrari vermelha" mostra os Grotti e avisa isso, em vez de
+  "Nada encontrado". Na busca "quase lá", cor e personagem saem primeiro, antes da marca ou do tipo.
+- **IA na busca (opcional, desligada até você colocar a chave)**: o botão "Perguntar à IA" aparece na busca quando ela
+  não entende sozinha. Só o texto da pergunta vai para a IA (Claude, da Anthropic), que traduz o pedido para o que existe
+  no mapa; quem acha os pontos é a própria busca, então ela não inventa lugar nem item.
+  - `ia-busca.php`: a chave fica num arquivo fora da pasta pública (`o-corre-ia.php`), nunca no site nem no GitHub;
+  - limite de perguntas por dia (site todo) e por hora (por aparelho); pergunta repetida sai do cache e não custa nada;
+  - o vocabulário do mapa (camadas, veículos, marcas, bairros) é gerado na montagem, em `data/vocabulario-ia.json`;
+  - a pasta `ia-dados/` (limites e cache) é protegida da web e a limpeza automática não mexe nela;
+  - a página de privacidade explica o que vai para a IA.
+- Ajuda atualizada: marcas da vida real e "O que é o Perguntar à IA".
+
+---
+
+## 3.30.0 — 03/12/2026 · Monte o visual
+
+Inclui tudo da 3.29.0, 3.28.0 e 3.27.0. Nasceu de uma pergunta: "onde acho o cabelo platinado do Jason?". A busca não
+achava nada, mas o cabelo estava no mapa: é a revista de estilo "Platinum Undercut Mullet", em Port Gellhorn.
+
+- **A busca entende visual em português.** "cabelo platinado", "cabelo loiro do jason", "barba", "coque", "maquiagem da
+  lucia", "tatuagem de caveira" acham as revistas de estilo certas. Valem também os nomes em inglês (platinum, buzz cut,
+  goatee…).
+- **Busca "quase lá".** Quando nenhum ponto tem todas as palavras, a busca tira a que está travando e avisa: "Mostrando
+  sem 'jason': a fonte não diz de quem é este estilo". Antes, aparecia "Nada encontrado".
+- **Cartão de resposta no topo da busca** para perguntas de visual: abre o "Monte o visual" já no personagem e no tipo
+  que você digitou.
+- **Monte o visual** (em Ferramentas, ou pelo link `#visual`, `#visual/jason`, `#visual/lucia`):
+  - todos os cortes de cabelo, barbas e bigodes, maquiagens e tatuagens que as revistas de estilo liberam;
+  - filtro por Jason, Lucia ou "a fonte não diz de quem", por tipo e "só o que falta";
+  - cada um com a foto do lugar, o bairro, o nome original, "Ver no mapa" e "Peguei";
+  - "Ver os N no mapa" mostra todas as revistas do filtro.
+  - De quem é cada estilo, só o que as fontes dizem: o nome ou a descrição citam o personagem, ou o tipo já diz (barba e
+    bigode são do Jason, maquiagem é da Lucia). Os outros aparecem como "a fonte não diz de quem é".
+- **Ficha das revistas de estilo**: um quadro "Libera cabelo / barba / maquiagem / tatuagem", com o nome do estilo e de
+  quem é, e "Ver todos".
+- **11 revistas de estilo traduzidas** (nome e descrição), que ainda estavam em inglês: o mullet platinado, o raspado de
+  oncinha arco-íris, os coques altos duplos rosa, o bigode hipster, o cervo zumbi, o gnomo da floresta encantada…
+  As traduções ficam em `public/data/traducoes/opengta6-pt.json`, e o robô já usa nas próximas atualizações.
+- Ajuda atualizada: "Monte o visual" e a busca "quase lá".
+
+---
+
 ## 3.29.0 — 03/12/2026 · Se arruma sozinho
 
 Inclui tudo da 3.28.0 e da 3.27.0.

@@ -29,7 +29,7 @@
     Header set Cache-Control "no-cache"
   </FilesMatch>
   # contador de acessos e códigos salvos: nunca do cache
-  <FilesMatch "^(contador|progresso)\.php$">
+  <FilesMatch "^(contador|progresso|ia-busca)\.php$">
     Header set Cache-Control "no-store"
   </FilesMatch>
 </IfModule>
