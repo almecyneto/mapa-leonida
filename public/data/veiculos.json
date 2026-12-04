@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-04T18:08:24.683Z",
+  "atualizadoEm": "2026-12-04T19:57:43.951Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -6880,6 +6880,13 @@
         "resistencia": 4
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-zombie-bobber.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ],
       "dadosGtaTown": "https://gtatown.com/garage/vehicles/western-zombie-bobber"
     },
     {
@@ -7766,11 +7773,39 @@
         }
       ],
       "dadosGtaTown": "https://gtatown.com/garage/vehicles/western-sovereign-107"
+    },
+    {
+      "id": "v-rubble",
+      "title": "Rubble",
+      "estreia": "novo",
+      "status": "nao-verificado",
+      "ficha": {
+        "classe": "Caminhões",
+        "fabricante": "Jobuilt",
+        "lugares": 2,
+        "estilo": "caminhão de 2 portas",
+        "velocidade": 2.4,
+        "aceleracao": 2,
+        "asfalto": 2.9,
+        "offroad": 2.8,
+        "resistencia": 3
+      },
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "fonteUrl": "https://gta.wiki/w/Rubble",
+      "atualizadoEm": "2026-12-04",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-rubble.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ],
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/jobuilt-rubble"
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-04T18:08:24.739Z",
-    "veiculos": 214,
+    "lidoEm": "2026-12-04T19:57:43.995Z",
+    "veiculos": 215,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"
   }

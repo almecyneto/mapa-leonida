@@ -1,6 +1,6 @@
 {
  "sobre": "Créditos das imagens dos veículos. Capturas e artes © Rockstar Games, usadas no GTA Wiki como uso justo (fair use); não cobertas pela licença CC do wiki. Convertidas para WebP (até 1280 px).",
- "geradoEm": "2026-12-04T18:08:24.686Z",
+ "geradoEm": "2026-12-04T19:57:43.952Z",
  "imagens": [
   {
    "id": "v-kit-car",
@@ -2728,6 +2728,24 @@
    "enviadoPor": "Monkeypolice188",
    "credito": "Rockstar Games (via GTA Wiki)",
    "arquivo": "imagens/veiculos/v-bagga.webp"
+  },
+  {
+   "id": "v-zombie-bobber",
+   "titulo": "Zombie Bobber",
+   "arquivoNoWiki": "Zombie-GTAVI-OfficialScreenshot-EdgeMagazine07.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:Zombie-GTAVI-OfficialScreenshot-EdgeMagazine07.png",
+   "enviadoPor": "Monkeypolice188",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-zombie-bobber.webp"
+  },
+  {
+   "id": "v-rubble",
+   "titulo": "Rubble",
+   "arquivoNoWiki": "Rubble-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:Rubble-GTAVI-FrontQuarter.png",
+   "enviadoPor": "Monkeypolice188",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-rubble.webp"
   }
  ]
 }
