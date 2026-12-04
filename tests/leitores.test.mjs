@@ -2052,6 +2052,14 @@ test('3.34 Onde estou?: só diz o lugar quando o nome lido existe no mapa e fica
   assert.equal(o.acharLugar([], idx).tipo, 'nada');
   assert.match(o.fraseDoLugar({ tipo: 'nada' }, ['XYZ'], 'uma praia.').detalhe, /A IA leu: “XYZ”, mas nenhum desses nomes está no mapa\. Ela viu: uma praia\./);
   assert.equal(o.normLugar('S.W. 4th Street'), 's w 4th st');
+  // 3.35: reconhecido pela paisagem é palpite, e só vale nome que existe no mapa
+  const pa = o.acharPelaPaisagem('Ocean Beach', idx);
+  assert.equal(pa.tipo, 'parece'); assert.equal(pa.endereco, 'Ocean Beach, Vice Beach');
+  assert.deepEqual(o.fraseDoLugar(pa, [], 'praia com prédios baixos'), { titulo: 'Parece que você está em Ocean Beach, Vice Beach.', detalhe: 'A IA reconheceu pela paisagem, sem placa: é um palpite, confira no mapa. Ela viu: praia com prédios baixos.' });
+  assert.equal(o.acharPelaPaisagem('Key Lento', idx).endereco, 'Key Lento');
+  assert.equal(o.fraseDoLugar(o.acharPelaPaisagem('vice city mall', idx)).titulo, 'Parece que você está perto de Vice City Mall, em Downtown, Vice City.');
+  assert.equal(o.acharPelaPaisagem('Paris', idx), null);
+  assert.equal(o.acharPelaPaisagem('', idx), null);
 });
 
 test('3.34 Onde estou? no servidor: a IA só lê o print (Cloudflare e Gemini), limite próprio, cache e imagem conferida', async () => {
@@ -2076,6 +2084,7 @@ test('3.34 Onde estou? no servidor: a IA só lê o print (Cloudflare e Gemini), 
     fs.mkdirSync(path.join(site, 'data'), { recursive: true });
     fs.copyFileSync(new URL('../public/ia-busca.php', import.meta.url), path.join(site, 'ia-busca.php'));
     fs.writeFileSync(path.join(site, 'data', 'vocabulario-ia.json'), '{}');
+    fs.writeFileSync(path.join(site, 'data', 'lugares-ia.json'), JSON.stringify({ lugares: ['Ocean Beach', 'Vice City'], regioes: [{ nome: 'Vice City', cena: 'cidade' }, { nome: 'Mariana County', cena: 'pântano' }] }));
     return { home, site };
   };
   const cf = novoSite('cf'), gm = novoSite('gm');
@@ -2086,7 +2095,8 @@ $todos = json_decode((string) @file_get_contents(__DIR__ . '/pedidos.json'), tru
 $todos[] = ['uri' => $_SERVER['REQUEST_URI'], 'corpo' => $corpo];
 file_put_contents(__DIR__ . '/pedidos.json', json_encode($todos));
 header('Content-Type: application/json');
-$j = '{"textos": ["THOMPSON AVE", "<b>OCEAN</b> BEACH", "", "1", "2", "3", "4", "5", "6", "7"], "descricao": "rua com prédios <i>art déco</i>"}';
+$g = strpos($_SERVER['REQUEST_URI'], ':generateContent') !== false;
+$j = '{"textos": ["THOMPSON AVE", "<b>OCEAN</b> BEACH", "", "1", "2", "3", "4", "5", "6", "7"], "lugar": "' . ($g ? 'Paris' : 'ocean beach') . '", "regiao": "' . ($g ? 'Narnia' : 'VICE CITY') . '", "confianca": "' . ($g ? 'certeza total' : 'média') . '", "referencias": ["prédios <b>art déco</b> à beira-mar", "", "píer à direita", "a", "b", "c"], "descricao": "rua com prédios <i>art déco</i>"}';
 if (strpos($_SERVER['REQUEST_URI'], ':generateContent') !== false) { echo json_encode(['candidates' => [['content' => ['parts' => [['text' => $j]]]]]]); exit; }
 echo json_encode(['choices' => [['message' => ['content' => $j]]]]);`);
   const sobe = (dir, porta, rota) => spawn('php', ['-S', `127.0.0.1:${porta}`, '-t', dir, ...(rota ? [rota] : [])], { stdio: 'ignore' });
@@ -2104,9 +2114,16 @@ echo json_encode(['choices' => [['message' => ['content' => $j]]]]);`);
     assert.equal(r1.status, 200);
     assert.deepEqual(r1.j.textos, ['THOMPSON AVE', 'OCEAN BEACH', '1', '2', '3', '4', '5', '6'], 'sem HTML, sem vazio, no máximo 8');
     assert.equal(r1.j.descricao, 'rua com prédios art déco');
+    assert.equal(r1.j.lugar, 'Ocean Beach', 'lugar da paisagem: só nome da lista, escrito como na lista');
+    assert.equal(r1.j.regiao, 'Vice City', 'região: só das 6 do mapa');
+    assert.equal(r1.j.confianca, 'media', '"média" com acento vira "media"');
+    assert.deepEqual(r1.j.referencias, ['prédios art déco à beira-mar', 'píer à direita', 'a', 'b'], 'referências sem HTML, sem vazio, no máximo 4');
     const p = pedidos().at(-1);
     assert.equal(p.corpo.model, '@cf/meta/llama-4-scout-17b-16e-instruct', 'modelo que enxerga imagem');
-    assert.match(p.corpo.messages[0].content, /Transcreva EXATAMENTE/);
+    assert.match(p.corpo.messages[0].content, /copiados EXATAMENTE/);
+    assert.match(p.corpo.messages[0].content, /LUGARES DO MAPA: Ocean Beach; Vice City/);
+    assert.match(p.corpo.messages[0].content, /REGIÕES: Vice City \(cidade\); Mariana County \(pântano\)/);
+    assert.match(p.corpo.messages[0].content, /Analise TODOS os detalhes/);
     assert.equal(p.corpo.messages[1].content[1].type, 'image_url');
     assert.equal(p.corpo.messages[1].content[1].image_url.url, img, 'a imagem vai como chegou (já reduzida no aparelho)');
     assert.ok(!JSON.stringify(p.corpo).includes('VOCABUL'), 'a foto não leva o vocabulário: a IA só lê');
@@ -2123,6 +2140,8 @@ echo json_encode(['choices' => [['message' => ['content' => $j]]]]);`);
     configurar(gm.home, "['provedor' => 'gemini', 'chave' => 'AIza-T', 'url' => 'http://127.0.0.1:8947/v1beta/models/{modelo}:generateContent']");
     const g = await foto(8949, img);
     assert.equal(g.status, 200); assert.equal(g.j.textos[0], 'THOMPSON AVE');
+    assert.equal(g.j.lugar, '', 'nome fora da lista (Paris) é descartado');
+    assert.equal(g.j.regiao, ''); assert.equal(g.j.confianca, 'baixa', 'confiança desconhecida vira baixa');
     const pg = pedidos().at(-1).corpo;
     assert.equal(pg.contents[0].parts[0].inlineData.mimeType, 'image/png'); assert.equal(pg.contents[0].parts[0].inlineData.data, b64);
     // desligar as fotos no arquivo de configuração
@@ -2136,7 +2155,62 @@ test('3.34 Onde estou? no site: câmera na busca só com a IA que enxerga, image
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   for (const x of ['data-onde-estou-busca', 'const comFoto = fotoOn && !!onFoto', "...(fotoIa.foto ? [{ id: 'onde'", "{modal === 'onde' && <OndeEstouModal"]) assert.ok(app.includes(x), x);
   const tela = readFileSync(new URL('../src/telas/onde-estou.tsx', import.meta.url), 'utf8');
-  for (const x of ["c.toDataURL('image/jpeg', q)", '1280 / Math.max', "fetchComPrazo('ia-busca.php?acao=foto'", 'acharLugar(textos, indice)', "addEventListener('paste'"]) assert.ok(tela.includes(x), x);
+  for (const x of ["c.toDataURL('image/jpeg', q)", '1280 / Math.max', "fetchComPrazo('ia-busca.php?acao=foto'", 'acharLugar(textos, indice)', "addEventListener('paste'",
+    "typeof j.lugar === 'string' ? acharPelaPaisagem(j.lugar, indice) : null"]) assert.ok(tela.includes(x), x);
+  const gp = readFileSync(new URL('../scripts/gerar-paginas.mjs', import.meta.url), 'utf8');
+  assert.ok(gp.includes("writeFileSync(join(DIST, 'data', 'lugares-ia.json')"), 'a lista de lugares da paisagem é gerada na montagem');
   assert.match(readFileSync(new URL('../public/privacidade.html', import.meta.url), 'utf8'), /Onde estou\?.*pelo print/);
   assert.match(readFileSync(new URL('../src/dados/ajuda.ts', import.meta.url), 'utf8'), /id: 'onde-estou'/);
+});
+
+test('3.35 Ouvir: se uma voz não toca, tenta a próxima (pt-BR do aparelho, da rede, outro português, a padrão)', async () => {
+  const voz = readFileSync(new URL('../src/voz.ts', import.meta.url), 'utf8');
+  for (const x of ['export function vozesParaTentar', 'setTimeout(() => { if (!comecou) proxima(); }, 2500)', "tentar(fila.length ? [...fila, null] : [null]", 'tentadas.push(']) assert.ok(voz.includes(x), x);
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes('data-ouvir-tentadas') && app.includes('ehLinuxDesktop()'), 'o aviso diz quais vozes testou e dá a dica do Linux');
+});
+
+test('3.36 Onde estou?: região quando não sabe o bairro, confiança no tamanho do palpite e pontos reais perto dali', async () => {
+  const o = await import('../src/onde-estou.js');
+  const P = (id, titulo, endereco, x, y) => ({ id, titulo, endereco, coords: [x, y] });
+  const idx = o.indiceDeLugares([
+    P('a', 'Loja A', 'Thompson Ave, Ocean Beach, Vice Beach', 300, 500), P('b', 'Vice Beach Marina', 'Ocean Beach, Vice Beach', 305, 520),
+    P('c', 'Ponto de ônibus · Bayside', 'Bayside', 301, 501), P('d', 'Loja A', 'Ocean Beach, Vice Beach', 302, 503), P('e', 'Longe', 'Hamlet', 900, 900),
+  ], [], [['Vice City', [682, 728], [[564, 627], [1000, 536], [1000, 809]]]]);
+  const rg = o.acharRegiao('vice city', idx);
+  assert.equal(rg.tipo, 'regiao'); assert.deepEqual(rg.centro, [682, 728]);
+  assert.equal(o.acharRegiao('Narnia', idx), null);
+  assert.equal(o.fraseDoLugar(rg, [], '', { confianca: 'baixa' }).titulo, 'Talvez você esteja na região de Vice City (palpite fraco).');
+  assert.match(o.fraseDoLugar(rg).detalhe, /não o bairro/);
+  const pa = o.acharPelaPaisagem('Ocean Beach', idx);
+  assert.equal(o.fraseDoLugar(pa, [], '', { confianca: 'alta' }).titulo, 'Você deve estar em Ocean Beach, Vice Beach.');
+  assert.deepEqual(o.pertoDaqui(pa.centro, idx, pa.ids).map(p => p.titulo), ['Loja A', 'Vice Beach Marina'], 'sem genéricos com "·", sem repetir nome, sem o que é longe');
+  assert.equal(o.fraseDoLugar(pa, [], 'praia', { referencias: ['píer'] }).detalhe.includes('Ela viu'), false, 'com referências, a descrição não se repete');
+  const tela = readFileSync(new URL('../src/telas/onde-estou.tsx', import.meta.url), 'utf8');
+  for (const x of ['data-onde-referencias', 'data-onde-perto', "acharRegiao(j.regiao, indice)", 'onAbrir(p.id)', "l.tipo !== 'regiao' && <button"]) assert.ok(tela.includes(x), x);
+  assert.ok(readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8').includes('onAbrir={id => { setModal(null); openMarker(id); }}'));
+});
+
+test('3.37 nomes no mapa: cidades e áreas dos dados, por zoom, sem cobrir um ao outro; "onde você está olhando"', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  for (const x of ['export function nomesDoMapa()', 'export function nomeDoLugar(', "className={n.nivel === 2 ? 'mp-label mp-label-cidade' : 'mp-label mp-label-area'}",
+    'op2 = clamp((z - 1.25) / 0.55, 0, 1), op3 = clamp((z - 2.4) / 0.8, 0, 1)', 'const mostra = o > 0 && cabe(el, x, y)', 'data-onde-olhando',
+    "d[Math.floor(d.length * 0.5)] > 40 || d[Math.floor(d.length * 0.8)] > 90"]) assert.ok(app.includes(x), x);
+});
+
+test('3.37 vídeos do YouTube: só links válidos (limpos, com tempo), busca com o nome do ponto e arquivo videos.json', async () => {
+  const v = await import('../src/videos.js');
+  assert.equal(v.linkDoVideo('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=90&si=rastreio'), 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=90s');
+  assert.equal(v.linkDoVideo('https://youtu.be/dQw4w9WgXcQ?t=1m30s'), 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=90s');
+  assert.equal(v.linkDoVideo('https://www.youtube.com/shorts/dQw4w9WgXcQ'), 'https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+  for (const ruim of ['https://evil.com/watch?v=dQw4w9WgXcQ', 'javascript:alert(1)', 'https://youtube.com/watch?v=curto', '', null]) assert.equal(v.linkDoVideo(ruim), null, String(ruim));
+  assert.deepEqual(v.validarVideos({ videos: { a: [{ url: 'https://youtu.be/dQw4w9WgXcQ', titulo: '<b>Oi</b>', canal: 'Canal' }, 'https://youtu.be/dQw4w9WgXcQ', 'ruim'], b: ['x'] } }),
+    { a: [{ url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', titulo: 'Oi', canal: 'Canal' }] });
+  assert.deepEqual(v.validarVideos(null), {});
+  assert.equal(v.buscaNoYoutube('A casa do fantasma', 'Ghost House'), 'https://www.youtube.com/results?search_query=GTA%206%20Ghost%20House');
+  assert.equal(v.buscaNoYoutube('Pacote #12'), 'https://www.youtube.com/results?search_query=GTA%206%20Pacote');
+  const j = JSON.parse(readFileSync(new URL('../public/data/videos.json', import.meta.url), 'utf8'));
+  assert.equal(typeof j.videos, 'object', 'o arquivo existe e começa vazio (só vídeo conferido entra)');
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  for (const x of ['<VideosDoPin m={m} cor={fam.cor} />', 'data-video-busca', 'data-video-ref', "fetchComPrazo('data/videos.json'"]) assert.ok(app.includes(x), x);
 });

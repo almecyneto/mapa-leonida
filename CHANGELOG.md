@@ -7,6 +7,61 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.37.0 — 04/12/2026 · Nomes no mapa e vídeos
+
+Inclui tudo da 3.36.0 e das anteriores desde a 3.27.0.
+
+- **Nomes no mapa detalhado.** Além dos 6 condados, dois níveis que aparecem com o zoom, sem um nome cobrir o outro:
+  - **cidades e bairros** (Port Gellhorn, Vice Beach, Key Lento, Ambrosia…), dos contornos do Open GTA 6 Map;
+  - **áreas** (Ocean Beach, Little Cuba, Downtown, La Perle, Tequesta…), dos endereços dos pontos do gtadb, no meio
+    dos pontos de cada uma. Ruas e nomes espalhados demais (que não são um lugar só) ficam de fora.
+- **Onde você está olhando**: com zoom, um aviso no alto do mapa diz onde fica o meio da tela ("Downtown · Vice City
+  · Vice-Dale County"), atualizado quando o mapa para de mexer.
+- **Vídeos do YouTube nos pins**, no fim da ficha:
+  - **vídeos de referência** conferidos, de `public/data/videos.json` (preenchido à mão: id do pin → links, título e
+    canal). Só entram links do YouTube com código de vídeo válido, limpos e com o tempo de início, até 5 por pin;
+  - em **todo pin**, "Procurar vídeos no YouTube": a busca do YouTube com o nome do ponto (em inglês quando existe),
+    marcada como busca. Só links: nada do YouTube carrega no site sem a pessoa tocar.
+- Ajuda: "Nomes no mapa" e "Vídeos do YouTube".
+
+---
+
+## 3.36.0 — 04/12/2026 · A IA olha a imagem inteira
+
+Inclui tudo da 3.35.0 e das anteriores desde a 3.27.0.
+
+- **Onde estou? olha a imagem inteira, não só a placa.** A IA analisa placas, letreiros, nomes na tela e no minimapa,
+  arquitetura, vegetação, relevo, água, pontes, horizonte, estradas e hora do dia, e devolve:
+  - o **lugar** mais provável (da lista de lugares do mapa) e a **região** (das 6 do mapa, com o tipo de paisagem de
+    cada uma: cidade, ilhas e mar, campo, porto, serra, pântano);
+  - a **confiança** (alta, média ou baixa), que muda a frase: "Você deve estar em…", "Parece que você está em…",
+    "Talvez você esteja em… (palpite fraco)";
+  - **referências** do que ela viu ("prédios art déco à beira-mar", "píer à direita").
+- O site soma **Perto daqui no mapa**: até 3 pontos de verdade perto do lugar (sem os nomes genéricos), que abrem o
+  ponto com um toque. Sem bairro, diz a região ("Parece que você está na região de Mariana County") e mostra no mapa.
+- Placa lida que existe no mapa continua sendo certeza e vence o palpite. O Ouvir lê tudo: lugar, referências e o que
+  tem perto. As respostas guardadas das fotos começam de novo.
+
+---
+
+## 3.35.0 — 04/12/2026 · Reconhece pela paisagem
+
+Inclui tudo da 3.34.0 e das anteriores desde a 3.27.0.
+
+- **Onde estou? reconhece pela paisagem.** Num print sem placa (uma cena conhecida: praia, ponte, prédio famoso, lago,
+  aeroporto), a IA pode escolher um nome de uma lista de lugares do mapa (`data/lugares-ia.json`, gerada na montagem:
+  bairros, regiões, áreas dos endereços e marcos do gtadb). O servidor só aceita nome da lista e o site ainda confere
+  no mapa. Aparece separado da certeza: "Parece ser Ocean Beach, Vice Beach. A IA reconheceu pela paisagem, sem placa:
+  é um palpite, confira no mapa", com **Ver no mapa** e **Marcar “Estou aqui”**. Placa lida que existe no mapa
+  continua vencendo o palpite. A resposta guardada das fotos começa de novo (o mesmo print é lido outra vez).
+- **Ouvir, de novo**: num teste real, o som não saiu ("O som não saiu…"). Agora, se uma voz não começa em 2,5 s (no
+  Linux, a voz do sistema às vezes aparece na lista e fica muda), tenta a próxima: pt-BR do aparelho, pt-BR da rede,
+  outro português e a voz padrão do navegador. Se nenhuma tocar, o aviso diz **quais vozes testou** e, no Linux, que o
+  navegador depende da voz do sistema (speech-dispatcher).
+- Nome curto lido no print ("COVE") não vale mais como nome de ponto.
+
+---
+
 ## 3.34.0 — 03/12/2026 · Onde estou?
 
 Inclui tudo da 3.33.0, 3.32.0, 3.31.0, 3.30.0, 3.29.0, 3.28.0 e 3.27.0.

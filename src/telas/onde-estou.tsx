@@ -7,7 +7,8 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import { LuCamera as Camera, LuImagePlus as ImagePlus, LuLocateFixed as LocateFixed, LuMapPin as MapPin, LuMapPinned as MapPinned, LuX as X } from 'react-icons/lu';
 import { BAIRROS } from '../bairros-base';
-import { acharLugar, fraseDoLugar, indiceDeLugares, type LugarAchado } from '../onde-estou.js';
+import { acharLugar, acharPelaPaisagem, acharRegiao, fraseDoLugar, indiceDeLugares, pertoDaqui, type LugarAchado } from '../onde-estou.js';
+import { REGIOES } from '../dados/regioes';
 import { corComAlfa } from '../dados/familias';
 import { BotaoOuvir, ERRO_IA, FOCUS, ICON_BTN, NOME_IA, cx, fetchComPrazo, markersData } from '../App';
 
@@ -39,14 +40,17 @@ async function prepararImagem(f: Blob): Promise<string> {
   } finally { URL.revokeObjectURL(url); }
 }
 
+type Confianca = 'alta' | 'media' | 'baixa';
 type Estado = { fase: 'vazio' } | { fase: 'pronto'; imagem: string } | { fase: 'lendo'; imagem: string }
-  | { fase: 'resposta'; imagem: string; lugar: LugarAchado; textos: string[]; descricao: string } | { fase: 'erro'; imagem?: string; erro: string };
+  | { fase: 'resposta'; imagem: string; lugar: LugarAchado; textos: string[]; descricao: string; confianca: Confianca; referencias: string[]; perto: { id: string; titulo: string }[] }
+  | { fase: 'erro'; imagem?: string; erro: string };
 
-export function OndeEstouModal({ provedor, onClose, onVerArea, onVerVarios, onAqui }: {
-  provedor: string; onClose(): void; onVerArea(cs: Coords[]): void; onVerVarios(ids: string[]): void; onAqui(c: Coords): void;
+export function OndeEstouModal({ provedor, onClose, onVerArea, onVerVarios, onAqui, onAbrir }: {
+  provedor: string; onClose(): void; onVerArea(cs: Coords[]): void; onVerVarios(ids: string[]): void; onAqui(c: Coords): void; onAbrir(id: string): void;
 }) {
   const [estado, setEstado] = useState<Estado>({ fase: 'vazio' });
   const arquivo = useRef<HTMLInputElement>(null);
+  const resposta = useRef<HTMLDivElement>(null);
   const fechar = useRef<HTMLButtonElement>(null);
   useEffect(() => { fechar.current?.focus(); }, []);
   useEffect(() => {
@@ -64,6 +68,7 @@ export function OndeEstouModal({ provedor, onClose, onVerArea, onVerVarios, onAq
       for (let i = 0; i + 1 < anel.length; i += 2) pts.push([anel[i], anel[i + 1]]);
       return [nome, rotulo, pts.length ? pts : [rotulo]];
     }),
+    REGIOES.map((r): [string, Coords, Coords[]] => [r.label, r.labelAt as Coords, (r.poly ?? []) as Coords[]]),
   ), []);
 
   const escolher = async (f: Blob | null | undefined) => {
@@ -90,14 +95,30 @@ export function OndeEstouModal({ provedor, onClose, onVerArea, onVerVarios, onAq
       const j = await r.json().catch(() => null);
       if (!r.ok || !j) throw new Error(j?.erro ?? 'ia-indisponivel');
       const textos: string[] = Array.isArray(j.textos) ? j.textos.filter((x: unknown) => typeof x === 'string').slice(0, 8) : [];
-      setEstado({ fase: 'resposta', imagem, lugar: acharLugar(textos, indice), textos, descricao: typeof j.descricao === 'string' ? j.descricao : '' });
+      // placa lida que existe no mapa é certeza; sem isso, o lugar que a IA reconheceu na imagem entra como palpite
+      // (3.35), e sem lugar, a região (3.36)
+      let lugar: LugarAchado = acharLugar(textos, indice);
+      if (lugar.tipo !== 'certo') {
+        const palpite = (typeof j.lugar === 'string' ? acharPelaPaisagem(j.lugar, indice) : null) ?? (typeof j.regiao === 'string' ? acharRegiao(j.regiao, indice) : null);
+        if (palpite) lugar = palpite;
+      }
+      const confianca: Confianca = j.confianca === 'alta' || j.confianca === 'media' ? j.confianca : 'baixa';
+      const referencias: string[] = Array.isArray(j.referencias) ? j.referencias.filter((x: unknown) => typeof x === 'string').slice(0, 4) : [];
+      // pontos reais do mapa perto dali (não da região inteira, que é grande demais para servir de referência)
+      const perto = lugar.tipo === 'certo' || lugar.tipo === 'parece' ? pertoDaqui(lugar.centro, indice, lugar.ids) : [];
+      setEstado({ fase: 'resposta', imagem, lugar, textos, descricao: typeof j.descricao === 'string' ? j.descricao : '', confianca, referencias, perto });
     } catch (e) {
       setEstado({ fase: 'erro', imagem, erro: ERRO_FOTO[(e as Error).message] ?? 'A IA não respondeu agora. Tente de novo daqui a pouco.' });
     }
   };
 
   const imagem = 'imagem' in estado ? estado.imagem : undefined;
-  const frase = estado.fase === 'resposta' ? fraseDoLugar(estado.lugar, estado.textos, estado.descricao) : null;
+  // com a resposta na tela, a prévia encolhe e a resposta sobe para ser vista sem rolar
+  useEffect(() => { if (estado.fase === 'resposta' || estado.fase === 'erro') resposta.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, [estado.fase]);
+  const frase = estado.fase === 'resposta' ? fraseDoLugar(estado.lugar, estado.textos, estado.descricao, { confianca: estado.confianca, referencias: estado.referencias }) : null;
+  const fala = estado.fase === 'resposta' && frase
+    ? [frase.titulo, frase.detalhe, estado.referencias.length ? `Na imagem: ${estado.referencias.join('; ')}.` : '', estado.perto.length ? `Perto daqui no mapa: ${estado.perto.map(p => p.titulo).join(', ')}.` : ''].filter(Boolean).join(' ')
+    : '';
   const BTN = cx('inline-flex h-10 items-center gap-2 rounded-xl px-4 text-[14px] font-extrabold transition', FOCUS);
 
   return (
@@ -108,7 +129,7 @@ export function OndeEstouModal({ provedor, onClose, onVerArea, onVerVarios, onAq
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl" style={{ background: corComAlfa(COR, .15), color: COR }}><Camera size={22} /></span>
           <div className="min-w-0 flex-1">
             <h2 id="onde-titulo" className="ff-display m-0 text-[30px] uppercase leading-none">Onde estou?</h2>
-            <p className="m-0 mt-1 text-[13.5px] leading-snug text-[#C4C2E0]">Mande um print da tela do jogo. A IA lê as placas e os nomes que aparecem, e o mapa só diz onde você está quando esse nome existe no mapa.</p>
+            <p className="m-0 mt-1 text-[13.5px] leading-snug text-[#C4C2E0]">Mande um print da tela do jogo. A IA olha a imagem inteira (placas, prédios, praia, pontes, vegetação) e diz onde acha que você está, com referências. Placa lida é certeza; o resto vem marcado como palpite.</p>
           </div>
           <button ref={fechar} className={ICON_BTN} onClick={onClose} aria-label="Fechar Onde estou?"><X size={18} /></button>
         </header>
@@ -117,7 +138,7 @@ export function OndeEstouModal({ provedor, onClose, onVerArea, onVerVarios, onAq
             onChange={(e: { target: HTMLInputElement }) => { escolher(e.target.files?.[0]); e.target.value = ''; }} />
           {imagem ? (
             <button onClick={() => arquivo.current?.click()} className={cx('relative block w-full overflow-hidden rounded-2xl border border-[#272B4D] bg-[#0B0B18]', FOCUS)} aria-label="Trocar o print">
-              <img src={imagem} alt="O print que você mandou" className="block max-h-[38vh] w-full object-contain" data-onde-previa />
+              <img src={imagem} alt="O print que você mandou" className={cx('block w-full object-contain', estado.fase === 'resposta' ? 'max-h-[18vh]' : 'max-h-[38vh]')} data-onde-previa />
               <span className="absolute bottom-2 right-2 rounded-full bg-[#0B0B18]/85 px-2.5 py-1 text-[12px] font-bold text-[#F4F2FF]">Trocar</span>
             </button>
           ) : (
@@ -130,28 +151,48 @@ export function OndeEstouModal({ provedor, onClose, onVerArea, onVerVarios, onAq
           )}
 
           {estado.fase === 'resposta' && frase && (
-            <div className="mt-4 rounded-2xl border px-4 py-3.5" style={{ borderColor: corComAlfa(estado.lugar.tipo === 'certo' ? COR : '#FFD84D', .5), background: corComAlfa(estado.lugar.tipo === 'certo' ? COR : '#FFD84D', .08) }}
+            <div ref={resposta} className="mt-4 scroll-mb-4 rounded-2xl border px-4 py-3.5" style={{ borderColor: corComAlfa(estado.lugar.tipo === 'certo' ? COR : '#FFD84D', .5), background: corComAlfa(estado.lugar.tipo === 'certo' ? COR : '#FFD84D', .08) }}
               data-onde-resposta={estado.lugar.tipo}>
               <p className="m-0 text-[16px] font-bold leading-snug text-[#F4F2FF]" data-onde-titulo>{frase.titulo}</p>
               <p className="m-0 mt-1 text-[13.5px] leading-snug text-[#C4C2E0]">{frase.detalhe}</p>
+              {estado.referencias.length > 0 && (
+                <div className="mt-2.5" data-onde-referencias>
+                  <p className="m-0 text-[12px] font-bold uppercase tracking-wide text-[#9A98BE]">O que a IA viu na imagem</p>
+                  <ul className="m-0 mt-1 list-disc space-y-0.5 pl-5 text-[13.5px] leading-snug text-[#E4E2F6]">
+                    {estado.referencias.map(r => <li key={r}>{r}</li>)}
+                  </ul>
+                </div>
+              )}
+              {estado.perto.length > 0 && (
+                <div className="mt-2.5" data-onde-perto>
+                  <p className="m-0 text-[12px] font-bold uppercase tracking-wide text-[#9A98BE]">Perto daqui no mapa</p>
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {estado.perto.map(p => (
+                      <button key={p.id} onClick={() => onAbrir(p.id)} className={cx('inline-flex min-h-8 items-center gap-1.5 rounded-full border border-white/15 bg-white/[.05] px-3 py-1 text-left text-[13px] font-semibold text-[#F4F2FF] hover:bg-white/10', FOCUS)}>
+                        <MapPin size={13} className="shrink-0" style={{ color: COR }} />{p.titulo}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="mt-3 flex flex-wrap gap-2">
-                {estado.lugar.tipo === 'certo' && (() => { const l = estado.lugar; return (
+                {(estado.lugar.tipo === 'certo' || estado.lugar.tipo === 'parece' || estado.lugar.tipo === 'regiao') && (() => { const l = estado.lugar; return (
                   <>
-                    <button onClick={() => onVerArea(l.area)} className={cx(BTN, 'text-[#0B0B18] hover:brightness-110')} style={{ background: COR }} data-onde-ver><MapPin size={16} />Ver no mapa</button>
-                    <button onClick={() => onAqui(l.centro)} className={cx(BTN, 'border border-white/15 bg-white/[.05] text-[#F4F2FF] hover:bg-white/10')} data-onde-aqui><LocateFixed size={16} />Marcar “Estou aqui”</button>
+                    <button onClick={() => onVerArea(l.area)} className={cx(BTN, 'text-[#0B0B18] hover:brightness-110')} style={{ background: l.tipo === 'certo' ? COR : '#FFD84D' }} data-onde-ver><MapPin size={16} />Ver no mapa</button>
+                    {l.tipo !== 'regiao' && <button onClick={() => onAqui(l.centro)} className={cx(BTN, 'border border-white/15 bg-white/[.05] text-[#F4F2FF] hover:bg-white/10')} data-onde-aqui><LocateFixed size={16} />Marcar “Estou aqui”</button>}
                   </>
                 ); })()}
                 {estado.lugar.tipo === 'varios' && (() => { const l = estado.lugar; return (
                   <button onClick={() => onVerVarios(l.ids)} className={cx(BTN, 'text-[#0B0B18] hover:brightness-110')} style={{ background: '#FFD84D' }} data-onde-varios><MapPinned size={16} />Mostrar os {l.n} no mapa</button>
                 ); })()}
-                <BotaoOuvir texto={`${frase.titulo} ${frase.detalhe}`} />
+                <BotaoOuvir texto={fala} />
               </div>
               {estado.textos.length > 0 && (
                 <p className="m-0 mt-3 text-[12.5px] leading-snug text-[#9A98BE]" data-onde-lidos>A IA leu: {estado.textos.map(t => `“${t}”`).join(', ')}</p>
               )}
             </div>
           )}
-          {estado.fase === 'erro' && <p className="m-0 mt-4 rounded-2xl border border-[#FFD84D]/40 bg-[#FFD84D]/[.08] px-4 py-3 text-[14px] text-[#F4F2FF]" role="status" data-onde-erro>{estado.erro}</p>}
+          {estado.fase === 'erro' && <div ref={resposta}><p className="m-0 mt-4 rounded-2xl border border-[#FFD84D]/40 bg-[#FFD84D]/[.08] px-4 py-3 text-[14px] text-[#F4F2FF]" role="status" data-onde-erro>{estado.erro}</p></div>}
         </div>
         <footer className="flex shrink-0 flex-col-reverse gap-2 border-t border-[#272B4D] px-4 py-3 md:flex-row md:items-center md:px-5">
           <span className="min-w-0 flex-1 text-[12px] leading-snug text-[#9A98BE]">A imagem é reduzida no seu aparelho, sem localização GPS nem dados da foto, e vai só para a {NOME_IA[provedor] ?? 'IA'}. Não guardamos a imagem. Prefira print do jogo, sem pessoas.</span>

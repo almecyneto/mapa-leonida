@@ -100,6 +100,17 @@ export const SECOES_AJUDA: SecaoAjuda[] = [
     resumo: 'Onde fica cada coisa, no computador e no celular.',
     itens: [
       {
+        id: 'nomes-no-mapa', titulo: 'Nomes no mapa: onde você está olhando',
+        lista: [
+          ['Condados', 'Vice City, Kelly County, Mariana County… aparecem com o mapa inteiro e somem ao chegar perto.'],
+          ['Cidades e bairros', 'Port Gellhorn, Vice Beach, Key Lento… aparecem com um pouco de zoom.'],
+          ['Áreas', 'Ocean Beach, Little Cuba, Downtown… aparecem com mais zoom, sem um nome cobrir o outro.'],
+          ['No alto do mapa', 'com zoom, um aviso diz onde fica o meio da tela, por exemplo “Downtown · Vice City · Vice-Dale County”.'],
+        ],
+        texto: 'Os nomes vêm dos contornos do Open GTA 6 Map e dos endereços dos pontos do gtadb. Aparecem no mapa detalhado e no neon.',
+        busca: 'nomes bairros cidades areas onde estou olhando rotulos legenda mapa detalhado',
+      },
+      {
         id: 'computador', titulo: 'No computador', visual: 'tela-pc',
         lista: [
           ['No topo', 'o logo, as abas (Mapa, Veículos, Colecionáveis, Easter eggs, Roubos e Novidades), a **busca**, o **anel de progresso** e o botão **Salvar**.'],
@@ -241,6 +252,11 @@ export const SECOES_AJUDA: SecaoAjuda[] = [
     resumo: 'O que aparece quando você toca num pin, e o que dá para fazer ali.',
     itens: [
       {
+        id: 'videos', titulo: 'Vídeos do YouTube',
+        texto: 'No fim da ficha, “Vídeos”: quando o ponto tem vídeo de referência conferido, ele aparece ali, com o título e o canal. Todo ponto tem também “Procurar vídeos no YouTube”, que abre a busca do YouTube com o nome do ponto (em inglês quando existe). É uma busca: confira se o vídeo é mesmo daquele lugar. Nada do YouTube carrega no site sem você tocar.',
+        busca: 'video videos youtube assistir referencia tutorial como chegar',
+      },
+      {
         id: 'o-que-aparece', titulo: 'O que aparece na ficha',
         intro: 'Só o que existe para aquele ponto, nesta ordem:',
         passos: [
@@ -369,7 +385,7 @@ export const SECOES_AJUDA: SecaoAjuda[] = [
           ['Muitos pontos', '“easter egg” → “Achei N pontos no mapa”, de que tipo são e quantos você já marcou. **Mostrar os N no mapa** acende todos.'],
           ['Ouvir', 'lê a resposta em voz alta com a voz do seu próprio aparelho. Tocando de novo, para. Não gasta nada e o texto não sai do aparelho quando ele tem voz em português instalada.'],
         ],
-        texto: 'Sem som no Ouvir? O botão avisa o motivo: navegador sem voz instalada (no computador com Linux é comum; no celular costuma funcionar) ou volume baixo. No iPhone, tire do modo silencioso.',
+        texto: 'Sem som no Ouvir? O site tenta mais de uma voz do aparelho e, se nenhuma tocar, avisa o motivo e quais vozes testou: navegador sem voz instalada (no computador com Linux é comum; no celular costuma funcionar) ou volume baixo. No iPhone, tire do modo silencioso.',
         busca: 'resposta onde fica onde encontrar quantos ouvir audio voz falar ler em voz alta sem som mudo porsche porche erro digitacao',
       },
       {
@@ -393,8 +409,10 @@ export const SECOES_AJUDA: SecaoAjuda[] = [
         id: 'onde-estou', titulo: 'Onde estou? (pelo print do jogo)',
         intro: 'Quando a IA do site está ligada, aparece uma câmera na busca (e em Ferramentas). Mande um print da tela do jogo:',
         lista: [
-          ['A IA lê', 'as placas de rua, o nome do bairro na tela e os letreiros. Ela não adivinha o lugar.'],
-          ['O mapa confere', 'se o nome lido existe no mapa. Só aí diz “Você está na Thompson Ave, em Ocean Beach”, com **Ver no mapa** e **Marcar “Estou aqui”**.'],
+          ['A IA olha tudo', 'placas, letreiros, nomes na tela, prédios, praia, pontes, vegetação, relevo. E diz onde acha que é, com o que viu na imagem.'],
+          ['Placa = certeza', 'se ela lê uma rua ou lugar que existe no mapa: “Você está na Thompson Ave, em Ocean Beach”, com **Ver no mapa** e **Marcar “Estou aqui”**.'],
+          ['Paisagem = palpite', 'sem placa: “Parece que você está em Ocean Beach” (ou “Talvez…”, quando a IA tem pouca certeza). Se não souber o bairro, diz a região (Vice City, Mariana County…).'],
+          ['Referências', '“O que a IA viu na imagem” e “Perto daqui no mapa”: pontos de verdade do mapa perto dali; tocando, abre o ponto.'],
           ['Sem certeza', 'se o nome aparece em vários lugares, mostra todos; se não achou nome nenhum, diz isso e pede outro print.'],
         ],
         texto: 'Funciona melhor com placa de rua ou nome do lugar na tela. A imagem é reduzida no seu aparelho (sem GPS nem dados da foto) e não fica guardada. Tem limite de prints por hora e por dia.',

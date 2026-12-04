@@ -33,7 +33,8 @@ import { ORDEM_TIPOS, TIPOS_ATIVACAO, ehVeiculo, rotuloTipo, subtituloDe } from 
 import type { GuiaInteracao, TipoAtivacao } from './fontes/guias';
 import { bateBusca, buscaParecida, buscaSemUma, indiceBusca, notaBusca, normBusca, prepararBusca, vocabularioDe, type Consulta } from './busca.js';
 import { respostaGrupo, respostaMarca, respostaPonto, respostaVeiculo } from './resposta.js';
-import { AVISO_VOZ, ehIphone, falar, pararDeFalar, vozDisponivel, type ProblemaVoz } from './voz';
+import { buscaNoYoutube, validarVideos, type VideoRef } from './videos.js';
+import { AVISO_VOZ, ehIphone, ehLinuxDesktop, falar, pararDeFalar, vozDisponivel, type ProblemaVoz } from './voz';
 import { PERSONAGENS_VISUAL, TIPOS_VISUAL, buscaDeVisual, personagemNaBusca, termosVisual, tipoNaBusca, visualDe, type PersonagemVisual, type TipoVisual } from './dados/visuais.js';
 import { CORES, MARCAS_REAIS, marcaRealNaBusca } from './dados/marcas.js';
 import { CHAVE_NOVOS, CHAVE_VISTOS_ANTIGA, atualizarNovos, dispensarNovos, lerEstado, ordenarNovos, serializar, type EstadoNovos } from './novos.js';
@@ -43,7 +44,7 @@ import type { ComponentType, CSSProperties, HTMLAttributes, MouseEvent as RMouse
 // Ícones Lucide. No seu projeto use o pacote oficial:
 //   import { Search, Eye, EyeOff, ... } from 'lucide-react'   (type Icon = LucideIcon)
 import {
-  LuSearch as Search, LuEye as Eye, LuEyeOff as EyeOff, LuTrophy as Trophy, LuFileJson as FileJson, LuDownload as Download, LuX as X, LuEllipsis as MoreHorizontal, LuCheck as Check, LuPlus as Plus, LuMinus as Minus, LuRotateCcw as RotateCcw, LuChevronDown as ChevronDown, LuMapPin as MapPin, LuClock as Clock, LuCloudSun as CloudSun, LuUser as User, LuGift as Gift, LuShuffle as Shuffle, LuBanknote as Banknote, LuGem as Gem, LuPlane as Plane, LuSprayCan as SprayCan, LuPackage as Package, LuBird as Bird, LuCar as Car, LuSailboat as Sailboat, LuRadar as Radar, LuCassetteTape as CassetteTape, LuFootprints as Footprints, LuHouse as House, LuCrosshair as Crosshair, LuWrench as Wrench, LuSparkles as Sparkles, LuDrama as Drama, LuWalletCards as WalletCards, LuBriefcase as Briefcase, LuMic as Mic, LuSpline as Spline, LuWind as Wind, LuGauge as Gauge, LuTimer as Timer, LuBike as Bike, LuContainer as Container, LuFlagTriangleRight as FlagTriangleRight, LuWaves as Waves, LuSwords as Swords, LuTarget as Target, LuVolleyball as Volleyball, LuStore as Store, LuPawPrint as PawPrint, LuClapperboard as Clapperboard, LuPuzzle as Puzzle, LuFish as Fish, LuGhost as Ghost, LuAnchor as Anchor, LuBuilding2 as Building2, LuShirt as Shirt, LuBoxes as Boxes, LuActivity as Activity, LuFilterX as FilterX, LuZap as Zap, LuGamepad2 as Gamepad2, LuSiren as Siren, LuHandshake as Handshake, LuUserX as UserX, LuSandwich as Sandwich, LuWine as Wine, LuScale as Scale, LuLandmark as Landmark, LuHandCoins as HandCoins, LuTruck as Truck, LuVault as Vault, LuMonitor as Monitor, LuDoorClosed as DoorClosed, LuFlaskConical as FlaskConical, LuCoins as Coins, LuSword as Sword, LuShield as Shield, LuWatch as Watch, LuOrbit as Orbit, LuNewspaper as Newspaper, LuBookOpen as BookOpen, LuMusic as Music, LuCompass as Compass, LuShip as Ship, LuShovel as Shovel, LuCamera as Camera, LuShapes as Shapes, LuSignpost as Signpost, LuSparkle as Sparkle, LuRabbit as Rabbit, LuDog as Dog, LuTurtle as Turtle, LuBug as Bug, LuCarFront as CarFront, LuClipboardList as ClipboardList, LuPaintBucket as PaintBucket, LuFuel as Fuel, LuDroplets as Droplets, LuPlugZap as PlugZap, LuWarehouse as Warehouse, LuKeyRound as KeyRound, LuBus as Bus, LuTrainFront as TrainFront, LuCreditCard as CreditCard, LuDumbbell as Dumbbell, LuPartyPopper as PartyPopper, LuTreePalm as TreePalm, LuRecycle as Recycle, LuScissors as Scissors, LuPenTool as PenTool, LuSmartphone as Smartphone, LuUtensilsCrossed as UtensilsCrossed, LuCoffee as Coffee, LuBeer as Beer, LuPizza as Pizza, LuCircleDot as CircleDot, LuGoal as Goal, LuDices as Dices, LuFlower2 as Flower2, LuUmbrella as Umbrella, LuFan as Fan, LuHourglass as Hourglass, LuRocket as Rocket, LuFocus as Focus, LuMove as Move, LuDatabase as Database, LuImage as ImageIcon, LuCloudOff as CloudOff, LuCloud as Cloud, LuRefreshCw as RefreshCw, LuPencilLine as PencilLine, LuTrendingUp as TrendingUp, LuLocateFixed as LocateFixed, LuMap as MapIcon, LuTrash2 as Trash2, LuLock as Lock, LuListChecks as ListChecks, LuMousePointer2 as MousePointer2, LuInfo as Info, LuArrowRight as ArrowRight, LuMegaphone as Megaphone, LuHeart as Heart, LuQrCode as QrCode, LuLayoutGrid as LayoutGrid, LuEgg as Egg, LuZoomIn as ZoomIn, LuZoomOut as ZoomOut, LuLayers as Layers, LuChevronUp as ChevronUp, LuImageOff as ImageOff, LuListOrdered as ListOrdered, LuEraser as Eraser, LuNotebookPen as NotebookPen, LuMapPinPlus as MapPinPlus, LuRoute as Route, LuUsers as Users, LuMonitorSmartphone as MonitorSmartphone, LuStar as Star, LuLightbulb as Lightbulb, LuCircleHelp as CircleHelp, LuLink as LinkIcon, LuTriangleAlert as TriangleAlert, LuMedal as Medal, LuAward as Award, LuCircle as CircleIcon, LuCircleCheck as CircleCheck, LuPencil as Pencil, LuChevronRight as ChevronRight, LuCrown as Crown, LuChevronLeft as ChevronLeft, LuMaximize2 as Maximize2, LuArrowUp as ArrowUp, LuArrowDown as ArrowDown, LuScanLine as ScanLine, LuCalendar as Calendar, LuBookMarked as BookMarked, LuMapPinned as MapPinned, LuCircleX as CircleX, LuClipboardPen as ClipboardPen, LuListTree as ListTree, LuBuilding as Building, LuSkull as Skull, LuHospital as Hospital, LuShieldAlert as ShieldAlert, LuChefHat as ChefHat, LuShieldEllipsis as ShieldEllipsis, LuBriefcaseBusiness as BriefcaseBusiness, LuMailOpen as MailOpen, LuFlame as Flame, LuExternalLink as ExternalLink, LuLanguages as Languages, LuVolume2 as Volume2, LuSquare as Square,
+  LuSearch as Search, LuEye as Eye, LuEyeOff as EyeOff, LuTrophy as Trophy, LuFileJson as FileJson, LuDownload as Download, LuX as X, LuEllipsis as MoreHorizontal, LuCheck as Check, LuPlus as Plus, LuMinus as Minus, LuRotateCcw as RotateCcw, LuChevronDown as ChevronDown, LuMapPin as MapPin, LuClock as Clock, LuCloudSun as CloudSun, LuUser as User, LuGift as Gift, LuShuffle as Shuffle, LuBanknote as Banknote, LuGem as Gem, LuPlane as Plane, LuSprayCan as SprayCan, LuPackage as Package, LuBird as Bird, LuCar as Car, LuSailboat as Sailboat, LuRadar as Radar, LuCassetteTape as CassetteTape, LuFootprints as Footprints, LuHouse as House, LuCrosshair as Crosshair, LuWrench as Wrench, LuSparkles as Sparkles, LuDrama as Drama, LuWalletCards as WalletCards, LuBriefcase as Briefcase, LuMic as Mic, LuSpline as Spline, LuWind as Wind, LuGauge as Gauge, LuTimer as Timer, LuBike as Bike, LuContainer as Container, LuFlagTriangleRight as FlagTriangleRight, LuWaves as Waves, LuSwords as Swords, LuTarget as Target, LuVolleyball as Volleyball, LuStore as Store, LuPawPrint as PawPrint, LuClapperboard as Clapperboard, LuPuzzle as Puzzle, LuFish as Fish, LuGhost as Ghost, LuAnchor as Anchor, LuBuilding2 as Building2, LuShirt as Shirt, LuBoxes as Boxes, LuActivity as Activity, LuFilterX as FilterX, LuZap as Zap, LuGamepad2 as Gamepad2, LuSiren as Siren, LuHandshake as Handshake, LuUserX as UserX, LuSandwich as Sandwich, LuWine as Wine, LuScale as Scale, LuLandmark as Landmark, LuHandCoins as HandCoins, LuTruck as Truck, LuVault as Vault, LuMonitor as Monitor, LuDoorClosed as DoorClosed, LuFlaskConical as FlaskConical, LuCoins as Coins, LuSword as Sword, LuShield as Shield, LuWatch as Watch, LuOrbit as Orbit, LuNewspaper as Newspaper, LuBookOpen as BookOpen, LuMusic as Music, LuCompass as Compass, LuShip as Ship, LuShovel as Shovel, LuCamera as Camera, LuShapes as Shapes, LuSignpost as Signpost, LuSparkle as Sparkle, LuRabbit as Rabbit, LuDog as Dog, LuTurtle as Turtle, LuBug as Bug, LuCarFront as CarFront, LuClipboardList as ClipboardList, LuPaintBucket as PaintBucket, LuFuel as Fuel, LuDroplets as Droplets, LuPlugZap as PlugZap, LuWarehouse as Warehouse, LuKeyRound as KeyRound, LuBus as Bus, LuTrainFront as TrainFront, LuCreditCard as CreditCard, LuDumbbell as Dumbbell, LuPartyPopper as PartyPopper, LuTreePalm as TreePalm, LuRecycle as Recycle, LuScissors as Scissors, LuPenTool as PenTool, LuSmartphone as Smartphone, LuUtensilsCrossed as UtensilsCrossed, LuCoffee as Coffee, LuBeer as Beer, LuPizza as Pizza, LuCircleDot as CircleDot, LuGoal as Goal, LuDices as Dices, LuFlower2 as Flower2, LuUmbrella as Umbrella, LuFan as Fan, LuHourglass as Hourglass, LuRocket as Rocket, LuFocus as Focus, LuMove as Move, LuDatabase as Database, LuImage as ImageIcon, LuCloudOff as CloudOff, LuCloud as Cloud, LuRefreshCw as RefreshCw, LuPencilLine as PencilLine, LuTrendingUp as TrendingUp, LuLocateFixed as LocateFixed, LuMap as MapIcon, LuTrash2 as Trash2, LuLock as Lock, LuListChecks as ListChecks, LuMousePointer2 as MousePointer2, LuInfo as Info, LuArrowRight as ArrowRight, LuMegaphone as Megaphone, LuHeart as Heart, LuQrCode as QrCode, LuLayoutGrid as LayoutGrid, LuEgg as Egg, LuZoomIn as ZoomIn, LuZoomOut as ZoomOut, LuLayers as Layers, LuChevronUp as ChevronUp, LuImageOff as ImageOff, LuListOrdered as ListOrdered, LuEraser as Eraser, LuNotebookPen as NotebookPen, LuMapPinPlus as MapPinPlus, LuRoute as Route, LuUsers as Users, LuMonitorSmartphone as MonitorSmartphone, LuStar as Star, LuLightbulb as Lightbulb, LuCircleHelp as CircleHelp, LuLink as LinkIcon, LuTriangleAlert as TriangleAlert, LuMedal as Medal, LuAward as Award, LuCircle as CircleIcon, LuCircleCheck as CircleCheck, LuPencil as Pencil, LuChevronRight as ChevronRight, LuCrown as Crown, LuChevronLeft as ChevronLeft, LuMaximize2 as Maximize2, LuArrowUp as ArrowUp, LuArrowDown as ArrowDown, LuScanLine as ScanLine, LuCalendar as Calendar, LuBookMarked as BookMarked, LuMapPinned as MapPinned, LuCircleX as CircleX, LuClipboardPen as ClipboardPen, LuListTree as ListTree, LuBuilding as Building, LuSkull as Skull, LuHospital as Hospital, LuShieldAlert as ShieldAlert, LuChefHat as ChefHat, LuShieldEllipsis as ShieldEllipsis, LuBriefcaseBusiness as BriefcaseBusiness, LuMailOpen as MailOpen, LuFlame as Flame, LuExternalLink as ExternalLink, LuLanguages as Languages, LuVolume2 as Volume2, LuSquare as Square, LuYoutube as Youtube, LuCirclePlay as CirclePlay,
 } from 'react-icons/lu';
 import type { IconType } from 'react-icons';
 import { CLASSES_VEICULO, VEICULOS_BASE, VEICULOS_FONTE } from './veiculos-base';
@@ -57,7 +58,7 @@ import { TOTAIS_WIKI, TROFEUS_WIKI, WIKI_FONTE } from './wiki-base';
 import { semHistoria, trofeuDaHistoria } from './fontes/sem-historia.js';
 import { urlGtaTown } from './fontes/gtatown.js';
 import { BAIRROS } from './bairros-base';
-import { bairroEm } from './bairros.js';
+import { bairroEm, dentroDoAnel } from './bairros.js';
 import { lerRuas, rotaPelasRuas, textoDistancia } from './ruas.js';
 import type { Ruas } from './ruas.js';
 import { FAMILIAS, FAMILIA, COR_MARCA, COR_RARO, corComAlfa, familiaDe, type Familia, type FamiliaId } from './dados/familias';
@@ -177,6 +178,61 @@ export function bairroDe(m: Pick<MapMarker, 'coordinates'> & { semLocal?: boolea
   let b = BAIRRO_CACHE.get(k);
   if (b === undefined) { b = bairroEm(BAIRROS, m.coordinates); BAIRRO_CACHE.set(k, b); }
   return b;
+}
+
+/*
+ * 3.37: nomes no mapa detalhado. Além dos 6 condados (REGIONS), dois níveis que aparecem com o zoom:
+ *   - cidades e bairros: os contornos do Open GTA 6 Map (src/bairros-base.ts), no ponto do rótulo de cada um;
+ *   - áreas: os nomes dos endereços dos pontos do gtadb ("Ocean Beach", "Little Cuba", "Downtown"), no meio dos
+ *     pontos de cada uma (mediana). Ruas ficam de fora; área espalhada demais (não é um lugar só) também.
+ * Tudo dos dados, nada escrito à mão.
+ */
+export interface NomeMapa { nome: string; x: number; y: number; nivel: 2 | 3; peso: number }
+const RUA_NOME = /\b(ave|avenue|st|street|dr|drive|blvd|boulevard|cswy|causeway|rd|road|ln|lane|hwy|highway|pkwy|ct|pl|ter|cir|way|route|expy|fwy|interstate|bridge|pier)\b/i;
+let nomesCache: { base: MapMarker[]; lista: NomeMapa[] } | null = null;
+export function nomesDoMapa(): NomeMapa[] {
+  if (nomesCache?.base === markersData) return nomesCache.lista;
+  const condados = new Set(REGIONS.map(r => normBusca(r.label)));
+  // bairro com o mesmo nome de um condado ("Vice City") já aparece como condado: não repete
+  const cidades: NomeMapa[] = BAIRROS.filter(([nome]) => !condados.has(normBusca(nome))).map(([nome, [x, y]]) => ({ nome, x, y, nivel: 2 as const, peso: 1e6 }));
+  const jaTem = new Set([...condados, ...BAIRROS.map(([nome]) => normBusca(nome))]);
+  const juntos = new Map<string, { nome: string; xs: number[]; ys: number[] }>();
+  for (const m of markersData) {
+    if (m.semLocal || m.pendente || !Array.isArray(m.coordinates)) continue;
+    const end = typeof m.ficha?.endereco === 'string' ? m.ficha.endereco : '';
+    if (!end) continue;
+    for (const parte of end.split(',').map(x => x.trim())) {
+      if (parte.length < 4 || RUA_NOME.test(parte) || /^\d/.test(parte)) continue;
+      const k = normBusca(parte);
+      if (!k || jaTem.has(k)) continue;
+      let e = juntos.get(k);
+      if (!e) juntos.set(k, e = { nome: parte, xs: [], ys: [] });
+      e.xs.push(m.coordinates[0]); e.ys.push(m.coordinates[1]);
+    }
+  }
+  const mediana = (v: number[]) => [...v].sort((a, b) => a - b)[Math.floor(v.length / 2)];
+  const areas: NomeMapa[] = [];
+  for (const e of juntos.values()) {
+    if (e.xs.length < 3) continue;
+    const x = mediana(e.xs), y = mediana(e.ys);
+    const d = e.xs.map((px, i) => Math.hypot(px - x, e.ys[i] - y)).sort((a, b) => a - b);
+    // espalhado demais não é um lugar só (orla comprida como Ocean Beach passa; um condado inteiro, não)
+    if (d[Math.floor(d.length * 0.5)] > 40 || d[Math.floor(d.length * 0.8)] > 90) continue;
+    areas.push({ nome: e.nome, x, y, nivel: 3, peso: e.xs.length });
+  }
+  areas.sort((a, b) => b.peso - a.peso);
+  const lista = [...cidades, ...areas];
+  nomesCache = { base: markersData, lista };
+  return lista;
+}
+
+/** 3.37: o nome do lugar num ponto do mapa ("Ocean Beach · Vice Beach · Vice City"): área perto, bairro e condado. */
+export function nomeDoLugar(x: number, y: number): string {
+  let area: NomeMapa | null = null, perto = 30;
+  for (const n of nomesDoMapa()) if (n.nivel === 3) { const d = Math.hypot(n.x - x, n.y - y); if (d < perto) { perto = d; area = n; } }
+  const cidade = bairroEm(BAIRROS, [x, y]);
+  const regiao = REGIONS.find(r => dentroDoAnel(r.poly.flat(), x, y))?.label ?? '';
+  return [area?.nome ?? '', cidade, regiao].filter((v, i, a) => v && a.indexOf(v) === i).join(' · ');
 }
 
 /* Seções da sidebar (agrupam as categorias). */
@@ -1655,6 +1711,11 @@ button:not(:disabled),label[for],[role=switch]{cursor:pointer}
 .mp-layer{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;will-change:transform}
 .mp-label{position:absolute;left:0;top:0;font-family:Anton,Oswald,Impact,sans-serif;font-size:23px;line-height:1;text-transform:uppercase;letter-spacing:.05em;
  color:var(--label);white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 14px rgba(11,5,18,.95);pointer-events:none}
+/* 3.37: nomes de cidades/bairros e de áreas (aparecem com o zoom) */
+.mp-label-cidade{font-family:Oswald,Anton,Impact,sans-serif;font-size:16px;font-weight:600;letter-spacing:.1em;color:#FFF6FB;
+ text-shadow:0 1px 0 rgba(0,0,0,.7),0 0 10px rgba(11,5,18,.95),0 0 3px rgba(11,5,18,.9);transition:opacity .18s}
+.mp-label-area{font-family:Inter,system-ui,sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.09em;color:#E9E7FA;
+ text-shadow:0 1px 0 rgba(0,0,0,.75),0 0 8px rgba(11,5,18,.95),0 0 2px rgba(11,5,18,.95);transition:opacity .18s}
 .mp-pin{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer}
 .mp-dot{position:absolute;left:-17px;top:-17px;width:34px;height:34px;display:grid;place-items:center;border-radius:9999px;
  background:var(--c);border:2px solid rgba(7,9,19,.92);color:#0B0B18;
@@ -1711,7 +1772,7 @@ button:not(:disabled),label[for],[role=switch]{cursor:pointer}
 .mp-dense .mp-pin.mp-tipo .mp-check{left:3px;top:-36px;width:15px;height:15px}.mp-dense .mp-pin.mp-tipo .mp-rar{left:3px;top:-37px}.mp-dense .mp-pin.mp-tipo .mp-tip{bottom:38px}
 .mp-dense .mp-pin:not(.mp-clu):not(.mp-custom) .mp-dot svg{width:13px;height:13px}
 .mp-dense .mp-check{left:3px;top:-20px;width:15px;height:15px}.mp-dense .mp-note{display:none}
-@media (max-width:767px){.mp-label{font-size:16px}}
+@media (max-width:767px){.mp-label{font-size:16px}.mp-label-cidade{font-size:13.5px}.mp-label-area{font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 `;
 
@@ -2005,11 +2066,20 @@ function MapViewport({ ref, markers, completed, selectedId, destaques, layer, on
   const idleRef = useRef(0);
   const lastK = useRef(0);
   const denseRef = useRef(false);
+  // 3.37: nomes de cidades, bairros e áreas (aparecem com o zoom, sem um cobrir o outro)
+  const nomes = useMemo(() => nomesDoMapa(), [markers]); // eslint-disable-line react-hooks/exhaustive-deps
+  const nomesRef = useRef<NomeMapa[]>(nomes);
+  nomesRef.current = nomes;
+  const nomeRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const larguraNome = useRef(new Map<HTMLElement, number>());
+  useEffect(() => { lastK.current = 0; larguraNome.current.clear(); }, [nomes]);
   const pinRegistry = useRef(new Map<string, PinEntry>());
   const camRef = useRef<Camera>({ x: 0, y: 0, k: 1 });
   const [view, setView] = useState({ w: 0, h: 0, fitK: 1 });
   const viewRef = useRef(view);
   const [zoomStep, setZoomStep] = useState(0);
+  // 3.37: onde fica o meio da tela ("Downtown · Vice City · Vice-Dale County"), atualizado quando o mapa para
+  const [olhando, setOlhando] = useState('');
   /*
    * Janela de pins (celular com milhares de pontos): perto do chão, sem agrupamento, só os pins
    * de uma área de 2×2 telas em volta da vista viram elementos na página. A janela anda quando
@@ -2163,6 +2233,8 @@ function MapViewport({ ref, markers, completed, selectedId, destaques, layer, on
     idleRef.current = window.setTimeout(() => {
       const a = camRef.current, b = camR.current;
       if (a.x !== b.x || a.y !== b.y || a.k !== b.k) renderBase();
+      const v = viewRef.current;
+      setOlhando(a.k / v.fitK >= 1.4 ? nomeDoLugar((v.w / 2 - a.x) / a.k, (v.h / 2 - a.y) / a.k) : '');
     }, 140);
     if (layerRef.current) layerRef.current.style.transform = `translate3d(${r1(c.x)}px,${r1(c.y)}px,0)`;
     drawCanvas();
@@ -2186,10 +2258,32 @@ function MapViewport({ ref, markers, completed, selectedId, destaques, layer, on
       lastK.current = c.k;
       for (const it of pinRegistry.current.values()) if (it.vis) placePin(it, c.k);
       const op = clamp(1.55 - (c.k / fitK) * 0.32, 0.1, 1).toFixed(2);
+      // caixas já ocupadas por nomes (para o próximo não cobrir), em px da camada
+      const caixas: [number, number, number, number][] = [];
+      const cabe = (el: HTMLElement, x: number, y: number) => {
+        let w = larguraNome.current.get(el);
+        if (w === undefined) { w = el.offsetWidth; larguraNome.current.set(el, w); }
+        const h = el.offsetHeight || 16, cx0 = x - w / 2 - 6, cy0 = y - h / 2 - 3, cx1 = x + w / 2 + 6, cy1 = y + h / 2 + 3;
+        if (caixas.some(([a, b, c2, d]) => cx0 < c2 && cx1 > a && cy0 < d && cy1 > b)) return false;
+        caixas.push([cx0, cy0, cx1, cy1]);
+        return true;
+      };
       REGIONS.forEach((rg, i) => {
         const el = labelRefs.current[i]; if (!el) return;
-        el.style.transform = `translate(${r1(rg.labelAt[0] * c.k)}px,${r1(rg.labelAt[1] * c.k)}px) translate(-50%,-50%)`;
+        const x = rg.labelAt[0] * c.k, y = rg.labelAt[1] * c.k;
+        el.style.transform = `translate(${r1(x)}px,${r1(y)}px) translate(-50%,-50%)`;
         el.style.opacity = op;
+        if (Number(op) > 0.3) cabe(el, x, y);
+      });
+      const z = c.k / fitK;
+      const op2 = clamp((z - 1.25) / 0.55, 0, 1), op3 = clamp((z - 2.4) / 0.8, 0, 1);
+      nomesRef.current.forEach((n, i) => {
+        const el = nomeRefs.current[i]; if (!el) return;
+        const o = n.nivel === 2 ? op2 : op3, x = n.x * c.k, y = n.y * c.k;
+        el.style.transform = `translate(${r1(x)}px,${r1(y)}px) translate(-50%,-50%)`;
+        const mostra = o > 0 && cabe(el, x, y);
+        el.style.opacity = mostra ? o.toFixed(2) : '0';
+        el.style.visibility = mostra ? '' : 'hidden';
       });
     }
   }, [renderBase, drawCanvas]);
@@ -2464,6 +2558,9 @@ function MapViewport({ ref, markers, completed, selectedId, destaques, layer, on
       {/* camada única que acompanha a câmera: rótulos, pins, clusters e marcadores pessoais */}
       <div ref={layerRef} className="mp-layer">
         {(!baseImage || tiles) && REGIONS.map((r, i) => <span key={r.id} ref={el => { labelRefs.current[i] = el; }} className="mp-label">{r.label}</span>)}
+        {(!baseImage || tiles) && nomes.map((n, i) => (
+          <span key={`${n.nivel}-${n.nome}`} ref={(el: HTMLSpanElement | null) => { nomeRefs.current[i] = el; }} className={n.nivel === 2 ? 'mp-label mp-label-cidade' : 'mp-label mp-label-area'} data-nome-mapa={n.nivel} style={{ opacity: 0 }}>{n.nome}</span>
+        ))}
         {!pinsHidden && groups.filter(g => !canvasMode || g.key === selectedId).map(g => g.items.length > 1
           ? <ClusterPin key={g.key} g={g} onOpen={openCluster} pinRef={pinRef(g.key, g.x, g.y)} />
           : <MarkerPin key={g.key} m={g.items[0]} done={completed.has(g.key)} sel={g.key === selectedId || !!destaques?.has(g.key)} note={noteIds.has(g.key)} onSelect={onSelect} pinRef={pinRef(g.key, g.x, g.y)} onHover={onHover} />)}
@@ -2520,6 +2617,12 @@ function MapViewport({ ref, markers, completed, selectedId, destaques, layer, on
         <div data-ui className={cx('pointer-events-none absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-xl px-3 py-2 text-[13px] text-[#C4C2E0] tabular-nums', PANEL)}>
           <MousePointer2 size={14} className="text-[#00F0FF]" />
           <span ref={coordsRef}>[X, Y] — passe o mouse no mapa</span>
+        </div>
+      )}
+      {olhando && (
+        <div data-ui data-onde-olhando aria-live="polite" className={cx('pointer-events-none absolute z-10 flex max-w-[calc(100%-32px)] items-center gap-1.5 truncate rounded-full px-3 py-1.5 text-[12.5px] font-bold text-[#F4F2FF]', PANEL)}
+          style={{ left: isMobile ? '50%' : `calc(${hud.left}px + (100% - ${hud.left}px - ${drawerOpen ? 444 : 76}px) / 2)`, transform: 'translateX(-50%)', top: hud.top + 8 + (isMobile && celulasCalor.length > 0 ? 40 : 0), whiteSpace: 'nowrap' }}>
+          <MapPin size={13} className="shrink-0 text-[#00F0FF]" /><span className="truncate">{olhando}</span>
         </div>
       )}
       {celulasCalor.length > 0 && (
@@ -2740,6 +2843,7 @@ function IconeDoPin({ m, size = 28, cheio }: { m: MapMarker; cor?: string; size?
 export function BotaoOuvir({ texto }: { texto: string }) {
   const [estado, setEstado] = useState<'parado' | 'preparando' | 'falando'>('parado');
   const [aviso, setAviso] = useState<ProblemaVoz | null>(null);
+  const [tentadas, setTentadas] = useState<string[]>([]);
   const pode = vozDisponivel();
   useEffect(() => { if (pode) window.speechSynthesis.getVoices(); }, [pode]); // o Chrome começa a carregar as vozes aqui
   useEffect(() => { setAviso(null); setEstado(e => { if (e !== 'parado') pararDeFalar(); return 'parado'; }); }, [texto]);
@@ -2751,7 +2855,7 @@ export function BotaoOuvir({ texto }: { texto: string }) {
     falar(texto, {
       comecar: () => setEstado('falando'),
       terminar: () => setEstado('parado'),
-      problema: p => { setEstado('parado'); setAviso(p); },
+      problema: (p, vozes) => { setEstado('parado'); setAviso(p); setTentadas(vozes); },
     });
   };
   return (
@@ -2761,11 +2865,53 @@ export function BotaoOuvir({ texto }: { texto: string }) {
         {estado === 'parado' ? <Volume2 size={15} /> : <Square size={14} />}
         {estado === 'parado' ? 'Ouvir' : estado === 'preparando' ? 'Preparando…' : 'Parar'}
       </button>
-      {aviso && <small className="basis-full text-[12px] leading-snug text-[#FFD84D]" role="status" data-ouvir-aviso={aviso}>{AVISO_VOZ[aviso]}</small>}
+      {aviso && (
+        <small className="basis-full text-[12px] leading-snug text-[#FFD84D]" role="status" data-ouvir-aviso={aviso}>
+          {AVISO_VOZ[aviso]}
+          {(aviso === 'nao-comecou' || aviso === 'sem-voz') && ehLinuxDesktop() && ' No Linux, o navegador usa a voz do sistema (speech-dispatcher); se ela não estiver instalada ou configurada, não sai som.'}
+          {tentadas.length > 0 && <span className="block text-[#9A98BE]" data-ouvir-tentadas>Vozes testadas: {tentadas.join(', ')}.</span>}
+        </small>
+      )}
       {estado === 'falando' && ehIphone() && <small className="basis-full text-[12px] leading-snug text-[#9A98BE]">Sem som? Tire o iPhone do modo silencioso.</small>}
     </span>
   );
 }
+/*
+ * 3.37: vídeos do YouTube no pin. Vídeos de referência conferidos vêm de public/data/videos.json (preenchido à mão);
+ * todo pin tem também a busca no YouTube com o nome dele, marcada como busca. Só links: nada do YouTube carrega no
+ * site sem a pessoa tocar.
+ */
+let videosCarregados: Promise<Record<string, VideoRef[]>> | null = null;
+const carregarVideos = () => (videosCarregados ??= fetchComPrazo('data/videos.json', 8000, { cache: 'no-cache' })
+  .then(r => (r.ok ? r.json() : null)).then(j => validarVideos(j)).catch((): Record<string, VideoRef[]> => ({})));
+function VideosDoPin({ m, cor }: { m: MapMarker; cor: string }) {
+  const [lista, setLista] = useState<VideoRef[]>([]);
+  useEffect(() => { let vivo = true; setLista([]); carregarVideos().then(v => { if (vivo) setLista(v[m.id] ?? []); }); return () => { vivo = false; }; }, [m.id]);
+  return (
+    <div data-secao="videos" className="mt-4">
+      <h4 className="m-0 mb-1.5 text-[12px] font-bold uppercase tracking-wide text-[#9A98BE]">Vídeos</h4>
+      {lista.length > 0 && (
+        <ul className="m-0 mb-1.5 flex list-none flex-col gap-1.5 p-0">
+          {lista.map(v => (
+            <li key={v.url}>
+              <a href={v.url} target="_blank" rel="noopener noreferrer" data-video-ref
+                className={cx('flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[.03] px-3 py-2.5 text-[13.5px] hover:bg-white/[.06]', FOCUS)}>
+                <CirclePlay size={20} className="shrink-0" style={{ color: cor }} />
+                <span className="min-w-0 flex-1"><b className="block truncate text-[#F4F2FF]">{v.titulo || 'Vídeo de referência'}</b>{v.canal && <span className="block truncate text-[12px] text-[#9A98BE]">{v.canal}</span>}</span>
+                <ExternalLink size={14} className="shrink-0 text-[#9A98BE]" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      <a href={buscaNoYoutube(m.title, m.tituloOriginal)} target="_blank" rel="noopener noreferrer" data-video-busca
+        className={cx('inline-flex items-center gap-2 rounded-lg px-1 py-1 text-[13px] font-bold text-[#C4C2E0] underline-offset-4 hover:text-[#F4F2FF] hover:underline', FOCUS)}>
+        <Youtube size={17} className="shrink-0 text-[#FF4E45]" />{lista.length ? 'Procurar mais vídeos no YouTube' : 'Procurar vídeos deste ponto no YouTube'}
+      </a>
+    </div>
+  );
+}
+
 /** 3.33: a resposta direta do topo da busca (uma frase escrita com os dados do mapa). */
 interface RespostaBusca {
   tipo: 'ponto' | 'veiculo' | 'grupo' | 'marca';
@@ -5953,6 +6099,7 @@ function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, 
                 <p className="m-0 mt-1.5 text-[12px] text-[#9A98BE]">Salvas só neste navegador e incluídas no progresso exportado.</p>
               </div>
             )}
+            <VideosDoPin m={m} cor={fam.cor} />
             {(m.fonte || m.fonteUrl || m.atualizadoEm) && (
               <p className="m-0 mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] leading-snug text-[#9A98BE]" data-fonte-ficha>
                 {m.fonte && <span>Fonte: {m.fonte}</span>}
@@ -8081,7 +8228,8 @@ export default function App() {
       {modal === 'onde' && <OndeEstouModal provedor={fotoIa.provedor} onClose={() => setModal(null)}
         onVerArea={cs => { setModal(null); closeSidebarOnMobile(); closeDrawer(); fitPontos(cs); }}
         onVerVarios={ids => { setModal(null); closeSidebarOnMobile(); irNoMapaVarios(ids); }}
-        onAqui={c => { setModal(null); closeSidebarOnMobile(); closeDrawer(); setAqui(c); fitPontos([[c[0] - 30, c[1] - 30], [c[0] + 30, c[1] + 30]]); showToast('Marcado: você está aqui. A rota de coleta sai daqui.'); }} />}
+        onAqui={c => { setModal(null); closeSidebarOnMobile(); closeDrawer(); setAqui(c); fitPontos([[c[0] - 30, c[1] - 30], [c[0] + 30, c[1] + 30]]); showToast('Marcado: você está aqui. A rota de coleta sai daqui.'); }}
+        onAbrir={id => { setModal(null); openMarker(id); }} />}
       {modal === 'visual' && <VisualModal completed={completed} inicial={filtroVisual} onClose={() => setModal(null)} onToggle={toggleDone}
         onOpen={id => { setModal(null); closeSidebarOnMobile(); openMarker(id); }} onVerNoMapa={ids => { setModal(null); closeSidebarOnMobile(); irNoMapaVarios(ids); }} />}
       {modal === 'novidades' && <NovidadesModal onClose={() => setModal(null)} onAbrir={id => openMarker(id)} />}

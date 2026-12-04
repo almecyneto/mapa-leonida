@@ -9,8 +9,10 @@
  *
  *   GET  ia-busca.php?acao=status   {"ligada": false}  ou  {"ligada": true, "provedor": "cloudflare", "foto": true}
  *   POST ia-busca.php               corpo {"q": "pergunta"}  →  {"buscas": ["grotti", "esportivos"], "resposta": "…"}
- *   POST ia-busca.php?acao=foto     corpo {"imagem": "data:image/jpeg;base64,…"}  →  {"textos": ["THOMPSON AVE"], "descricao": "…"}
- *        (3.34, "Onde estou?"): a IA só LÊ os textos do print; quem diz onde você está é o site, comparando com o mapa.
+ *   POST ia-busca.php?acao=foto     corpo {"imagem": "data:image/jpeg;base64,…"}
+ *        →  {"textos": ["THOMPSON AVE"], "lugar": "Ocean Beach", "regiao": "Vice City", "confianca": "media", "referencias": ["…"], "descricao": "…"}
+ *        ("Onde estou?", 3.34–3.36): a IA olha o print inteiro e diz onde acha que é, só com nomes das listas do mapa;
+ *        o site confere no mapa, mostra a certeza (placa) separada do palpite (paisagem) e soma pontos reais perto dali.
  *
  * COMO LIGAR (uma vez, de graça): crie o arquivo o-corre-ia.php na pasta da sua conta, FORA de public_html
  * (ex.: /home/SEU_USUARIO/o-corre-ia.php), com UMA destas opções:
@@ -132,12 +134,12 @@ function o_corre_ia_pedido($cfg, $modelo, $sistema, $pergunta, $imagem = null) {
       'contents' => array(array('role' => 'user', 'parts' => $imagem
         ? array(array('inlineData' => array('mimeType' => $imagem[0], 'data' => $imagem[1])), array('text' => $pergunta))
         : array(array('text' => $pergunta)))),
-      'generationConfig' => array('responseMimeType' => 'application/json', 'maxOutputTokens' => 1024, 'temperature' => 0.2),
+      'generationConfig' => array('responseMimeType' => 'application/json', 'maxOutputTokens' => 1500, 'temperature' => 0.2),
     );
   } elseif ($p === 'anthropic') {
     if ($url === '') $url = 'https://api.anthropic.com/v1/messages';
     $cab = array('content-type: application/json', 'x-api-key: ' . $cfg['chave'], 'anthropic-version: 2023-06-01');
-    $corpo = array('model' => $modelo, 'max_tokens' => 300, 'system' => $sistema,
+    $corpo = array('model' => $modelo, 'max_tokens' => $imagem ? 700 : 300, 'system' => $sistema,
       'messages' => array(array('role' => 'user', 'content' => $imagem
         ? array(array('type' => 'image', 'source' => array('type' => 'base64', 'media_type' => $imagem[0], 'data' => $imagem[1])), array('type' => 'text', 'text' => $pergunta))
         : $pergunta)));
@@ -147,7 +149,7 @@ function o_corre_ia_pedido($cfg, $modelo, $sistema, $pergunta, $imagem = null) {
     // o Qwen3 "pensa em voz alta" por padrão; /no_think pede só a resposta (mais rápido e gasta menos cota)
     $u = $pergunta . (stripos($modelo, 'qwen3') !== false ? ' /no_think' : '');
     if ($imagem) $u = array(array('type' => 'text', 'text' => $u), array('type' => 'image_url', 'image_url' => array('url' => 'data:' . $imagem[0] . ';base64,' . $imagem[1])));
-    $corpo = array('model' => $modelo, 'max_tokens' => 600, 'temperature' => 0.2,
+    $corpo = array('model' => $modelo, 'max_tokens' => $imagem ? 900 : 600, 'temperature' => 0.2,
       'messages' => array(array('role' => 'system', 'content' => $sistema), array('role' => 'user', 'content' => $u)));
   }
   return array($url, $cab, json_encode($corpo, JSON_UNESCAPED_UNICODE));
@@ -217,7 +219,8 @@ if (!is_dir($pasta . '/cache')) {
 // pergunta repetida: do cache, sem gastar nada (30 dias)
 $normal = function_exists('mb_strtolower') ? mb_strtolower($q, 'UTF-8') : strtolower($q);
 // a mesma foto (mesmos bytes) também sai do cache; fica só a resposta, nunca a imagem
-$chaveCache = $pasta . '/cache/' . ($foto ? 'f-' . substr(hash('sha256', $imagem[1]), 0, 32) : substr(hash('sha256', $normal), 0, 32)) . '.json';
+// (3.35: "f2-", com o "lugar" da paisagem; 3.36: "f3-", com região, confiança e referências)
+$chaveCache = $pasta . '/cache/' . ($foto ? 'f3-' . substr(hash('sha256', $imagem[1]), 0, 32) : substr(hash('sha256', $normal), 0, 32)) . '.json';
 if (is_file($chaveCache) && time() - (int) @filemtime($chaveCache) < 30 * 86400) {
   $c = json_decode((string) @file_get_contents($chaveCache), true);
   if (is_array($c) && (isset($c['buscas']) || isset($c['textos']))) { $c['cache'] = true; o_corre_ia_sair(200, $c); }
@@ -246,15 +249,35 @@ if ($motivo === '') { $uso[$kTotal] = (int) $uso[$kTotal] + 1; $meu[1] = (int) $
 ftruncate($fp, 0); rewind($fp); fwrite($fp, json_encode($uso)); fflush($fp); flock($fp, LOCK_UN); fclose($fp);
 if ($motivo !== '') o_corre_ia_sair(429, array('erro' => $motivo));
 
+$lugares = array(); $regioes = array();
 if ($foto) {
-  // 3.34: a IA só lê. Quem compara com o mapa e diz onde você está é o site.
-  $sistema = "Você lê prints da tela do GTA VI para o O Corre, um mapa interativo gratuito do jogo.\n"
-    . "Transcreva EXATAMENTE, sem traduzir, os textos legíveis na imagem que podem indicar o lugar: placas de rua, nome de bairro, cidade ou região mostrado na tela, letreiros de lojas, prédios e pontos turísticos. "
-    . "Ignore menus, legendas de diálogo, nomes de personagens, dinheiro e números de HUD. Não adivinhe o lugar e não invente texto que não esteja na imagem. "
-    . "Responda SOMENTE com JSON no formato {\"textos\": [\"...\"], \"descricao\": \"...\"}, sem nada antes ou depois. "
-    . "\"textos\": até 8 textos, do mais legível para o menos. \"descricao\": uma frase curta em português do que aparece (ex.: \"rua com prédios art déco perto da praia\"). "
-    . "Se não houver texto legível, devolva \"textos\": [].";
-  $pergunta = 'Leia os textos desta imagem que indicam o lugar.';
+  // 3.35: os lugares que ela pode citar quando reconhece a paisagem (gerados na montagem do site); 3.36: e as regiões
+  $l = json_decode((string) @file_get_contents(__DIR__ . '/data/lugares-ia.json'), true);
+  if (is_array($l) && isset($l['lugares']) && is_array($l['lugares'])) foreach ($l['lugares'] as $x) if (is_string($x) && $x !== '') $lugares[] = $x;
+  $lugares = array_slice($lugares, 0, 400);
+  $listaRegioes = array();
+  if (is_array($l) && isset($l['regioes']) && is_array($l['regioes'])) foreach ($l['regioes'] as $r) if (is_array($r) && isset($r['nome']) && is_string($r['nome'])) {
+    $regioes[] = $r['nome'];
+    $listaRegioes[] = $r['nome'] . (isset($r['cena']) && is_string($r['cena']) && $r['cena'] !== '' ? ' (' . $r['cena'] . ')' : '');
+  }
+  // 3.36: a IA olha a imagem inteira (não só placa) e diz onde acha que é, com confiança e referências. Quem confere no
+  // mapa (o nome existe? onde fica? o que tem perto?) é o site.
+  $sistema = "Você ajuda quem joga GTA VI a descobrir onde está no mapa de Leonida, para o O Corre (mapa interativo gratuito do jogo).\n"
+    . "Analise TODOS os detalhes do print: placas de rua, letreiros, nomes na tela e no minimapa, arquitetura (art déco, casas, arranha-céus, galpões), "
+    . "vegetação (palmeiras, mangue, pinheiros), relevo (plano, morros, serra), água (mar, praia, lago, rio, pântano, canal), pontes, horizonte da cidade, "
+    . "estradas e veículos, hora do dia. Ignore menus, legendas de diálogo, nomes de personagens, dinheiro e números de HUD.\n"
+    . "Responda SOMENTE com JSON, sem nada antes ou depois, neste formato: "
+    . "{\"textos\": [\"...\"], \"lugar\": \"\", \"regiao\": \"\", \"confianca\": \"media\", \"referencias\": [\"...\"], \"descricao\": \"...\"}.\n"
+    . "\"textos\": até 8 textos legíveis que indiquem lugar, copiados EXATAMENTE como estão (sem traduzir); se não houver, [].\n"
+    . "\"lugar\": o lugar mais provável, com o nome EXATO de um item da lista LUGARES DO MAPA; se não der para chegar nesse nível, \"\".\n"
+    . "\"regiao\": a região mais provável, com o nome EXATO de um item da lista REGIÕES (a paisagem de cada uma está entre parênteses). Dê a região sempre que a imagem for uma cena do jogo, mesmo com pouca certeza.\n"
+    . "\"confianca\": \"alta\" (placa, nome na tela ou lugar inconfundível), \"media\" (vários detalhes batem) ou \"baixa\" (só a paisagem geral). Seja honesto.\n"
+    . "\"referencias\": até 4 referências visuais concretas da imagem que ajudem a pessoa a se achar, em português (ex.: \"prédios art déco coloridos à beira-mar\", \"ponte longa sobre o mar à esquerda\", \"placa de Ocean Dr\").\n"
+    . "\"descricao\": uma frase curta em português do que aparece.\n"
+    . "Nunca escreva lugar ou região fora das listas e não invente texto que não esteja na imagem."
+    . ($lugares ? "\n\nLUGARES DO MAPA: " . implode('; ', $lugares) : '')
+    . ($listaRegioes ? "\n\nREGIÕES: " . implode('; ', $listaRegioes) : '');
+  $pergunta = 'Onde é este lugar no mapa? Analise a imagem inteira.';
   $modelos = o_corre_ia_modelos_foto($cfg['provedor']);
   if (!empty($cfg['modelo_foto']) && is_string($cfg['modelo_foto']) && preg_match('/^[A-Za-z0-9@\/._:\-]{1,100}$/', $cfg['modelo_foto'])) array_unshift($modelos, $cfg['modelo_foto']);
   $modelos = array_values(array_unique($modelos));
@@ -320,7 +343,22 @@ if ($foto) {
     if ($t !== '' && !in_array($t, $textos, true)) $textos[] = $t;
     if (count($textos) >= 8) break;
   }
-  $final = array('textos' => $textos, 'descricao' => isset($j['descricao']) && is_string($j['descricao']) ? $limpar($j['descricao'], 160) : '');
+  // o lugar só vale se for um nome da lista (escrito igual, sem diferença de maiúsculas)
+  $lugar = '';
+  if (isset($j['lugar']) && is_string($j['lugar'])) foreach ($lugares as $x) if (strcasecmp(trim($j['lugar']), $x) === 0) { $lugar = $x; break; }
+  $regiao = '';
+  if (isset($j['regiao']) && is_string($j['regiao'])) foreach ($regioes as $x) if (strcasecmp(trim($j['regiao']), $x) === 0) { $regiao = $x; break; }
+  $confianca = isset($j['confianca']) && is_string($j['confianca']) ? strtolower(trim(str_replace(array('é', 'É'), 'e', $j['confianca']))) : '';
+  if (!in_array($confianca, array('alta', 'media', 'baixa'), true)) $confianca = 'baixa';
+  $refs = array();
+  if (isset($j['referencias']) && is_array($j['referencias'])) foreach ($j['referencias'] as $r) {
+    if (!is_string($r)) continue;
+    $r = $limpar($r, 90);
+    if ($r !== '' && !in_array($r, $refs, true)) $refs[] = $r;
+    if (count($refs) >= 4) break;
+  }
+  $final = array('textos' => $textos, 'lugar' => $lugar, 'regiao' => $regiao, 'confianca' => $confianca, 'referencias' => $refs,
+    'descricao' => isset($j['descricao']) && is_string($j['descricao']) ? $limpar($j['descricao'], 160) : '');
   @file_put_contents($chaveCache, json_encode($final, JSON_UNESCAPED_UNICODE));
   o_corre_ia_sair(200, $final);
 }

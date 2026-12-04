@@ -55,7 +55,7 @@ async function carregarApp() {
   const cache = join(RAIZ, '.cache'); mkdirSync(cache, { recursive: true });
   const saida = join(cache, 'seo-app.mjs');
   await esbuild.build({
-    stdin: { contents: "export { CATEGORIES, REGIONS, TOTAL_DO_JOGO, trophiesData, itensDaSub, subTemConteudo, montarConjunto, setVeiculos, sanitizeVeiculos, raridadeDoPin, GRUPOS_RAROS, fichaDoJogoDe, guiaComFichaDoJogo, CAMPOS_DO_JOGO, textoCampoJogo, bairroDe, SUB } from './src/App';\nexport { WIKI_FONTE } from './src/wiki-base';\nexport { SECOES_AJUDA, ATALHOS_TECLADO, VERBOS_AJUDA, FAMILIAS_AJUDA } from './src/dados/ajuda';\nexport { FAMILIAS, VIEWBOX_PIN } from './src/dados/familias';\nexport { BAIRROS } from './src/bairros-base';\nexport { MARCAS_REAIS } from './src/dados/marcas.js';", resolveDir: RAIZ, loader: 'ts' },
+    stdin: { contents: "export { CATEGORIES, REGIONS, TOTAL_DO_JOGO, trophiesData, itensDaSub, subTemConteudo, montarConjunto, setVeiculos, sanitizeVeiculos, raridadeDoPin, GRUPOS_RAROS, fichaDoJogoDe, guiaComFichaDoJogo, CAMPOS_DO_JOGO, textoCampoJogo, bairroDe, SUB } from './src/App';\nexport { WIKI_FONTE } from './src/wiki-base';\nexport { SECOES_AJUDA, ATALHOS_TECLADO, VERBOS_AJUDA, FAMILIAS_AJUDA } from './src/dados/ajuda';\nexport { FAMILIAS, VIEWBOX_PIN } from './src/dados/familias';\nexport { BAIRROS } from './src/bairros-base';\nexport { MARCAS_REAIS } from './src/dados/marcas.js';\nexport { GTADB_BASE, GTADB_TIPOS } from './src/gtadb-base';", resolveDir: RAIZ, loader: 'ts' },
     bundle: true, platform: 'node', format: 'esm', outfile: saida, jsx: 'automatic', logLevel: 'error',
     define: { 'process.env.NODE_ENV': '"production"', 'import.meta.env': '{"VITE_FONTES_REMOTAS":"0"}' },
     loader: { '.css': 'empty', '.png': 'empty', '.webp': 'empty', '.svg': 'empty' },
@@ -608,6 +608,7 @@ ${urls.map(u => `  <url><loc>${esc(`${SITE}/${u}`)}</loc><lastmod>${HOJE}</lastm
   console.log(`Páginas do guia: ${urls.length} (${Math.round(kb)} KB) · sitemap com ${urls.length + 2} endereços · site: ${SITE}`);
   if (SITE.includes('seu-dominio')) console.log('Aviso: defina VITE_SITE_URL (endereço público do site) para os links canônicos e o sitemap.');
   escreverVocabularioIa(app);
+  escreverLugaresIa(app);
   escreverListaDoSite();
 }
 
@@ -632,6 +633,29 @@ function escreverVocabularioIa(app) {
   writeFileSync(join(DIST, 'data', 'vocabulario-ia.json'), JSON.stringify(vocab));
   const n = Object.values(vocab).reduce((t, l) => t + l.length, 0);
   console.log(`Vocabulário da IA da busca: ${n} nomes (data/vocabulario-ia.json)`);
+}
+
+/*
+ * 3.35: os lugares que a IA pode citar quando reconhece um print pela paisagem ("Onde estou?"): bairros e regiões,
+ * áreas dos endereços dos pontos (sem as ruas, que vêm de placa) e os marcos do gtadb. O ia-busca.php só aceita
+ * um nome desta lista, e o site ainda confere no mapa.
+ */
+function escreverLugaresIa(app) {
+  const RUA = /\b(ave|avenue|st|street|dr|drive|blvd|boulevard|cswy|causeway|rd|road|ln|lane|hwy|highway|pkwy|ct|pl|ter|cir|way|route|expy|fwy|interstate)\b/i;
+  const conta = new Map();
+  for (const l of app.GTADB_BASE ?? []) for (const parte of String(l[5] ?? '').split(',').map(x => x.trim()))
+    if (parte.length >= 4 && !RUA.test(parte) && !/^\d/.test(parte)) conta.set(parte, (conta.get(parte) ?? 0) + 1);
+  // marcos, lazer, natureza (lagos, morros, baías), prédios públicos, hotéis e transporte com nome (aeroportos, marinas)
+  const TIPOS = new Set(['Marco', 'Lazer', 'Natureza', 'Prédio público', 'Espaço público', 'Hotel', 'Transporte'].map(t => (app.GTADB_TIPOS ?? []).indexOf(t)).filter(i => i >= 0));
+  const areas = [...conta].filter(([, n]) => n >= 2).map(([nome]) => nome);
+  const marcos = (app.GTADB_BASE ?? []).filter(l => TIPOS.has(l[8]) && l[2] && !(l[7] & 8) && !/^Ponto de ônibus/.test(l[2])).map(l => l[2]);
+  const lugares = [...new Set([...(app.BAIRROS ?? []).map(b => b[0]), ...Object.values(app.REGIONS ?? {}).map(r => r.label), ...areas, ...marcos])]
+    .filter(n => typeof n === 'string' && n.length >= 3).sort((a, b) => a.localeCompare(b));
+  // 3.36: as regiões, com o tipo de paisagem de cada uma (o "scene" de src/dados/regioes.ts)
+  const CENA = { cidade: 'cidade', ilhas: 'ilhas e mar', campo: 'campo', porto: 'porto', serra: 'serra e montanhas', pantano: 'pântano' };
+  const regioes = (app.REGIONS ?? []).map(r => ({ nome: r.label, cena: CENA[r.scene] ?? r.scene ?? '' }));
+  writeFileSync(join(DIST, 'data', 'lugares-ia.json'), JSON.stringify({ lugares, regioes }));
+  console.log(`Lugares que a IA pode citar pela paisagem: ${lugares.length} e ${regioes.length} regiões (data/lugares-ia.json)`);
 }
 
 /*

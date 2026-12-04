@@ -25,10 +25,19 @@ export const ehIphone = () => typeof navigator !== 'undefined' && (/iPhone|iPad|
 
 /** A melhor voz em português: do Brasil e instalada no aparelho primeiro (aí o texto não sai dele). */
 export function escolherVoz(vozes: readonly SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
-  const pt = vozes.filter(v => /^pt([-_]|$)/i.test(v.lang));
-  const br = pt.filter(v => /br/i.test(v.lang));
-  return br.find(v => v.localService) ?? br[0] ?? pt.find(v => v.localService) ?? pt[0] ?? null;
+  return vozesParaTentar(vozes)[0] ?? null;
 }
+/**
+ * 3.35: as vozes em português na ordem em que tenta (no máximo 4). Se uma não toca (no Linux, a voz do sistema às vezes
+ * aparece na lista mas fica muda), passa para a próxima: pt-BR do aparelho, pt-BR da rede (Google), outro português.
+ */
+export function vozesParaTentar(vozes: readonly SpeechSynthesisVoice[]): SpeechSynthesisVoice[] {
+  const pt = vozes.filter(v => /^pt([-_]|$)/i.test(v.lang));
+  const br = pt.filter(v => /br/i.test(v.lang)), outras = pt.filter(v => !/br/i.test(v.lang));
+  const ordem = [...br.filter(v => v.localService), ...br.filter(v => !v.localService), ...outras.filter(v => v.localService), ...outras.filter(v => !v.localService)];
+  return [...new Set(ordem)].slice(0, 4);
+}
+export const ehLinuxDesktop = () => typeof navigator !== 'undefined' && /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent);
 
 function esperarVozes(ms = 1500): Promise<SpeechSynthesisVoice[]> {
   const s = window.speechSynthesis;
@@ -49,35 +58,43 @@ export function pararDeFalar() {
   if (vozDisponivel()) window.speechSynthesis.cancel();
 }
 
-/** Lê o texto em voz alta. Chame dentro do toque/clique. */
-export function falar(texto: string, ao: { comecar?(): void; terminar?(): void; problema?(p: ProblemaVoz): void }) {
-  if (!vozDisponivel()) { ao.problema?.('sem-suporte'); return; }
+/**
+ * Lê o texto em voz alta. Chame dentro do toque/clique. `problema` recebe também os nomes das vozes que tentou.
+ * 3.35: cada voz tem 2,5 s para começar; se não começar (ou der erro), tenta a próxima da lista.
+ */
+export function falar(texto: string, ao: { comecar?(): void; terminar?(): void; problema?(p: ProblemaVoz, tentadas: string[]): void }) {
+  if (!vozDisponivel()) { ao.problema?.('sem-suporte', []); return; }
   const s = window.speechSynthesis;
-  let comecou = false;
-  const iniciar = (vozes: readonly SpeechSynthesisVoice[]) => {
-    const voz = escolherVoz(vozes);
-    if (!voz && vozes.length > 0) { ao.problema?.('sem-voz-pt'); return; }
+  const tentadas: string[] = [];
+  let acabou = false;
+  const desistir = (p: ProblemaVoz) => { if (acabou) return; acabou = true; falaAtual = null; ao.problema?.(p, tentadas); };
+  const tentar = (fila: (SpeechSynthesisVoice | null)[], semNenhuma: boolean) => {
+    if (acabou) return;
+    if (!fila.length) { desistir(semNenhuma ? 'sem-voz' : 'nao-comecou'); return; }
+    const [voz, ...resto] = fila;
+    tentadas.push(voz ? voz.name : 'voz padrão do navegador');
     const u = new SpeechSynthesisUtterance(paraFala(texto));
     u.lang = 'pt-BR';
     if (voz) u.voice = voz;
     u.rate = 1; u.pitch = 1; u.volume = 1;
-    u.onstart = () => { comecou = true; ao.comecar?.(); };
-    u.onend = () => { if (falaAtual === u) falaAtual = null; comecou = true; ao.terminar?.(); };
+    let comecou = false, passou = false;
+    const proxima = () => { if (passou || acabou) return; passou = true; if (falaAtual === u) falaAtual = null; s.cancel(); setTimeout(() => tentar(resto, semNenhuma), 150); };
+    u.onstart = () => { if (passou || acabou) return; comecou = true; ao.comecar?.(); };
+    u.onend = () => { if (passou || acabou) return; if (!comecou) { proxima(); return; } acabou = true; if (falaAtual === u) falaAtual = null; ao.terminar?.(); };
     u.onerror = (e: SpeechSynthesisErrorEvent) => {
-      if (falaAtual === u) falaAtual = null;
-      comecou = true;
-      if (e.error === 'interrupted' || e.error === 'canceled') ao.terminar?.();
-      else ao.problema?.(vozes.length === 0 ? 'sem-voz' : e.error === 'language-unavailable' || e.error === 'voice-unavailable' ? 'sem-voz-pt' : 'erro');
+      if (passou || acabou) return;
+      if (e.error === 'interrupted' || e.error === 'canceled') { acabou = true; if (falaAtual === u) falaAtual = null; ao.terminar?.(); return; }
+      proxima();
     };
     falaAtual = u;
     if (s.paused) s.resume();
     s.speak(u);
-    // a fala que nunca começa (navegador sem voz de verdade): avisa em vez de ficar mudo
-    setTimeout(() => {
-      if (comecou || falaAtual !== u) return;
-      falaAtual = null; s.cancel();
-      ao.problema?.(vozes.length === 0 ? 'sem-voz' : 'nao-comecou');
-    }, 5000);
+    setTimeout(() => { if (!comecou) proxima(); }, 2500);
+  };
+  const iniciar = (vozes: readonly SpeechSynthesisVoice[]) => {
+    const fila = vozesParaTentar(vozes);
+    if (!fila.length && vozes.length > 0) { desistir('sem-voz-pt'); return; }
+    tentar(fila.length ? [...fila, null] : [null], vozes.length === 0);
   };
   const ocupada = s.speaking || s.pending;
   if (ocupada) s.cancel();

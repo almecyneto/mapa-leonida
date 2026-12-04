@@ -29,9 +29,10 @@ const centro = cs => [cs.reduce((a, c) => a + c[0], 0) / cs.length, cs.reduce((a
 const espalhado = cs => { const c = centro(cs); return Math.max(0, ...cs.map(p => Math.hypot(p[0] - c[0], p[1] - c[1]))); };
 
 /**
- * Índice dos nomes do mapa. `pontos` = [{ id, titulo, endereco, coords: [x, y] }]; `bairros` = [[nome, [x, y], pontosDoContorno]].
+ * Índice dos nomes do mapa. `pontos` = [{ id, titulo, endereco, coords: [x, y] }]; `bairros` = [[nome, [x, y], pontosDoContorno]];
+ * `regioes` (3.36) = [[nome, [x, y], contorno]].
  */
-export function indiceDeLugares(pontos, bairros = []) {
+export function indiceDeLugares(pontos, bairros = [], regioes = []) {
   const nomes = new Map(); // nome normalizado → { nome, nivel, ids, coords, enderecos: Map(endereço a partir do nome → quantos) }
   const titulos = new Map(); // título normalizado → [{ id, titulo, coords, endereco }]
   const add = (nome, nivel, p, resto) => {
@@ -48,14 +49,43 @@ export function indiceDeLugares(pontos, bairros = []) {
     const partes = String(p.endereco ?? '').split(',').map(x => x.trim()).filter(Boolean);
     partes.forEach((nome, i) => add(nome, i, p, partes.slice(i).join(', ')));
     const t = normLugar(p.titulo);
-    if (t.length >= 6) { const l = titulos.get(t) ?? []; l.push({ id: p.id, titulo: p.titulo, coords: p.coords, endereco: partes.join(', ') }); titulos.set(t, l); }
+    if (t.length >= 3) { const l = titulos.get(t) ?? []; l.push({ id: p.id, titulo: p.titulo, coords: p.coords, endereco: partes.join(', ') }); titulos.set(t, l); }
   }
   for (const [nome, rotulo, contorno] of bairros) {
     add(nome, 1, null, null);
     const e = nomes.get(normLugar(nome));
     if (e) { e.area = { rotulo, contorno: contorno ?? [rotulo] }; if (!e.enderecos.size) e.enderecos.set(nome, 1); }
   }
-  return { nomes, titulos };
+  const reg = new Map(regioes.map(([nome, rotulo, contorno]) => [normLugar(nome), { nome, centro: rotulo, area: contorno?.length ? contorno : [rotulo] }]));
+  // pontos com nome de verdade, para "Perto daqui no mapa" (sem os genéricos do site, como "Ponto de ônibus · Bayside")
+  const comNome = pontos.filter(p => Array.isArray(p.coords) && p.titulo && p.titulo.length >= 4 && !p.titulo.includes('·') && !/#\d/.test(p.titulo));
+  return { nomes, titulos, regioes: reg, pontos: comNome };
+}
+
+/** 3.36: a região que a IA disse (das 6 do mapa): { tipo: 'regiao', nome, centro, area } ou null. */
+export function acharRegiao(nome, indice) {
+  const r = indice.regioes?.get(normLugar(nome));
+  return r ? { tipo: 'regiao', nome: r.nome, centro: r.centro, ids: [], area: r.area } : null;
+}
+
+/**
+ * 3.36: pontos do mapa perto de um lugar, para servir de referência ("Perto daqui no mapa: Vice Beach Marina…").
+ * Primeiro os pontos do próprio lugar (`ids`), depois os mais perto do centro; nomes repetidos uma vez só.
+ */
+export function pertoDaqui(centro, indice, ids = [], n = 3, raio = 60) {
+  if (!Array.isArray(centro)) return [];
+  const dist = p => Math.hypot(p.coords[0] - centro[0], p.coords[1] - centro[1]);
+  const doLugar = new Set(ids);
+  const lista = (indice.pontos ?? []).filter(p => doLugar.has(p.id) || dist(p) <= raio)
+    .sort((a, b) => Number(doLugar.has(b.id)) - Number(doLugar.has(a.id)) || dist(a) - dist(b));
+  const vistos = new Set(), out = [];
+  for (const p of lista) {
+    const k = normLugar(p.titulo);
+    if (vistos.has(k)) continue;
+    vistos.add(k); out.push({ id: p.id, titulo: p.titulo });
+    if (out.length >= n) break;
+  }
+  return out;
 }
 
 /**
@@ -68,7 +98,7 @@ export function acharLugar(textos, indice, raio = 90) {
   const lidos = (textos ?? []).map(t => [String(t), normLugar(t)]).filter(([, n]) => n.length >= 3);
   // o nome de um ponto, igualzinho e único ("Vice City Mall"), é o mais certeiro de todos
   for (const [lido, n] of lidos) {
-    const l = indice.titulos.get(n);
+    const l = n.length >= 6 ? indice.titulos.get(n) : null; // nome curto lido ("COVE") não basta
     if (l?.length === 1) return { tipo: 'certo', nome: l[0].titulo, lido, endereco: l[0].endereco, centro: l[0].coords, ids: [l[0].id], area: [l[0].coords], ponto: true };
   }
   const achados = [];
@@ -87,22 +117,50 @@ export function acharLugar(textos, indice, raio = 90) {
   }
   // nenhum endereço: um nome de ponto que se repete ("Ammu-Nation") não diz qual é
   for (const [lido, n] of lidos) {
-    const l = indice.titulos.get(n);
+    const l = n.length >= 6 ? indice.titulos.get(n) : null;
     if (l) return { tipo: 'varios', nome: l[0].titulo, lido, ids: l.map(x => x.id), n: l.length };
   }
   return { tipo: 'nada' };
 }
 
+/**
+ * 3.35: o lugar que a IA reconheceu pela paisagem (um nome da lista que o servidor mandou para ela). É palpite, e o
+ * site mostra como palpite: { tipo: 'parece', nome, endereco, centro, ids, area }. Nome que não existe no mapa: null.
+ */
+export function acharPelaPaisagem(lugar, indice) {
+  const n = normLugar(lugar);
+  if (n.length < 3) return null;
+  const e = indice.nomes.get(n);
+  if (e?.area) return { tipo: 'parece', nome: e.nome, endereco: e.nome, centro: e.area.rotulo, ids: [], area: e.area.contorno };
+  if (e?.coords.length) {
+    const [endereco] = [...e.enderecos].sort((a, b) => b[1] - a[1])[0] ?? [e.nome];
+    return { tipo: 'parece', nome: e.nome, endereco, centro: centro(e.coords), ids: e.ids, area: e.coords };
+  }
+  const l = indice.titulos.get(n);
+  if (l?.length) return { tipo: 'parece', nome: l[0].titulo, endereco: l[0].endereco, centro: l[0].coords, ids: l.map(x => x.id), area: l.map(x => x.coords), ponto: true };
+  return null;
+}
+
 /** Nome de rua (placa): "Thompson Ave", "SW 4th St", "Route 1", "Catalan Blvd". */
 const RUA = /\b(ave|st|dr|blvd|cswy|rd|ln|hwy|pkwy|ct|pl|ter|cir|way|route|expy|fwy)\b/;
 /** A frase da resposta (a voz lê a mesma). */
-export function fraseDoLugar(r, lidos = [], descricao = '') {
+export function fraseDoLugar(r, lidos = [], descricao = '', extra = {}) {
   if (r.tipo === 'certo') {
     const partes = String(r.endereco || r.nome).split(',').map(x => x.trim()).filter(Boolean);
     const rua = partes.length > 1 && RUA.test(normLugar(partes[0]));
     const onde = r.ponto ? `perto de ${r.nome}${r.endereco ? `, em ${r.endereco}` : ''}`
       : rua ? `na ${partes[0]}, em ${partes.slice(1).join(', ')}` : `em ${partes.join(', ')}`;
     return { titulo: `Você está ${onde}.`, detalhe: `Li na imagem: “${r.lido}”.` };
+  }
+  if (r.tipo === 'parece' || r.tipo === 'regiao') {
+    // 3.36: o tamanho do palpite vem da confiança que a IA deu; as referências (o que ela viu) aparecem à parte
+    const conf = extra.confianca ?? 'media';
+    const [prep, onde] = r.tipo === 'regiao' ? ['na ', `região de ${r.nome}`]
+      : r.ponto ? ['', `perto de ${r.nome}${r.endereco ? `, em ${r.endereco}` : ''}`] : ['em ', r.endereco || r.nome];
+    const titulo = conf === 'alta' ? `Você deve estar ${prep}${onde}.` : conf === 'baixa' ? `Talvez você esteja ${prep}${onde} (palpite fraco).` : `Parece que você está ${prep}${onde}.`;
+    const viu = String(descricao ?? '').trim();
+    const como = r.tipo === 'regiao' ? 'A IA reconheceu a paisagem, mas não o bairro' : 'A IA reconheceu pela paisagem, sem placa';
+    return { titulo, detalhe: `${como}: é um palpite, confira no mapa.${!extra.referencias?.length && viu ? ` Ela viu: ${/[.!?]$/.test(viu) ? viu : `${viu}.`}` : ''}` };
   }
   if (r.tipo === 'varios') return { titulo: `Li “${r.lido}”, mas esse nome aparece em ${r.n} lugares do mapa.`, detalhe: 'Não dá para ter certeza de qual é. Veja todos no mapa ou mande um print com outra placa.' };
   const li = lidos.length ? `A IA leu: ${lidos.slice(0, 4).map(t => `“${t}”`).join(', ')}, mas nenhum desses nomes está no mapa.` : 'A IA não achou placa nem nome de lugar legível na imagem.';

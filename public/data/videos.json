@@ -1,0 +1,5 @@
+{
+  "versao": 1,
+  "aviso": "Vídeos de referência dos pins (3.37). Formato: \"id do pin\": [{ \"url\": \"https://www.youtube.com/watch?v=...\", \"titulo\": \"...\", \"canal\": \"...\" }]. O id aparece no link do pin (Copiar link: ...#pin/ID). Só entram links do YouTube; até 5 por pin. Ponha só vídeo que mostra mesmo aquele ponto.",
+  "videos": {}
+}
