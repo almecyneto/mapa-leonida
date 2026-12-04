@@ -1,6 +1,6 @@
 {
  "sobre": "Créditos das imagens dos veículos. Capturas e artes © Rockstar Games, usadas no GTA Wiki como uso justo (fair use); não cobertas pela licença CC do wiki. Convertidas para WebP (até 1280 px).",
- "geradoEm": "2026-12-03T17:41:59.355Z",
+ "geradoEm": "2026-12-04T12:42:48.959Z",
  "imagens": [
   {
    "id": "v-kit-car",
@@ -2638,6 +2638,87 @@
    "enviadoPor": "Blob66",
    "credito": "Rockstar Games (via GTA Wiki)",
    "arquivo": "imagens/veiculos/v-stockade-policia.webp"
+  },
+  {
+   "id": "v-cr5013",
+   "titulo": "CR5013",
+   "arquivoNoWiki": "CR5013-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:CR5013-GTAVI-FrontQuarter.png",
+   "enviadoPor": "Monkeypolice188",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-cr5013.webp"
+  },
+  {
+   "id": "v-ambulance-caminhao",
+   "titulo": "Ambulance (caminhão)",
+   "arquivoNoWiki": "Ambulance2-GTAVI-FrontQuarter-VDFR.jpg",
+   "paginaDoArquivo": "https://gta.wiki/w/File:Ambulance2-GTAVI-FrontQuarter-VDFR.jpg",
+   "enviadoPor": "TheGoldenRetriever19",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-ambulance-caminhao.webp"
+  },
+  {
+   "id": "v-brigade",
+   "titulo": "Brigade",
+   "arquivoNoWiki": "Brigade-GTAVI-FrontQuarter.jpg",
+   "paginaDoArquivo": "https://gta.wiki/w/File:Brigade-GTAVI-FrontQuarter.jpg",
+   "enviadoPor": "TheGoldenRetriever19",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-brigade.webp"
+  },
+  {
+   "id": "v-maverick-ambulancia-aerea",
+   "titulo": "Maverick (ambulância aérea)",
+   "arquivoNoWiki": "AirAmbulanceMaverick-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:AirAmbulanceMaverick-GTAVI-FrontQuarter.png",
+   "enviadoPor": "Monkeypolice188",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-maverick-ambulancia-aerea.webp"
+  },
+  {
+   "id": "v-ridgway",
+   "titulo": "Ridgway",
+   "arquivoNoWiki": "Ridgway-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:Ridgway-GTAVI-FrontQuarter.png",
+   "enviadoPor": "Mrtestarossa043",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-ridgway.webp"
+  },
+  {
+   "id": "v-bandito-1977",
+   "titulo": "Bandito (1977)",
+   "arquivoNoWiki": "Bandito-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:Bandito-GTAVI-FrontQuarter.png",
+   "enviadoPor": "Grade Echo",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-bandito-1977.webp"
+  },
+  {
+   "id": "v-gauntlet-hellfire-policia",
+   "titulo": "Gauntlet Hellfire (polícia)",
+   "arquivoNoWiki": "PoliceGauntlet-GTAVI-FrontQuarter-VBPD.jpg",
+   "paginaDoArquivo": "https://gta.wiki/w/File:PoliceGauntlet-GTAVI-FrontQuarter-VBPD.jpg",
+   "enviadoPor": "TheGoldenRetriever19",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-gauntlet-hellfire-policia.webp"
+  },
+  {
+   "id": "v-sovereign-107-policia",
+   "titulo": "Sovereign 107 (polícia)",
+   "arquivoNoWiki": "Sovereign107PoliceBike-GTAVI-VCPD.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:Sovereign107PoliceBike-GTAVI-VCPD.png",
+   "enviadoPor": "Vx5 Voltage",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-sovereign-107-policia.webp"
+  },
+  {
+   "id": "v-p-996-lazer",
+   "titulo": "P-996 LAZER",
+   "arquivoNoWiki": "P996LAZER-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:P996LAZER-GTAVI-FrontQuarter.png",
+   "enviadoPor": "Monkeypolice188",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-p-996-lazer.webp"
   }
  ]
 }

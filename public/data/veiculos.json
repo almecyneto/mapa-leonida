@@ -2,13 +2,13 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-03T17:41:59.353Z",
+  "atualizadoEm": "2026-12-04T12:42:48.957Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
     "licenca": "CC BY-NC-SA 3.0",
     "licencaUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.pt_BR",
-    "data": "2026-12-03",
+    "data": "2026-12-04",
     "nota": "Nomes, variantes e classes vêm do GTA Wiki sob CC BY-NC-SA 3.0; este arquivo segue sob a mesma licença."
   },
   "veiculos": [
@@ -363,6 +363,7 @@
         "fabricante": "Obey",
         "estilo": "saloon de 4 portas",
         "era": "2020",
+        "lugares": 4,
         "velocidade": 4.6,
         "aceleracao": 5.6,
         "asfalto": 4.4,
@@ -389,6 +390,7 @@
         "fabricante": "Bravado",
         "estilo": "sedã de 4 portas",
         "era": "2000",
+        "lugares": 4,
         "velocidade": 4.2,
         "aceleracao": 4.1,
         "asfalto": 3.3,
@@ -415,6 +417,7 @@
         "fabricante": "Dinka",
         "estilo": "sedã de 4 portas",
         "era": "2018",
+        "lugares": 4,
         "velocidade": 5.2,
         "aceleracao": 5.7,
         "asfalto": 3.9,
@@ -441,6 +444,7 @@
         "fabricante": "BF",
         "estilo": "saloon de 4 portas",
         "era": "2017",
+        "lugares": 4,
         "velocidade": 4.3,
         "aceleracao": 4.7,
         "asfalto": 4.1,
@@ -493,6 +497,7 @@
         "fabricante": "Declasse",
         "estilo": "sedã de 4 portas",
         "era": "2020",
+        "lugares": 4,
         "velocidade": 4.6,
         "aceleracao": 5.3,
         "asfalto": 3.9,
@@ -519,6 +524,7 @@
         "fabricante": "Vapid",
         "estilo": "sedã de 4 portas",
         "era": "2017",
+        "lugares": 4,
         "velocidade": 4.8,
         "aceleracao": 5.6,
         "asfalto": 4.5,
@@ -545,6 +551,7 @@
         "fabricante": "Declasse",
         "estilo": "perua de 4 portas",
         "era": "1971",
+        "lugares": 4,
         "velocidade": 3.5,
         "aceleracao": 3.3,
         "asfalto": 3.2,
@@ -591,6 +598,7 @@
         "fabricante": "Benefactor",
         "estilo": "saloon de 4 portas",
         "era": "2010s",
+        "lugares": 4,
         "velocidade": 4.8,
         "aceleracao": 5.7,
         "asfalto": 4.4,
@@ -696,6 +704,8 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Willard",
         "estilo": "sedã de 4 portas",
+        "lugares": 4,
+        "era": "2010s",
         "velocidade": 4.8,
         "aceleracao": 5.2,
         "asfalto": 3.9,
@@ -722,6 +732,7 @@
         "fabricante": "Schyster",
         "estilo": "perua de 4 portas",
         "era": "1985",
+        "lugares": 4,
         "velocidade": 3.8,
         "aceleracao": 3.4,
         "asfalto": 3.3,
@@ -818,6 +829,7 @@
         "fabricante": "Vapid",
         "estilo": "SUV de 4 portas",
         "era": "2010s",
+        "lugares": 4,
         "velocidade": 4,
         "aceleracao": 4.6,
         "asfalto": 4,
@@ -888,6 +900,7 @@
         "classe": "SUVs",
         "fabricante": "Bravado",
         "estilo": "SUV de 4 portas",
+        "lugares": 3,
         "velocidade": 4.3,
         "aceleracao": 5.6,
         "asfalto": 4,
@@ -1690,7 +1703,14 @@
         "fabricante": "MTL",
         "estilo": "crane"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-cr5013.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-furrow-tc2350",
@@ -1751,7 +1771,14 @@
         "fabricante": "Interstate",
         "estilo": "caminhão de 2 portas"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-ambulance-caminhao.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-bison-900-policia",
@@ -1837,6 +1864,7 @@
       "ficha": {
         "classe": "Emergência, resgate e governo",
         "fabricante": "Hauners",
+        "estilo": "caminhão",
         "velocidade": 1.6,
         "aceleracao": 1.1,
         "asfalto": 1.9,
@@ -1844,6 +1872,13 @@
         "resistencia": 3.4
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-brigade.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ],
       "dadosGtaTown": "https://gtatown.com/garage/vehicles/hauners-brigade"
     },
     {
@@ -1982,7 +2017,14 @@
         "fabricante": "Buckingham",
         "estilo": "helicóptero"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-maverick-ambulancia-aerea.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-police-montagne",
@@ -1993,7 +2035,8 @@
         "classe": "Emergência, resgate e governo",
         "fabricante": "Vapid",
         "estilo": "SUV de 4 portas",
-        "era": "2010s"
+        "era": "2010s",
+        "lugares": 4
       },
       "midia": [
         {
@@ -2076,9 +2119,19 @@
       "status": "nao-verificado",
       "ficha": {
         "classe": "Emergência, resgate e governo",
-        "fabricante": "Hauners"
+        "fabricante": "Hauners",
+        "lugares": 2,
+        "estilo": "armored car",
+        "era": "1940s"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-ridgway.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-tempesta-policia",
@@ -2386,7 +2439,8 @@
       "ficha": {
         "classe": "Barcos",
         "fabricante": "Blade",
-        "estilo": "catamaran power boat"
+        "estilo": "catamaran power boat",
+        "era": "2016"
       },
       "midia": [
         {
@@ -5129,6 +5183,8 @@
         "classe": "Picapes e off-road",
         "lugares": 1,
         "estilo": "sand-rail",
+        "fabricante": "BF",
+        "era": "1977",
         "velocidade": 3.6,
         "aceleracao": 6,
         "asfalto": 3.5,
@@ -5136,6 +5192,13 @@
         "resistencia": 3.5
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-bandito-1977.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ],
       "dadosGtaTown": "https://gtatown.com/garage/vehicles/bf-bandito-77"
     },
     {
@@ -7136,7 +7199,14 @@
         "lugares": 1,
         "estilo": "multirole fighter jet/interceptor"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-p-996-lazer.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-shamal",
@@ -7595,11 +7665,104 @@
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
       "fonteUrl": "https://gta.wiki/w/TR5000",
       "atualizadoEm": "2026-12-03"
+    },
+    {
+      "id": "v-buffalo-2019-police",
+      "title": "Buffalo (2019 police)",
+      "estreia": "retorno",
+      "status": "nao-verificado",
+      "ficha": {
+        "classe": "Emergência, resgate e governo",
+        "fabricante": "Bravado",
+        "estilo": "sedã de 4 portas"
+      },
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "fonteUrl": "https://gta.wiki/w/Buffalo_STX_Pursuit",
+      "atualizadoEm": "2026-12-04"
+    },
+    {
+      "id": "v-gauntlet-hellfire-policia",
+      "title": "Gauntlet Hellfire (polícia)",
+      "estreia": "retorno",
+      "status": "nao-verificado",
+      "ficha": {
+        "classe": "Emergência, resgate e governo",
+        "fabricante": "Bravado",
+        "lugares": 2,
+        "estilo": "cupê de 2 portas",
+        "era": "2024",
+        "velocidade": 7.8,
+        "aceleracao": 7.8,
+        "asfalto": 5.7,
+        "offroad": 3.6,
+        "resistencia": 3
+      },
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "fonteUrl": "https://gta.wiki/w/Gauntlet_Interceptor",
+      "atualizadoEm": "2026-12-04",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-gauntlet-hellfire-policia.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ],
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/bravado-gauntlet-hellfire"
+    },
+    {
+      "id": "v-impaler-sz-policia",
+      "title": "Impaler SZ (polícia)",
+      "estreia": "retorno",
+      "status": "nao-verificado",
+      "ficha": {
+        "classe": "Emergência, resgate e governo",
+        "fabricante": "Declasse",
+        "lugares": 4,
+        "estilo": "sedã de 4 portas",
+        "era": "1995 (GTA VI)",
+        "velocidade": 4.5,
+        "aceleracao": 4.8,
+        "asfalto": 3.8,
+        "offroad": 4.2,
+        "resistencia": 3
+      },
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "fonteUrl": "https://gta.wiki/w/Impaler_SZ_Cruiser",
+      "atualizadoEm": "2026-12-04",
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-impaler-sz-95"
+    },
+    {
+      "id": "v-sovereign-107-policia",
+      "title": "Sovereign 107 (polícia)",
+      "estreia": "retorno",
+      "status": "nao-verificado",
+      "ficha": {
+        "classe": "Emergência, resgate e governo",
+        "fabricante": "Western Motorcycle Company",
+        "lugares": 1,
+        "estilo": "motorbike",
+        "velocidade": 4.9,
+        "aceleracao": 5.8,
+        "asfalto": 5.8,
+        "offroad": 3.1,
+        "resistencia": 4
+      },
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "fonteUrl": "https://gta.wiki/w/Police_Bike",
+      "atualizadoEm": "2026-12-04",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-sovereign-107-policia.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ],
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/western-sovereign-107"
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-04T10:39:14.884Z",
-    "veiculos": 211,
+    "lidoEm": "2026-12-04T12:42:49.019Z",
+    "veiculos": 214,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"
   }
