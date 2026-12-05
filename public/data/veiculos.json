@@ -2,13 +2,13 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-04T19:57:43.951Z",
+  "atualizadoEm": "2026-12-05T18:09:55.835Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
     "licenca": "CC BY-NC-SA 3.0",
     "licencaUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.pt_BR",
-    "data": "2026-12-04",
+    "data": "2026-12-05",
     "nota": "Nomes, variantes e classes vêm do GTA Wiki sob CC BY-NC-SA 3.0; este arquivo segue sob a mesma licença."
   },
   "veiculos": [
@@ -901,6 +901,7 @@
         "fabricante": "Bravado",
         "estilo": "SUV de 4 portas",
         "lugares": 3,
+        "era": "2010s",
         "velocidade": 4.3,
         "aceleracao": 5.6,
         "asfalto": 4,
@@ -6446,7 +6447,14 @@
         "lugares": 2,
         "estilo": "cupê de 2 portas"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-enforcer-coquette-d10.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-gauntlet-interceptor",
@@ -7801,11 +7809,39 @@
         }
       ],
       "dadosGtaTown": "https://gtatown.com/garage/vehicles/jobuilt-rubble"
+    },
+    {
+      "id": "v-baller",
+      "title": "Baller",
+      "estreia": "novo",
+      "status": "nao-verificado",
+      "ficha": {
+        "classe": "SUVs",
+        "fabricante": "Gallivanter",
+        "estilo": "SUV de 5 portas",
+        "era": "2011 (GTA VI)",
+        "velocidade": 5.1,
+        "aceleracao": 6.2,
+        "asfalto": 4.4,
+        "offroad": 5,
+        "resistencia": 3
+      },
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "fonteUrl": "https://gta.wiki/w/Baller",
+      "atualizadoEm": "2026-12-05",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-baller.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ],
+      "dadosGtaTown": "https://gtatown.com/garage/vehicles/gallivanter-baller"
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-05T11:54:07.709Z",
-    "veiculos": 215,
+    "lidoEm": "2026-12-05T18:09:55.884Z",
+    "veiculos": 216,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"
   }

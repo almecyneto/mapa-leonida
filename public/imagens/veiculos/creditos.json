@@ -1,6 +1,6 @@
 {
  "sobre": "Créditos das imagens dos veículos. Capturas e artes © Rockstar Games, usadas no GTA Wiki como uso justo (fair use); não cobertas pela licença CC do wiki. Convertidas para WebP (até 1280 px).",
- "geradoEm": "2026-12-04T19:57:43.952Z",
+ "geradoEm": "2026-12-05T18:09:55.838Z",
  "imagens": [
   {
    "id": "v-kit-car",
@@ -2746,6 +2746,24 @@
    "enviadoPor": "Monkeypolice188",
    "credito": "Rockstar Games (via GTA Wiki)",
    "arquivo": "imagens/veiculos/v-rubble.webp"
+  },
+  {
+   "id": "v-baller",
+   "titulo": "Baller",
+   "arquivoNoWiki": "13Baller-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:13Baller-GTAVI-FrontQuarter.png",
+   "enviadoPor": "Crazyguy385",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-baller.webp"
+  },
+  {
+   "id": "v-enforcer-coquette-d10",
+   "titulo": "Enforcer Coquette D10",
+   "arquivoNoWiki": "CoquetteD10-GTAVI-FrontQuarter-CPD.jpg",
+   "paginaDoArquivo": "https://gta.wiki/w/File:CoquetteD10-GTAVI-FrontQuarter-CPD.jpg",
+   "enviadoPor": "TheGoldenRetriever19",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-enforcer-coquette-d10.webp"
   }
  ]
 }
