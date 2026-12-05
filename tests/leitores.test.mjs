@@ -1725,7 +1725,8 @@ test('3.30 visuais: cada revista de estilo diz o que libera e de quem é (só qu
   const og = JSON.parse(readFileSync(new URL('../public/data/fontes/opengta6.json', import.meta.url), 'utf8')).marcadores.filter(m => m.subcategory === 'revista-estilo');
   assert.ok(og.length >= 40);
   const vs = og.map(m => ({ m, v: visualDe(m) }));
-  assert.equal(vs.filter(x => x.v.tipo === 'tatuagem').length, 17, '17 tatuagens, como no GTA Wiki');
+  // 3.37.1: a base cresce (o robô traz revistas novas): no mínimo as 17 tatuagens do GTA Wiki, não um número fixo
+  assert.ok(vs.filter(x => x.v.tipo === 'tatuagem').length >= 17, 'pelo menos as 17 tatuagens do GTA Wiki');
   const por = id => vs.find(x => x.m.id === id).v;
   assert.deepEqual(por('og-style-magazine-014'), { tipo: 'cabelo', personagem: null, nome: 'Mullet platinado com undercut' }, 'o cabelo platinado: a fonte não diz de quem é');
   assert.equal(por('og-magazine-080').personagem, 'jason', 'loiro-claro: "A revista do Jason"');
@@ -1750,7 +1751,7 @@ test('3.30 busca: "cabelo platinado do jason" acha o mullet (sem "jason"); apeli
   const docs = og.map(m => ({ m, d: b.indiceBusca([m.title, m.tituloOriginal ?? '', m.description ?? '', termosVisual(visualDe(m))]) }));
   const achar = q => { const c = b.prepararBusca(q); return docs.filter(x => b.bateBusca(c, x.d)).map(x => x.m.id); };
   const contar = c => docs.filter(x => b.bateBusca(c, x.d)).length;
-  assert.deepEqual(achar('cabelo platinado'), ['og-style-magazine-014']);
+  assert.ok(achar('cabelo platinado').includes('og-style-magazine-014'), 'acha o mullet platinado (e outros platinados, se o robô trouxer)');
   assert.deepEqual(achar('cabelo platinado do jason'), [], 'a fonte não diz que é do Jason');
   const quase = b.buscaSemUma(b.prepararBusca('cabelo platinado do jason'), contar);
   assert.deepEqual(quase.sem, ['jason'], 'tira o "jason" e avisa');

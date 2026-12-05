@@ -7,6 +7,16 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.37.1 — 05/12/2026 · O zip do robô volta a sair
+
+- **Correção:** desde a atualização de dados de 04/12 à noite (+168 pontos), o "Gerar site (zip completo)" falhava na
+  etapa "Conferir dados e testes", e o zip da release `site-pronto` parou de ser atualizado. Um teste contava
+  exatamente 17 revistas de tatuagem; o robô trouxe mais uma. Agora o teste exige **pelo menos** 17, e a busca por
+  "cabelo platinado" só precisa achar o mullet (pode achar outros platinados que o robô trouxer).
+- Este zip já vem com os dados do robô até 05/12 11:54 (+1 veículo, +168 pontos, +1 ponto).
+
+---
+
 ## 3.37.0 — 04/12/2026 · Nomes no mapa e vídeos
 
 Inclui tudo da 3.36.0 e das anteriores desde a 3.27.0.
