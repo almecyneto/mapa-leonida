@@ -41,7 +41,7 @@ function VisualFamilias() {
           <DesenhoPino familia={f} glifo={GLIFOS.pino} largura={30} />
           <span className="min-w-0">
             <b className="block text-[14px] leading-tight" style={{ color: f.cor }}>{f.nome}</b>
-            <span className="block text-[12.5px] leading-snug text-[#C4C2E0]"><span className="text-[#9A98BE]">{f.forma} · </span>{FAMILIAS_AJUDA[f.id as keyof typeof FAMILIAS_AJUDA]}</span>
+            <span className="block text-[12.5px] leading-snug text-[#C4C2E0]"><span className="text-[#ABA9CD]">{f.forma} · </span>{FAMILIAS_AJUDA[f.id as keyof typeof FAMILIAS_AJUDA]}</span>
           </span>
         </li>
       ))}
@@ -290,13 +290,13 @@ export function GuiaAjuda({ onClose, onNovidades, onPix, onQr, onInstalar, onTou
         <header className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-[#272B4D] px-4 pb-3 pt-4 md:px-5">
           <div className="min-w-0 flex-1">
             <h2 id="ajuda-titulo" className="ff-display m-0 text-[30px] uppercase leading-none">Ajuda</h2>
-            <p className="m-0 mt-1 text-[13px] text-[#9A98BE]">Como funciona o O Corre<span className="hidden md:inline"> · {SECOES_AJUDA.length} partes, {TOTAL_ITENS_AJUDA} respostas</span></p>
+            <p className="m-0 mt-1 text-[13px] text-[#ABA9CD]">Como funciona o O Corre<span className="hidden md:inline"> · {SECOES_AJUDA.length} partes, {TOTAL_ITENS_AJUDA} respostas</span></p>
           </div>
           <label className="order-3 flex h-11 w-full items-center gap-2 rounded-xl border border-[#272B4D] bg-[#070913]/70 px-3 focus-within:border-[#00F0FF] md:order-none md:w-[340px]">
-            <Search size={17} className="shrink-0 text-[#9A98BE]" />
+            <Search size={17} className="shrink-0 text-[#ABA9CD]" />
             <input value={busca} onChange={(e: { target: HTMLInputElement }) => setBusca(e.target.value)} placeholder="Procure uma dúvida: código, rota, cofre…" aria-label="Procurar na ajuda" data-ajuda-busca
-              className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-[#F4F2FF] placeholder:text-[#9A98BE] focus:outline-none" />
-            {busca && <button onClick={() => setBusca('')} aria-label="Limpar a busca" className={cx('alvo grid h-7 w-7 place-items-center rounded-md text-[#9A98BE] hover:text-[#F4F2FF]', FOCUS)}><X size={15} /></button>}
+              className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-[#F4F2FF] placeholder:text-[#ABA9CD] focus:outline-none" />
+            {busca && <button onClick={() => setBusca('')} aria-label="Limpar a busca" className={cx('alvo grid h-7 w-7 place-items-center rounded-md text-[#ABA9CD] hover:text-[#F4F2FF]', FOCUS)}><X size={15} /></button>}
           </label>
           <button ref={fecharRef} className={ICON_BTN} onClick={onClose} aria-label="Fechar a ajuda"><X size={18} /></button>
         </header>
@@ -333,7 +333,7 @@ export function GuiaAjuda({ onClose, onNovidades, onPix, onQr, onInstalar, onTou
                   <button onClick={onTour} className={cx('mb-5 flex w-full items-center gap-3 rounded-2xl border border-[#FFD84D]/45 bg-[#FFD84D]/[.08] px-4 py-3.5 text-left transition hover:bg-[#FFD84D]/[.12]', FOCUS)} data-ajuda-tour>
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#FFD84D]/15"><Lightbulb size={20} className="text-[#FFD84D]" /></span>
                     <span className="min-w-0 flex-1"><b className="block text-[15px]">Como usar o mapa: passo a passo</b><span className="block text-[13px] text-[#C4C2E0]">Um minuto, apontando cada parte da tela</span></span>
-                    <ChevronRight size={18} className="shrink-0 text-[#9A98BE]" />
+                    <ChevronRight size={18} className="shrink-0 text-[#ABA9CD]" />
                   </button>
                 )}
                 {SECOES_AJUDA.map(s => {
@@ -344,7 +344,7 @@ export function GuiaAjuda({ onClose, onNovidades, onPix, onQr, onInstalar, onTou
                         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style={{ background: corComAlfa(cor, .14), color: cor }}><I size={20} /></span>
                         <div className="min-w-0">
                           <h2 id={`secao-${s.id}-titulo`} className="ff-display m-0 text-[25px] uppercase leading-none tracking-[.02em]">{s.titulo}</h2>
-                          <p className="m-0 mt-1 text-[13.5px] leading-snug text-[#9A98BE]">{s.resumo}</p>
+                          <p className="m-0 mt-1 text-[13.5px] leading-snug text-[#ABA9CD]">{s.resumo}</p>
                         </div>
                       </div>
                       <div className="grid gap-3">{s.itens.map(it => <Item key={it.id} item={it} cor={cor} versao={versao} />)}</div>

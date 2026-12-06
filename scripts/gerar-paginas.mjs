@@ -78,10 +78,10 @@ const idOk = id => /^[a-z0-9][a-z0-9-]{0,120}$/i.test(id);
 const num = n => Number(n).toLocaleString('pt-BR');
 const HOJE = new Date().toISOString().slice(0, 10);
 const CSS = `.guia-it{margin-bottom:6px}.guia-it details{margin:2px 0 8px}.guia-it summary{cursor:pointer;color:#C4C2E0;font-size:14px}.guia-it ol{margin:6px 0;padding-left:22px}.guia-it .nota{font-size:14px;color:#C4C2E0;margin:4px 0}
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#070913;color:#F4F2FF;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#070913;color:#F4F2FF;font:16px/1.55 'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 a{color:#7FE3F7}a:hover{color:#FFB84D}header,main,footer{max-width:980px;margin:0 auto;padding:16px 20px}header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid #272B4D}
 .marca{font-weight:800;letter-spacing:.02em;color:#FF2A85;text-decoration:none;font-size:18px}.abrir{background:#FF2A85;color:#070913;font-weight:700;padding:9px 14px;border-radius:12px;text-decoration:none}.abrir:hover{background:#FFB84D;color:#070913}
-h1{font-size:30px;line-height:1.15;margin:18px 0 8px}h2{font-size:21px;margin:30px 0 8px;color:#FFB84D}h3{font-size:17px;margin:20px 0 6px;color:#FFB84D}p{color:#C4C2E0}
+h1{font:400 36px/1.05 'Bebas Neue',Anton,Impact,sans-serif;letter-spacing:.03em;margin:18px 0 8px}h2{font:400 25px/1.1 'Bebas Neue',Anton,Impact,sans-serif;letter-spacing:.04em;margin:30px 0 8px;color:#FFB84D}h3{font-size:17px;margin:20px 0 6px;color:#FFB84D}p{color:#C4C2E0}
 nav.trilha{font-size:14px;color:#9A98BE}nav.trilha a{color:#C4C2E0}.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;padding:0;list-style:none}
 .grade li{border:1px solid #272B4D;border-radius:14px;padding:12px;background:rgba(255,255,255,.02)}.grade b{display:block}.grade span{color:#9A98BE;font-size:14px}
 ul.itens{columns:2 260px;column-gap:28px;padding-left:18px}ul.itens li{break-inside:avoid;margin:2px 0}.meta{color:#9A98BE;font-size:14px}
@@ -98,6 +98,9 @@ function pagina({ caminho, titulo, descricao, h1, trilha = [], corpo, profundida
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <title>${esc(titulo)} · O Corre</title>
 <meta name="description" content="${esc(descricao)}">
 <link rel="canonical" href="${esc(canon)}">

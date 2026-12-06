@@ -1613,6 +1613,9 @@ const GLOBAL_CSS = `
 .ff-display{font-family:'Bebas Neue',Anton,Oswald,Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:.04em}
 .ff-body{font-family:'Plus Jakarta Sans',Inter,Montserrat,system-ui,-apple-system,'Segoe UI',sans-serif}
 .vidro{background:rgba(13,15,32,.66);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 18px 50px rgba(0,0,0,.45)}
+.vidro-leitura{background:rgba(13,15,32,.8)}
+[data-ficha-celular].vidro-leitura{background:rgba(13,15,32,.86)}
+/* 3.38 (C1, opção A): painéis de leitura sobre o mapa com fundo mais fechado; o vidro com desfoque continua */
 .sunset-text{background:linear-gradient(90deg,#FFB84D 0%,#FF5E62 45%,#FF2A85 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sunset-bg{background:linear-gradient(90deg,#FF5E62 0%,#FF2A85 100%)}
 .thin-scroll{scrollbar-width:thin;scrollbar-color:#272B4D transparent}
@@ -1638,7 +1641,8 @@ const GLOBAL_CSS = `
 .faixa-seta{background:rgba(13,15,32,.92);border:1px solid rgba(255,255,255,.16);color:#F4F2FF;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:background .15s,transform .15s}
 .faixa-seta:hover{background:rgba(32,36,70,.98)}
 @media (hover:none),(pointer:coarse){.faixa-seta{display:none}}
-.chip{flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 6px;border-radius:999px;font-weight:700;font-size:14px;color:#C4C2E0;background:rgba(13,15,32,.7);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.35);transition:color .15s,border-color .15s,background .15s;white-space:nowrap}
+/* 3.38 (variante B escolhida): chip em vidro sólido, sem desfoque: mais contraste e mais leve no Android */
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 6px;border-radius:999px;font-weight:700;font-size:14px;color:#E4E2F6;background:rgba(13,15,32,.88);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.35);transition:color .15s,border-color .15s,background .15s;white-space:nowrap}
 .chip:hover{color:#F4F2FF;border-color:rgba(255,255,255,.22)}
 .chip .chip-ico{display:grid;place-items:center;width:28px;height:28px;border-radius:999px;background:var(--c,#FFB84D);color:#0B0B18;flex:none}
 .chip .chip-ico.livre{background:none;color:var(--c,#FFB84D)}
@@ -1653,7 +1657,7 @@ const GLOBAL_CSS = `
 .chip-tipo{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:999px;border:1px solid #34385E;background:transparent;color:#C4C2E0;font-size:12.5px;font-weight:700;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
 .chip-tipo:hover{color:#F4F2FF;border-color:#4A4F7A}.chip-tipo>i{width:7px;height:7px;border-radius:99px;background:var(--c);flex:none}.chip-tipo .n{font-weight:600;font-size:11.5px;opacity:.7;font-variant-numeric:tabular-nums}
 .chip-tipo[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#0B0B18}.chip-tipo[data-parcial]{border-color:var(--c);color:#F4F2FF;background:color-mix(in srgb,var(--c) 16%,transparent)}
-.chip-camada{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 8px;border-radius:8px;border:1px solid transparent;background:rgba(255,255,255,.04);color:#9A98BE;font-size:12px;font-weight:600;white-space:nowrap;transition:background .15s,color .15s}
+.chip-camada{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 8px;border-radius:8px;border:1px solid transparent;background:rgba(255,255,255,.04);color:#ABA9CD;font-size:12px;font-weight:600;white-space:nowrap;transition:background .15s,color .15s}
 .chip-camada:hover{color:#F4F2FF;background:rgba(255,255,255,.08)}.chip-camada .n{font-size:11px;opacity:.65;font-variant-numeric:tabular-nums}
 .chip-camada[aria-pressed=true]{color:#F4F2FF;border-color:color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 18%,transparent)}
 .chip:disabled{opacity:.45;cursor:default}
@@ -1670,7 +1674,7 @@ const GLOBAL_CSS = `
  .dock-btn .dica{position:static;transform:none;opacity:1;padding:0;border:0;background:none;font-size:10.5px;line-height:1;color:inherit}
  .dock-btn .marca{right:10px;top:6px}
  [data-barra-celular] .dock-btn{flex:1 1 0;min-width:0}
- [data-barra-celular] .dock-btn .dica{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:10px;letter-spacing:-.01em}}
+ [data-barra-celular] .dock-btn .dica{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:700;letter-spacing:0}}
 button:not(:disabled),label[for],[role=switch]{cursor:pointer}
 .mp{position:absolute;inset:0;overflow:hidden;overflow:clip;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;background:var(--ocean2)}
 .mp.grabbing{cursor:grabbing}
@@ -1716,10 +1720,12 @@ button:not(:disabled),label[for],[role=switch]{cursor:pointer}
 .mp-layer{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;will-change:transform}
 .mp-label{position:absolute;left:0;top:0;font-family:Anton,Oswald,Impact,sans-serif;font-size:23px;line-height:1;text-transform:uppercase;letter-spacing:.05em;
  color:var(--label);white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 14px rgba(11,5,18,.95);pointer-events:none}
+/* 3.38: o nome do condado fica por cima dos grupos de pins (antes o círculo cobria letras: "LUMM◯X"); pin com foco ou selecionado continua por cima */
+.mp-label:not(.mp-label-cidade):not(.mp-label-area){z-index:2}
 /* 3.37: nomes de cidades/bairros e de áreas (aparecem com o zoom) */
-.mp-label-cidade{font-family:Oswald,Anton,Impact,sans-serif;font-size:16px;font-weight:600;letter-spacing:.1em;color:#FFF6FB;
+.mp-label-cidade{font-family:'Bebas Neue',Anton,Impact,sans-serif;font-size:18px;font-weight:400;letter-spacing:.08em;color:#FFF6FB;
  text-shadow:0 1px 0 rgba(0,0,0,.7),0 0 10px rgba(11,5,18,.95),0 0 3px rgba(11,5,18,.9);transition:opacity .18s}
-.mp-label-area{font-family:Inter,system-ui,sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.09em;color:#E9E7FA;
+.mp-label-area{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.09em;color:#E9E7FA;
  text-shadow:0 1px 0 rgba(0,0,0,.75),0 0 8px rgba(11,5,18,.95),0 0 2px rgba(11,5,18,.95);transition:opacity .18s}
 .mp-pin{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer}
 .mp-dot{position:absolute;left:-17px;top:-17px;width:34px;height:34px;display:grid;place-items:center;border-radius:9999px;
@@ -1728,7 +1734,7 @@ button:not(:disabled),label[for],[role=switch]{cursor:pointer}
 .mp-pin:hover .mp-dot,.mp-pin:focus-visible .mp-dot{transform:scale(1.14)}
 .mp-pin:focus-visible{outline:none}.mp-pin:focus-visible .mp-dot{outline:2px solid #F4F2FF;outline-offset:3px}
 .mp-tip{position:absolute;left:0;bottom:24px;transform:translateX(-50%);white-space:nowrap;padding:6px 10px;border-radius:8px;background:#12142B;
- border:1px solid #272B4D;color:#F4F2FF;font:600 13px/1.2 Inter,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .15s}
+ border:1px solid #272B4D;color:#F4F2FF;font:600 13px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .15s}
 .mp-pin:hover .mp-tip,.mp-pin:focus-visible .mp-tip{opacity:1}
 .mp-pin:hover,.mp-pin:focus-visible{z-index:4}
 .mp-pin.is-done .mp-dot{opacity:.42;filter:saturate(.3)}
@@ -1743,14 +1749,14 @@ button:not(:disabled),label[for],[role=switch]{cursor:pointer}
 .mp-clu .mp-dot{left:calc(var(--t,32px)/-2);top:calc(var(--t,32px)/-2);width:var(--t,32px);height:var(--t,32px);border:2.5px solid var(--c);padding:0;background:rgba(11,11,24,.92);box-shadow:0 2px 8px rgba(0,0,0,.5),0 0 10px color-mix(in srgb,var(--c) 35%,transparent)}
 .mp-clu .mp-dot b{color:#fff;font:400 calc(var(--t,32px)*.5)/1 'Bebas Neue',Anton,Impact,sans-serif;letter-spacing:.02em}
 .mp-clu-tip{position:absolute;left:calc(var(--t,32px)/2 + 10px);top:-24px;z-index:6;display:grid;gap:5px;min-width:190px;padding:10px 12px;border-radius:12px;background:#0B0B18;border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 28px rgba(0,0,0,.5);text-align:left;font:600 12px/1.3 'Plus Jakarta Sans',Inter,system-ui,sans-serif;color:#C4C2E0;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
-.mp-clu-n{color:#F4F2FF;font-weight:800;font-size:13px}.mp-clu-barra{display:flex;gap:2px;height:6px;border-radius:3px;overflow:hidden}.mp-clu-barra i{display:block}.mp-clu-l b{font-weight:800}.mp-clu-dica{font-size:11px;color:#9A98BE}
+.mp-clu-n{color:#F4F2FF;font-weight:800;font-size:13px}.mp-clu-barra{display:flex;gap:2px;height:6px;border-radius:3px;overflow:hidden}.mp-clu-barra i{display:block}.mp-clu-l b{font-weight:800}.mp-clu-dica{font-size:11px;color:#ABA9CD}
 @media (hover:hover){.mp-clu:hover .mp-clu-tip{opacity:1}}
 .mp-clu:focus-visible{outline:none}.mp-clu:focus-visible .mp-dot{outline:2px solid #F4F2FF;outline-offset:3px}
 .mp.placing,.mp.placing *{cursor:crosshair!important}
 .mp.on-pin{cursor:pointer}
 .mp-canvas{position:absolute;left:0;top:0;pointer-events:none}
 .mp-ctip{position:absolute;left:0;top:0;z-index:5;white-space:nowrap;padding:6px 10px;border-radius:8px;background:#12142B;border:1px solid #272B4D;
- color:#F4F2FF;font:600 13px/1.2 Inter,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .12s}
+ color:#F4F2FF;font:600 13px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .12s}
 .mp-img{image-rendering:auto}
 .mp[data-layer=neon] .mp-img{filter:hue-rotate(75deg) saturate(1.8) brightness(.6) contrast(1.2)}
 .mp-tiles image{image-rendering:auto}
@@ -1777,7 +1783,7 @@ button:not(:disabled),label[for],[role=switch]{cursor:pointer}
 .mp-dense .mp-pin.mp-tipo .mp-check{left:3px;top:-36px;width:15px;height:15px}.mp-dense .mp-pin.mp-tipo .mp-rar{left:3px;top:-37px}.mp-dense .mp-pin.mp-tipo .mp-tip{bottom:38px}
 .mp-dense .mp-pin:not(.mp-clu):not(.mp-custom) .mp-dot svg{width:13px;height:13px}
 .mp-dense .mp-check{left:3px;top:-20px;width:15px;height:15px}.mp-dense .mp-note{display:none}
-@media (max-width:767px){.mp-label{font-size:16px}.mp-label-cidade{font-size:13.5px}.mp-label-area{font-size:10.5px}}
+@media (max-width:767px){.mp-label{font-size:16px}.mp-label-cidade{font-size:15px}.mp-label-area{font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 `;
 
@@ -2144,7 +2150,7 @@ function MapViewport({ ref, markers, completed, selectedId, destaques, layer, on
       g.globalAlpha = b.done ? 0.38 : 1;
       g.fillStyle = '#0E1024'; g.fill(outer);
       g.lineWidth = 2; g.strokeStyle = b.color; g.stroke(outer);
-      g.fillStyle = b.done ? '#9A98BE' : b.color; g.fill(inner);
+      g.fillStyle = b.done ? '#ABA9CD' : b.color; g.fill(inner);
     }
     g.globalAlpha = 1;
   }, []);
@@ -2645,7 +2651,7 @@ function MapViewport({ ref, markers, completed, selectedId, destaques, layer, on
           <img src={imgSrc(previa.m.midia[0].src)} alt="" />
           <div className="px-3 py-2">
             <b className="block truncate text-[14px]">{previa.m.title}</b>
-            <small className="block truncate text-[12px] text-[#9A98BE]">{subtituloDoPin(previa.m) || `${SUB[previa.m.subcategory].label} · clique para abrir`}</small>
+            <small className="block truncate text-[12px] text-[#ABA9CD]">{subtituloDoPin(previa.m) || `${SUB[previa.m.subcategory].label} · clique para abrir`}</small>
           </div>
         </div>
       )}
@@ -2888,10 +2894,10 @@ export function BotaoOuvir({ texto }: { texto: string }) {
         <small className="basis-full text-[12px] leading-snug text-[#FFD84D]" role="status" data-ouvir-aviso={aviso}>
           {AVISO_VOZ[aviso]}
           {(aviso === 'nao-comecou' || aviso === 'sem-voz') && ehLinuxDesktop() && ' No Linux, o navegador usa a voz do sistema (speech-dispatcher); se ela não estiver instalada ou configurada, não sai som.'}
-          {tentadas.length > 0 && <span className="block text-[#9A98BE]" data-ouvir-tentadas>Vozes testadas: {tentadas.join(', ')}.</span>}
+          {tentadas.length > 0 && <span className="block text-[#ABA9CD]" data-ouvir-tentadas>Vozes testadas: {tentadas.join(', ')}.</span>}
         </small>
       )}
-      {estado === 'falando' && ehIphone() && <small className="basis-full text-[12px] leading-snug text-[#9A98BE]">Sem som? Tire o iPhone do modo silencioso.</small>}
+      {estado === 'falando' && ehIphone() && <small className="basis-full text-[12px] leading-snug text-[#ABA9CD]">Sem som? Tire o iPhone do modo silencioso.</small>}
     </span>
   );
 }
@@ -2908,7 +2914,7 @@ function VideosDoPin({ m, cor }: { m: MapMarker; cor: string }) {
   useEffect(() => { let vivo = true; setLista([]); carregarVideos().then(v => { if (vivo) setLista(v[m.id] ?? []); }); return () => { vivo = false; }; }, [m.id]);
   return (
     <div data-secao="videos" className="mt-4">
-      <h4 className="m-0 mb-1.5 text-[12px] font-bold uppercase tracking-wide text-[#9A98BE]">Vídeos</h4>
+      <h4 className="m-0 mb-1.5 text-[12px] font-bold uppercase tracking-wide text-[#ABA9CD]">Vídeos</h4>
       {lista.length > 0 && (
         <ul className="m-0 mb-1.5 flex list-none flex-col gap-1.5 p-0">
           {lista.map(v => (
@@ -2916,8 +2922,8 @@ function VideosDoPin({ m, cor }: { m: MapMarker; cor: string }) {
               <a href={v.url} target="_blank" rel="noopener noreferrer" data-video-ref
                 className={cx('flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[.03] px-3 py-2.5 text-[13.5px] hover:bg-white/[.06]', FOCUS)}>
                 <CirclePlay size={20} className="shrink-0" style={{ color: cor }} />
-                <span className="min-w-0 flex-1"><b className="block truncate text-[#F4F2FF]">{v.titulo || 'Vídeo de referência'}</b>{v.canal && <span className="block truncate text-[12px] text-[#9A98BE]">{v.canal}</span>}</span>
-                <ExternalLink size={14} className="shrink-0 text-[#9A98BE]" />
+                <span className="min-w-0 flex-1"><b className="block truncate text-[#F4F2FF]">{v.titulo || 'Vídeo de referência'}</b>{v.canal && <span className="block truncate text-[12px] text-[#ABA9CD]">{v.canal}</span>}</span>
+                <ExternalLink size={14} className="shrink-0 text-[#ABA9CD]" />
               </a>
             </li>
           ))}
@@ -2991,7 +2997,8 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
   const [fotoOn, setFotoOn] = useState(false);
   const [ia, setIa] = useState<RespostaIa | null>(null);
   useEffect(() => { let vivo = true; statusIa().then(v => { if (vivo) { setIaOn(v.provedor); setFotoOn(v.foto); } }); return () => { vivo = false; }; }, []);
-  const comFoto = fotoOn && !!onFoto;
+  const comFoto = fotoOn && !!onFoto && !isMobile; // 3.38: no celular a câmera sai do campo (a busca ganha espaço) e vira uma linha da lista
+  const fotoNaLista = fotoOn && !!onFoto && isMobile;
   const online = useOnline();
   useEffect(() => { if (ia && ia.q !== query) setIa(null); }, [query]); // eslint-disable-line react-hooks/exhaustive-deps
   const perguntar = () => {
@@ -3076,7 +3083,7 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
   const topoLista = showList && isMobile ? Math.round((inputRef.current?.getBoundingClientRect().bottom ?? 56) + 8) : 0;
   return (
     <div ref={boxRef} className="relative mx-auto w-full max-w-[560px]" role="search">
-      <Search size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#C4C2E0]" />
+      <Search size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#C4C2E0]" />
       <input ref={inputRef} type="search" value={query} placeholder={isMobile ? 'Buscar…' : 'Buscar em Leonida…'}
         role="combobox" aria-expanded={showList} aria-controls="search-results" aria-autocomplete="list"
         aria-activedescendant={showList && lista[idx] ? `res-${hitId(lista[idx])}` : undefined} aria-label="Buscar no mapa"
@@ -3087,14 +3094,14 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
           else if (e.key === 'Enter') { e.preventDefault(); if (lista[idx]) pick(lista[idx]); }
           else if (e.key === 'Escape') { e.stopPropagation(); if (showList) setOpen(false); else if (query) setQuery(''); else inputRef.current?.blur(); }
         }}
-        className={cx('h-11 w-full appearance-none rounded-xl border border-white/10 bg-[#070913]/55 pl-11 text-base text-[#F4F2FF] placeholder:text-[#9A98BE] focus:border-[#00F0FF]/60 focus:shadow-[0_0_0_3px_rgba(0,240,255,.18)] focus:outline-none [&::-webkit-search-cancel-button]:hidden', comFoto && (query || !isMobile) ? 'pr-20' : 'pr-12')} />
+        className={cx('h-11 w-full appearance-none rounded-xl border border-white/10 bg-[#070913]/55 pl-10 text-base text-[#F4F2FF] placeholder:text-[#ABA9CD] focus:border-[#00F0FF]/60 focus:shadow-[0_0_0_3px_rgba(0,240,255,.18)] focus:outline-none [&::-webkit-search-cancel-button]:hidden', comFoto && (query || !isMobile) ? 'pr-20' : isMobile ? 'pr-10' : 'pr-12')} />
       {comFoto && (
         <button aria-label="Onde estou? Mande um print do jogo" title="Onde estou? (pelo print do jogo)" onClick={() => { setOpen(false); onFoto?.(); }} data-onde-estou-busca
           className={cx('alvo absolute top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-[#C4C2E0] hover:bg-white/10 hover:text-[#F4F2FF]', query || !isMobile ? 'right-10' : 'right-2', FOCUS)}><Camera size={17} /></button>
       )}
       {query
-        ? <button aria-label="Limpar busca" onClick={() => { setQuery(''); inputRef.current?.focus(); }} className={cx('alvo absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-[#C4C2E0] hover:bg-white/10', FOCUS)}><X size={16} /></button>
-        : <kbd className="absolute right-2.5 top-1/2 hidden h-6 w-6 -translate-y-1/2 place-items-center rounded-md border border-[#272B4D] text-[13px] text-[#9A98BE] sm:grid">/</kbd>}
+        ? <button aria-label="Limpar busca" onClick={() => { setQuery(''); inputRef.current?.focus(); }} className={cx('alvo absolute right-1.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-[#C4C2E0] hover:bg-white/10', FOCUS)}><X size={16} /></button>
+        : <kbd className="absolute right-2.5 top-1/2 hidden h-6 w-6 -translate-y-1/2 place-items-center rounded-md border border-[#272B4D] text-[13px] text-[#ABA9CD] sm:grid">/</kbd>}
       {showList && (
         <div id="search-results" role="listbox" className={cx('vidro thin-scroll z-50 overflow-auto rounded-2xl p-1.5', isMobile ? 'fixed inset-x-2.5' : 'absolute inset-x-0 top-[52px] max-h-[min(440px,60vh)]')}
           style={isMobile ? { background: 'rgba(13,15,32,.96)', top: topoLista, maxHeight: `calc(100dvh - ${topoLista + 96}px)` } : { background: 'rgba(13,15,32,.94)' }}>
@@ -3105,7 +3112,7 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
                 <div className="mb-1.5 flex items-start gap-2 text-[13px] leading-snug text-[#C4C2E0]">
                   <Sparkles size={16} className="mt-px shrink-0 text-[#FFD84D]" />
                   <p className="m-0 min-w-0 flex-1"><b className="text-[#F4F2FF]">A IA entendeu: </b>{ia?.resposta || 'procurei o que o mapa tem de parecido.'}</p>
-                  <button onClick={() => setIa(null)} className={cx('shrink-0 text-[12.5px] font-bold text-[#9A98BE] underline-offset-4 hover:text-[#F4F2FF] hover:underline', FOCUS)} data-ia-voltar>Voltar</button>
+                  <button onClick={() => setIa(null)} className={cx('shrink-0 text-[12.5px] font-bold text-[#ABA9CD] underline-offset-4 hover:text-[#F4F2FF] hover:underline', FOCUS)} data-ia-voltar>Voltar</button>
                 </div>
               )}
               <div className="flex items-start gap-2.5">
@@ -3136,6 +3143,12 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
               </div>
             </div>
           )}
+          {fotoNaLista && results.length === 0 && !comIa && (
+            <button onClick={() => { setOpen(false); onFoto?.(); }} data-onde-estou-lista
+              className={cx('mb-1 flex min-h-11 w-full items-center gap-3 rounded-xl border border-[#00F0FF]/35 bg-[#00F0FF]/[.07] px-3 py-2 text-left text-[14px] font-bold hover:bg-[#00F0FF]/[.12]', FOCUS)}>
+              <Camera size={18} className="shrink-0 text-[#00F0FF]" /><span className="min-w-0 flex-1">Não sabe o nome? Ache onde está pelo print do jogo</span><ChevronRight size={16} className="shrink-0 text-[#ABA9CD]" />
+            </button>
+          )}
           {ehVisual && (
             <button onClick={() => { setOpen(false); onVisual?.({ personagem: quemBusca, tipo: tipoBusca }); }} data-busca-visual
               className="mb-1 flex w-full items-center gap-3 rounded-xl border border-[#B15CFF]/40 bg-[#B15CFF]/[.1] px-3 py-2.5 text-left hover:bg-[#B15CFF]/[.16]">
@@ -3144,7 +3157,7 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
                 <b className="block text-[14.5px]">Monte o visual{quemBusca ? ` do ${PERSONAGENS_VISUAL[quemBusca]}` : ''}{tipoBusca ? `: ${TIPOS_VISUAL[tipoBusca].plural}` : ''}</b>
                 {!resposta && <small className="block text-[12.5px] leading-snug text-[#C4C2E0]">Cortes, barbas, maquiagens e tatuagens são liberados pelas revistas de estilo. Pegue a revista no mapa para liberar.</small>}
               </span>
-              <ChevronRight size={16} className="shrink-0 text-[#9A98BE]" />
+              <ChevronRight size={16} className="shrink-0 text-[#ABA9CD]" />
             </button>
           )}
           {comIa && !resposta && (
@@ -3152,14 +3165,14 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
               <Sparkles size={18} className="mt-0.5 shrink-0 text-[#FFD84D]" />
               <p className="m-0 min-w-0 flex-1 text-[13.5px] leading-snug text-[#C4C2E0]">
                 <b className="text-[#F4F2FF]">A IA entendeu: </b>{ia?.resposta || 'procurei o que o mapa tem de parecido.'}
-                {daIa.length === 0 && <span className="block pt-1 text-[#9A98BE]">O mapa não tem nada disso ainda.</span>}
+                {daIa.length === 0 && <span className="block pt-1 text-[#ABA9CD]">O mapa não tem nada disso ainda.</span>}
               </p>
-              <button onClick={() => setIa(null)} className={cx('shrink-0 text-[12.5px] font-bold text-[#9A98BE] underline-offset-4 hover:text-[#F4F2FF] hover:underline', FOCUS)} data-ia-voltar>Voltar</button>
+              <button onClick={() => setIa(null)} className={cx('shrink-0 text-[12.5px] font-bold text-[#ABA9CD] underline-offset-4 hover:text-[#F4F2FF] hover:underline', FOCUS)} data-ia-voltar>Voltar</button>
             </div>
           )}
           {ia?.estado === 'erro' && <p className="m-0 mb-1 rounded-xl border border-white/10 px-3 py-2.5 text-[13.5px] text-[#C4C2E0]" data-ia-erro>{ia.erro}</p>}
           {!comIa && results.length > 0 && consulta?.sem?.length ? (
-            <p className="m-0 px-2.5 pb-1 pt-1.5 text-[13px] leading-snug text-[#9A98BE]" data-busca-quase>
+            <p className="m-0 px-2.5 pb-1 pt-1.5 text-[13px] leading-snug text-[#ABA9CD]" data-busca-quase>
               Nenhum ponto tem todas as palavras. Mostrando sem <b className="text-[#F4F2FF]">{consulta.sem.map(t => `“${t}”`).join(', ')}</b>
               {semPersonagem && ehVisual ? ': a fonte não diz de quem é este estilo.' : semCor ? ': o catálogo não guarda a cor dos veículos.' : '.'}
             </p>
@@ -3177,7 +3190,7 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
               </div>
             </div>
           )}
-          {!comIa && results.length > 0 && parecidas.length > 0 && <p className="m-0 px-2.5 pb-1 pt-1.5 text-[13px] text-[#9A98BE]" data-busca-parecida>Mostrando resultados parecidos com <b className="text-[#F4F2FF]">{parecidas.join(', ')}</b></p>}
+          {!comIa && results.length > 0 && parecidas.length > 0 && <p className="m-0 px-2.5 pb-1 pt-1.5 text-[13px] text-[#ABA9CD]" data-busca-parecida>Mostrando resultados parecidos com <b className="text-[#F4F2FF]">{parecidas.join(', ')}</b></p>}
           {lista.map((h, i) => {
             const id = hitId(h), color = h.kind === 'marker' ? CATEGORY[h.m.category].color : h.c.color;
             return (
@@ -3208,7 +3221,7 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
               <Sparkles size={17} className="shrink-0 text-[#FFD84D]" />
               <span className="min-w-0 flex-1">
                 <b className="block text-[14px]">{ia?.estado === 'pensando' ? 'A IA está pensando…' : results.length === 0 ? 'Perguntar à IA' : 'Não era isso? Perguntar à IA'}</b>
-                <small className="block text-[12px] leading-snug text-[#9A98BE]">Ela traduz a pergunta para o que existe no mapa. Só o texto vai para a {NOME_IA[iaOn] ?? 'IA'}; não escreva dados pessoais.</small>
+                <small className="block text-[12px] leading-snug text-[#ABA9CD]">Ela traduz a pergunta para o que existe no mapa. Só o texto vai para a {NOME_IA[iaOn] ?? 'IA'}; não escreva dados pessoais.</small>
               </span>
             </button>
           )}
@@ -3295,7 +3308,7 @@ function PlatinaPanel({ completed, manual, onToggle, onShow }: { completed: Set<
           <p className="m-0 mt-1 text-sm text-[#C4C2E0]">troféus conquistados</p>
         </div>
       </section>
-      <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#9A98BE]">Lista oficial do jogo, segundo o <a href={WIKI_FONTE.paginas[1]} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted hover:text-[#F4F2FF]">GTA Wiki</a>, sem os troféus da história (para não dar spoiler): {rows.length} troféus ({gs} G no Xbox). Os ligados ao mapa avançam sozinhos quando você marca; os outros você marca à mão.</p>
+      <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#ABA9CD]">Lista oficial do jogo, segundo o <a href={WIKI_FONTE.paginas[1]} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted hover:text-[#F4F2FF]">GTA Wiki</a>, sem os troféus da história (para não dar spoiler): {rows.length} troféus ({gs} G no Xbox). Os ligados ao mapa avançam sozinhos quando você marca; os outros você marca à mão.</p>
       <div className="mt-3 grid gap-2">
         {rows.map(({ t, done, total, ok }) => {
           const color = TIER_COLOR[t.tier], TIcon = t.tier === 'platina' ? Crown : ok ? Award : Medal;
@@ -3307,7 +3320,7 @@ function PlatinaPanel({ completed, manual, onToggle, onShow }: { completed: Set<
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline gap-x-2">
                     <b className="text-[15px]" title={t.original}>{t.title}</b>
-                    <span className="text-[13px] font-semibold" style={{ color }}>{TIER_LABEL[t.tier]}{t.gamerscore ? <span className="font-normal text-[#9A98BE]"> · {t.gamerscore} G</span> : null}</span>
+                    <span className="text-[13px] font-semibold" style={{ color }}>{TIER_LABEL[t.tier]}{t.gamerscore ? <span className="font-normal text-[#ABA9CD]"> · {t.gamerscore} G</span> : null}</span>
                     {ok && <span className="text-[13px] font-semibold text-[#00F0FF]">✓ Conquistado</span>}
                   </div>
                   <p className="m-0 mt-0.5 text-[13px] leading-snug text-[#C4C2E0]">{t.description}</p>
@@ -3402,7 +3415,7 @@ function TraduzirTexto({ texto }: { texto: string }) {
   if (pt) return (
     <div className="mt-2 rounded-xl border border-[#272B4D] bg-white/[.03] p-3">
       <p className="m-0 text-base leading-relaxed">{pt}</p>
-      <p className="m-0 mt-1.5 flex items-center gap-1.5 text-[13px] text-[#9A98BE]"><Languages size={14} />Tradução automática feita pelo seu navegador</p>
+      <p className="m-0 mt-1.5 flex items-center gap-1.5 text-[13px] text-[#ABA9CD]"><Languages size={14} />Tradução automática feita pelo seu navegador</p>
     </div>
   );
   return (
@@ -3410,7 +3423,7 @@ function TraduzirTexto({ texto }: { texto: string }) {
       {T && estado !== 'erro'
         ? <button onClick={traduzir} disabled={estado === 'traduzindo'} className={SMALL_BTN}><Languages size={14} />{estado === 'traduzindo' ? 'Traduzindo…' : 'Traduzir para português'}</button>
         : <a href={google} target="_blank" rel="noopener noreferrer" className={SMALL_BTN}><Languages size={14} />Traduzir no Google Tradutor</a>}
-      {estado === 'erro' && <span className="text-[13px] text-[#9A98BE]">O tradutor do navegador não está disponível aqui.</span>}
+      {estado === 'erro' && <span className="text-[13px] text-[#ABA9CD]">O tradutor do navegador não está disponível aqui.</span>}
     </div>
   );
 }
@@ -3436,7 +3449,7 @@ function PendentesNumerados({ sub, completed, onToggle }: PendentesProps) {
         <button className={btn} disabled={!ultimo} onClick={() => ultimo && onToggle(ultimo.id)} aria-label="Desmarcar o último achado sem local" title="Desmarcar o último"><Minus size={14} /></button>
         <button className={btn} disabled={!proximo} onClick={() => proximo && onToggle(proximo.id)} aria-label="Marcar mais um achado sem local" title="Marcar mais um achado"><Plus size={14} />1</button>
       </div>
-      <p className="m-0 mt-1 text-[12px] leading-snug text-[#9A98BE]">Ainda não há posição deles em nenhuma base aberta, então não dá para mostrar no mapa. Achou um no jogo? Use o +1. Quando a posição aparecer numa base, ele vira pin sozinho.</p>
+      <p className="m-0 mt-1 text-[12px] leading-snug text-[#ABA9CD]">Ainda não há posição deles em nenhuma base aberta, então não dá para mostrar no mapa. Achou um no jogo? Use o +1. Quando a posição aparecer numa base, ele vira pin sozinho.</p>
     </li>
   );
 }
@@ -3489,7 +3502,7 @@ function ListaRoubos({ completed, hiddenSubs, onToggleDone, onIr, onSolo }: { co
         })}
       </div>
       <div className="mt-3 flex items-center justify-between gap-2">
-        <span className="text-[13px] text-[#9A98BE]"><b className="tabular-nums text-[#F4F2FF]">{feitos}</b> de {base.length} feitos</span>
+        <span className="text-[13px] text-[#ABA9CD]"><b className="tabular-nums text-[#F4F2FF]">{feitos}</b> de {base.length} feitos</span>
         <span role="group" aria-label="Ordenar por" className="flex overflow-hidden rounded-lg border border-white/10">
           {([['valor', 'Valor'], ['seguranca', 'Segurança'], ['nome', 'Nome']] as const).map(([k, l], i) => (
             <button key={k} aria-pressed={ordem === k} onClick={() => setOrdem(k)} className={cx('h-8 px-2.5 text-[12px] font-semibold', FOCUS, i > 0 && 'border-l border-white/10', ordem === k ? 'bg-white/15 text-[#F4F2FF]' : 'text-[#C4C2E0] hover:bg-white/5')}>{l}</button>
@@ -3505,14 +3518,14 @@ function ListaRoubos({ completed, hiddenSubs, onToggleDone, onIr, onSolo }: { co
               <button onClick={() => onIr(m.id)} className={cx('grid min-w-0 flex-1 grid-cols-[30px_minmax(0,1fr)] items-start gap-2.5 rounded-xl border border-white/10 bg-white/[.03] px-2.5 py-2 text-left transition hover:border-[#FF7B00]/60', FOCUS)}>
                 <span className="mt-0.5"><IconeDoPin m={m} cor={CATEGORY[m.category].color} size={30} /></span>
                 <span className="min-w-0">
-                  <span className={cx('block text-[14px] font-semibold leading-snug', d && 'text-[#9A98BE] line-through')}>{m.title}</span>
-                  <span className="block truncate text-[12px] text-[#9A98BE]">{SUB[m.subcategory].label} · {ondeFica(m)}</span>
+                  <span className={cx('block text-[14px] font-semibold leading-snug', d && 'text-[#ABA9CD] line-through')}>{m.title}</span>
+                  <span className="block truncate text-[12px] text-[#ABA9CD]">{SUB[m.subcategory].label} · {ondeFica(m)}</span>
                   {!venda && (
                     <span className="mt-1.5 flex flex-wrap gap-1.5">
-                      <span className={cx('inline-flex max-w-full items-center gap-1 rounded-full border px-2 py-0.5 text-[12px] font-bold tabular-nums', ganho ? 'border-[#FFB84D]/45 bg-[#FFB84D]/10 text-[#FFB84D]' : 'border-dashed border-white/15 text-[#9A98BE]')} title="Quanto rende">
+                      <span className={cx('inline-flex max-w-full items-center gap-1 rounded-full border px-2 py-0.5 text-[12px] font-bold tabular-nums', ganho ? 'border-[#FFB84D]/45 bg-[#FFB84D]/10 text-[#FFB84D]' : 'border-dashed border-white/15 text-[#ABA9CD]')} title="Quanto rende">
                         <Banknote size={13} className="shrink-0" /><span className="truncate">{ganho || 'valor a confirmar'}</span>
                       </span>
-                      <span className={cx('inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[12px] font-bold', !cor && 'border-dashed border-white/15')} style={cor ? { color: cor, borderColor: `${cor}66`, background: `${cor}14` } : { color: '#9A98BE' }} title="Nível de segurança">
+                      <span className={cx('inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[12px] font-bold', !cor && 'border-dashed border-white/15')} style={cor ? { color: cor, borderColor: `${cor}66`, background: `${cor}14` } : { color: '#ABA9CD' }} title="Nível de segurança">
                         <Shield size={12} className="shrink-0" />{nivel ? `Segurança ${nivel.toLowerCase()}` : 'segurança a confirmar'}
                       </span>
                     </span>
@@ -3521,7 +3534,7 @@ function ListaRoubos({ completed, hiddenSubs, onToggleDone, onIr, onSolo }: { co
                 </span>
               </button>
               {!venda && <button role="checkbox" aria-checked={d} aria-label={`Feito: ${m.title}`} onClick={() => onToggleDone(m.id)}
-                className={cx('grid w-9 shrink-0 place-items-center rounded-xl border border-white/10 transition hover:bg-white/10', FOCUS)} style={{ color: d ? '#00F0FF' : '#9A98BE' }}>
+                className={cx('grid w-9 shrink-0 place-items-center rounded-xl border border-white/10 transition hover:bg-white/10', FOCUS)} style={{ color: d ? '#00F0FF' : '#ABA9CD' }}>
                 {d ? <CircleCheck size={18} /> : <CircleIcon size={18} />}
               </button>}
             </li>
@@ -3529,7 +3542,7 @@ function ListaRoubos({ completed, hiddenSubs, onToggleDone, onIr, onSolo }: { co
         })}
       </ul>
       {lista.length > mostrar && <button onClick={() => setMostrar(x => x + 120)} className={cx(SMALL_BTN, 'mt-2 w-full justify-center')}>Mostrar mais {Math.min(120, lista.length - mostrar)} de {lista.length - mostrar}</button>}
-      <p className="m-0 mt-3 text-[12px] leading-snug text-[#9A98BE]">Valor e segurança vêm das bases abertas e dos guias de jogadores. Onde ainda não se sabe, aparece "a confirmar" (nada é inventado).</p>
+      <p className="m-0 mt-3 text-[12px] leading-snug text-[#ABA9CD]">Valor e segurança vêm das bases abertas e dos guias de jogadores. Onde ainda não se sabe, aparece "a confirmar" (nada é inventado).</p>
     </section>
   );
 }
@@ -3556,7 +3569,7 @@ function ListaCarrosRaros({ completed, onToggleDone, onOpen, onVer, onRaros }: {
           <p className="m-0 min-w-0 flex-1 text-sm leading-snug text-[#C4C2E0]"><Gem size={16} className="mr-1.5 inline align-[-3px] text-[#FFD166]" /><b className="text-[#F4F2FF]">{feitos} de {todos.length}</b> carros raros e escondidos</p>
           {onRaros && <button onClick={() => onRaros('raros')} className={cx(SMALL_BTN, 'h-8 shrink-0 whitespace-nowrap')} data-ver-raros><MapPin size={13} />Ver no mapa</button>}
         </div>
-        <p className="m-0 mt-2 text-[12px] leading-snug text-[#9A98BE]">
+        <p className="m-0 mt-2 text-[12px] leading-snug text-[#ABA9CD]">
           <span className="mr-1 inline-flex items-center gap-1 font-semibold text-[#C77DFF]"><KeyRound size={12} />roxo</span>= escondido ou por etapas ·
           <span className="mx-1 inline-flex items-center gap-1 font-semibold text-[#FFD166]"><Gem size={12} />dourado</span>= variante rara. Toque num carro para ver o passo a passo.
         </p>
@@ -3567,24 +3580,24 @@ function ListaCarrosRaros({ completed, onToggleDone, onOpen, onVer, onRaros }: {
           <div key={g.id} className="mt-3 rounded-xl border border-white/10 bg-white/[.03]" data-grupo-raro={g.id}>
             <div className="flex items-center gap-1">
               <button aria-expanded={open} onClick={() => setAberto(open ? null : g.id)} className={cx('flex min-w-0 flex-1 items-center gap-2 rounded-xl px-2.5 py-2 text-left', FOCUS)}>
-                <ChevronRight size={16} className={cx('shrink-0 text-[#9A98BE] transition-transform', open && 'rotate-90')} />
-                <span className="min-w-0 flex-1"><b className="block truncate text-[14px]">{g.label}</b><span className="block truncate text-[11.5px] text-[#9A98BE]">{g.dica}</span></span>
+                <ChevronRight size={16} className={cx('shrink-0 text-[#ABA9CD] transition-transform', open && 'rotate-90')} />
+                <span className="min-w-0 flex-1"><b className="block truncate text-[14px]">{g.label}</b><span className="block truncate text-[11.5px] text-[#ABA9CD]">{g.dica}</span></span>
                 <span className="shrink-0 text-[12px] tabular-nums text-[#C4C2E0]">{ok}/{g.ms.length}</span>
               </button>
-              {onVer && <button onClick={() => onVer(g.ms.map(m => m.id))} aria-label={`Ver no mapa: ${g.label}`} className={cx('grid h-10 w-9 shrink-0 place-items-center rounded-lg text-[#9A98BE] hover:bg-white/10 hover:text-[#F4F2FF]', FOCUS)}><MapPin size={16} /></button>}
+              {onVer && <button onClick={() => onVer(g.ms.map(m => m.id))} aria-label={`Ver no mapa: ${g.label}`} className={cx('grid h-10 w-9 shrink-0 place-items-center rounded-lg text-[#ABA9CD] hover:bg-white/10 hover:text-[#F4F2FF]', FOCUS)}><MapPin size={16} /></button>}
             </div>
             {open && (
               <ul className="m-0 mb-2 ml-3 mr-2 list-none border-l border-white/10 p-0 pl-1.5">
                 {g.ms.map(m => { const d = completed.has(m.id), rar = raridadeDoPin(m); return (
                   <li key={m.id} className="flex items-center gap-0.5" data-carro-raro={rar ?? 'serie'}>
-                    <button role="checkbox" aria-checked={d} aria-label={`Peguei: ${m.title}`} onClick={() => onToggleDone(m.id)} className={cx('alvo grid h-8 w-8 shrink-0 place-items-center rounded-full hover:bg-white/10', FOCUS)} style={{ color: d ? '#00F0FF' : '#9A98BE' }}>
+                    <button role="checkbox" aria-checked={d} aria-label={`Peguei: ${m.title}`} onClick={() => onToggleDone(m.id)} className={cx('alvo grid h-8 w-8 shrink-0 place-items-center rounded-full hover:bg-white/10', FOCUS)} style={{ color: d ? '#00F0FF' : '#ABA9CD' }}>
                       {d ? <CircleCheck size={17} /> : <CircleIcon size={17} />}
                     </button>
                     <button onClick={() => onOpen(m.id)} className={cx('flex min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1 text-left hover:bg-white/5', FOCUS)}>
                       <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full" style={{ background: `${rar ? COR_RARIDADE[rar] : '#D49BFF'}26`, color: rar ? COR_RARIDADE[rar] : '#D49BFF' }}>{rar === 'raro' ? <Gem size={14} /> : rar === 'secreto' ? <KeyRound size={14} /> : <Route size={14} />}</span>
                       <span className="min-w-0 flex-1">
-                        <span className={cx('block truncate text-sm', d && 'text-[#9A98BE] line-through')}>{m.title}</span>
-                        <span className="block truncate text-[12px] text-[#9A98BE]">{subtituloDoPin(m)} · {m.guia?.etapas.length ?? 0} passos</span>
+                        <span className={cx('block truncate text-sm', d && 'text-[#ABA9CD] line-through')}>{m.title}</span>
+                        <span className="block truncate text-[12px] text-[#ABA9CD]">{subtituloDoPin(m)} · {m.guia?.etapas.length ?? 0} passos</span>
                       </span>
                     </button>
                   </li>); })}
@@ -3613,7 +3626,7 @@ function ListaEasterEggs({ completed, onToggleDone, onOpen, onVer, onRota }: { c
           <p className="m-0 min-w-0 flex-1 text-sm leading-snug text-[#C4C2E0]"><Egg size={16} className="mr-1.5 inline align-[-3px] text-[#E040FB]" /><b className="text-[#F4F2FF]">{feitos} de {todos.length}</b> easter eggs encontrados</p>
           {onVer && <button onClick={() => onVer(todos.map(m => m.id))} className={cx(SMALL_BTN, 'h-8 shrink-0 whitespace-nowrap')} data-ver-easter><MapPin size={13} />Ver no mapa</button>}
         </div>
-        <p className="m-0 mt-2 text-[12px] leading-snug text-[#9A98BE]">Cada um tem passo a passo, onde fica, o que aparece na foto e o que está por trás dele. Toque num segredo para abrir; em cada tema, <Route size={12} className="inline align-[-2px] text-[#FFB84D]" /> traça a rota dos que faltam.</p>
+        <p className="m-0 mt-2 text-[12px] leading-snug text-[#ABA9CD]">Cada um tem passo a passo, onde fica, o que aparece na foto e o que está por trás dele. Toque num segredo para abrir; em cada tema, <Route size={12} className="inline align-[-2px] text-[#FFB84D]" /> traça a rota dos que faltam.</p>
       </div>
       {grupos.map(g => {
         const open = aberto === g.id, ok = g.ms.filter(m => completed.has(m.id)).length, I = ICONE_TEMA[g.id] ?? Egg, c = COR_TEMA[g.id] ?? '#E040FB';
@@ -3621,26 +3634,26 @@ function ListaEasterEggs({ completed, onToggleDone, onOpen, onVer, onRota }: { c
           <div key={g.id} className="mt-3 rounded-xl border border-white/10 bg-white/[.03]" data-grupo-tema={g.id}>
             <div className="flex items-center gap-1">
               <button aria-expanded={open} onClick={() => setAberto(open ? null : g.id)} className={cx('flex min-w-0 flex-1 items-center gap-2 rounded-xl px-2.5 py-2 text-left', FOCUS)}>
-                <ChevronRight size={16} className={cx('shrink-0 text-[#9A98BE] transition-transform', open && 'rotate-90')} />
+                <ChevronRight size={16} className={cx('shrink-0 text-[#ABA9CD] transition-transform', open && 'rotate-90')} />
                 <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full" style={{ background: `${c}26`, color: c }}><I size={14} /></span>
-                <span className="min-w-0 flex-1"><b className="block truncate text-[14px]">{g.label}</b><span className="block truncate text-[11.5px] text-[#9A98BE]">{g.dica}</span></span>
+                <span className="min-w-0 flex-1"><b className="block truncate text-[14px]">{g.label}</b><span className="block truncate text-[11.5px] text-[#ABA9CD]">{g.dica}</span></span>
                 <span className="shrink-0 text-[12px] tabular-nums text-[#C4C2E0]">{ok}/{g.ms.length}</span>
               </button>
-              {onRota && <button onClick={() => onRota(g.ms.map(m => m.id), g.label)} aria-label={`Rota de coleta: ${g.label}`} title="Rota de coleta com os que faltam" className={cx('grid h-10 w-9 shrink-0 place-items-center rounded-lg text-[#9A98BE] hover:bg-white/10 hover:text-[#FFB84D]', FOCUS)} data-rota-tema={g.id}><Route size={16} /></button>}
-              {onVer && <button onClick={() => onVer(g.ms.map(m => m.id))} aria-label={`Ver no mapa: ${g.label}`} className={cx('grid h-10 w-9 shrink-0 place-items-center rounded-lg text-[#9A98BE] hover:bg-white/10 hover:text-[#F4F2FF]', FOCUS)}><MapPin size={16} /></button>}
+              {onRota && <button onClick={() => onRota(g.ms.map(m => m.id), g.label)} aria-label={`Rota de coleta: ${g.label}`} title="Rota de coleta com os que faltam" className={cx('grid h-10 w-9 shrink-0 place-items-center rounded-lg text-[#ABA9CD] hover:bg-white/10 hover:text-[#FFB84D]', FOCUS)} data-rota-tema={g.id}><Route size={16} /></button>}
+              {onVer && <button onClick={() => onVer(g.ms.map(m => m.id))} aria-label={`Ver no mapa: ${g.label}`} className={cx('grid h-10 w-9 shrink-0 place-items-center rounded-lg text-[#ABA9CD] hover:bg-white/10 hover:text-[#F4F2FF]', FOCUS)}><MapPin size={16} /></button>}
             </div>
             {open && (
               <ul className="m-0 mb-2 ml-3 mr-2 list-none border-l border-white/10 p-0 pl-1.5">
                 {g.ms.map(m => { const d = completed.has(m.id); return (
                   <li key={m.id} className="flex items-center gap-0.5" data-easter-item={m.id}>
-                    <button role="checkbox" aria-checked={d} aria-label={`Achei: ${m.title}`} onClick={() => onToggleDone(m.id)} className={cx('alvo grid h-8 w-8 shrink-0 place-items-center rounded-full hover:bg-white/10', FOCUS)} style={{ color: d ? '#00F0FF' : '#9A98BE' }}>
+                    <button role="checkbox" aria-checked={d} aria-label={`Achei: ${m.title}`} onClick={() => onToggleDone(m.id)} className={cx('alvo grid h-8 w-8 shrink-0 place-items-center rounded-full hover:bg-white/10', FOCUS)} style={{ color: d ? '#00F0FF' : '#ABA9CD' }}>
                       {d ? <CircleCheck size={17} /> : <CircleIcon size={17} />}
                     </button>
                     <button onClick={() => onOpen(m.id)} className={cx('flex min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1 text-left hover:bg-white/5', FOCUS)}>
                       <span className="min-w-0 flex-1">
-                        <span className={cx('flex items-center gap-1.5 text-sm', d && 'text-[#9A98BE] line-through')}><span className="truncate">{m.title}</span>
+                        <span className={cx('flex items-center gap-1.5 text-sm', d && 'text-[#ABA9CD] line-through')}><span className="truncate">{m.title}</span>
                           {m.guia?.adulto && <span className="shrink-0 rounded-full border border-[#FF2A85]/50 px-1.5 text-[10.5px] font-bold leading-4 text-[#FF7AB8]">+18</span>}</span>
-                        <span className="block truncate text-[12px] text-[#9A98BE]">{ondeFica(m)}{m.guia ? ` · ${m.guia.etapas.length} passos` : ''}</span>
+                        <span className="block truncate text-[12px] text-[#ABA9CD]">{ondeFica(m)}{m.guia ? ` · ${m.guia.etapas.length} passos` : ''}</span>
                       </span>
                     </button>
                   </li>); })}
@@ -3668,7 +3681,7 @@ function ListaColecionaveis({ completed, hiddenSubs, onToggleDone, onIr, onSolo 
           <p className="ff-display m-0 text-[30px] leading-none">{geral.pct}%</p>
         </div>
         <div className="mt-2"><ProgressBar value={geral.pct} /></div>
-        <p className="m-0 mt-2 text-[12px] leading-snug text-[#9A98BE]">Toque numa coleção para ver só ela no mapa; a setinha abre os itens, e cada item leva direto ao ponto.</p>
+        <p className="m-0 mt-2 text-[12px] leading-snug text-[#ABA9CD]">Toque numa coleção para ver só ela no mapa; a setinha abre os itens, e cada item leva direto ao ponto.</p>
       </div>
       {cats.map(({ c, subs }) => (
         <div key={c.id} className="mt-4">
@@ -3686,12 +3699,12 @@ function ListaColecionaveis({ completed, hiddenSubs, onToggleDone, onIr, onSolo 
                       <span className="min-w-0 flex-1">
                         <span className="flex items-baseline justify-between gap-2"><b className="truncate text-[14px]">{sub.label}</b><span className="shrink-0 text-[12px] tabular-nums text-[#C4C2E0]">{feitos}/{total}</span></span>
                         <span className="mt-1 block h-[3px] overflow-hidden rounded-full bg-white/[.08]"><span className="block h-full rounded-full" style={{ width: `${pct}%`, background: c.color }} /></span>
-                        <span className="mt-0.5 block text-[11.5px] text-[#9A98BE]">{pins.length ? `${pins.length} no mapa` : 'ainda sem local no mapa'}{it.pendentes.length ? ` · ${it.pendentes.length} sem local` : ''}</span>
+                        <span className="mt-0.5 block text-[11.5px] text-[#ABA9CD]">{pins.length ? `${pins.length} no mapa` : 'ainda sem local no mapa'}{it.pendentes.length ? ` · ${it.pendentes.length} sem local` : ''}</span>
                         {it.total > 0 && pins.length > it.total && <span className="mt-0.5 block text-[11.5px] leading-snug text-[#D49BFF]" data-mais-lugares>Mais lugares que itens: o mesmo item aparece em vários pontos{sub.id.startsWith('carta') ? ' ou em versões de cor e raridade' : ''}.</span>}
                       </span>
                     </button>
                     <button aria-expanded={open} aria-label={`${open ? 'Esconder' : 'Ver'} itens de ${sub.label}`} onClick={() => setAberta(open ? null : sub.id)}
-                      className={cx('grid h-10 w-9 shrink-0 place-items-center rounded-lg text-[#9A98BE] hover:bg-white/10 hover:text-[#F4F2FF]', FOCUS)}>
+                      className={cx('grid h-10 w-9 shrink-0 place-items-center rounded-lg text-[#ABA9CD] hover:bg-white/10 hover:text-[#F4F2FF]', FOCUS)}>
                       <ChevronRight size={16} className={cx('transition-transform', open && 'rotate-90')} />
                     </button>
                   </div>
@@ -3705,8 +3718,8 @@ function ListaColecionaveis({ completed, hiddenSubs, onToggleDone, onIr, onSolo 
                           <button onClick={() => onIr(m.id)} className={cx('flex min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1 text-left hover:bg-white/5', FOCUS)}>
                             {m.midia?.[0] && <img src={imgSrc(m.midia[0].src)} alt="" loading="lazy" className="h-9 w-14 shrink-0 rounded-md object-cover" data-miniatura />}
                             <span className="min-w-0 flex-1">
-                              <span className={cx('block truncate text-sm', d && 'text-[#9A98BE] line-through')}>{m.title}</span>
-                              <span className="block truncate text-[12px] text-[#9A98BE]">{ondeFica(m)}</span>
+                              <span className={cx('block truncate text-sm', d && 'text-[#ABA9CD] line-through')}>{m.title}</span>
+                              <span className="block truncate text-[12px] text-[#ABA9CD]">{ondeFica(m)}</span>
                             </span>
                           </button>
                         </li>); })}
@@ -3748,15 +3761,15 @@ function CatalogoVeiculos({ completed, onOpen, editor, onAdd, selectedId }: { co
           <p className="ff-display m-0 text-[34px] leading-none">{pct}%</p>
         </div>
         <div className="mt-3"><ProgressBar value={pct} /></div>
-        <p className="m-0 mt-2.5 text-[12px] leading-relaxed text-[#9A98BE]">
+        <p className="m-0 mt-2.5 text-[12px] leading-relaxed text-[#ABA9CD]">
           {comFicha} com ficha preenchida. Nomes e classes: <a className="underline underline-offset-2 hover:text-[#F4F2FF]" href={VEICULOS_FONTE.url} target="_blank" rel="noopener">GTA Wiki</a>
           {' '}(<a className="underline underline-offset-2 hover:text-[#F4F2FF]" href={VEICULOS_FONTE.licencaUrl} target="_blank" rel="noopener">{VEICULOS_FONTE.licenca}</a>).
         </p>
       </section>
       <div className="relative mt-3">
-        <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#9A98BE]" />
+        <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#ABA9CD]" />
         <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Buscar veículo (ex.: Banshee, Grotti)" aria-label="Buscar no catálogo de veículos"
-          className="h-10 w-full rounded-xl border border-[#272B4D] bg-[#070913]/70 pl-9 pr-3 text-[15px] text-[#F4F2FF] placeholder:text-[#9A98BE] focus:border-[#FF2A85] focus:outline-none" />
+          className="h-10 w-full rounded-xl border border-[#272B4D] bg-[#070913]/70 pl-9 pr-3 text-[15px] text-[#F4F2FF] placeholder:text-[#ABA9CD] focus:border-[#FF2A85] focus:outline-none" />
       </div>
       <FaixaRolavel role="group" aria-label="Tipo de veículo" data-faixa="tipos-veiculo" className="mt-2.5 flex gap-1.5 px-1 pb-1">
         {[{ i: -1, label: 'Todos', n: total }, { i: -2, label: 'Valem a pena', n: veiculosData.filter(valeAPena).length },
@@ -3768,7 +3781,7 @@ function CatalogoVeiculos({ completed, onOpen, editor, onAdd, selectedId }: { co
           </button>
         ))}
       </FaixaRolavel>
-      {classe === -2 && <p className="m-0 mt-1 text-[12px] leading-snug text-[#9A98BE]">Os que têm versão especial, encomenda (Moses, Randy) ou peça do Wyman no mapa: dá para achar, vender ou entregar. Ao abrir, o mapa mostra onde.</p>}
+      {classe === -2 && <p className="m-0 mt-1 text-[12px] leading-snug text-[#ABA9CD]">Os que têm versão especial, encomenda (Moses, Randy) ou peça do Wyman no mapa: dá para achar, vender ou entregar. Ao abrir, o mapa mostra onde.</p>}
       <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto] gap-2">
         <div role="group" aria-label="Estreia" className="grid grid-cols-3 overflow-hidden rounded-xl border border-[#272B4D]">
           {([['todos', 'Todos'], ['novo', 'Novos no VI'], ['retorno', 'Voltaram']] as const).map(([v, label], k) => (
@@ -3780,10 +3793,10 @@ function CatalogoVeiculos({ completed, onOpen, editor, onAdd, selectedId }: { co
           className={cx('h-9 rounded-xl border px-3 text-[13px] font-semibold', FOCUS, soFaltam ? 'border-[#FF2A85]/70 bg-[#FF2A85]/15 text-[#F4F2FF]' : 'border-[#272B4D] text-[#C4C2E0]')}>Faltam</button>
       </div>
       {editor && <button onClick={onAdd} className={cx(SMALL_BTN, 'mt-2.5 w-full justify-center')}><Plus size={14} />Adicionar veículo que falta</button>}
-      {grupos.length === 0 && <p className="m-0 mt-5 text-center text-sm text-[#9A98BE]">Nenhum veículo com esses filtros.</p>}
+      {grupos.length === 0 && <p className="m-0 mt-5 text-center text-sm text-[#ABA9CD]">Nenhum veículo com esses filtros.</p>}
       {grupos.map(g => (
         <section key={g.c} className="mt-4">
-          <h3 className={cx(SECTION_H, 'mb-2 flex items-center justify-between')}>{TIPO_VEICULO[g.i] ?? g.c}<span className="text-[12px] font-normal normal-case tracking-normal text-[#9A98BE]">{g.itens.length}</span></h3>
+          <h3 className={cx(SECTION_H, 'mb-2 flex items-center justify-between')}>{TIPO_VEICULO[g.i] ?? g.c}<span className="text-[12px] font-normal normal-case tracking-normal text-[#ABA9CD]">{g.itens.length}</span></h3>
           <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0" data-cartoes-veiculos>
             {g.itens.map(m => {
               const done = completed.has(m.id), foto = m.midia?.[0], SubIcon = SUB[m.subcategory].icon, noMapa = pinsDoVeiculo(m.id).length;
@@ -3793,14 +3806,14 @@ function CatalogoVeiculos({ completed, onOpen, editor, onAdd, selectedId }: { co
                   <button onClick={() => onOpen(m.id)} aria-current={selectedId === m.id || undefined}
                     className={cx('block w-full overflow-hidden rounded-xl border text-left transition', FOCUS,
                       selectedId === m.id ? 'border-[#FF2A85]' : 'border-[#272B4D] hover:border-[#3A3F6A]', done && 'opacity-70')}>
-                    <span className="relative grid aspect-[16/10] place-items-center overflow-hidden bg-[#1A1D3A] text-[#9A98BE]">
+                    <span className="relative grid aspect-[16/10] place-items-center overflow-hidden bg-[#1A1D3A] text-[#ABA9CD]">
                       {foto ? <Foto m={foto} alt="" className="h-full w-full object-cover" /> : <SubIcon size={26} />}
                       {m.estreia === 'novo' && <span className="absolute left-1.5 top-1.5 rounded-full bg-[#FF2A85] px-2 py-0.5 text-[11px] font-bold text-[#070913]">Novo</span>}
                       {done && <span className="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-[#00F0FF] text-[#070913]" aria-label="Já dirigi"><Check size={14} /></span>}
                     </span>
                     <span className="block px-2.5 py-2">
-                      <span className={cx('block truncate text-[14px] font-bold leading-tight', done && 'line-through decoration-[#9A98BE]/70')}>{m.title}</span>
-                      <span className="mt-0.5 block truncate text-[12px] text-[#9A98BE]">
+                      <span className={cx('block truncate text-[14px] font-bold leading-tight', done && 'line-through decoration-[#ABA9CD]/70')}>{m.title}</span>
+                      <span className="mt-0.5 block truncate text-[12px] text-[#ABA9CD]">
                         {[m.ficha?.fabricante, typeof v === 'number' ? fichaTexto(fichaCampos('veiculos').find(c => c.id === 'venda')!, v) : '', noMapa ? `${noMapa} no mapa` : ''].filter(Boolean).join(' · ') || 'Sem local fixo'}
                       </span>
                     </span>
@@ -3825,7 +3838,7 @@ function SwitchRow({ checked, onChange, icon: SIcon, label, hint }: { checked: b
       <span className="relative mt-0.5 h-6 w-[42px] shrink-0 rounded-full bg-white/15 transition peer-checked:bg-[#FF2A85] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#00F0FF] after:absolute after:left-[3px] after:top-[3px] after:h-[18px] after:w-[18px] after:rounded-full after:bg-[#F4F2FF] after:transition-transform after:content-[''] peer-checked:after:translate-x-[18px]" />
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1.5 text-sm font-semibold"><SIcon size={15} className="shrink-0 text-[#00F0FF]" />{label}</span>
-        <span className="mt-0.5 block text-[13px] leading-snug text-[#9A98BE]">{hint}</span>
+        <span className="mt-0.5 block text-[13px] leading-snug text-[#ABA9CD]">{hint}</span>
       </span>
     </label>
   );
@@ -4223,16 +4236,16 @@ function BarraFiltros(p: BarraFiltrosProps) {
 
       {aberto === 'mais' && (
         <Popover ancora={maisRef.current} onClose={fechar} label="Mais camadas">
-          <p className="m-0 mb-2 text-[12px] font-bold uppercase tracking-[.08em] text-[#9A98BE]">Mais para ver no mapa</p>
+          <p className="m-0 mb-2 text-[12px] font-bold uppercase tracking-[.08em] text-[#ABA9CD]">Mais para ver no mapa</p>
           <div className="grid gap-1.5">
             {GRUPOS_MAIS.map(g => <ChipGrupo key={g.id} g={g} hiddenSubs={hiddenSubs} visiveis={visiveis} mini onGrupo={(x, somar) => { p.onGrupo(x, somar); fechar(); }} />)}
           </div>
-          <p className="m-0 mt-2.5 text-[12px] leading-snug text-[#9A98BE]">Pontos para consultar: não contam para os 100%. Todas as camadas, uma a uma, ficam no painel Camadas.</p>
+          <p className="m-0 mt-2.5 text-[12px] leading-snug text-[#ABA9CD]">Pontos para consultar: não contam para os 100%. Todas as camadas, uma a uma, ficam no painel Camadas.</p>
         </Popover>
       )}
       {aberto === 'filtros' && (
         <Popover ancora={filtrosBtn.current} onClose={fechar} label="Filtros">
-          <p className="m-0 mb-1.5 text-[12px] font-bold uppercase tracking-[.08em] text-[#9A98BE]">Condado</p>
+          <p className="m-0 mb-1.5 text-[12px] font-bold uppercase tracking-[.08em] text-[#ABA9CD]">Condado</p>
           <div className="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="Condado">
             {([{ id: 'todas', label: 'Leonida toda' }, ...REGIONS] as { id: RegionId | 'todas'; label: string }[]).map(r => {
               const on = p.region === r.id;
@@ -4242,9 +4255,9 @@ function BarraFiltros(p: BarraFiltrosProps) {
               );
             })}
           </div>
-          <p className="m-0 mb-1 mt-3 text-[12px] font-bold uppercase tracking-[.08em] text-[#9A98BE]">Mostrar só</p>
-          <button role="checkbox" aria-checked={p.soComFoto} data-filtro-foto onClick={() => p.onSoComFoto(!p.soComFoto)} className={cx(LINHA, FOCUS)}>{caixa(p.soComFoto)}<span className="flex-1">Pins com foto real do lugar</span><span className="text-[12px] tabular-nums text-[#9A98BE]">{contaFoto}</span></button>
-          <button role="checkbox" aria-checked={p.soUltimate} data-filtro-ue onClick={() => p.onSoUltimate(!p.soUltimate)} className={cx(LINHA, FOCUS)}>{caixa(p.soUltimate)}<span className="flex-1">Só da Ultimate Edition</span><span className="text-[12px] tabular-nums text-[#9A98BE]">{contaUE}</span></button>
+          <p className="m-0 mb-1 mt-3 text-[12px] font-bold uppercase tracking-[.08em] text-[#ABA9CD]">Mostrar só</p>
+          <button role="checkbox" aria-checked={p.soComFoto} data-filtro-foto onClick={() => p.onSoComFoto(!p.soComFoto)} className={cx(LINHA, FOCUS)}>{caixa(p.soComFoto)}<span className="flex-1">Pins com foto real do lugar</span><span className="text-[12px] tabular-nums text-[#ABA9CD]">{contaFoto}</span></button>
+          <button role="checkbox" aria-checked={p.soUltimate} data-filtro-ue onClick={() => p.onSoUltimate(!p.soUltimate)} className={cx(LINHA, FOCUS)}>{caixa(p.soUltimate)}<span className="flex-1">Só da Ultimate Edition</span><span className="text-[12px] tabular-nums text-[#ABA9CD]">{contaUE}</span></button>
           <button role="checkbox" aria-checked={p.status === 'faltam'} onClick={() => p.onStatus(p.status === 'faltam' ? 'todos' : 'faltam')} className={cx(LINHA, FOCUS)}>{caixa(p.status === 'faltam')}<span className="flex-1">Esconder o que já fiz</span></button>
           {nFiltros > 0 && <button onClick={() => { p.onRegion('todas'); p.onSoComFoto(false); p.onSoUltimate(false); p.onStatus('todos'); }} className={cx(SMALL_BTN, 'mt-2 w-full justify-center')}>Tirar os filtros</button>}
         </Popover>
@@ -4280,7 +4293,7 @@ function ColunaDireita({ topo, direita, isMobile, layer, onLayer, tilesDown, fer
       </div>
       {aberto === 'estilo' && (
         <Popover ancora={estiloRef.current} onClose={fechar} label="Estilo do mapa" lado="esquerda" largura={276}>
-          <p className="m-0 mb-2 text-[12px] font-extrabold uppercase tracking-[.08em] text-[#9A98BE]">Estilo do mapa</p>
+          <p className="m-0 mb-2 text-[12px] font-extrabold uppercase tracking-[.08em] text-[#ABA9CD]">Estilo do mapa</p>
           <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Estilo do mapa">
             {LAYERS.map(l => {
               const off = l.id === 'detalhado' && tilesDown, on = !off && (l.id === layer || (layer === 'detalhado' && tilesDown && l.id === 'poster'));
@@ -4381,8 +4394,8 @@ export function CamadasFamilias(p: CamadasProps) {
                   onClick={() => p.onSubs(subs, estado !== 'tudo')} title={estado === 'tudo' ? `Esconder ${f.nome}` : `Mostrar ${f.nome}`}
                   className={cx('flex min-w-0 flex-1 items-center gap-2.5 rounded-xl py-2.5 pl-2.5 pr-1 text-left', FOCUS)}>
                   <CaixaFamilia cor={f.cor} estado={estado} />
-                  <span className={cx('min-w-0 flex-1 truncate text-[14px] font-bold', estado === 'nada' ? 'text-[#9A98BE]' : 'text-[#F4F2FF]')}>{f.nome}</span>
-                  <span className="shrink-0 text-[12px] tabular-nums text-[#9A98BE]" title={`${prog.done} de ${prog.total} feitos`}>{prog.done}/{prog.total}</span>
+                  <span className={cx('min-w-0 flex-1 truncate text-[14px] font-bold', estado === 'nada' ? 'text-[#ABA9CD]' : 'text-[#F4F2FF]')}>{f.nome}</span>
+                  <span className="shrink-0 text-[12px] tabular-nums text-[#ABA9CD]" title={`${prog.done} de ${prog.total} feitos`}>{prog.done}/{prog.total}</span>
                 </button>
                 <button aria-expanded={aberto} aria-label={`${aberto ? 'Fechar' : 'Ver'} os tipos de ${f.nome}`} data-familia-abrir={f.id}
                   onClick={() => setAbertas(a => { const n = new Set(a); if (n.has(f.id)) n.delete(f.id); else n.add(f.id); return n; })}
@@ -4431,7 +4444,7 @@ export function CamadasFamilias(p: CamadasProps) {
                   </div>
                   {refinoAqui && p.grupoAtivo && (
                     <div role="group" aria-label={`Filtrar ${p.grupoAtivo.label}`} data-refino={p.grupoAtivo.id} className="grid gap-1.5 border-t border-white/10 pt-2">
-                      <span className="text-[11px] font-extrabold uppercase tracking-[.08em] text-[#9A98BE]">Só {p.grupoAtivo.label.toLowerCase()}:</span>
+                      <span className="text-[11px] font-extrabold uppercase tracking-[.08em] text-[#ABA9CD]">Só {p.grupoAtivo.label.toLowerCase()}:</span>
                       <div className="flex flex-wrap gap-1.5">
                         {[{ id: '', label: 'Todos', n: undefined as number | undefined }, ...p.opcoes].map(o => {
                           const on = (p.refino ?? '') === o.id;
@@ -4456,7 +4469,7 @@ export function CamadasFamilias(p: CamadasProps) {
         className={cx('flex items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-left text-[13px] font-bold text-[#C4C2E0] hover:bg-white/5', FOCUS)}>
         Esconder o que já fiz
         <span className={cx('relative h-[22px] w-10 shrink-0 rounded-full transition-colors', p.status === 'faltam' ? 'bg-[#F4F2FF]' : 'bg-[#272B4D]')} aria-hidden="true">
-          <span className={cx('absolute top-[3px] h-4 w-4 rounded-full transition-all', p.status === 'faltam' ? 'left-[21px] bg-[#0B0B18]' : 'left-[3px] bg-[#9A98BE]')} />
+          <span className={cx('absolute top-[3px] h-4 w-4 rounded-full transition-all', p.status === 'faltam' ? 'left-[21px] bg-[#0B0B18]' : 'left-[3px] bg-[#ABA9CD]')} />
         </span>
       </button>
       <details className="group rounded-xl border border-white/10 px-2.5 py-1.5" data-mais-filtros>
@@ -4465,7 +4478,7 @@ export function CamadasFamilias(p: CamadasProps) {
           <ChevronDown size={15} className="ml-auto transition-transform group-open:rotate-180" />
         </summary>
         <div className="grid gap-1 pb-1.5 pt-2">
-          <span className="text-[11px] font-extrabold uppercase tracking-[.08em] text-[#9A98BE]">Condado</span>
+          <span className="text-[11px] font-extrabold uppercase tracking-[.08em] text-[#ABA9CD]">Condado</span>
           <div className="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="Condado">
             {([{ id: 'todas', label: 'Leonida toda' }, ...REGIONS] as { id: RegionId | 'todas'; label: string }[]).map(r => {
               const on = p.region === r.id;
@@ -4475,8 +4488,8 @@ export function CamadasFamilias(p: CamadasProps) {
               );
             })}
           </div>
-          <button role="checkbox" aria-checked={p.soComFoto} data-filtro-foto onClick={() => p.onSoComFoto(!p.soComFoto)} className={cx(LINHA, 'mt-1', FOCUS)}><CaixaFamilia cor="#F4F2FF" estado={p.soComFoto ? 'tudo' : 'nada'} /><span className="flex-1">Só pins com foto do lugar</span><span className="text-[12px] tabular-nums text-[#9A98BE]">{contaFoto}</span></button>
-          <button role="checkbox" aria-checked={p.soUltimate} data-filtro-ue onClick={() => p.onSoUltimate(!p.soUltimate)} className={cx(LINHA, FOCUS)}><CaixaFamilia cor="#F4F2FF" estado={p.soUltimate ? 'tudo' : 'nada'} /><span className="flex-1">Só da Ultimate Edition</span><span className="text-[12px] tabular-nums text-[#9A98BE]">{contaUE}</span></button>
+          <button role="checkbox" aria-checked={p.soComFoto} data-filtro-foto onClick={() => p.onSoComFoto(!p.soComFoto)} className={cx(LINHA, 'mt-1', FOCUS)}><CaixaFamilia cor="#F4F2FF" estado={p.soComFoto ? 'tudo' : 'nada'} /><span className="flex-1">Só pins com foto do lugar</span><span className="text-[12px] tabular-nums text-[#ABA9CD]">{contaFoto}</span></button>
+          <button role="checkbox" aria-checked={p.soUltimate} data-filtro-ue onClick={() => p.onSoUltimate(!p.soUltimate)} className={cx(LINHA, FOCUS)}><CaixaFamilia cor="#F4F2FF" estado={p.soUltimate ? 'tudo' : 'nada'} /><span className="flex-1">Só da Ultimate Edition</span><span className="text-[12px] tabular-nums text-[#ABA9CD]">{contaUE}</span></button>
         </div>
       </details>
       {p.onTodas && (
@@ -4484,7 +4497,7 @@ export function CamadasFamilias(p: CamadasProps) {
           <ListTree size={15} />Todas as camadas, uma a uma<ChevronRight size={15} className="ml-auto" />
         </button>
       )}
-      <p className="m-0 px-1 text-[12px] leading-snug text-[#9A98BE]">A cor e o formato do pin são a família; o desenho de dentro é o tipo. O número no círculo é quantos pontos tem ali.</p>
+      <p className="m-0 px-1 text-[12px] leading-snug text-[#ABA9CD]">A cor e o formato do pin são a família; o desenho de dentro é o tipo. O número no círculo é quantos pontos tem ali.</p>
     </div>
   );
 }
@@ -4493,15 +4506,15 @@ function PainelCamadas(p: CamadasProps & { topo: number; aberto: boolean; onAbri
   if (!p.aberto) return (
     <button data-ui data-camadas-abrir onClick={() => p.onAbrir(true)} style={{ left: 12, top: p.topo }}
       className={cx('vidro absolute z-[44] inline-flex h-11 items-center gap-2 rounded-[14px] px-3.5 text-[14px] font-bold', FOCUS)}>
-      <Layers size={18} />Camadas<span className="text-[12px] font-semibold tabular-nums text-[#9A98BE]">{p.noMapa} no mapa</span><ChevronRight size={15} className="text-[#9A98BE]" />
+      <Layers size={18} />Camadas<span className="text-[12px] font-semibold tabular-nums text-[#ABA9CD]">{p.noMapa} no mapa</span><ChevronRight size={15} className="text-[#ABA9CD]" />
     </button>
   );
   return (
     <aside data-ui data-painel-familias aria-label="Camadas do mapa" style={{ left: 12, top: p.topo, maxHeight: `calc(100% - ${p.topo + 16}px)` }}
-      className="vidro absolute z-[44] flex w-[320px] flex-col overflow-hidden rounded-[18px]">
+      className="vidro vidro-leitura absolute z-[44] flex w-[320px] flex-col overflow-hidden rounded-[18px]">
       <div className="flex items-center gap-2 px-4 pb-2 pt-3.5">
         <h2 className="ff-display m-0 text-[26px] leading-none tracking-[.03em]">Camadas</h2>
-        <span className="text-[12px] tabular-nums text-[#9A98BE]">{p.noMapa} no mapa</span>
+        <span className="text-[12px] tabular-nums text-[#ABA9CD]">{p.noMapa} no mapa</span>
         <button onClick={() => p.onAbrir(false)} aria-label="Recolher o painel Camadas" data-camadas-recolher
           className={cx('ml-auto grid h-8 w-8 place-items-center rounded-lg border border-[#272B4D] text-[#C4C2E0] hover:bg-white/10', FOCUS)}><ChevronLeft size={16} /></button>
       </div>
@@ -4522,11 +4535,16 @@ function ChipFamilia({ f, hiddenSubs, onSubs }: { f: Familia; hiddenSubs: Set<Su
   );
 }
 
-function BotaoCodigo({ salvo, compacto, onClick }: { salvo: CodigoApi; compacto?: boolean; onClick(): void }) {
+/**
+ * 3.38 (topo B escolhido): sem código, o Salvar é neutro (não rouba o olhar da busca); com achados ainda sem código,
+ * ganha a marca dourada "não salvo em outro aparelho".
+ */
+function BotaoCodigo({ salvo, compacto, onClick, achados = 0 }: { salvo: CodigoApi; compacto?: boolean; onClick(): void; achados?: number }) {
   if (!salvo.codigo) return (
-    <button onClick={onClick} data-botao-codigo title="Salvar o progresso com um código, para abrir em outro aparelho" aria-label="Salvar o progresso com um código"
-      className={cx('inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-[#FF2A85] font-bold text-white transition hover:brightness-110', FOCUS, compacto ? 'w-11 justify-center' : 'px-4 text-sm')}>
+    <button onClick={onClick} data-botao-codigo title="Salvar o progresso com um código, para abrir em outro aparelho" aria-label={achados ? `Salvar o progresso com um código (${achados} achados só neste aparelho)` : 'Salvar o progresso com um código'}
+      className={cx('relative inline-flex h-11 shrink-0 items-center gap-2 rounded-xl border border-[#3A3F6A] bg-white/[.05] font-bold text-[#F4F2FF] transition hover:bg-white/10', FOCUS, compacto ? 'w-11 justify-center' : 'px-4 text-sm')}>
       <Cloud size={18} />{!compacto && 'Salvar'}
+      {achados > 0 && <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[#0D0F20] bg-[#FFB84D]" aria-hidden="true" />}
     </button>
   );
   const ruim = salvo.status === 'erro' || salvo.status === 'sem-servidor';
@@ -4555,7 +4573,7 @@ function AnelProgresso({ pct, compacto }: { pct: number; compacto?: boolean }) {
       {!compacto && (
         <span className="text-left leading-none">
           <b className="ff-display block text-[25px] tabular-nums">{pct}%</b>
-          <small className="mt-0.5 block text-[11px] font-semibold text-[#9A98BE]">de Leonida</small>
+          <small className="mt-0.5 block text-[11px] font-semibold text-[#ABA9CD]">de Leonida</small>
         </span>
       )}
     </span>
@@ -4570,7 +4588,7 @@ export function Legenda({ noPainel }: { noPainel?: boolean }) {
     <details className={cx('group text-[13px]', noPainel ? 'rounded-2xl border border-white/10 bg-white/[.03] px-3 py-2.5' : 'vidro max-w-[290px] rounded-[14px] px-3 py-2.5')} data-legenda>
       <summary className={cx('flex cursor-pointer list-none items-center gap-2 rounded-lg font-extrabold [&::-webkit-details-marker]:hidden', FOCUS)}>
         <Info size={15} className="text-[#C4C2E0]" />{noPainel ? 'Legenda dos pins' : 'Legenda'}
-        <ChevronUp size={15} className={cx('ml-auto text-[#9A98BE] transition-transform', noPainel ? 'rotate-180 group-open:rotate-0' : 'group-open:rotate-180')} />
+        <ChevronUp size={15} className={cx('ml-auto text-[#ABA9CD] transition-transform', noPainel ? 'rotate-180 group-open:rotate-0' : 'group-open:rotate-180')} />
       </summary>
       <div className="mt-2.5 grid gap-3">
         <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0">
@@ -4586,7 +4604,7 @@ export function Legenda({ noPainel }: { noPainel?: boolean }) {
           <span className="grid justify-items-center gap-1"><DesenhoPino familia={exemplo} glifo={joia} largura={26} cheio />Aberto</span>
           <span className="grid justify-items-center gap-1"><BrilhoRaro size={18} />Raro</span>
         </div>
-        <p className="m-0 text-[12px] leading-snug text-[#9A98BE]">O formato e a cor dizem a família; o desenho de dentro diz o tipo. O número no círculo é quantos pontos tem ali.</p>
+        <p className="m-0 text-[12px] leading-snug text-[#ABA9CD]">O formato e a cor dizem a família; o desenho de dentro diz o tipo. O número no círculo é quantos pontos tem ali.</p>
       </div>
     </details>
   );
@@ -4625,7 +4643,7 @@ function FolhaMais({ itens, baixo, onClose }: { itens: DockItem[]; baixo: number
   return (
     <>
       <div className="absolute inset-0 z-[43] bg-[#05020A]/40" onPointerDown={onClose} aria-hidden="true" />
-      <div data-ui role="dialog" aria-label="Mais ferramentas" className="vidro thin-scroll absolute inset-x-2 z-[44] overflow-y-auto rounded-[18px] p-2" style={{ bottom: baixo, maxHeight: `calc(100% - ${baixo + 72}px)` }} data-folha-mais>
+      <div data-ui role="dialog" aria-label="Mais ferramentas" className="vidro vidro-leitura thin-scroll absolute inset-x-2 z-[44] overflow-y-auto rounded-[18px] p-2" style={{ bottom: baixo, maxHeight: `calc(100% - ${baixo + 72}px)` }} data-folha-mais>
         {porGrupo(itens).map(({ g, titulo, itens: doGrupo }) => (
         <section key={g} className="mb-1 last:mb-0" data-folha-grupo={g}>
         <h3 className="m-0 px-2 pb-1 pt-1.5 text-[12px] font-extrabold uppercase tracking-[.08em] text-[#C4C2E0]">{titulo}</h3>
@@ -4677,7 +4695,7 @@ function InfoRota({ d }: { d: RotaDesenho }) {
       {pelas && d.retos > 0 && <> · {d.retos === 1 ? '1 trecho' : `${d.retos} trechos`} em linha reta (sem rua perto)</>}
       {d.ruas === 'carregando' && <> · carregando as ruas…</>}
       {d.ruas === 'erro' && <> · não deu para carregar as ruas agora</>}
-      {pelas && <span className="mt-0.5 block text-[12px] text-[#9A98BE]">Conta aproximada, pelas ruas do Open GTA 6 Map (CC BY 4.0).</span>}
+      {pelas && <span className="mt-0.5 block text-[12px] text-[#ABA9CD]">Conta aproximada, pelas ruas do Open GTA 6 Map (CC BY 4.0).</span>}
     </p>
   );
 }
@@ -4709,7 +4727,7 @@ function PainelFerramentas(p: FerramentasProps) {
   const nome = FERRAMENTAS.find(x => x[0] === p.ativa)![1], onde = p.baseImportantes ? 'entre os importantes' : 'nas camadas ligadas';
   return (
     <section data-ui aria-label={nome} data-painel-ferramenta={p.ativa}
-      className={cx('vidro thin-scroll absolute z-[45] overflow-y-auto rounded-[20px] p-4', p.isMobile ? 'inset-x-2 max-h-[56%]' : 'w-[360px]')}
+      className={cx('vidro vidro-leitura thin-scroll absolute z-[45] overflow-y-auto rounded-[20px] p-4', p.isMobile ? 'inset-x-2 max-h-[56%]' : 'w-[360px]')}
       style={p.isMobile ? { bottom: p.baixo } : { left: 12, top: p.topo, maxHeight: `calc(100% - ${p.topo + 16}px)` }}>
       <button onClick={() => p.onAtiva(null)} aria-label={`Fechar ${nome}`} className={cx('alvo absolute right-2.5 top-2.5 grid h-9 w-9 place-items-center rounded-lg text-[#C4C2E0] hover:bg-white/10 hover:text-[#F4F2FF]', FOCUS)}><X size={17} /></button>
           {p.ativa === 'rota' && (
@@ -4741,7 +4759,7 @@ function PainelFerramentas(p: FerramentasProps) {
                     {rotaPins.map((m, i) => (
                       <li key={m.id}><button onClick={() => p.onOpen(m.id)} className={item}>
                         <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#FFB84D] text-[12px] font-bold text-[#070913]">{i + 1}</span>
-                        <span className="min-w-0 flex-1"><span className={cx('block truncate', p.completed.has(m.id) && 'text-[#9A98BE] line-through')}>{m.title}</span><span className="block truncate text-[12px] text-[#9A98BE]">{SUB[m.subcategory].label}</span></span>
+                        <span className="min-w-0 flex-1"><span className={cx('block truncate', p.completed.has(m.id) && 'text-[#ABA9CD] line-through')}>{m.title}</span><span className="block truncate text-[12px] text-[#ABA9CD]">{SUB[m.subcategory].label}</span></span>
                       </button></li>
                     ))}
                   </ol>
@@ -4764,7 +4782,7 @@ function PainelFerramentas(p: FerramentasProps) {
                       {perto.map(({ m }) => (
                         <li key={m.id}><button onClick={() => p.onOpen(m.id)} className={item}>
                           <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: CATEGORY[m.category].color }} />
-                          <span className="min-w-0 flex-1"><span className="block truncate">{m.title}</span><span className="block truncate text-[12px] text-[#9A98BE]">{SUB[m.subcategory].label} · a {direcao(p.aqui!, m.coordinates)}</span></span>
+                          <span className="min-w-0 flex-1"><span className="block truncate">{m.title}</span><span className="block truncate text-[12px] text-[#ABA9CD]">{SUB[m.subcategory].label} · a {direcao(p.aqui!, m.coordinates)}</span></span>
                         </button></li>
                       ))}
                     </ul>
@@ -4790,7 +4808,7 @@ function PainelFerramentas(p: FerramentasProps) {
                       <div className="mt-2 flex gap-2"><button onClick={p.onConfirmarAchei} className={cx(PRIMARY, 'flex-1')}>Confirmar</button><button onClick={() => p.onToque('achei')} className={SMALL_BTN}>Mudar</button></div>
                     </div>
                   : <button onClick={() => p.onToque('achei')} className={cx(PRIMARY, 'mt-3 w-full')}><MapPinPlus size={18} />Tocar no mapa onde achei</button>)}
-              {!REPORT_ENDPOINT && <p className="m-0 mt-3 text-[12px] text-[#9A98BE]">O achado fica no seu mapa e o texto é copiado para você mandar para o {AUTOR.nome} conferir.</p>}
+              {!REPORT_ENDPOINT && <p className="m-0 mt-3 text-[12px] text-[#ABA9CD]">O achado fica no seu mapa e o texto é copiado para você mandar para o {AUTOR.nome} conferir.</p>}
             </>
           )}
           {p.ativa === 'comparar' && (
@@ -4855,7 +4873,7 @@ function ListaNovidades({ d, completed, onOpen }: { d: NovidadesPainel; complete
       </div>
       {grupos.map(g => (
         <section key={g.id} className="mt-4" data-novidades-grupo={g.id}>
-          <h3 className="m-0 mb-1.5 flex items-center gap-2 text-[13px] font-bold uppercase tracking-[.06em] text-[#C4C2E0]"><span className="h-2.5 w-2.5 rounded-full" style={{ background: g.cor }} />{g.label}<span className="font-normal text-[#9A98BE]">· {g.itens.length}</span></h3>
+          <h3 className="m-0 mb-1.5 flex items-center gap-2 text-[13px] font-bold uppercase tracking-[.06em] text-[#C4C2E0]"><span className="h-2.5 w-2.5 rounded-full" style={{ background: g.cor }} />{g.label}<span className="font-normal text-[#ABA9CD]">· {g.itens.length}</span></h3>
           <ul className="m-0 grid min-w-0 grid-cols-1 list-none gap-0.5 p-0">
             {g.itens.map(m => {
               if (mostrados >= MAX) return null;
@@ -4864,10 +4882,10 @@ function ListaNovidades({ d, completed, onOpen }: { d: NovidadesPainel; complete
               return (
                 <li key={m.id} className="min-w-0">
                   <button onClick={() => onOpen(m.id)} className={cx('flex w-full min-w-0 items-center gap-2.5 rounded-xl px-2.5 py-2 text-left hover:bg-white/5', FOCUS)} data-novidade-item={m.id} data-visto={visto ? '1' : undefined}>
-                    {!visto ? <span className="h-2 w-2 shrink-0 rounded-full bg-[#FFD84D]" aria-label="não vista" /> : <Check size={14} className="shrink-0 text-[#9A98BE]" aria-label="já vista" />}
+                    {!visto ? <span className="h-2 w-2 shrink-0 rounded-full bg-[#FFD84D]" aria-label="não vista" /> : <Check size={14} className="shrink-0 text-[#ABA9CD]" aria-label="já vista" />}
                     <span className="min-w-0 flex-1">
-                      <b className={cx('block truncate text-[14.5px] font-semibold', visto && 'text-[#9A98BE]')}>{m.title}</b>
-                      <small className="block truncate text-[12.5px] text-[#9A98BE]">{m.semLocal ? String(m.ficha?.classe ?? 'Catálogo de veículos') : `${SUB[m.subcategory]?.label ?? ''} · ${ondeFica(m)}`}{d.quando[m.id] ? ` · chegou em ${dia(d.quando[m.id])}` : ''}</small>
+                      <b className={cx('block truncate text-[14.5px] font-semibold', visto && 'text-[#ABA9CD]')}>{m.title}</b>
+                      <small className="block truncate text-[12.5px] text-[#ABA9CD]">{m.semLocal ? String(m.ficha?.classe ?? 'Catálogo de veículos') : `${SUB[m.subcategory]?.label ?? ''} · ${ondeFica(m)}`}{d.quando[m.id] ? ` · chegou em ${dia(d.quando[m.id])}` : ''}</small>
                     </span>
                     {completed.has(m.id) && <CircleCheck size={16} className="shrink-0 text-[#00F0FF]" />}
                   </button>
@@ -4877,7 +4895,7 @@ function ListaNovidades({ d, completed, onOpen }: { d: NovidadesPainel; complete
           </ul>
         </section>
       ))}
-      {itens.length > MAX && <p className="m-0 mt-3 text-[13px] text-[#9A98BE]">E mais {itens.length - MAX}: todas estão no mapa.</p>}
+      {itens.length > MAX && <p className="m-0 mt-3 text-[13px] text-[#ABA9CD]">E mais {itens.length - MAX}: todas estão no mapa.</p>}
       {historico}
     </div>
   );
@@ -4909,11 +4927,13 @@ function Sidebar(p: SidebarProps) {
   const foundInScope = scoped.filter(m => completed.has(m.id)).map(m => m.id);
   const categories = CATEGORIES.filter(c => !scope || scope.includes(c.id));
   const scopedSubs = categories.flatMap(c => c.subs.map(s => s.id));
+  // 3.38: o convite do código aparece depois do 1º achado (antes disso não há o que perder) e não junto do "Voltar"
+  const conviteCodigo = tab !== 'novos' && !!p.conta && !p.conta.codigo && completed.size > 0 && !p.voltarCamadas;
   const toggleSet = <T,>(set: Set<T>, v: T) => { const n = new Set(set); if (n.has(v)) n.delete(v); else n.add(v); return n; };
 
   return (
     <aside aria-label="Camadas, listas e filtros" aria-hidden={!open} inert={!open} data-painel-camadas
-      className={cx('vidro absolute z-[45] flex flex-col overflow-hidden rounded-[20px] transition-[transform,opacity] duration-300 ease-out', p.isMobile ? 'inset-x-2' : 'w-[360px]',
+      className={cx('vidro vidro-leitura absolute z-[45] flex flex-col overflow-hidden rounded-[20px] transition-[transform,opacity] duration-300 ease-out', p.isMobile ? 'inset-x-2' : 'w-[360px]',
         open ? 'translate-x-0 opacity-100' : 'pointer-events-none -translate-x-[calc(100%_+_120px)] opacity-0')}
       style={p.isMobile ? { top: p.topo, bottom: p.baixo } : { left: 12, top: p.topo, bottom: 12 }}>
       <div className="border-b border-white/10 px-3.5 pb-3 pt-3">
@@ -4939,10 +4959,11 @@ function Sidebar(p: SidebarProps) {
             <RotateCcw size={15} className="shrink-0 text-[#00F0FF]" /><span className="min-w-0 flex-1">O mapa mostra só {p.voltarCamadas.label}. <b className="text-[#F4F2FF]">Voltar ao que eu tinha</b></span>
           </button>
         )}
-        <TipBubble /></>}
-        {tab !== 'novos' && p.conta && !p.conta.codigo && (
+        {/* 3.38: no máximo um aviso no topo da lista (antes eram dois ou três antes do conteúdo) */}
+        {!p.voltarCamadas && !conviteCodigo && <TipBubble />}</>}
+        {conviteCodigo && p.conta && (
           <button onClick={p.conta.abrir} className={cx('mt-3 flex w-full items-center gap-2.5 rounded-xl border border-[#FFB84D]/40 bg-[#FFB84D]/[.08] px-3 py-2.5 text-left text-sm', FOCUS)} data-convite-codigo>
-            <Cloud size={18} className="shrink-0 text-[#FFB84D]" /><span className="min-w-0 flex-1"><b>Salve seu progresso com um código</b><span className="block text-[13px] text-[#C4C2E0]">Sem cadastro: abre em qualquer aparelho</span></span><ChevronRight size={16} className="text-[#9A98BE]" />
+            <Cloud size={18} className="shrink-0 text-[#FFB84D]" /><span className="min-w-0 flex-1"><b>Salve seu progresso com um código</b><span className="block text-[13px] text-[#C4C2E0]">Sem cadastro: abre em qualquer aparelho</span></span><ChevronRight size={16} className="text-[#ABA9CD]" />
           </button>
         )}
       </div>
@@ -4952,7 +4973,7 @@ function Sidebar(p: SidebarProps) {
           <div role="group" aria-label="Como ver os veículos" className="mb-3 grid grid-cols-3 overflow-hidden rounded-xl border border-[#272B4D]">
             {([['catalogo', `Catálogo · ${veiculosData.length}`], ['raros', `Raros · ${nRaros}`], ['mapa', 'No mapa']] as const).map(([v, label], k) => (
               <button key={v} aria-pressed={vistaVeic === v} onClick={() => setVistaVeic(v)}
-                className={cx('h-10 text-[13px] font-semibold', FOCUS, k > 0 && 'border-l border-[#272B4D]', vistaVeic === v ? 'sunset-bg text-white' : 'text-[#C4C2E0] hover:bg-white/5')}>{label}</button>
+                className={cx('h-10 text-[13px] font-semibold', FOCUS, k > 0 && 'border-l border-[#272B4D]', vistaVeic === v ? 'sunset-bg font-bold text-[#0B0B18]' : 'text-[#C4C2E0] hover:bg-white/5')}>{label}</button>
             ))}
           </div>
         )}
@@ -4960,7 +4981,7 @@ function Sidebar(p: SidebarProps) {
           <div role="group" aria-label="Como ver os easter eggs" className="mb-3 grid grid-cols-2 overflow-hidden rounded-xl border border-[#272B4D]" data-vista-easter>
             {([['temas', `Por tema · ${nEaster}`], ['camadas', 'Camadas e filtros']] as const).map(([v, label], k) => (
               <button key={v} aria-pressed={vistaEaster === v} onClick={() => setVistaEaster(v)}
-                className={cx('h-10 text-[13px] font-semibold', FOCUS, k > 0 && 'border-l border-[#272B4D]', vistaEaster === v ? 'sunset-bg text-white' : 'text-[#C4C2E0] hover:bg-white/5')}>{label}</button>
+                className={cx('h-10 text-[13px] font-semibold', FOCUS, k > 0 && 'border-l border-[#272B4D]', vistaEaster === v ? 'sunset-bg font-bold text-[#0B0B18]' : 'text-[#C4C2E0] hover:bg-white/5')}>{label}</button>
             ))}
           </div>
         )}
@@ -5002,7 +5023,7 @@ function Sidebar(p: SidebarProps) {
                             className={cx('inline-flex h-8 items-center gap-1.5 rounded-full px-2 hover:text-[#F4F2FF]', FOCUS)}>
                             <SIcon size={14} style={{ color: c.color }} />{s.label}
                           </button>
-                          <button onClick={() => p.onToggleFav(sid)} aria-label={`Remover atalho ${s.label}`} className={cx('grid h-8 w-7 place-items-center rounded-full text-[#9A98BE] hover:text-[#F4F2FF]', FOCUS)}><X size={13} /></button>
+                          <button onClick={() => p.onToggleFav(sid)} aria-label={`Remover atalho ${s.label}`} className={cx('grid h-8 w-7 place-items-center rounded-full text-[#ABA9CD] hover:text-[#F4F2FF]', FOCUS)}><X size={13} /></button>
                         </span>
                       );
                     })}
@@ -5027,7 +5048,7 @@ function Sidebar(p: SidebarProps) {
                 return (
                   <div key={sec.id} className="mb-3">
                     {categories.length > 3 && (
-                      <p className="m-0 mb-1.5 mt-1 flex items-center gap-2 px-1 text-[12px] font-bold uppercase tracking-[.08em] text-[#9A98BE]">
+                      <p className="m-0 mb-1.5 mt-1 flex items-center gap-2 px-1 text-[12px] font-bold uppercase tracking-[.08em] text-[#ABA9CD]">
                         <SecIcon size={13} className="shrink-0" /><span className="min-w-0 flex-1">{sec.label}</span>
                         <span className="tabular-nums">{secProg.done}/{secProg.total}</span>
                       </p>
@@ -5042,14 +5063,14 @@ function Sidebar(p: SidebarProps) {
                             <div className="flex items-center gap-1.5">
                               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style={{ color: c.color, background: `${c.color}22`, border: `1px solid ${c.color}66` }}><CIcon size={18} /></span>
                               <button aria-expanded={isOpen} onClick={() => setExpanded(prev => toggleSet(prev, c.id))}
-                                className={cx('flex h-10 min-w-0 flex-1 items-center gap-2 rounded-lg px-1 text-left text-[15px] font-semibold', FOCUS, !groupOn && 'text-[#9A98BE]')}>
+                                className={cx('flex h-10 min-w-0 flex-1 items-center gap-2 rounded-lg px-1 text-left text-[15px] font-semibold', FOCUS, !groupOn && 'text-[#ABA9CD]')}>
                                 <span className="min-w-0 flex-1 leading-tight">{c.label}</span>
                                 <span className="text-[13px] font-medium tabular-nums text-[#C4C2E0]">{cProg.total || !ms.length ? `${cDone}/${cProg.total}` : ms.length}</span>
-                                <ChevronDown size={16} className={cx('shrink-0 text-[#9A98BE] transition-transform', isOpen && 'rotate-180')} />
+                                <ChevronDown size={16} className={cx('shrink-0 text-[#ABA9CD] transition-transform', isOpen && 'rotate-180')} />
                               </button>
                               <button aria-pressed={focused} title={focused ? 'Mostrar todas as categorias' : 'Mostrar só esta categoria'} aria-label={focused ? 'Mostrar todas as categorias' : `Mostrar só ${c.label}`}
                                 onClick={() => (focused ? p.onSetSubsVisible(scopedSubs, true) : p.onSolo(catSubs, c.label))}
-                                className={cx('alvo grid h-8 w-8 shrink-0 place-items-center rounded-lg transition', FOCUS, focused ? 'bg-white/10' : 'text-[#9A98BE] hover:bg-white/10 hover:text-[#F4F2FF]')}
+                                className={cx('alvo grid h-8 w-8 shrink-0 place-items-center rounded-lg transition', FOCUS, focused ? 'bg-white/10' : 'text-[#ABA9CD] hover:bg-white/10 hover:text-[#F4F2FF]')}
                                 style={focused ? { color: c.color } : undefined}>
                                 <Focus size={16} />
                               </button>
@@ -5065,7 +5086,7 @@ function Sidebar(p: SidebarProps) {
                                   const on = !hiddenSubs.has(s.id), n = PINS_POR_SUB_N(s.id);
                                   return (
                                     <button key={s.id} aria-pressed={on} onClick={() => p.onToggleSub(s.id)} data-chip={s.id}
-                                      className={cx('inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[13px] font-semibold transition', FOCUS, on ? 'text-[#F4F2FF]' : 'border-[#272B4D] text-[#9A98BE] hover:text-[#F4F2FF]')}
+                                      className={cx('inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[13px] font-semibold transition', FOCUS, on ? 'text-[#F4F2FF]' : 'border-[#272B4D] text-[#ABA9CD] hover:text-[#F4F2FF]')}
                                       style={on ? { borderColor: c.color, background: `${c.color}24` } : undefined}>
                                       {s.label}<span className="font-medium tabular-nums opacity-75" title={`${n} no mapa`}>{n}</span>
                                     </button>
@@ -5083,7 +5104,7 @@ function Sidebar(p: SidebarProps) {
                                     <li key={s.id}>
                                       <div className="flex items-center gap-0.5">
                                         <button aria-pressed={on} onClick={() => p.onToggleSub(s.id)}
-                                          className={cx('flex min-h-[38px] min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm transition hover:bg-white/5', FOCUS, on ? 'text-[#F4F2FF]' : 'text-[#9A98BE]')}>
+                                          className={cx('flex min-h-[38px] min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm transition hover:bg-white/5', FOCUS, on ? 'text-[#F4F2FF]' : 'text-[#ABA9CD]')}>
                                           <span className="grid h-[18px] w-[18px] shrink-0 place-items-center rounded-[5px] border-[1.5px]"
                                             style={on ? { background: c.color, borderColor: c.color, color: '#070913' } : { borderColor: '#4a3866' }}>{on && <Check size={12} />}</span>
                                           <SIcon size={15} style={{ color: on ? c.color : undefined }} className="shrink-0" />
@@ -5096,13 +5117,13 @@ function Sidebar(p: SidebarProps) {
                                           <Star size={14} fill={fav ? 'currentColor' : 'none'} />
                                         </button>
                                         <button aria-expanded={subOpen} aria-label={`${subOpen ? 'Esconder' : 'Ver'} itens de ${s.label}`} onClick={() => setExpandedSubs(prev => toggleSet(prev, s.id))}
-                                          className={cx('grid h-8 w-7 shrink-0 place-items-center rounded-lg text-[#9A98BE] hover:bg-white/10 hover:text-[#F4F2FF]', FOCUS)}>
+                                          className={cx('grid h-8 w-7 shrink-0 place-items-center rounded-lg text-[#ABA9CD] hover:bg-white/10 hover:text-[#F4F2FF]', FOCUS)}>
                                           <ChevronRight size={15} className={cx('transition-transform', subOpen && 'rotate-90')} />
                                         </button>
                                       </div>
                                       {subOpen && (
                                         <ul className="m-0 mb-1 ml-[22px] list-none border-l border-[#272B4D] p-0 pl-1.5">
-                                          {items.length === 0 && !it.pendentes.length && <li className="px-2 py-1.5 text-[13px] text-[#9A98BE]">{sm.length ? 'Nada aqui com os filtros atuais.' : 'Ainda sem pontos cadastrados.'}</li>}
+                                          {items.length === 0 && !it.pendentes.length && <li className="px-2 py-1.5 text-[13px] text-[#ABA9CD]">{sm.length ? 'Nada aqui com os filtros atuais.' : 'Ainda sem pontos cadastrados.'}</li>}
                                           {items.map(m => {
                                             const d = completed.has(m.id);
                                             const extra = [m.collection ?? '', p.noteIds.has(m.id) ? 'com nota' : ''].filter(Boolean).join(' · ');
@@ -5113,8 +5134,8 @@ function Sidebar(p: SidebarProps) {
                                                   {d ? <CircleCheck size={18} /> : <CircleIcon size={18} />}
                                                 </button>
                                                 <button onClick={() => p.onOpenMarker(m.id)} className={cx('min-w-0 flex-1 rounded-lg px-1.5 py-1 text-left hover:bg-white/5', FOCUS)}>
-                                                  <span className={cx('block truncate text-sm', d && 'text-[#9A98BE] line-through')}>{m.title}</span>
-                                                  <span className="block truncate text-[13px] text-[#9A98BE]">{ondeFica(m)}{extra ? ' · ' + extra : ''}</span>
+                                                  <span className={cx('block truncate text-sm', d && 'text-[#ABA9CD] line-through')}>{m.title}</span>
+                                                  <span className="block truncate text-[13px] text-[#ABA9CD]">{ondeFica(m)}{extra ? ' · ' + extra : ''}</span>
                                                 </button>
                                               </li>
                                             );
@@ -5161,7 +5182,7 @@ function Sidebar(p: SidebarProps) {
                 <button key={s} aria-pressed={status === s} onClick={() => p.onStatus(s)}
                   className={cx('flex h-10 items-center justify-center gap-1.5 text-[13px] font-semibold transition', FOCUS, i > 0 && 'border-l border-[#272B4D]',
                     status === s ? 'bg-[#FF2A85]/[.18] text-[#F4F2FF]' : 'text-[#C4C2E0] hover:bg-white/5')}>
-                  {label}<span className={cx('tabular-nums', status === s ? 'text-[#FF2A85]' : 'text-[#9A98BE]')}>{statusCount[s]}</span>
+                  {label}<span className={cx('tabular-nums', status === s ? 'text-[#FF2A85]' : 'text-[#ABA9CD]')}>{statusCount[s]}</span>
                 </button>
               ))}
             </div>
@@ -5176,7 +5197,7 @@ function Sidebar(p: SidebarProps) {
                     <button key={r.id} aria-pressed={on} onClick={() => p.onRegion(r.id)}
                       className={cx('inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-sm font-medium transition', FOCUS,
                         on ? 'border-[#FF2A85]/70 bg-[#FF2A85]/15 text-[#F4F2FF]' : 'border-[#272B4D] bg-white/[.03] text-[#C4C2E0] hover:text-[#F4F2FF]')}>
-                      {r.label}<span className={cx('text-[13px]', on ? 'text-[#FF2A85]' : 'text-[#9A98BE]')}>{n}</span>
+                      {r.label}<span className={cx('text-[13px]', on ? 'text-[#FF2A85]' : 'text-[#ABA9CD]')}>{n}</span>
                     </button>
                   );
                 })}
@@ -5200,9 +5221,9 @@ function Sidebar(p: SidebarProps) {
                           <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg" style={{ background: c.color, color: '#070913' }}><Star size={14} /></span>
                           <span className="min-w-0 flex-1">
                             <span className="block truncate text-sm font-medium">{c.title}</span>
-                            {c.note && <span className="block truncate text-[13px] text-[#9A98BE]">{c.note}</span>}
+                            {c.note && <span className="block truncate text-[13px] text-[#ABA9CD]">{c.note}</span>}
                           </span>
-                          <span className="shrink-0 text-[13px] tabular-nums text-[#9A98BE]">[{c.coordinates[0]}, {c.coordinates[1]}]</span>
+                          <span className="shrink-0 text-[13px] tabular-nums text-[#ABA9CD]">[{c.coordinates[0]}, {c.coordinates[1]}]</span>
                         </button>
                       </li>
                     ))}
@@ -5229,10 +5250,10 @@ function Sidebar(p: SidebarProps) {
           <button onClick={p.onNovidades} className={cx('m-0 mt-3 block rounded text-left text-[12px] font-semibold text-[#FFB84D] hover:text-[#FFD08A]', FOCUS)} data-versao title="Ver o que mudou em cada versão">
             Versão {VERSAO} · {VERSAO_DATA.split('-').reverse().join('/')} · {VERSAO_TITULO} · <span className="underline underline-offset-2">novidades</span>
           </button>
-          {DADOS_EM && <p className="m-0 mt-1 text-[12px] text-[#9A98BE]" data-dados-em>Pontos das bases atualizados em {dataCurta(DADOS_EM)}</p>}
+          {DADOS_EM && <p className="m-0 mt-1 text-[12px] text-[#ABA9CD]" data-dados-em>Pontos das bases atualizados em {dataCurta(DADOS_EM)}</p>}
           <ContadorAcessos />
           <Apoio onPix={p.onPix} onQr={p.onQr} variante="rodape" />
-          <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#9A98BE]">
+          <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#ABA9CD]">
             {DATASET_SOURCE === 'editor' ? 'Mostrando a sua cópia de trabalho do modo editor. ' : markersData.every(m => m.status === 'exemplo') ? 'Marcações e troféus de demonstração, não verificados no jogo. ' : ''}Mapa oficial de Leonida © Rockstar Games. Mapa detalhado e prédios: gtadb.org e colaboradores (CC BY 4.0).{FONTES.filter(f => f.id !== 'gtadb').map(f => ` Pontos: ${f.credito}.`).join('')} Bairros e ruas da rota: Open GTA 6 Map (fbritoferreira), CC BY 4.0. Veículos, missões e troféus: GTA Wiki (CC BY-NC-SA 3.0). Desempenho de carros e armas: <a href="https://gtatown.com" target="_blank" rel="noopener" className="underline decoration-dotted">GTA Town</a>, lido do jogo (o link de cada um fica na ficha). Referências dos easter eggs: GTA Wiki. Os pontos vêm de bases abertas, atualizadas sozinhas, e cada um mostra de onde veio. Gratuito, sem cadastro obrigatório. Projeto de fã, sem afiliação com a Rockstar Games.
           </p>
         </div>
@@ -5249,7 +5270,7 @@ export function Foto({ m, alt, className, onFalha }: { m: Midia; alt: string; cl
   const [erro, setErro] = useState(false);
   useEffect(() => setErro(false), [m.src]);
   useEffect(() => { if (erro) onFalha?.(m.src); }, [erro]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (erro) return <span className={cx('grid place-items-center bg-[#070913] text-sm text-[#9A98BE]', className)}><ImageIcon size={22} className="mb-1" />Imagem indisponível</span>;
+  if (erro) return <span className={cx('grid place-items-center bg-[#070913] text-sm text-[#ABA9CD]', className)}><ImageIcon size={22} className="mb-1" />Imagem indisponível</span>;
   return <img src={imgSrc(m.src)} alt={alt} loading="lazy" decoding="async" draggable={false} onError={() => setErro(true)} className={className} />;
 }
 
@@ -5312,7 +5333,7 @@ function SemFoto({ m, cor, onReport }: { m: MapMarker; cor: string; onReport(): 
       <div className="flex flex-col items-center gap-2 px-6">
         <IconeDoPin m={m} cor={cor} size={52} />
         <figcaption className="text-[15px] font-bold">Ainda sem foto real deste lugar</figcaption>
-        <span className="max-w-[300px] text-[13px] leading-snug text-[#9A98BE]">Aqui só entra captura de verdade do jogo. Tirou uma? Mande para a comunidade conferir.</span>
+        <span className="max-w-[300px] text-[13px] leading-snug text-[#ABA9CD]">Aqui só entra captura de verdade do jogo. Tirou uma? Mande para a comunidade conferir.</span>
         <button onClick={onReport} className={cx(SMALL_BTN, 'mt-1')}><ImageOff size={14} className="text-[#FFB84D]" />Enviar uma foto</button>
       </div>
     </figure>
@@ -5374,7 +5395,7 @@ function MidiaDoPin({ m, cor, onAmpliar }: { m: MapMarker; cor: string; tiles?: 
   return (
     <div data-midia-pin>
       {foto}
-      {m.guia?.naFoto ? <p className="m-0 mt-2 text-[13px] leading-snug text-[#9A98BE]" data-na-foto><b className="text-[#C4C2E0]">Na foto: </b>{m.guia.naFoto}</p> : null}
+      {m.guia?.naFoto ? <p className="m-0 mt-2 text-[13px] leading-snug text-[#ABA9CD]" data-na-foto><b className="text-[#C4C2E0]">Na foto: </b>{m.guia.naFoto}</p> : null}
     </div>
   );
 }
@@ -5462,7 +5483,7 @@ function GuiaInteracaoView({ m, g, H4, onOpen, onIrVarios, cor = '#FF2A85' }: { 
             <ul className="m-0 mt-1 grid list-none gap-0.5 p-0">
               {rr.itens.map(x => { const l = ligados.find(y => y.titulo === x), alvo = l ? markersData.find(y => y.id === l.id) : undefined; return alvo && onOpen
                 ? <li key={x}><button onClick={() => onOpen(alvo.id)} className={cx('flex w-full items-center gap-2.5 rounded-xl px-1.5 py-1.5 text-left hover:bg-white/5', FOCUS)} data-ligado={alvo.id}>
-                    <IconeDoPin m={alvo} size={28} /><span className="min-w-0 flex-1"><b className="block truncate text-[14.5px]">{x}</b><small className="block truncate text-[12.5px] text-[#9A98BE]">{SUB[alvo.subcategory].label}</small></span><ChevronRight size={15} className="shrink-0 text-[#9A98BE]" />
+                    <IconeDoPin m={alvo} size={28} /><span className="min-w-0 flex-1"><b className="block truncate text-[14.5px]">{x}</b><small className="block truncate text-[12.5px] text-[#ABA9CD]">{SUB[alvo.subcategory].label}</small></span><ChevronRight size={15} className="shrink-0 text-[#ABA9CD]" />
                   </button></li>
                 : <li key={x} className="flex items-center gap-2 px-1.5 py-1 text-[14.5px]"><Award size={15} style={{ color: cor }} />{x}</li>; })}
             </ul>
@@ -5474,12 +5495,12 @@ function GuiaInteracaoView({ m, g, H4, onOpen, onIrVarios, cor = '#FF2A85' }: { 
           <p className="m-0"><b className="text-[#F4F2FF]">Referência: </b>{rr.referencia}
             {rr.confirmada === false && <span className="ml-1.5 inline-block rounded-full border border-white/20 px-2 py-0.5 align-middle text-[12px] font-semibold text-[#C4C2E0]">teoria, não confirmada</span>}
           </p>
-          {rr.explicacao && <p className="m-0 mt-1 text-[13px] text-[#9A98BE]">{rr.explicacao}</p>}
+          {rr.explicacao && <p className="m-0 mt-1 text-[13px] text-[#ABA9CD]">{rr.explicacao}</p>}
         </div>
       )}
       {rr.relatos?.length ? (
         <div className="mt-3 text-[14px] leading-snug text-[#C4C2E0]" data-relatos>
-          <p className="m-0 mb-0.5 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[.08em] text-[#9A98BE]"><Users size={13} />Relatos de jogadores (não confirmados)</p>
+          <p className="m-0 mb-0.5 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[.08em] text-[#ABA9CD]"><Users size={13} />Relatos de jogadores (não confirmados)</p>
           {rr.relatos.map(x => <p key={x} className="m-0">{x}</p>)}
         </div>
       ) : null}
@@ -5493,7 +5514,7 @@ function GuiaInteracaoView({ m, g, H4, onOpen, onIrVarios, cor = '#FF2A85' }: { 
             <ul className="m-0 grid list-none gap-0.5 p-0">
               {outrosLig.slice(0, 6).map(l => { const x = markersData.find(y => y.id === l.id)!; return (
                 <li key={l.id}><button onClick={() => onOpen(l.id)} className={cx('flex w-full items-center gap-2.5 rounded-xl px-1.5 py-1.5 text-left hover:bg-white/5', FOCUS)}>
-                  <IconeDoPin m={x} size={26} /><span className="min-w-0 flex-1 truncate text-[14.5px] font-semibold">{l.titulo}</span><ChevronRight size={15} className="shrink-0 text-[#9A98BE]" />
+                  <IconeDoPin m={x} size={26} /><span className="min-w-0 flex-1 truncate text-[14.5px] font-semibold">{l.titulo}</span><ChevronRight size={15} className="shrink-0 text-[#ABA9CD]" />
                 </button></li>); })}
             </ul>
             {onIrVarios && outrosLig.length > 1 && <button onClick={() => onIrVarios([m.id, ...outrosLig.map(l => l.id)])} className={cx(SMALL_BTN, 'mt-1.5 h-8')}><MapPin size={13} />Ver os {outrosLig.length + 1} no mapa</button>}
@@ -5568,7 +5589,7 @@ function SobreOPonto({ m, H4, onOpen, onIrVarios }: { m: MapMarker; H4: string; 
               {lugarNoMapa && onOpen && <button onClick={() => onOpen(lugar.id!)} className={cx(SMALL_BTN, 'h-7')}>Ver o lugar<ChevronRight size={13} /></button>}
             </p>
           )}
-          {lugar?.inspirado && <p className="m-0 text-[13px] leading-snug text-[#9A98BE]" data-inspirado>Inspirado em <b className="font-semibold text-[#C4C2E0]">{lugar.inspirado}</b>, segundo a Open GTA 6 Map.</p>}
+          {lugar?.inspirado && <p className="m-0 text-[13px] leading-snug text-[#ABA9CD]" data-inspirado>Inspirado em <b className="font-semibold text-[#C4C2E0]">{lugar.inspirado}</b>, segundo a Open GTA 6 Map.</p>}
           {servicos.length > 0 && onOpen && (
             <div className="flex flex-wrap gap-1.5" data-servicos>
               {servicos.map(([k, label, I, x]) => (
@@ -5592,8 +5613,8 @@ function SobreOPonto({ m, H4, onOpen, onIrVarios }: { m: MapMarker; H4: string; 
               <li key={x.id}>
                 <button onClick={() => onOpen(x.id)} className={cx('flex w-full items-center gap-2.5 rounded-xl px-1.5 py-1.5 text-left hover:bg-white/5', FOCUS)}>
                   <IconeDoPin m={x} size={26} />
-                  <span className="min-w-0 flex-1"><b className="block truncate text-[14.5px] font-semibold">{x.title}</b><small className="block truncate text-[12.5px] text-[#9A98BE]">{d <= 16 ? 'Bem perto' : 'Perto'} · {TEMA[temaDoPin(x)]?.label ?? 'Easter egg'}</small></span>
-                  <ChevronRight size={15} className="shrink-0 text-[#9A98BE]" />
+                  <span className="min-w-0 flex-1"><b className="block truncate text-[14.5px] font-semibold">{x.title}</b><small className="block truncate text-[12.5px] text-[#ABA9CD]">{d <= 16 ? 'Bem perto' : 'Perto'} · {TEMA[temaDoPin(x)]?.label ?? 'Easter egg'}</small></span>
+                  <ChevronRight size={15} className="shrink-0 text-[#ABA9CD]" />
                 </button>
               </li>
             ))}
@@ -5618,8 +5639,8 @@ function AquiTambem({ m, H4, onOpen, onIrVarios }: { m: MapMarker; H4: string; o
           <li key={x.id}>
             <button onClick={() => onOpen(x.id)} className={cx('flex w-full items-center gap-2.5 rounded-xl px-1.5 py-1.5 text-left hover:bg-white/5', FOCUS)}>
               <IconeDoPin m={x} size={28} />
-              <span className="min-w-0 flex-1"><b className="block truncate text-[14.5px] font-semibold">{x.title}</b><small className="block truncate text-[12.5px] text-[#9A98BE]">{SUB[x.subcategory].item ?? SUB[x.subcategory].label}</small></span>
-              <ChevronRight size={15} className="shrink-0 text-[#9A98BE]" />
+              <span className="min-w-0 flex-1"><b className="block truncate text-[14.5px] font-semibold">{x.title}</b><small className="block truncate text-[12.5px] text-[#ABA9CD]">{SUB[x.subcategory].item ?? SUB[x.subcategory].label}</small></span>
+              <ChevronRight size={15} className="shrink-0 text-[#ABA9CD]" />
             </button>
           </li>
         ))}
@@ -5705,7 +5726,7 @@ function FichaDestaques({ m }: { m: MapMarker }) {
         if (!temValor(v)) return (
           <div key={c.id} className="min-w-0 rounded-xl border border-dashed border-white/15 px-3 py-2" data-a-confirmar={c.id}>
             <small className="block truncate text-[12px] leading-tight text-[#C4C2E0]">{c.label}</small>
-            <span className="mt-0.5 block truncate text-[15px] font-semibold text-[#9A98BE]">a confirmar</span>
+            <span className="mt-0.5 block truncate text-[15px] font-semibold text-[#ABA9CD]">a confirmar</span>
           </div>
         );
         const txt = fichaTexto(c, v!), cor = typeof v === 'string' ? tomDe(c, v) : undefined;
@@ -5758,7 +5779,7 @@ function FichaView({ m, H4, onReport }: { m: MapMarker; H4: string; onReport(): 
                   return (
                     <div key={c.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1">
                       <span className="text-[14px] text-[#C4C2E0]">{c.label}</span>
-                      <b className="text-[15px] tabular-nums">{DEC1.format(v)}<span className="text-[12px] font-normal text-[#9A98BE]">/{max}</span></b>
+                      <b className="text-[15px] tabular-nums">{DEC1.format(v)}<span className="text-[12px] font-normal text-[#ABA9CD]">/{max}</span></b>
                       <span className="col-span-2 h-2 overflow-hidden rounded-full bg-white/10" role="meter" aria-valuemin={0} aria-valuemax={max} aria-valuenow={v} aria-label={c.label}>
                         <span className="block h-full rounded-full" style={{ width: `${w}%`, background: familiaDoPin(m).cor }} />
                       </span>
@@ -5782,7 +5803,7 @@ function FichaView({ m, H4, onReport }: { m: MapMarker; H4: string; onReport(): 
             )}
             {g.gtatown && m.dadosGtaTown && barras.length > 0 && (
               // a licença do GTA Town pede este texto, visível, como link normal para a página do registro (3.24)
-              <p className="m-0 mt-1.5 text-right text-[12px] text-[#9A98BE]" data-credito-gtatown>
+              <p className="m-0 mt-1.5 text-right text-[12px] text-[#ABA9CD]" data-credito-gtatown>
                 <a href={m.dadosGtaTown} target="_blank" rel="noopener" referrerPolicy="no-referrer-when-downgrade" className="underline decoration-dotted underline-offset-2 hover:text-[#F4F2FF]">Data: GTA Town</a>
               </p>
             )}
@@ -5802,7 +5823,7 @@ function VeiculoNoMapa({ m, H4, onOpen, onIr, onIrVarios }: { m: MapMarker; H4: 
     return (
       <>
         <h4 className={H4}><MapPin size={16} />Onde achar no mapa</h4>
-        {ps.length === 0 && !op ? <p className="m-0 text-sm text-[#9A98BE]">Carro de trânsito: aparece andando pelas ruas, sem lugar fixo. Nenhuma base aberta marca um ponto certo para ele ainda.</p> : (
+        {ps.length === 0 && !op ? <p className="m-0 text-sm text-[#ABA9CD]">Carro de trânsito: aparece andando pelas ruas, sem lugar fixo. Nenhuma base aberta marca um ponto certo para ele ainda.</p> : (
           <ul className="m-0 grid list-none gap-1.5 p-0">
             {ps.length === 0 && op && <li className="px-1 text-[13px] text-[#C4C2E0]">{op.texto}. Não é um ponto exato do veículo.</li>}
             {lista.length > 1 && onIrVarios && (
@@ -5813,11 +5834,11 @@ function VeiculoNoMapa({ m, H4, onOpen, onIr, onIrVarios }: { m: MapMarker; H4: 
                 <button onClick={() => (onIr ?? onOpen)?.(p.id)} data-ir-ponto className={cx('grid w-full grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-2.5 rounded-xl border border-[#272B4D] bg-white/[.03] px-2.5 py-2 text-left hover:border-[#22D3EE]/60', FOCUS)}>
                   <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#22D3EE]/10 text-[#22D3EE]"><S.icon size={15} /></span>
                   <span className="min-w-0"><span className="block truncate text-[14px] font-semibold">{p.title}</span>
-                    <span className="block truncate text-[12px] text-[#9A98BE]">{S.label} · {ondeFica(p)}</span></span>
-                  <ChevronRight size={16} className="text-[#9A98BE]" />
+                    <span className="block truncate text-[12px] text-[#ABA9CD]">{S.label} · {ondeFica(p)}</span></span>
+                  <ChevronRight size={16} className="text-[#ABA9CD]" />
                 </button>
               </li>); })}
-            {lista.length > 12 && <li className="px-1 text-[13px] text-[#9A98BE]">e mais {lista.length - 12} locais no mapa</li>}
+            {lista.length > 12 && <li className="px-1 text-[13px] text-[#ABA9CD]">e mais {lista.length - 12} locais no mapa</li>}
           </ul>
         )}
       </>
@@ -5828,7 +5849,7 @@ function VeiculoNoMapa({ m, H4, onOpen, onIr, onIrVarios }: { m: MapMarker; H4: 
   // 3.26: o cartão do catálogo virou um link pequeno
   return (
     <button onClick={() => onOpen?.(v.id)} data-catalogo-link className={cx('mt-3 flex w-full items-center gap-2 rounded-lg text-left text-[13px] font-bold text-[#7FE3F7] underline-offset-4 hover:underline', FOCUS)}>
-      <Car size={15} className="shrink-0" /><span className="min-w-0 flex-1">Ver {v.title} no catálogo de veículos{v.ficha?.classe ? <span className="font-medium text-[#9A98BE]"> · {String(v.ficha.classe)}</span> : null}</span><ChevronRight size={14} className="shrink-0" />
+      <Car size={15} className="shrink-0" /><span className="min-w-0 flex-1">Ver {v.title} no catálogo de veículos{v.ficha?.classe ? <span className="font-medium text-[#ABA9CD]"> · {String(v.ficha.classe)}</span> : null}</span><ChevronRight size={14} className="shrink-0" />
     </button>
   );
 }
@@ -5889,13 +5910,13 @@ function FichaDoJogoCard({ m }: { m: MapMarker }) {
               <dt className="ff-display text-[15px] uppercase tracking-wide text-[#C4C2E0]">{label}</dt>
               <dd className={cx('m-0 flex min-w-0 items-center gap-1.5 text-right text-[15px] font-semibold', ok ? 'text-[#F4F2FF]' : 'italic font-normal text-[#7E7CA3]')}>
                 <span className="min-w-0">{ok ? textoCampoJogo(k, v!) : 'a conferir'}</span>
-                {ok && <I size={15} className={cx('shrink-0', perigo ? 'text-[#FF4D6D]' : alerta ? 'text-[#FF7B00]' : 'text-[#9A98BE]')} />}
+                {ok && <I size={15} className={cx('shrink-0', perigo ? 'text-[#FF4D6D]' : alerta ? 'text-[#FF7B00]' : 'text-[#ABA9CD]')} />}
               </dd>
             </div>
           );
         })}
       </dl>
-      {conferido && !faltam ? <p className="m-0 border-t border-white/10 px-3 py-2 text-[12.5px] leading-snug text-[#9A98BE]">Conferido no jogo em {conferido}.</p> : null}
+      {conferido && !faltam ? <p className="m-0 border-t border-white/10 px-3 py-2 text-[12.5px] leading-snug text-[#ABA9CD]">Conferido no jogo em {conferido}.</p> : null}
     </div>
   );
 }
@@ -5978,7 +5999,7 @@ function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, 
   useEffect(() => { if (marker) doneBtn.current?.focus({ preventScroll: true }); }, [marker?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const cat = m ? CATEGORY[m.category] : null;
   const req = m?.requirements;
-  const H4 = 'm-0 mb-2 mt-5 text-[11px] font-extrabold uppercase tracking-[.1em] text-[#9A98BE] [&>svg]:hidden';
+  const H4 = 'm-0 mb-2 mt-5 text-[11px] font-extrabold uppercase tracking-[.1em] text-[#ABA9CD] [&>svg]:hidden';
   const rolagem = useRef<HTMLDivElement>(null);
   useEffect(() => { rolagem.current?.scrollTo({ top: 0 }); }, [marker?.id]);
   const fam = m ? familiaDoPin(m) : FAMILIA.lugares;
@@ -6006,11 +6027,11 @@ function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, 
   const MENU = cx('flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-left text-sm font-semibold text-[#C4C2E0] hover:bg-white/5 hover:text-[#F4F2FF]', FOCUS);
   return (
     <section aria-labelledby="pin-title" aria-hidden={!open} inert={!open} data-ficha-nova
-      className={cx('vidro absolute z-[48] flex flex-col overflow-hidden rounded-[22px] transition-transform duration-300 ease-out',
+      className={cx('vidro vidro-leitura absolute z-[48] flex flex-col overflow-hidden rounded-[22px] transition-transform duration-300 ease-out',
         isMobile ? cx('inset-x-2 bottom-2', folha === 'alto' ? 'max-h-[88%]' : 'max-h-[60%]') : 'bottom-3 right-3 w-[420px]',
         open ? 'translate-x-0 translate-y-0' : isMobile ? 'translate-y-[calc(100%_+_16px)]' : 'translate-x-[calc(100%_+_24px)]')}
       style={{ boxShadow: `inset 0 0 0 1px ${corComAlfa(fam.cor, .3)}, 0 16px 40px rgba(0,0,0,.45)`, ...(isMobile ? {} : { top: topo }) }}
-      data-folha={isMobile ? folha : undefined} data-familia={fam.id}>
+      data-folha={isMobile ? folha : undefined} data-familia={fam.id} data-ficha-celular={isMobile || undefined}>
       {m && cat && req && (
         <>
           {isMobile && (
@@ -6026,19 +6047,20 @@ function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, 
                 <IconeDoPin m={m} size={36} cheio />
                 <span className="min-w-0 flex-1">
                   <b className="block truncate text-[16px] leading-tight">{m.title}</b>
-                  <small className="block truncate text-[12.5px] text-[#9A98BE]"><b style={{ color: fam.cor }}>{tipoNome}</b>{local ? ` · ${local}` : ''}</small>
+                  <small className="block truncate text-[12.5px] text-[#ABA9CD]"><b style={{ color: fam.cor }}>{tipoNome}</b>{local ? ` · ${local}` : ''}</small>
                 </span>
-                <ChevronUp size={18} className="shrink-0 text-[#9A98BE]" />
+                <ChevronUp size={18} className="shrink-0 text-[#ABA9CD]" />
               </button>
               <button className={ICON_BTN} onClick={onClose} aria-label="Fechar detalhes"><X size={18} /></button>
             </div>
           ) : (
-            <div className={cx('flex items-start gap-3 px-4', isMobile ? 'pt-1' : 'pt-4')} data-cabecalho-ficha>
+            <div className={cx('flex items-start gap-3 px-4', isMobile ? 'border-b border-white/10 pb-2.5 pt-1' : 'pt-4')} data-cabecalho-ficha>
               <span className="relative shrink-0 pt-0.5"><IconeDoPin m={m} size={44} cheio />{brilho && <span className="absolute -right-1.5 -top-1" title="Raro"><BrilhoRaro size={16} /></span>}</span>
               <div className="min-w-0 flex-1">
-                <h2 id="pin-title" className="ff-display m-0 text-[30px] leading-[.98] tracking-[.01em] [text-wrap:balance]">{m.title}</h2>
+                {/* 3.38 (C4 opção B, ficha C): no celular, título em 24 px com no máximo 2 linhas (o nome inteiro fica no title) */}
+                <h2 id="pin-title" title={m.title} className={cx('ff-display m-0 leading-[.98] tracking-[.01em] [text-wrap:balance]', isMobile ? 'line-clamp-2 text-[24px]' : 'text-[30px]')}>{m.title}</h2>
                 <p className="m-0 mt-1 text-[13px] leading-snug text-[#C4C2E0]"><b style={{ color: fam.cor }}>{tipoNome}</b>{local ? ` · ${local}` : ''}</p>
-                {m.tituloOriginal && norm(m.tituloOriginal) !== norm(m.title) && typeof m.ficha?.correcao !== 'string' && <p className="m-0 mt-0.5 truncate text-[12px] text-[#9A98BE]" lang="en" title={m.tituloOriginal}>Em inglês: {m.tituloOriginal}</p>}
+                {!isMobile && m.tituloOriginal && norm(m.tituloOriginal) !== norm(m.title) && typeof m.ficha?.correcao !== 'string' && <p className="m-0 mt-0.5 truncate text-[12px] text-[#ABA9CD]" lang="en" title={m.tituloOriginal}>Em inglês: {m.tituloOriginal}</p>}
               </div>
               <span className="flex shrink-0 gap-1.5">
                 <button ref={menuRef} className={ICON_BTN} onClick={() => setMenu(v => !v)} aria-haspopup="dialog" aria-expanded={menu} aria-label="Mais opções: copiar link, notas, enviar foto, reportar" title="Mais opções" data-menu-ficha><MoreHorizontal size={18} /></button>
@@ -6056,6 +6078,7 @@ function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, 
             </Popover>
           )}
           <div ref={rolagem} className={cx('thin-scroll flex-1 overflow-y-auto px-4 pb-5 pt-3', baixa && 'hidden')}>
+            {isMobile && m.tituloOriginal && norm(m.tituloOriginal) !== norm(m.title) && typeof m.ficha?.correcao !== 'string' && <p className="m-0 mb-2 text-[12.5px] text-[#ABA9CD]" lang="en">Em inglês: {m.tituloOriginal}</p>}
             {editor && (
               <div className="mb-3 flex flex-wrap items-center gap-1.5 rounded-xl border border-dashed border-[#00F0FF]/45 bg-[#00F0FF]/[.06] p-2">
                 <span className="mr-1 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#00F0FF]"><PencilLine size={14} />Editor</span>
@@ -6109,7 +6132,7 @@ function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, 
             {desc && (PARECE_LUGAR.test(desc) && desc.length < 200 ? (
               <div className="mt-3 flex gap-2.5 rounded-xl bg-white/[.05] px-3 py-2.5" data-onde-exatamente>
                 <MapPinned size={17} className="mt-0.5 shrink-0" style={{ color: fam.cor }} />
-                <span className="grid gap-0.5"><span className="text-[11px] font-extrabold uppercase tracking-[.1em] text-[#9A98BE]">Onde exatamente</span><span className="text-[15px] leading-snug">{desc}</span></span>
+                <span className="grid gap-0.5"><span className="text-[11px] font-extrabold uppercase tracking-[.1em] text-[#ABA9CD]">Onde exatamente</span><span className="text-[15px] leading-snug">{desc}</span></span>
               </div>
             ) : (
               // 3.26: texto longo (quase sempre repete o passo a passo) abre em 4 linhas, com "Ler tudo"
@@ -6130,7 +6153,7 @@ function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, 
                 <span className="flex items-baseline justify-between gap-3"><span className="text-[11px] font-extrabold uppercase tracking-[.1em]" style={{ color: fam.cor }}>Parte de uma série</span>{posSerie > 0 && <b className="ff-display text-[20px] font-normal leading-none">{posSerie} de {totalSerie}</b>}</span>
                 <b className="text-[14.5px]">{guia.cadeia.nome}</b>
                 <span className="flex gap-1" aria-hidden="true">{Array.from({ length: totalSerie }, (_, k) => { const x = serie[k], feito = !!x && completed.has(x.id), aqui = k + 1 === posSerie; return <span key={k} className="h-1.5 flex-1 rounded-full" style={{ background: feito ? fam.cor : aqui ? corComAlfa(fam.cor, .6) : '#34385E' }} />; })}</span>
-                <span className="text-[12.5px] text-[#9A98BE]">{serie.filter(x => completed.has(x.id)).length} de {totalSerie} feitos</span>
+                <span className="text-[12.5px] text-[#ABA9CD]">{serie.filter(x => completed.has(x.id)).length} de {totalSerie} feitos</span>
                 {onIrNoMapaVarios && <button onClick={() => onIrNoMapaVarios(serie.map(x => x.id))} className={cx('justify-self-start text-[13px] font-extrabold underline-offset-4 hover:underline', FOCUS)} style={{ color: fam.cor }} data-ver-serie>Ver a série inteira no mapa</button>}
               </div>
             )}
@@ -6157,7 +6180,7 @@ function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, 
                 <h4 className={H4}>Antes de ir</h4>
                 <div className="grid gap-1.5">
                   {reqs.map(({ icon: RIcon, k, v }) => (
-                    <div key={k} className="flex items-center gap-3 rounded-xl bg-white/[.04] px-3 py-2.5 text-[14px]"><RIcon size={17} className="shrink-0 text-[#C4C2E0]" /><span><small className="block text-[12px] leading-tight text-[#9A98BE]">{k}</small>{v}</span></div>
+                    <div key={k} className="flex items-center gap-3 rounded-xl bg-white/[.04] px-3 py-2.5 text-[14px]"><RIcon size={17} className="shrink-0 text-[#C4C2E0]" /><span><small className="block text-[12px] leading-tight text-[#ABA9CD]">{k}</small>{v}</span></div>
                   ))}
                 </div>
               </div>
@@ -6192,13 +6215,13 @@ function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, 
                 <h4 className={H4}>Minhas notas</h4>
                 <textarea value={note} onChange={e => onNote(e.target.value)} maxLength={2000} rows={3}
                   placeholder="Ex.: voltar à noite com o airboat; falta a foto do lado norte…" aria-label="Minhas notas sobre este ponto"
-                  className="thin-scroll block w-full resize-y rounded-xl border border-white/10 bg-[#070913]/70 px-3 py-2.5 text-[15px] leading-relaxed text-[#F4F2FF] placeholder:text-[#9A98BE] focus:border-[#FFB84D] focus:outline-none" />
-                <p className="m-0 mt-1.5 text-[12px] text-[#9A98BE]">Salvas só neste navegador e incluídas no progresso exportado.</p>
+                  className="thin-scroll block w-full resize-y rounded-xl border border-white/10 bg-[#070913]/70 px-3 py-2.5 text-[15px] leading-relaxed text-[#F4F2FF] placeholder:text-[#ABA9CD] focus:border-[#FFB84D] focus:outline-none" />
+                <p className="m-0 mt-1.5 text-[12px] text-[#ABA9CD]">Salvas só neste navegador e incluídas no progresso exportado.</p>
               </div>
             )}
             <VideosDoPin m={m} cor={fam.cor} />
             {(m.fonte || m.fonteUrl || m.atualizadoEm) && (
-              <p className="m-0 mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] leading-snug text-[#9A98BE]" data-fonte-ficha>
+              <p className="m-0 mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] leading-snug text-[#ABA9CD]" data-fonte-ficha>
                 {m.fonte && <span>Fonte: {m.fonte}</span>}
                 {m.fonteUrl && <a href={m.fonteUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted hover:text-[#F4F2FF]">ver na fonte</a>}
                 {m.guia?.curado && <span>· revisado à mão pelo O Corre</span>}
@@ -6334,7 +6357,7 @@ export async function cardDeProgresso(completed: Set<string>, endereco: string):
     y += 84;
   }
   g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(74, H - 120, W - 148, 2);
-  g.fillStyle = '#9A98BE'; g.font = `600 28px ${T}`; g.fillText('Mapa gratuito, em português', 74, H - 66);
+  g.fillStyle = '#ABA9CD'; g.font = `600 28px ${T}`; g.fillText('Mapa gratuito, em português', 74, H - 66);
   g.fillStyle = '#00F0FF'; g.font = `700 28px ${T}`; const e = endereco.replace(/^https?:\/\//, '').replace(/\/$/, ''); g.fillText(e, W - 74 - g.measureText(e).width, H - 66);
   return new Promise((ok, falha) => cv.toBlob(b => (b ? ok(b) : falha(new Error('png'))), 'image/png'));
 }
@@ -6363,7 +6386,7 @@ function SemJanela({ onClose }: { onClose(): void }) {
     <Modal title="Sem conexão" onClose={onClose}>
       <div className="px-5 pb-5 pt-2 text-[15px] text-[#C4C2E0]" data-sem-janela>
         <p className="m-0">Esta janela não carregou. Pode ser falta de internet ou o site acabou de ser atualizado.</p>
-        <p className="m-0 mt-2 text-[13.5px] text-[#9A98BE]">Seu progresso está salvo neste aparelho. Recarregar não apaga nada.</p>
+        <p className="m-0 mt-2 text-[13.5px] text-[#ABA9CD]">Seu progresso está salvo neste aparelho. Recarregar não apaga nada.</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <button className={SMALL_BTN} onClick={() => location.reload()}>Recarregar a página</button>
           <button className={SMALL_BTN} onClick={onClose}>Fechar</button>
@@ -6446,8 +6469,9 @@ export function FotosLocaisSection({ toast }: { toast(m: string): void }) {
 export const MODAL_H4 = 'ff-display m-0 mb-1.5 text-[15px] uppercase tracking-[.06em] text-[#00F0FF]';
 export const MODAL_TA = 'thin-scroll h-28 w-full resize-y rounded-xl border border-[#272B4D] bg-[#070913]/70 px-3 py-2.5 font-mono text-[13px] leading-relaxed focus:border-[#FF2A85] focus:outline-none';
 export const MODAL_BTN = `inline-flex h-11 items-center gap-2 rounded-xl border border-[#272B4D] bg-white/[.06] px-4 font-semibold hover:bg-white/10 ${FOCUS}`;
-export const FIELD = 'mt-1.5 block w-full rounded-xl border border-[#272B4D] bg-[#070913]/70 px-3 text-base font-normal text-[#F4F2FF] placeholder:text-[#9A98BE] focus:border-[#FF2A85] focus:outline-none';
-export const PRIMARY = `sunset-bg inline-flex h-11 items-center justify-center gap-2 rounded-xl px-4 font-bold text-white hover:brightness-110 disabled:opacity-60 ${FOCUS}`;
+export const FIELD = 'mt-1.5 block w-full rounded-xl border border-[#272B4D] bg-[#070913]/70 px-3 text-base font-normal text-[#F4F2FF] placeholder:text-[#ABA9CD] focus:border-[#FF2A85] focus:outline-none';
+/** 3.38 (C5, opção A): texto escuro sobre o pôr do sol (branco ficava em 3,1:1; escuro passa de 5:1). */
+export const PRIMARY = `sunset-bg inline-flex h-11 items-center justify-center gap-2 rounded-xl px-4 font-extrabold text-[#0B0B18] hover:brightness-110 disabled:opacity-60 ${FOCUS}`;
 
 export const REPORT_ENDPOINT = '';
 export const REPORT_TYPES = ['Posição errada no mapa', 'Passo a passo incorreto', 'Requisito ou recompensa errados', 'Não existe no jogo', 'Outro'];
@@ -6577,7 +6601,7 @@ function ContadorAcessos({ variante = 'rodape' }: { variante?: 'rodape' | 'carta
   const n = useVisitas();
   if (n === null) return null;
   return (
-    <p className={cx('m-0 inline-flex items-center gap-1.5 text-[12px] text-[#9A98BE]', variante === 'cartao' ? 'mt-2 rounded-full border border-white/10 bg-white/[.04] px-2.5 py-1' : 'mt-1')} data-visitas aria-label={`${BRL.format(n)} acessos ao mapa`}>
+    <p className={cx('m-0 inline-flex items-center gap-1.5 text-[12px] text-[#ABA9CD]', variante === 'cartao' ? 'mt-2 rounded-full border border-white/10 bg-white/[.04] px-2.5 py-1' : 'mt-1')} data-visitas aria-label={`${BRL.format(n)} acessos ao mapa`}>
       <Eye size={13} className="text-[#FF6FB5]" /><b className="tabular-nums font-semibold text-[#C4C2E0]"><NumeroQueSobe n={n} /></b> acessos ao mapa
     </p>
   );
@@ -6586,12 +6610,12 @@ function ContadorAcessos({ variante = 'rodape' }: { variante?: 'rodape' | 'carta
 export function Apoio({ onPix, onQr, variante = 'cartao' }: { onPix(): void; onQr(): void; variante?: 'cartao' | 'rodape' }) {
   const autor = <a href={AUTOR.instagram} target="_blank" rel="noopener noreferrer" className={cx('rounded font-semibold text-[#FFB84D] underline-offset-2 hover:underline', FOCUS)} data-autor>{AUTOR.nome}</a>;
   if (variante === 'rodape') return (
-    <p className="m-0 mt-2 text-[12.5px] leading-snug text-[#9A98BE]" data-apoio="rodape">
+    <p className="m-0 mt-2 text-[12.5px] leading-snug text-[#ABA9CD]" data-apoio="rodape">
       Desenvolvido por {autor} · totalmente grátis · <button onClick={onQr} className={cx('rounded font-semibold text-[#C4C2E0] underline underline-offset-2 hover:text-[#F4F2FF]', FOCUS)} data-abrir-pix>apoie com um Pix</button>
     </p>
   );
   return (
-    <div className="w-full border-t border-white/10 pt-3 text-[13px] leading-snug text-[#9A98BE]" data-apoio="cartao">
+    <div className="w-full border-t border-white/10 pt-3 text-[13px] leading-snug text-[#ABA9CD]" data-apoio="cartao">
       <p className="m-0">Desenvolvido por {autor} · totalmente grátis</p>
       <p className="m-0 mt-1">Se quiser ajudar este e outros projetos, um Pix de qualquer valor faz diferença.</p>
       <ContadorAcessos variante="cartao" />
@@ -7186,7 +7210,7 @@ export function ComunidadeConta({ m, perguntas }: { m: MapMarker; perguntas: str
   if (!perguntas.length) return null;
   return (
     <div className="mt-3" data-comunidade>
-      <p className="m-0 text-[13px] leading-snug text-[#9A98BE]" data-falta-saber>Ainda não se sabe: {perguntas.join(' · ')}.{' '}
+      <p className="m-0 text-[13px] leading-snug text-[#ABA9CD]" data-falta-saber>Ainda não se sabe: {perguntas.join(' · ')}.{' '}
         {abrir && <button onClick={() => abrir(m, perguntas)} className={cx('inline font-bold text-[#C4C2E0] underline underline-offset-2 hover:text-[#F4F2FF]', FOCUS)} data-eu-sei>Sabe? Conte pra gente</button>}
       </p>
     </div>
@@ -8180,14 +8204,14 @@ export default function App() {
               <SearchBox query={query} setQuery={setQuery} completed={completed} customMarkers={customMarkers} inputRef={searchRef} isMobile={isMobile} dataVersion={dataVersion}
                 onPick={h => (h.kind === 'marker' ? openMarker(h.m.id) : openCustom(h.c.id))} onVisual={abrirVisual} onVerVarios={irNoMapaVarios} onFoto={() => setModal('onde')} />
             </div>
-            {isMobile && <BotaoCodigo salvo={salvo} compacto onClick={() => setModal('codigo')} />}
+            {isMobile && <BotaoCodigo salvo={salvo} compacto achados={completed.size} onClick={() => setModal('codigo')} />}
           </div>
           <button onClick={() => setModal('progresso')} title="Seu progresso rumo aos 100%" aria-label={`Progresso: ${pctAll}% de Leonida`} data-progresso
             className={cx('flex shrink-0 items-center rounded-xl px-1 py-0.5 transition hover:bg-white/5', FOCUS)}>
             <AnelProgresso pct={pctAll} compacto={isMobile || !largo} />
           </button>
           {/* 3.26: exportar ou importar o progresso (JSON) foi para Ferramentas */}
-          {!isMobile && <BotaoCodigo salvo={salvo} compacto={!largo} onClick={() => setModal('codigo')} />}
+          {!isMobile && <BotaoCodigo salvo={salvo} compacto={!largo} achados={completed.size} onClick={() => setModal('codigo')} />}
         </header>
 
         <MapViewport ref={mapRef} markers={visibleMarkers} completed={completed} selectedId={selectedId ?? (foco.length === 1 ? foco[0] : null)} destaques={focoSet} layer={layer} onLayer={setLayer}
@@ -8211,7 +8235,7 @@ export default function App() {
                 <p className="m-0 max-w-[330px] text-[14px] leading-snug text-[#C4C2E0] [@media(max-height:700px)]:hidden">O mapa começa limpo. Ligue só o que interessa agora: {isMobile ? 'pelos chips de cima, pela busca ou pelo Camadas, embaixo' : 'pelo painel Camadas, à esquerda, ou pela busca'}.</p>
                 <div className="mt-1 grid w-full gap-2">
                   <button className={cx(PRIMARY, 'h-12 w-full text-[15px]')} onClick={mostrarImportantes} data-convite-acao="importantes"><Star size={18} />Só os importantes</button>
-                  {ultimaSelecao && <button className={cx(navBtn, 'h-12 w-full justify-center')} onClick={continuarDeOndeParei} data-convite-acao="continuar"><RotateCcw size={17} className="text-[#00F0FF]" />Continuar de onde parei <span className="font-medium text-[#9A98BE]">· {ultimaSelecao.filter(subTemConteudo).length} camadas</span></button>}
+                  {ultimaSelecao && <button className={cx(navBtn, 'h-12 w-full justify-center')} onClick={continuarDeOndeParei} data-convite-acao="continuar"><RotateCcw size={17} className="text-[#00F0FF]" />Continuar de onde parei <span className="font-medium text-[#ABA9CD]">· {ultimaSelecao.filter(subTemConteudo).length} camadas</span></button>}
                   <button className={cx(navBtn, 'h-12 w-full justify-center')} onClick={mostrarTudo} data-convite-acao="tudo"><Layers size={17} className="text-[#00F0FF]" />Mostrar tudo</button>
                   <button className={cx('h-10 w-full rounded-xl text-sm font-semibold text-[#C4C2E0] underline-offset-4 hover:text-[#F4F2FF] hover:underline', FOCUS)} onClick={() => setConvite(false)} data-convite-acao="so-mapa">Só o mapa, sem nenhum pin</button>
                 </div>

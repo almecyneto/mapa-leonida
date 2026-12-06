@@ -92,17 +92,17 @@ export function VisualModal({ completed, onClose, onOpen, onVerNoMapa, onToggle,
                     <button onClick={() => onOpen(m.id)} className={cx('relative block aspect-[16/9] w-full overflow-hidden bg-[#0B0B18] text-left', FOCUS)} aria-label={`Abrir ${v.nome} no mapa`}>
                       {foto && !semFoto.has(m.id)
                         ? <Foto m={foto} alt={`Onde está a revista: ${v.nome}`} className="h-full w-full object-cover" onFalha={() => setSemFoto(x => new Set(x).add(m.id))} />
-                        : <span className="grid h-full place-items-center text-[#9A98BE]"><Scissors size={28} /></span>}
+                        : <span className="grid h-full place-items-center text-[#ABA9CD]"><Scissors size={28} /></span>}
                       <span className="absolute left-2 top-2 rounded-full bg-[#0B0B18]/85 px-2 py-0.5 text-[11.5px] font-bold" style={{ color: COR }}>{TIPOS_VISUAL[v.tipo].nome}</span>
                       {feito && <span className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full bg-[#F4F2FF] text-[#0B0B18]"><Check size={14} /></span>}
                     </button>
                     <div className="flex flex-1 flex-col gap-1 p-3">
                       <b className="text-[15px] leading-snug">{v.nome}</b>
                       <span className="text-[12.5px] leading-snug text-[#C4C2E0]">
-                        {v.personagem ? <b className="text-[#F4F2FF]">{PERSONAGENS_VISUAL[v.personagem]}</b> : v.tipo === 'tatuagem' ? 'Tatuagem' : <span className="text-[#9A98BE]">A fonte não diz de quem é</span>}
+                        {v.personagem ? <b className="text-[#F4F2FF]">{PERSONAGENS_VISUAL[v.personagem]}</b> : v.tipo === 'tatuagem' ? 'Tatuagem' : <span className="text-[#ABA9CD]">A fonte não diz de quem é</span>}
                         {' · '}{ondeFica(m)}
                       </span>
-                      {m.tituloOriginal && <span className="truncate text-[11.5px] text-[#9A98BE]" lang="en" title={m.tituloOriginal}>{m.tituloOriginal}</span>}
+                      {m.tituloOriginal && <span className="truncate text-[11.5px] text-[#ABA9CD]" lang="en" title={m.tituloOriginal}>{m.tituloOriginal}</span>}
                       <span className="mt-auto flex gap-1.5 pt-2">
                         <button onClick={() => onOpen(m.id)} className={cx(SMALL_BTN, 'h-9 flex-1 justify-center')} data-visual-abrir><MapPin size={14} />Ver no mapa</button>
                         <button onClick={() => onToggle(m.id)} aria-pressed={feito} className={cx('inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-[13px] font-extrabold transition', FOCUS, feito ? 'text-[#F4F2FF]' : 'bg-[#F4F2FF] text-[#0B0B18] hover:brightness-95')} style={feito ? { boxShadow: `inset 0 0 0 1.5px ${COR}` } : undefined} data-visual-peguei>
@@ -117,7 +117,7 @@ export function VisualModal({ completed, onClose, onOpen, onVerNoMapa, onToggle,
           )}
         </div>
         <footer className="flex shrink-0 flex-wrap items-center gap-2 border-t border-[#272B4D] px-4 py-3 md:px-5">
-          <span className="min-w-0 flex-1 text-[12.5px] leading-snug text-[#9A98BE]">De quem é cada estilo: o que as fontes dizem. Barba e bigode são do Jason; maquiagem, da Lucia.</span>
+          <span className="min-w-0 flex-1 text-[12.5px] leading-snug text-[#ABA9CD]">De quem é cada estilo: o que as fontes dizem. Barba e bigode são do Jason; maquiagem, da Lucia.</span>
           <button onClick={() => onVerNoMapa(visiveis.map(x => x.m.id))} disabled={!visiveis.length} className={cx('inline-flex h-10 items-center gap-2 rounded-xl px-4 text-[14px] font-extrabold text-[#0B0B18] transition hover:brightness-110 disabled:opacity-40', FOCUS)} style={{ background: COR }} data-visual-ver-todos>
             <MapPin size={16} />Ver {visiveis.length === 1 ? 'este' : `os ${visiveis.length}`} no mapa
           </button>

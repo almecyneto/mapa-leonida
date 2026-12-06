@@ -159,7 +159,7 @@ export function OndeEstouModal({ provedor, onClose, onVerArea, onVerVarios, onAq
               <p className="m-0 mt-1 text-[13.5px] leading-snug text-[#C4C2E0]">{frase.detalhe}</p>
               {estado.referencias.length > 0 && (
                 <div className="mt-2.5" data-onde-referencias>
-                  <p className="m-0 text-[12px] font-bold uppercase tracking-wide text-[#9A98BE]">O que a IA viu na imagem</p>
+                  <p className="m-0 text-[12px] font-bold uppercase tracking-wide text-[#ABA9CD]">O que a IA viu na imagem</p>
                   <ul className="m-0 mt-1 list-disc space-y-0.5 pl-5 text-[13.5px] leading-snug text-[#E4E2F6]">
                     {estado.referencias.map(r => <li key={r}>{r}</li>)}
                   </ul>
@@ -167,7 +167,7 @@ export function OndeEstouModal({ provedor, onClose, onVerArea, onVerVarios, onAq
               )}
               {estado.perto.length > 0 && (
                 <div className="mt-2.5" data-onde-perto>
-                  <p className="m-0 text-[12px] font-bold uppercase tracking-wide text-[#9A98BE]">Perto daqui no mapa</p>
+                  <p className="m-0 text-[12px] font-bold uppercase tracking-wide text-[#ABA9CD]">Perto daqui no mapa</p>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {estado.perto.map(p => (
                       <button key={p.id} onClick={() => onAbrir(p.id)} className={cx('inline-flex min-h-8 items-center gap-1.5 rounded-full border border-white/15 bg-white/[.05] px-3 py-1 text-left text-[13px] font-semibold text-[#F4F2FF] hover:bg-white/10', FOCUS)}>
@@ -190,14 +190,14 @@ export function OndeEstouModal({ provedor, onClose, onVerArea, onVerVarios, onAq
                 <BotaoOuvir texto={fala} />
               </div>
               {estado.textos.length > 0 && (
-                <p className="m-0 mt-3 text-[12.5px] leading-snug text-[#9A98BE]" data-onde-lidos>A IA leu: {estado.textos.map(t => `“${t}”`).join(', ')}</p>
+                <p className="m-0 mt-3 text-[12.5px] leading-snug text-[#ABA9CD]" data-onde-lidos>A IA leu: {estado.textos.map(t => `“${t}”`).join(', ')}</p>
               )}
             </div>
           )}
           {estado.fase === 'erro' && <div ref={resposta}><p className="m-0 mt-4 rounded-2xl border border-[#FFD84D]/40 bg-[#FFD84D]/[.08] px-4 py-3 text-[14px] text-[#F4F2FF]" role="status" data-onde-erro>{estado.erro}</p></div>}
         </div>
         <footer className="flex shrink-0 flex-col-reverse gap-2 border-t border-[#272B4D] px-4 py-3 md:flex-row md:items-center md:px-5">
-          <span className="min-w-0 flex-1 text-[12px] leading-snug text-[#9A98BE]">A imagem é reduzida no seu aparelho, sem localização GPS nem dados da foto, e vai só para a {NOME_IA[provedor] ?? 'IA'}. Não guardamos a imagem. Prefira print do jogo, sem pessoas.</span>
+          <span className="min-w-0 flex-1 text-[12px] leading-snug text-[#ABA9CD]">A imagem é reduzida no seu aparelho, sem localização GPS nem dados da foto, e vai só para a {NOME_IA[provedor] ?? 'IA'}. Não guardamos a imagem. Prefira print do jogo, sem pessoas.</span>
           <button onClick={ler} disabled={estado.fase !== 'pronto' && !(estado.fase === 'erro' && !!estado.imagem)} data-onde-ler
             className={cx(BTN, 'justify-center text-[#0B0B18] hover:brightness-110 disabled:opacity-40 max-md:h-11 max-md:w-full')} style={{ background: COR }}>
             <Camera size={16} />{estado.fase === 'lendo' ? 'Lendo o print…' : 'Descobrir onde estou'}
