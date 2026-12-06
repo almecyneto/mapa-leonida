@@ -22,7 +22,7 @@ export function ProgressModal({ completed, onClose, onOpen, conta, toast }: { co
   const pending = markersData.filter(m => contaNoProgresso(m) && !completed.has(m.id)); // só os que têm local (os sem local ficam na lista de cada subcategoria)
   const [mostra, setMostra] = useState(150); // milhares de linhas de uma vez travam o celular: vai abrindo aos poucos
   return (
-    <Modal title="Progresso 100%" onClose={onClose} wide>
+    <Modal title="Rumo aos 100%" onClose={onClose} wide>
       <div className="px-5 pb-5">
         <div className="mt-2 flex items-end gap-4">
           <p className="ff-display sunset-text m-0 text-[64px] leading-none">{pct}%</p>

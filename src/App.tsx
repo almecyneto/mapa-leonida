@@ -339,7 +339,7 @@ export const CATEGORIES: Category[] = [
   /* Garagem & Transporte */
   cat('veiculos', 'garagem', 'Veículos', '#22D3EE', Car, 'Como Encontrar', [
     ['unico', 'Únicos e raros', Car], ['especial', 'Veículos especiais', Star, 257, 'Veículo especial'],
-    ['spawn', 'Pontos de veículos (spawns)', MapPin, 270, 'Ponto de veículo'], ['wyman', 'Carros clássicos do Wyman', Crown, 15, 'Clássico do Wyman'],
+    ['spawn', 'Pontos de veículos', MapPin, 270, 'Ponto de veículo'], ['wyman', 'Carros clássicos do Wyman', Crown, 15, 'Clássico do Wyman'],
     ['abandonado', 'Abandonados', CarFront], ['encomenda', 'Encomendas de veículos', ClipboardList, 17, 'Encomenda'],
     ['moto', 'Motos', Bike], ['barco', 'Barcos e airboats', Sailboat], ['aereo', 'Aviões e helicópteros', Plane], ['gratis', 'Carros e garagens grátis', Gift]]),
   cat('servicos-auto', 'garagem', 'Serviços automotivos', '#7DD3FC', Wrench, 'Como Encontrar', [
@@ -1042,16 +1042,17 @@ export const trophiesData: Trophy[] = TROFEUS_WIKI.filter(([, , , req]) => !trof
 }));
 const TIER_COLOR: Record<TrophyTier, string> = { bronze: '#E0915A', prata: '#C9D1DC', ouro: '#FFB84D', platina: '#4CC9F0' };
 const TIER_LABEL: Record<TrophyTier, string> = { bronze: 'Bronze', prata: 'Prata', ouro: 'Ouro', platina: 'Platina' };
-const TIPS = [
-  'clique duas vezes no mapa para aproximar; arraste para mover.',
-  'aperte / em qualquer lugar para buscar e ? para ver os atalhos.',
-  'marque achados direto na lista: abra a subcategoria pela setinha e toque no círculo.',
-  'use “Faltam” para ver só o que ainda não achou.',
-  'crie marcadores pessoais com o botão de pin + no canto do mapa.',
-  'escreva notas em qualquer pin; elas ficam só no seu navegador.',
-  'exporte o progresso antes de trocar de navegador ou aparelho.',
-  'um círculo com número é um grupo de pins: toque nele para aproximar.',
-  'use “Ocultar concluídos” para focar só no que falta para os 100%.',
+/** Dicas do painel: [computador, toque] (3.38: cada aparelho vê o jeito certo de fazer; as que valem para os dois têm um texto só). */
+const TIPS: [string, string?][] = [
+  ['dê dois cliques no mapa para aproximar e arraste para mover.', 'toque duas vezes no mapa para aproximar; os botões + e − ficam no canto de baixo.'],
+  ['aperte / em qualquer lugar para buscar, ? para a ajuda e N para ir ao próximo que falta.', 'a busca entende apelido e palavra parecida: “porsche”, “ovni”, “cabelo platinado”.'],
+  ['marque achados direto na lista: abra o tipo pela setinha e toque no círculo.'],
+  ['ligue “Esconder o que já fiz” para ver só o que falta para os 100%.'],
+  ['crie marcadores pessoais em Ferramentas › Marcador pessoal.', 'crie marcadores pessoais em Camadas › Meus marcadores › Novo.'],
+  ['escreva notas em qualquer pin; elas ficam guardadas com o seu progresso.'],
+  ['salve o progresso com um código para abrir em outro aparelho, sem cadastro.'],
+  ['um círculo com número é um grupo de pins: toque nele para aproximar.'],
+  ['“Tela sempre acesa”, em Ferramentas, deixa a tela ligada ao lado do jogo.', '“Tela sempre acesa”, em Mais, deixa a tela ligada ao lado do jogo.'],
 ];
 
 /* =========================================================================
@@ -3076,7 +3077,7 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
   return (
     <div ref={boxRef} className="relative mx-auto w-full max-w-[560px]" role="search">
       <Search size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#C4C2E0]" />
-      <input ref={inputRef} type="search" value={query} placeholder={isMobile ? 'Buscar em Leonida…' : 'O que você procura em Leonida?'}
+      <input ref={inputRef} type="search" value={query} placeholder={isMobile ? 'Buscar…' : 'Buscar em Leonida…'}
         role="combobox" aria-expanded={showList} aria-controls="search-results" aria-autocomplete="list"
         aria-activedescendant={showList && lista[idx] ? `res-${hitId(lista[idx])}` : undefined} aria-label="Buscar no mapa"
         onChange={e => { setQuery(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)}
@@ -3260,12 +3261,14 @@ export const SMALL_BTN = `alvo inline-flex h-8 items-center gap-1.5 rounded-lg b
 function TipBubble() {
   const [i, setI] = useState(() => Math.floor(Math.random() * TIPS.length));
   const [hidden, setHidden] = useState(false);
-  useEffect(() => { const t = setInterval(() => setI(n => (n + 1) % TIPS.length), 9000); return () => clearInterval(t); }, []);
+  const toque = useMediaQuery('(pointer: coarse)');
+  // 3.38: a dica não troca mais sozinha (atrapalhava a leitura); troca só no ›
   if (hidden) return null;
+  const [pc, noToque] = TIPS[i];
   return (
     <div className="mt-3 flex items-start gap-2 rounded-2xl border border-[#FFB84D]/30 bg-[#FFB84D]/[.07] py-2 pl-3 pr-1.5 text-sm">
       <Lightbulb size={17} className="mt-0.5 shrink-0 text-[#FFB84D]" />
-      <p className="m-0 min-w-0 flex-1 leading-snug"><b className="text-[#FFB84D]">Dica: </b>{TIPS[i]}</p>
+      <p className="m-0 min-w-0 flex-1 leading-snug"><b className="text-[#FFB84D]">Dica: </b>{toque && noToque ? noToque : pc}</p>
       <button onClick={() => setI(n => (n + 1) % TIPS.length)} aria-label="Próxima dica" className={cx('alvo grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[#C4C2E0] hover:bg-white/10', FOCUS)}><ChevronRight size={15} /></button>
       <button onClick={() => setHidden(true)} aria-label="Esconder dicas" className={cx('alvo grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[#C4C2E0] hover:bg-white/10', FOCUS)}><X size={14} /></button>
     </div>
@@ -3366,7 +3369,7 @@ interface SidebarProps {
   /** Painel flutuante do HUD: onde abre (topo; no celular, também a distância do rodapé) e como fecha. */
   isMobile: boolean; topo: number; baixo: number; onClose(): void; onSave(): void; conta?: ContaResumo;
 }
-const TITULO_PAINEL: Record<SidebarTab, string> = { leonida: 'Camadas e listas', roubos: 'Roubos', colecionaveis: 'Colecionáveis', veiculos: 'Veículos', easter: 'Easter eggs', platina: 'Platina', novos: 'Novidades no mapa' };
+const TITULO_PAINEL: Record<SidebarTab, string> = { leonida: 'Camadas', roubos: 'Roubos', colecionaveis: 'Colecionáveis', veiculos: 'Veículos', easter: 'Easter eggs', platina: 'Platina', novos: 'Novidades no mapa' };
 /** Itens sem local de uma subcategoria: números (abrem a ficha), +1 e −1 para contar rápido. */
 /*
  * Tradução de textos que chegaram em inglês das bases abertas. Usa o tradutor
@@ -4294,14 +4297,18 @@ function ColunaDireita({ topo, direita, isMobile, layer, onLayer, tilesDown, fer
       )}
       {aberto === 'ferramentas' && (
         <Popover ancora={ferrRef.current} onClose={fechar} label="Ferramentas" lado="esquerda" largura={290}>
-          <p className="m-0 mb-1 px-1 text-[12px] font-extrabold uppercase tracking-[.08em] text-[#9A98BE]">Ferramentas</p>
-          {ferramentas.map(it => (
+          {porGrupo(ferramentas).map(({ g, titulo, itens: doGrupo }) => (
+          <div key={g} data-ferramentas-grupo={g} className="mb-1.5 last:mb-0">
+          <p className="m-0 mb-1 px-1 text-[12px] font-extrabold uppercase tracking-[.08em] text-[#C4C2E0]">{titulo}</p>
+          {doGrupo.map(it => (
             <button key={it.id} aria-pressed={it.on} onClick={() => { fechar(); it.run(); }} data-dock={it.id} data-ferramenta={it.ferramenta}
               className={cx('flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-left text-sm font-semibold text-[#C4C2E0] hover:bg-white/5 hover:text-[#F4F2FF]', FOCUS, it.on && 'bg-white/10 text-[#F4F2FF]')}>
               <it.icon size={18} />
               <span className="flex-1">{it.label}</span>
               {it.on ? <Check size={15} /> : it.marca ? <span className="h-2 w-2 rounded-full bg-[#FFD84D]" /> : null}
             </button>
+          ))}
+          </div>
           ))}
         </Popover>
       )}
@@ -4543,7 +4550,7 @@ function AnelProgresso({ pct, compacto }: { pct: number; compacto?: boolean }) {
         <defs><linearGradient id={`anel-${id}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFD84D" /><stop offset="1" stopColor="#FFB84D" /></linearGradient></defs>
         <circle cx="21" cy="21" r={r} fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="4.5" />
         <circle cx="21" cy="21" r={r} fill="none" stroke={`url(#anel-${id})`} strokeWidth="4.5" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - Math.min(100, pct) / 100)} transform="rotate(-90 21 21)" style={{ transition: 'stroke-dashoffset .6s' }} />
-        {compacto && <text x="21" y="25" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#F4F2FF">{pct}</text>}
+        {compacto && <text x="21" y="25" textAnchor="middle" fontSize={pct >= 100 ? 8.5 : pct >= 10 ? 9.5 : 11} fontWeight="800" fill="#F4F2FF">{pct}%</text>}
       </svg>
       {!compacto && (
         <span className="text-left leading-none">
@@ -4586,7 +4593,17 @@ export function Legenda({ noPainel }: { noPainel?: boolean }) {
 }
 
 /** Ferramenta do mapa: no computador, no menu Ferramentas da coluna da direita (3.26); no celular, na folha "Mais". */
-interface DockItem { id: string; label: string; curto: string; icon: Icon; on?: boolean; marca?: boolean; ferramenta?: Ferramenta; run(): void }
+/** 3.38: grupo do item no menu (folha Mais e Ferramentas): no mapa, meu progresso, ajuda e site */
+type GrupoDock = 'mapa' | 'progresso' | 'ajuda';
+interface DockItem { id: string; label: string; curto: string; icon: Icon; on?: boolean; marca?: boolean; ferramenta?: Ferramenta; grupo?: GrupoDock; run(): void }
+const GRUPOS_DOCK: [GrupoDock, string][] = [['mapa', 'No mapa'], ['progresso', 'Meu progresso'], ['ajuda', 'Ajuda e site']];
+const GRUPO_DO_ITEM: Record<string, GrupoDock> = {
+  rota: 'mapa', aqui: 'mapa', achei: 'mapa', calor: 'mapa', fotos: 'mapa', visual: 'mapa', onde: 'mapa', marcador: 'mapa', pins: 'mapa',
+  comparar: 'progresso', segunda: 'progresso', salvar: 'progresso', novos: 'progresso',
+  ajuda: 'ajuda', tour: 'ajuda', novidades: 'ajuda', instalar: 'ajuda', pix: 'ajuda',
+};
+/** Separa os itens nos 3 grupos, na ordem em que vieram. */
+const porGrupo = (itens: DockItem[]) => GRUPOS_DOCK.map(([g, titulo]) => ({ g, titulo, itens: itens.filter(it => (it.grupo ?? GRUPO_DO_ITEM[it.id] ?? 'mapa') === g) })).filter(x => x.itens.length);
 /*
  * Celular: a barra de baixo tem as partes do mapa (Camadas, Roubos, Coleção, Veículos, Easter eggs) a um toque,
  * e as ferramentas ficam na folha "Mais". No topo sobra só o logo, a busca e o progresso.
@@ -4608,9 +4625,12 @@ function FolhaMais({ itens, baixo, onClose }: { itens: DockItem[]; baixo: number
   return (
     <>
       <div className="absolute inset-0 z-[43] bg-[#05020A]/40" onPointerDown={onClose} aria-hidden="true" />
-      <div data-ui role="dialog" aria-label="Mais ferramentas" className="vidro absolute inset-x-2 z-[44] rounded-[18px] p-2" style={{ bottom: baixo }} data-folha-mais>
+      <div data-ui role="dialog" aria-label="Mais ferramentas" className="vidro thin-scroll absolute inset-x-2 z-[44] overflow-y-auto rounded-[18px] p-2" style={{ bottom: baixo, maxHeight: `calc(100% - ${baixo + 72}px)` }} data-folha-mais>
+        {porGrupo(itens).map(({ g, titulo, itens: doGrupo }) => (
+        <section key={g} className="mb-1 last:mb-0" data-folha-grupo={g}>
+        <h3 className="m-0 px-2 pb-1 pt-1.5 text-[12px] font-extrabold uppercase tracking-[.08em] text-[#C4C2E0]">{titulo}</h3>
         <div className="grid grid-cols-4 gap-1">
-          {itens.map(it => (
+          {doGrupo.map(it => (
             <button key={it.id} aria-pressed={it.on} onClick={() => { onClose(); it.run(); }} data-dock={it.id} data-ferramenta={it.ferramenta}
               className={cx('relative flex flex-col items-center gap-1 rounded-xl px-1 py-2.5 text-center text-[11.5px] font-semibold leading-tight text-[#C4C2E0] hover:bg-white/5', FOCUS, it.on && 'bg-white/10 text-[#F4F2FF]')}>
               <it.icon size={21} className={it.on ? 'text-[#00F0FF]' : undefined} />
@@ -4619,6 +4639,8 @@ function FolhaMais({ itens, baixo, onClose }: { itens: DockItem[]; baixo: number
             </button>
           ))}
         </div>
+        </section>
+        ))}
       </div>
     </>
   );
@@ -4632,7 +4654,7 @@ export type RotaAtiva = { inicio: Coords; ids: string[] };
 export interface RotaDesenho { pontos: Coords[]; unidades: number; reta: number; trechos: number; retos: number; ruas: 'ok' | 'carregando' | 'erro' | 'desligado' }
 const RUAS_KEY = 'o-corre:rota-ruas';
 const FERRAMENTAS: [Ferramenta, string, Icon][] = [['rota', 'Rota de coleta', Route], ['aqui', 'Estou aqui', LocateFixed], ['achei', 'Achei aqui', MapPinPlus], ['comparar', 'Comparar com amigo', Users]];
-const FERRAMENTA_CURTA: Record<Ferramenta, string> = { rota: 'Rota', aqui: 'Estou aqui', achei: 'Achei', comparar: 'Amigo' };
+const FERRAMENTA_CURTA: Record<Ferramenta, string> = { rota: 'Rota de coleta', aqui: 'Estou aqui', achei: 'Achei aqui', comparar: 'Comparar com amigo' };
 interface FerramentasProps {
   ativa: Ferramenta | null; onAtiva(f: Ferramenta | null): void; isMobile: boolean;
   /** Onde o painel abre: topo (computador, ao lado do dock) ou distância do rodapé (celular, acima do dock). */
@@ -4903,7 +4925,7 @@ function Sidebar(p: SidebarProps) {
           <button aria-pressed={status === 'faltam'} onClick={() => p.onStatus(status === 'faltam' ? 'todos' : 'faltam')}
             className={cx('inline-flex h-10 items-center justify-center gap-2 rounded-xl border text-[13px] font-semibold transition', FOCUS,
               status === 'faltam' ? 'border-[#FF2A85]/70 bg-[#FF2A85]/15 text-[#F4F2FF]' : 'border-[#272B4D] bg-white/[.04] text-[#F4F2FF] hover:bg-white/10')}>
-            {status === 'faltam' ? <EyeOff size={16} className="text-[#FF2A85]" /> : <Eye size={16} />}Ocultar concluídos
+            {status === 'faltam' ? <EyeOff size={16} className="text-[#FF2A85]" /> : <Eye size={16} />}Esconder o que já fiz
           </button>
           <button disabled={p.activeFilters === 0} onClick={p.onClearFilters}
             className={cx('inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#272B4D] bg-white/[.04] text-[13px] font-semibold text-[#F4F2FF] transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40', FOCUS)}>
@@ -6199,7 +6221,7 @@ function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, 
             )}
             {onRotaAte && situado && (
               <button onClick={onRotaAte} data-acao="rota" className={cx('inline-flex h-12 shrink-0 items-center gap-2 rounded-xl border border-white/15 px-3.5 text-[14px] font-bold text-[#F4F2FF] transition hover:bg-white/10', FOCUS)}>
-                <Route size={18} /><span className={isMobile ? 'sr-only' : ''}>Rota</span>
+                <Route size={18} /><span>Rota</span>
               </button>
             )}
           </div>
@@ -7740,7 +7762,7 @@ export default function App() {
     return () => { vivo = false; document.removeEventListener('visibilitychange', volta); void lock?.release(); };
   }, [segundaTela]);
   const toggleSegundaTela = () => setSegundaTela(v => {
-    if (!v) { setSidebarOpen(false); showToast('Segunda tela: a tela fica acesa e os pins ficam maiores. No celular, abra este mesmo endereço e deixe ao lado da TV.'); }
+    if (!v) { setSidebarOpen(false); showToast('Tela sempre acesa: a tela não apaga e os pins ficam maiores. Deixe o celular ao lado do jogo.'); }
     return !v;
   });
   const openCustom = (id: string) => {
@@ -8086,14 +8108,14 @@ export default function App() {
     { id: 'camadas', label: 'Camadas e listas', curto: 'Camadas', icon: Layers, on: sidebarOpen, run: alternarPainel },
     ...FERRAMENTAS.map(([f, label, icon]): DockItem => ({ id: f, ferramenta: f, label, curto: FERRAMENTA_CURTA[f], icon, on: ferramenta === f,
       marca: f === 'rota' ? !!rota : f === 'aqui' ? !!aqui : f === 'comparar' ? !!amigo : false, run: () => abrirFerramenta(ferramenta === f ? null : f) })),
-    { id: 'calor', label: calor ? 'Esconder o mapa de calor' : 'Mapa de calor: onde falta mais coisa', curto: 'Calor', icon: Flame, on: calor,
+    { id: 'calor', label: calor ? 'Esconder o mapa de calor' : 'Mapa de calor: onde falta mais coisa', curto: 'Mapa de calor', icon: Flame, on: calor,
       run: () => { const v = !calor; setCalor(v); setConvite(false); if (v) showToast(algumaLigada ? 'Mapa de calor: quanto mais quente, mais coisa faltando nas camadas ligadas' : 'Mapa de calor: quanto mais quente, mais coisa faltando para os 100%'); } },
-    { id: 'fotos', label: 'Explorar por fotos', curto: 'Fotos', icon: ImageIcon, on: modal === 'fotos', run: () => { setMais(false); setModal('fotos'); } },
-    { id: 'visual', label: 'Monte o visual: cabelo, barba, maquiagem, tatuagem', curto: 'Visual', icon: Scissors, on: modal === 'visual', run: () => { setMais(false); abrirVisual(); } },
-    ...(fotoIa.foto ? [{ id: 'onde', label: 'Onde estou? (pelo print do jogo)', curto: 'Onde estou', icon: Camera, on: modal === 'onde', run: () => { setMais(false); setModal('onde'); } }] : []),
+    { id: 'fotos', label: 'Explorar por fotos', curto: 'Por fotos', icon: ImageIcon, on: modal === 'fotos', run: () => { setMais(false); setModal('fotos'); } },
+    { id: 'visual', label: 'Monte o visual: cabelo, barba, maquiagem, tatuagem', curto: 'Monte o visual', icon: Scissors, on: modal === 'visual', run: () => { setMais(false); abrirVisual(); } },
+    ...(fotoIa.foto ? [{ id: 'onde', label: 'Onde estou? (pelo print do jogo)', curto: 'Onde estou? (print)', icon: Camera, on: modal === 'onde', run: () => { setMais(false); setModal('onde'); } }] : []),
     'sep',
-    ...(isMobile ? [] : [{ id: 'marcador', label: placing ? 'Cancelar marcador pessoal' : 'Criar marcador pessoal', curto: 'Marcador', icon: Star, on: placing, run: () => (placing ? setPlacing(false) : startPlacing()) }]),
-    { id: 'segunda', label: 'Segunda tela', curto: 'Segunda tela', icon: MonitorSmartphone, on: segundaTela, run: toggleSegundaTela },
+    ...(isMobile ? [] : [{ id: 'marcador', label: placing ? 'Cancelar marcador pessoal' : 'Criar marcador pessoal', curto: 'Marcador pessoal', icon: Star, on: placing, run: () => (placing ? setPlacing(false) : startPlacing()) }]),
+    { id: 'segunda', label: 'Tela sempre acesa: a tela não apaga e os pins ficam maiores', curto: 'Tela sempre acesa', icon: MonitorSmartphone, on: segundaTela, run: toggleSegundaTela },
     ...(isMobile ? [] : [
       { id: 'pins', label: pinsHidden ? 'Mostrar os pins' : 'Esconder os pins', curto: 'Pins', icon: pinsHidden ? EyeOff : Eye, on: pinsHidden, run: () => setPinsHidden(h => !h) },
       { id: 'ajuda', label: 'Ajuda: como funciona o mapa', curto: 'Ajuda', icon: CircleHelp, run: () => abrirAjuda() },
@@ -8102,9 +8124,9 @@ export default function App() {
   // 3.26: no computador, as ferramentas ficam num menu da coluna da direita (o dock de ícones saiu)
   const ferramentasComputador: DockItem[] = [
     ...dockItens.filter((it): it is DockItem => it !== 'sep' && it.id !== 'camadas' && it.id !== 'ajuda'),
-    { id: 'salvar', label: 'Exportar ou importar progresso', curto: 'Salvar arquivo', icon: FileJson, run: () => setModal('save') },
+    { id: 'salvar', label: 'Salvar ou abrir o progresso em arquivo', curto: 'Salvar em arquivo', icon: FileJson, run: () => setModal('save') },
     { id: 'tour', label: 'Como usar o mapa (passo a passo)', curto: 'Como usar', icon: Lightbulb, run: abrirTour },
-    { id: 'novidades', label: 'O que mudou no site', curto: 'Versões', icon: Megaphone, marca: novaVersao, run: abrirNovidades },
+    { id: 'novidades', label: 'O que mudou no site', curto: 'O que mudou no site', icon: Megaphone, marca: novaVersao, run: abrirNovidades },
   ];
   /** 3.26: liga ou desliga camadas inteiras (famílias e tipos do painel Camadas, chips do celular). */
   const ligarSubs = (ids: SubcategoryId[], v: boolean) => { setSubsVisible(ids, v); if (v) mostrar(); setRefino(null); };
@@ -8144,9 +8166,9 @@ export default function App() {
           {!isMobile && !abasCabem && <AbasCompactas tab={tab} onTab={mudarAba} novos={novos.ids.length} />}
           {!isMobile && abasCabem && <nav role="tablist" aria-label="Partes do mapa" className="flex shrink-0 gap-1 rounded-xl bg-white/[.05] p-1">
             {TABS.map(t => (
-              <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => mudarAba(t.id)} data-aba={t.id}
+              <button key={t.id} role="tab" aria-selected={sidebarOpen ? tab === t.id : t.id === 'leonida'} onClick={() => mudarAba(t.id)} data-aba={t.id}
                 className={cx('h-9 shrink-0 whitespace-nowrap rounded-[9px] font-bold transition', FOCUS, isMobile ? 'px-2.5 text-[12.5px]' : 'px-3 text-[14px] xl:px-3.5',
-                  tab === t.id ? 'bg-[#F4F2FF] text-[#0B0B18]' : 'text-[#C4C2E0] hover:bg-white/5 hover:text-[#F4F2FF]')}>
+                  (sidebarOpen ? tab === t.id : t.id === 'leonida') ? 'bg-[#F4F2FF] text-[#0B0B18]' : 'text-[#C4C2E0] hover:bg-white/5 hover:text-[#F4F2FF]')}>
                 {t.curto && !largo ? <><span className="sr-only">{t.label}</span><span aria-hidden="true">{t.curto}</span></> : t.label}
                 {t.id === 'novos' && novos.ids.length > 0 && <span className="ml-1.5 inline-grid h-5 min-w-5 place-items-center rounded-full bg-[#FFD84D] px-1 align-[1px] text-[12px] leading-none text-[#070913]" data-aba-novos-n aria-label={`${novos.ids.length} novidades`}>{novos.ids.length > 99 ? '99+' : novos.ids.length}</span>}
               </button>
@@ -8287,11 +8309,11 @@ export default function App() {
               ...dockItens.filter((it): it is DockItem => it !== 'sep' && it.id !== 'camadas'),
               { id: 'ajuda', label: 'Ajuda: como funciona o mapa', curto: 'Ajuda', icon: CircleHelp, run: () => abrirAjuda() },
               { id: 'tour', label: 'Como usar o mapa (passo a passo)', curto: 'Como usar', icon: Lightbulb, run: abrirTour },
-              { id: 'novos', label: 'Novidades no mapa', curto: 'Novidades', icon: Sparkles, marca: novos.ids.length > 0, run: verNovidadesMapa },
-              { id: 'novidades', label: 'O que mudou no site', curto: 'Versões', icon: Megaphone, marca: novaVersao, run: abrirNovidades },
-              { id: 'salvar', label: 'Exportar ou importar progresso', curto: 'Salvar progresso', icon: FileJson, run: () => setModal('save') },
-              ...(onInstalar ? [{ id: 'instalar', label: 'Instalar o app', curto: 'Instalar app', icon: Smartphone, run: onInstalar }] : []),
-              { id: 'pix', label: 'Apoiar com Pix', curto: 'Apoiar', icon: Heart, run: () => setModal('pix') },
+              { id: 'novos', label: 'Pontos novos no mapa', curto: 'Pontos novos', icon: Sparkles, marca: novos.ids.length > 0, run: verNovidadesMapa },
+              { id: 'novidades', label: 'O que mudou no site', curto: 'O que mudou no site', icon: Megaphone, marca: novaVersao, run: abrirNovidades },
+              { id: 'salvar', label: 'Salvar ou abrir o progresso em arquivo', curto: 'Salvar em arquivo', icon: FileJson, run: () => setModal('save') },
+              ...(onInstalar ? [{ id: 'instalar', label: 'Instalar o app', curto: 'Instalar o app', icon: Smartphone, run: onInstalar }] : []),
+              { id: 'pix', label: 'Apoiar com Pix', curto: 'Apoiar com Pix', icon: Heart, run: () => setModal('pix') },
             ]} />}
           </>
         ) : (
