@@ -199,8 +199,9 @@ export function OndeEstouModal({ provedor, onClose, onVerArea, onVerVarios, onAq
         <footer className="flex shrink-0 flex-col-reverse gap-2 border-t border-[#272B4D] px-4 py-3 md:flex-row md:items-center md:px-5">
           <span className="min-w-0 flex-1 text-[12px] leading-snug text-[#ABA9CD]">A imagem é reduzida no seu aparelho, sem localização GPS nem dados da foto, e vai só para a {NOME_IA[provedor] ?? 'IA'}. Não guardamos a imagem. Prefira print do jogo, sem pessoas.</span>
           <button onClick={ler} disabled={estado.fase !== 'pronto' && !(estado.fase === 'erro' && !!estado.imagem)} data-onde-ler
-            className={cx(BTN, 'justify-center text-[#0B0B18] hover:brightness-110 disabled:opacity-40 max-md:h-11 max-md:w-full')} style={{ background: COR }}>
-            <Camera size={16} />{estado.fase === 'lendo' ? 'Lendo o print…' : 'Descobrir onde estou'}
+            className={cx(BTN, 'justify-center text-[#0B0B18] hover:brightness-110 disabled:cursor-not-allowed disabled:bg-[#272B4D] disabled:text-[#ABA9CD] max-md:h-11 max-md:w-full')}
+            style={estado.fase === 'pronto' || estado.fase === 'lendo' || (estado.fase === 'erro' && !!estado.imagem) ? { background: COR } : undefined}>
+            <Camera size={16} />{estado.fase === 'lendo' ? 'Lendo o print…' : estado.fase === 'vazio' ? 'Escolha um print primeiro' : 'Descobrir onde estou'}
           </button>
         </footer>
       </div>

@@ -7,6 +7,36 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.38.0 — 06/12/2026 · Mais fácil no celular
+
+Uma revisão de todas as telas e botões, pensando em quem usa o celular com uma mão e o jogo aberto ao lado.
+
+- **Seu progresso mais protegido:** abrir um arquivo de progresso agora mostra quantos achados ele tem e pergunta se
+  **soma aos seus** ou **substitui**. Importar e zerar têm **Desfazer** no aviso. Desmarcou sem querer? O aviso tem **Refazer**.
+- **Voltar ao que eu tinha:** abrir Roubos, Coleção ou Easter eggs deixa no mapa só aquilo, como antes, mas agora aparece
+  o botão **Voltar ao que eu tinha** para devolver as camadas que você tinha ligado.
+- **Zoom no celular:** botões **+**, **−** e **Leonida inteira** no canto de baixo, para afastar com uma mão só.
+- **Celular com entalhe ou barra de gestos:** nada fica mais escondido atrás da câmera ou da barra do sistema.
+- **Botões maiores para o dedo:** todo botão pequeno ganhou área de toque de 44 px.
+- **Tablet e janela pela metade no PC:** as abas viram o menu "Mapa ▾" e a busca volta a ter espaço (antes ela sumia
+  e o anel de progresso não abria).
+- **Busca com mais espaço no celular:** o Salvar ficou discreto (ganha uma bolinha dourada quando você tem achados ainda
+  sem código) e a câmera do "Onde estou?" passou para dentro da busca e do menu Mais.
+- **Busca sem resultado tem saída:** sugestões de buscas que funcionam. Sem internet, a busca avisa e não oferece a IA.
+- **Menu Mais organizado:** três grupos (No mapa, Meu progresso, Ajuda e site) e nomes que dizem o que fazem.
+  "Segunda tela" agora se chama **Tela sempre acesa**.
+- **Primeira visita mais curta:** o passo a passo tem 5 passos e só abre se você pedir, no "Primeira vez? Como usar (1 min)".
+- **Ficha mais limpa no celular:** título em até 2 linhas, fundo mais fechado para ler melhor sobre o mapa, e o
+  "Peguei" fica em ciano quando está feito.
+- **Mais legível:** textos apagados mais claros, botões principais com texto escuro, chips de filtro sem desfoque
+  (mais leves no celular), nomes de cidades e bairros na fonte do site, nome do condado por cima dos grupos de pins.
+- **Teclado:** o Tab começa pela busca, as janelas prendem o foco e devolvem para onde você estava, e a tecla **F**
+  marca ou desmarca o ponto aberto.
+- **Guia e privacidade** agora com as letras do O Corre.
+- Nada saiu: tudo o que existia continua no mapa, só mudou de lugar ou de nome.
+
+---
+
 ## 3.37.2 — 06/12/2026 · A checagem volta a passar
 
 - **Correção (só para quem cuida do site):** a checagem automática "Verificar o projeto" falhava em todo envio desde a

@@ -29,10 +29,11 @@ export const ATALHOS_TECLADO: [string, string][] = [
   ['Esc', 'Fechar a ficha, o painel ou a janela; cancelar o marcador'],
   ['?', 'Abrir esta ajuda'],
   ['N', 'Com uma ficha aberta: ir para o próximo que falta do mesmo tipo'],
+  ['F', 'Com uma ficha aberta: marcar ou desmarcar como feito'],
   ['Duplo clique', 'Aproximar no ponto'],
   ['Roda do mouse', 'Zoom'],
   ['Arrastar', 'Mover o mapa'],
-  ['Pinça', 'Zoom no celular'],
+  ['Pinça', 'Zoom no celular (ou os botões + e −, no canto de baixo)'],
 ];
 
 /** O que tem em cada família de pin (a cor e o formato vêm de dados/familias.ts). */
@@ -125,8 +126,8 @@ export const SECOES_AJUDA: SecaoAjuda[] = [
         lista: [
           ['No topo', 'a busca, o **Salvar** (a nuvem) e o anel de progresso.'],
           ['Logo abaixo', 'os chips das famílias (Grana, Coleção, Veículos…): um toque liga ou desliga a família inteira. O último chip, **Filtros**, traz o condado, só com foto e esconder o que já fez.'],
-          ['À direita', 'o botão de **estilo do mapa**.'],
-          ['Embaixo', 'a barra com **Camadas** (o painel completo, com os tipos de cada família), **Veículos, Coleção, Segredos, Roubos** e **Mais** (onde ficam as ferramentas).'],
+          ['À direita', 'o botão de **estilo do mapa** e, embaixo, o zoom (+, − e Leonida inteira), que dá para usar com uma mão.'],
+          ['Embaixo', 'a barra com **Camadas** (o painel completo, com os tipos de cada família), **Veículos, Coleção, Segredos, Roubos** e **Mais**, com as ferramentas em três grupos: No mapa, Meu progresso e Ajuda e site.'],
         ],
         texto: 'A ficha de um ponto abre baixa, só com o nome e o botão principal, para o mapa continuar à vista. Toque no nome ou arraste a alça para cima para ver tudo; arraste para baixo para baixar ou fechar.',
         busca: 'celular telefone mobile android iphone barra de baixo',
@@ -202,6 +203,7 @@ export const SECOES_AJUDA: SecaoAjuda[] = [
           ['Esconder o que já fiz', 'tira do mapa os pontos que você já marcou.'],
           ['Mais filtros', 'só um condado, só pins com foto real do lugar e só itens da Ultimate Edition.'],
           ['Todas as camadas, uma a uma', 'a lista completa, com a estrela de **Meus atalhos** e as ferramentas do editor.'],
+          ['Voltar ao que eu tinha', 'abrir Roubos, Coleção ou Easter eggs deixa no mapa só aquilo; o botão **Voltar ao que eu tinha** devolve as camadas que você tinha ligado.'],
         ],
         busca: 'filtro filtrar mostrar esconder ligar desligar camada',
       },
@@ -350,7 +352,7 @@ export const SECOES_AJUDA: SecaoAjuda[] = [
       },
       {
         id: 'arquivo', titulo: 'Exportar ou importar em arquivo',
-        texto: 'Em Ferramentas › **Exportar ou importar progresso**, baixe um arquivo com tudo o que você marcou (e as suas notas) ou abra um arquivo salvo antes. Bom para guardar uma cópia.',
+        texto: 'Em Ferramentas (no celular, em Mais) › **Salvar em arquivo**, baixe um arquivo com tudo o que você marcou (e as suas notas) ou abra um arquivo salvo antes. Antes de abrir, o mapa mostra quantos achados o arquivo tem e pergunta se soma aos seus ou substitui; o aviso tem **Desfazer**.',
         busca: 'backup copia arquivo json exportar importar',
       },
     ],
@@ -440,13 +442,13 @@ export const SECOES_AJUDA: SecaoAjuda[] = [
           ['Explorar por fotos', 'as fotos do jogo dos lugares e veículos.'],
           ['Monte o visual', 'todos os cortes, barbas, maquiagens e tatuagens das revistas de estilo, do Jason e da Lucia.'],
           ['Criar marcador pessoal', 'um pin só seu, com nome, cor e nota (no computador).'],
-          ['Segunda tela', 'deixa a tela acesa e os pins maiores, para usar ao lado da TV.'],
+          ['Tela sempre acesa', 'a tela não apaga e os pins ficam maiores, para deixar o celular ao lado do jogo.'],
           ['Esconder os pins', 'mostra só o mapa, sem nenhum pin (no computador).'],
-          ['Exportar ou importar progresso', 'o seu progresso em arquivo.'],
+          ['Salvar em arquivo', 'o seu progresso em arquivo, para guardar uma cópia ou levar a outro navegador.'],
           ['Como usar o mapa', 'o passo a passo que aponta cada parte da tela.'],
           ['O que mudou no site', 'as novidades de cada versão.'],
         ],
-        busca: 'ferramentas mais menu',
+        busca: 'ferramentas mais menu segunda tela tela acesa',
       },
       {
         id: 'rota', titulo: 'Como uso a rota de coleta?',

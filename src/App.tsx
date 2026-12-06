@@ -4176,29 +4176,15 @@ function Popover({ ancora, onClose, label, children, lado = 'baixo', largura = 3
     <div ref={ref} role="dialog" aria-label={label} data-popover={label} className="vidro thin-scroll fixed z-[55] max-h-[70vh] overflow-y-auto rounded-2xl p-3"
       style={{ ...pos, width: `min(${largura}px, calc(100vw - 16px))`, background: 'rgba(13,15,32,.96)' }}>{children}</div>, document.body);
 }
-function ChipGrupo({ g, hiddenSubs, visiveis, onGrupo, mini }: { g: GrupoFiltro; hiddenSubs: Set<SubcategoryId>; visiveis: SubcategoryId[]; onGrupo(g: GrupoFiltro, somar: boolean): void; mini?: boolean }) {
-  const subs = g.subs.filter(subTemConteudo);
-  if (!subs.length) return null;
-  const on = subs.filter(s => !hiddenSubs.has(s)).length, n = subs.reduce((t, s) => t + PINS_POR_SUB_N(s), 0);
-  const so = on === subs.length && visiveis.length === subs.length; // só este grupo no mapa
-  return (
-    <button className={cx('chip', FOCUS, mini && 'w-full')} aria-pressed={on === subs.length} data-so={so || undefined} data-parcial={(on > 0 && on < subs.length) || undefined} data-grupo={g.id}
-      style={{ '--c': g.cor } as CSSProperties} onClick={e => onGrupo(g, e.shiftKey || e.ctrlKey || e.metaKey)}
-      title={so ? 'Tocar de novo limpa o mapa' : `Mostrar só ${g.label} (${n} no mapa). Shift ou Ctrl + clique soma ao que já está.`}>
-      <span className="chip-ico"><IconeTipo tipo={g.tipo} size={16} /></span><span className={cx(mini && 'flex-1 text-left')}>{g.label}</span><span className="n">{n}</span>
-    </button>
-  );
-}
 function BarraFiltros(p: BarraFiltrosProps) {
   const { hiddenSubs } = p;
-  const [aberto, setAberto] = useState<null | 'mais' | 'filtros'>(null);
-  const maisRef = useRef<HTMLButtonElement>(null), filtrosBtn = useRef<HTMLButtonElement>(null);
+  const [aberto, setAberto] = useState<null | 'filtros'>(null);
+  const filtrosBtn = useRef<HTMLButtonElement>(null);
   const fechar = useCallback(() => setAberto(null), []);
   const visiveis = ALL_SUBS.filter(s => !hiddenSubs.has(s) && subTemConteudo(s));
   const imp = IMPORTANTES.filter(subTemConteudo);
   const impOn = visiveis.length === imp.length && imp.every(s => !hiddenSubs.has(s));
   const tudoOn = ALL_SUBS.every(s => !hiddenSubs.has(s));
-  const maisAtivo = GRUPOS_MAIS.find(g => p.grupoAtivo?.id === g.id);
   const nFiltros = Number(p.region !== 'todas') + Number(p.soComFoto) + Number(p.soUltimate) + Number(p.status === 'faltam');
   const sep = <span aria-hidden="true" className="mx-0.5 my-2 w-px flex-none bg-white/15" />;
   const contaFoto = markersData.filter(m => m.midia?.length).length, contaUE = markersData.filter(m => /ultimate/i.test(m.requirements?.notes ?? '')).length;
@@ -4239,15 +4225,6 @@ function BarraFiltros(p: BarraFiltrosProps) {
         </FaixaRolavel>
       )}
 
-      {aberto === 'mais' && (
-        <Popover ancora={maisRef.current} onClose={fechar} label="Mais camadas">
-          <p className="m-0 mb-2 text-[12px] font-bold uppercase tracking-[.08em] text-[#ABA9CD]">Mais para ver no mapa</p>
-          <div className="grid gap-1.5">
-            {GRUPOS_MAIS.map(g => <ChipGrupo key={g.id} g={g} hiddenSubs={hiddenSubs} visiveis={visiveis} mini onGrupo={(x, somar) => { p.onGrupo(x, somar); fechar(); }} />)}
-          </div>
-          <p className="m-0 mt-2.5 text-[12px] leading-snug text-[#ABA9CD]">Pontos para consultar: não contam para os 100%. Todas as camadas, uma a uma, ficam no painel Camadas.</p>
-        </Popover>
-      )}
       {aberto === 'filtros' && (
         <Popover ancora={filtrosBtn.current} onClose={fechar} label="Filtros">
           <p className="m-0 mb-1.5 text-[12px] font-bold uppercase tracking-[.08em] text-[#ABA9CD]">Condado</p>
@@ -6236,7 +6213,7 @@ function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, 
           </div>
           <div className="flex gap-2 border-t border-white/10 bg-[#070913]/45 px-4 py-3">
             {/* 3.38: feito = botão cheio em ciano (a cor de "feito" do mapa) com o ✓ que pulsa uma vez; tocar de novo desmarca (o aviso tem Refazer) */}
-            <button ref={doneBtn} onClick={onToggleDone} aria-pressed={done} data-acao="visitado" title={done ? 'Toque para desmarcar' : undefined}
+            <button ref={doneBtn} onClick={onToggleDone} aria-pressed={done} data-acao="visitado" title={done ? 'Toque para desmarcar (atalho F)' : 'Marcar como feito (atalho F)'}
               aria-label={done ? `${verbo}: feito. Tocar desmarca` : undefined}
               className={cx('flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl px-2 text-[15px] font-extrabold transition', FOCUS,
                 done ? 'bg-[#00F0FF] text-[#070913] hover:brightness-95' : 'bg-[#F4F2FF] text-[#0B0B18] hover:brightness-95')}>
@@ -8106,10 +8083,11 @@ export default function App() {
       if (e.key === '/') { e.preventDefault(); searchRef.current?.focus(); }
       else if (e.key === '?') { e.preventDefault(); abrirAjuda(); }
       else if ((e.key === 'n' || e.key === 'N') && selectedRef.current && proximoRef.current) { e.preventDefault(); openMarker(proximoRef.current.id); }
+      else if ((e.key === 'f' || e.key === 'F') && selectedRef.current) { e.preventDefault(); toggleDone(selectedRef.current); } // 3.38: F marca/desmarca o ponto aberto
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [modal, customEdit, reportFor, editorTarget, dicaPara, moving, closeDrawer, isMobile, sidebarOpen, ferramenta, toque, openMarker]);
+  }, [modal, customEdit, reportFor, editorTarget, dicaPara, moving, closeDrawer, isMobile, sidebarOpen, ferramenta, toque, openMarker, toggleDone]);
 
   const selected = findMarker(selectedId) ?? null;
   // ficha: o que falta perto daqui e o próximo da mesma camada (botão Próximo e atalho N)
