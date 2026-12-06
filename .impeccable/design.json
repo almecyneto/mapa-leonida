@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T04:30:00Z",
+  "title": "Design System: O Corre",
+  "extensions": {
+    "shadows": [
+      {"name": "vidro", "value": "inset 0 1px 0 rgba(255,255,255,.13),0 18px 50px rgba(0,0,0,.45)", "purpose": "Painéis sobre o mapa."},
+      {"name": "chip", "value": "inset 0 1px 0 rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.35)", "purpose": "Chips da barra de filtros."}
+    ],
+    "breakpoints": [{"name": "celular", "value": "767px"}]
+  },
+  "components": [
+    {"name": "Chip", "kind": "chip", "refersTo": "chip", "description": "Filtro da barra de filtros.",
+     "html": "<button class=\"ds-chip\" aria-pressed=\"false\"><span class=\"ds-ico\"></span>Coleção <b>12</b></button><button class=\"ds-chip\" aria-pressed=\"true\"><span class=\"ds-ico\"></span>Roubos <b>40</b></button>",
+     "css": ".ds-chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 6px;border-radius:999px;font:700 14px 'Plus Jakarta Sans',system-ui;color:#C4C2E0;background:rgba(13,15,32,.7);border:1px solid rgba(255,255,255,.1);margin:4px}.ds-chip .ds-ico{width:28px;height:28px;border-radius:999px;background:#FFB84D}.ds-chip[aria-pressed=true]{background:#FFB84D;color:#0B0B18;border-color:#FFB84D}.ds-chip[aria-pressed=true] .ds-ico{background:rgba(11,11,24,.16)}.ds-chip:focus-visible{outline:2px solid #00F0FF;outline-offset:2px}"}
+  ],
+  "narrative": {"northStar": "Sunset Noir", "overview": "Vice City à noite: fundo quase preto azulado com o pôr do sol em coral, magenta e dourado e detalhes em ciano neon. O mapa é o protagonista; a interface é HUD flutuante em vidro escuro.",
+    "keyCharacteristics": ["Mapa em tela cheia, HUD flutuante", "Vidro escuro com desfoque", "Cor por categoria de pin; ciano para estado", "Pílulas para chips"],
+    "rules": [{"name": "The Pin Owns Its Color Rule", "body": "A cor de cada pin e de cada chip vem da categoria; a interface não reaproveita essas cores para outra coisa.", "section": "colors"}],
+    "dos": ["Do usar .vidro em todo painel que fica sobre o mapa.", "Do usar o contorno ciano de foco (FOCUS) em todo controle.", "Do dar à cor da categoria só o papel de identificar a categoria."],
+    "donts": ["Don't usar o logo oficial do GTA VI nem imitá-lo.", "Don't colocar animação pesada sobre o mapa; toda animação precisa de alternativa em prefers-reduced-motion."]}
+}
