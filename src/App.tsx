@@ -7466,7 +7466,8 @@ export default function App() {
   useEffect(() => {
     if (DATASET_SOURCE === 'editor' || tourEstado()) return;
     if (location.hash.slice(1)) return; // veio por um link direto de um ponto: não atrapalha
-    const t = setTimeout(() => { if (PRIMEIRA_VISITA) setTour(true); else setConviteTour(true); }, 1200);
+    // 3.38: na primeira visita o convite do mapa vazio já oferece o passo a passo (não abre por cima dele); quem já usava recebe o convite
+    const t = setTimeout(() => { if (!PRIMEIRA_VISITA) setConviteTour(true); }, 1200);
     return () => clearTimeout(t);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // rota pelas ruas (3.19): carrega o grafo na primeira rota e refaz o desenho quando a rota ou a opção mudam
@@ -8198,7 +8199,7 @@ export default function App() {
           empty={!modoNovos && (pinsHidden || mapaVazio || (visibleMarkers.length === 0 && algumaLigada)) && !placing && !editor && !toque && (
             // centralizado no espaço livre entre os filtros e o dock; em tela baixa, encolhe e rola por dentro
             <div className="pointer-events-none absolute inset-x-0 z-10 flex items-center justify-center px-3"
-              style={isMobile ? { top: hud.filtros + 8, bottom: DOCK_BAIXO + 8 } : { top: hud.filtros + 8, bottom: 24, paddingLeft: esquerda, paddingRight: direita }}>
+              style={isMobile ? { top: hud.filtros + 8, bottom: DOCK_BAIXO + 8, paddingLeft: 8, paddingRight: 60 } : { top: hud.filtros + 8, bottom: 24, paddingLeft: esquerda, paddingRight: direita }}>
             <div data-ui data-convite={mapaVazio || undefined} className={cx('sem-barra pointer-events-auto relative flex max-h-full w-[min(420px,100%)] flex-col items-center gap-3 overflow-y-auto rounded-[22px] px-6 py-6 text-center [@media(max-height:700px)]:gap-2 [@media(max-height:700px)]:py-4', PANEL)}>
               {pinsHidden ? <>
                 <b>Todos os pins estão ocultos.</b>
@@ -8214,6 +8215,12 @@ export default function App() {
                   <button className={cx(navBtn, 'h-12 w-full justify-center')} onClick={mostrarTudo} data-convite-acao="tudo"><Layers size={17} className="text-[#00F0FF]" />Mostrar tudo</button>
                   <button className={cx('h-10 w-full rounded-xl text-sm font-semibold text-[#C4C2E0] underline-offset-4 hover:text-[#F4F2FF] hover:underline', FOCUS)} onClick={() => setConvite(false)} data-convite-acao="so-mapa">Só o mapa, sem nenhum pin</button>
                 </div>
+                {!tourEstado() || tourEstado() === 'oferecido' ? (
+                  <button onClick={() => { marcarTour('oferecido'); abrirTour(); }} data-convite-acao="tour"
+                    className={cx('-mt-1 inline-flex h-11 items-center gap-2 rounded-xl px-3 text-[13.5px] font-bold text-[#FFD84D] underline-offset-4 hover:underline', FOCUS)}>
+                    <Lightbulb size={16} />Primeira vez? Como usar (1 min)
+                  </button>
+                ) : null}
                 <Apoio onPix={copiarPix} onQr={() => setModal('pix')} />
               </> : <>
                 <b>Nenhuma marcação com esses filtros.</b>

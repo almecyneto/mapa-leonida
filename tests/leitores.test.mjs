@@ -1350,12 +1350,14 @@ test('fotos (3.21): galeria, prédios sem nome com foto e fotos dos veículos qu
   assert.ok(!/,rl\.jpg/.test(app), 'foto da vida real do gtadb continua de fora');
 });
 
-test('passo a passo do primeiro acesso (3.22): abre sozinho na primeira visita, cada passo com o seu destaque', async () => {
+test('passo a passo do primeiro acesso (3.22, 3.38): oferecido no convite da primeira visita, cada passo com o seu destaque', async () => {
   const jan = readFileSync(new URL('../src/telas/janelas.tsx', import.meta.url), 'utf8');
   assert.match(jan, /export function TourPrimeiroAcesso/);
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.match(app, /const TOUR_KEY = 'o-corre:tour:v1'/);
-  assert.match(app, /if \(PRIMEIRA_VISITA\) setTour\(true\); else setConviteTour\(true\);/, 'primeira visita: abre; quem já usava: convite');
+  // 3.38: o passo a passo não abre mais por cima do convite: na 1ª visita o convite do mapa vazio oferece; quem já usava recebe o convite
+  assert.match(app, /if \(!PRIMEIRA_VISITA\) setConviteTour\(true\);/, 'quem já usava: convite');
+  assert.match(app, /data-convite-acao="tour"/, 'primeira visita: o convite do mapa vazio oferece o passo a passo');
   assert.match(app, /if \(location\.hash\.slice\(1\)\) return;/, 'link direto de um ponto não abre o passo a passo');
   assert.match(app, /onTour=\{abrirTour\}/, 'dá para rever pela Ajuda');
   // todo alvo dos passos existe na tela (o atributo ou o rótulo está no App)

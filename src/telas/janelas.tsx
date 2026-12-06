@@ -1065,15 +1065,12 @@ export function FotosModal({ completed, onClose, onOpen }: { completed: Set<stri
 /** Um passo: o que destacar (seletor; no celular pode ser outro) e o que dizer. Sem alvo na tela, o cartão fica no meio. */
 export interface PassoTour { id: string; titulo: string; texto: string; alvo?: string; alvoCelular?: string }
 export const PASSOS_TOUR: PassoTour[] = [
-  { id: 'inicio', titulo: 'Bem-vindo!', texto: 'Este é O Corre, o mapa 100% do GTA VI, de graça e em português. Em um minuto você aprende o básico: são só alguns passos.' },
-  { id: 'busca', titulo: 'Busque qualquer coisa', alvo: '[data-tour="busca"]', texto: 'Um lugar, um colecionável, um carro. Vale apelido e até erro de digitação: “ovni”, “cofre”, “posto port gellhorn”.' },
-  { id: 'filtros', titulo: 'Escolha o que aparece', alvo: '[data-painel-familias]', alvoCelular: '[data-faixa="filtros"]', texto: 'O mapa começa limpo, de propósito. Ligue “Importantes”, uma família inteira (Grana, Coleção, Veículos…) ou só um tipo, como Cartas ou Cofres. A cor e o formato do pin dizem a família.' },
-  { id: 'pin', titulo: 'Toque num pin', texto: 'A ficha mostra só o que importa daquele tipo: o código do cofre, quanto rende o roubo, o passo a passo do easter egg. O botão do rodapé marca o achado (Peguei, Já roubei, Já fiz…) e conta para os seus 100%.' },
-  { id: 'progresso', titulo: 'Seu progresso', alvo: '[data-progresso]', texto: 'Aqui fica quanto falta para os 100%. Toque para ver categoria por categoria.' },
-  { id: 'listas', titulo: 'Listas prontas', alvo: 'nav[aria-label="Partes do mapa"]', alvoCelular: '[data-barra-celular]', texto: 'Veículos, Colecionáveis, Easter eggs e Roubos, com tudo organizado. Em “Novidades” fica o que entrou no mapa desde a sua última visita.' },
-  { id: 'ferramentas', titulo: 'Ferramentas', alvo: '[data-ferramentas]', alvoCelular: '[data-dock="mais"]', texto: 'Rota de coleta pelas ruas, “Estou aqui” (o que falta perto de você), explorar por fotos, comparar com um amigo e mais.' },
-  { id: 'salvar', titulo: 'Não perca o progresso', alvo: '[data-botao-codigo]', texto: 'Tudo fica salvo neste aparelho. Para usar no celular e no computador, toque em “Salvar” e crie um código: sem cadastro e sem e-mail.' },
-  { id: 'fim', titulo: 'Pronto!', texto: 'Ficou alguma dúvida? Em “Ajuda” (o “?”) está o guia completo de como o mapa funciona, com busca, e dá para rever este passo a passo quando quiser.' },
+  // 3.38: 5 passos em vez de 9, e o passo a passo só abre quando a pessoa pede (no convite do mapa vazio ou na Ajuda)
+  { id: 'busca', titulo: 'Comece pela busca', alvo: '[data-tour="busca"]', texto: 'Um lugar, um colecionável, um carro. Vale apelido e até erro de digitação: “ovni”, “cofre”, “porsche”, “cabelo platinado”.' },
+  { id: 'filtros', titulo: 'Escolha o que aparece', alvo: '[data-painel-familias]', alvoCelular: '[data-faixa="filtros"]', texto: 'O mapa começa limpo, de propósito. Ligue “Importantes”, uma família inteira (Grana, Coleção, Veículos…) ou só um tipo. A cor e o formato do pin dizem a família.' },
+  { id: 'pin', titulo: 'Toque num pin', texto: 'A ficha mostra o que importa daquele ponto: o código do cofre, quanto rende o roubo, o passo a passo do easter egg. O botão grande embaixo marca o achado (Peguei, Já roubei, Já fiz…) e conta para os seus 100%.' },
+  { id: 'listas', titulo: 'Listas e ferramentas', alvo: 'nav[aria-label="Partes do mapa"]', alvoCelular: '[data-barra-celular]', texto: 'Veículos, Colecionáveis, Easter eggs e Roubos já organizados. Em “Mais” (no celular) ou “Ferramentas” (no PC): rota de coleta, Estou aqui, Tela sempre acesa e mais.' },
+  { id: 'salvar', titulo: 'Não perca o progresso', alvo: '[data-botao-codigo]', texto: 'Tudo fica salvo neste aparelho. Para abrir no celular e no computador, toque em “Salvar” e crie um código: sem cadastro e sem e-mail. Dúvidas? O “?” tem o guia completo.' },
 ];
 
 export function TourPrimeiroAcesso({ passos = PASSOS_TOUR, isMobile, onFim, onImportantes }: {
