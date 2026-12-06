@@ -13,7 +13,7 @@ export { OndeEstouModal } from './onde-estou';
 import { diaCurto, mudancasValidas, pinsNa } from '../mudancas.js';
 import type { Mudancas } from '../mudancas.js';
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { LuArrowDown as ArrowDown, LuArrowUp as ArrowUp, LuCheck as Check, LuChevronDown as ChevronDown, LuChevronRight as ChevronRight, LuLightbulb as Lightbulb, LuCircleHelp as CircleHelp, LuCloud as Cloud, LuCloudOff as CloudOff, LuCopy as Copy, LuDownload as Download, LuExternalLink as ExternalLink, LuFileJson as FileJson, LuImage as ImageIcon, LuImagePlus as ImagePlus, LuImageUp as ImageUp, LuKeyboard as Keyboard, LuKeyRound as KeyRound, LuLink as LinkIcon, LuListChecks as ListChecks, LuListTree as ListTree, LuMap as MapIcon, LuMegaphone as Megaphone, LuQrCode as QrCode, LuRefreshCw as RefreshCw, LuRotateCcw as RotateCcw, LuShare2 as Share2, LuSmartphone as Smartphone, LuTrash2 as Trash2, LuTriangleAlert as TriangleAlert, LuUpload as Upload, LuX as X } from 'react-icons/lu';
+import { LuArrowDown as ArrowDown, LuArrowUp as ArrowUp, LuCheck as Check, LuChevronDown as ChevronDown, LuChevronRight as ChevronRight, LuLightbulb as Lightbulb, LuCircleHelp as CircleHelp, LuCloud as Cloud, LuCloudOff as CloudOff, LuCopy as Copy, LuDownload as Download, LuExternalLink as ExternalLink, LuFileJson as FileJson, LuImage as ImageIcon, LuImagePlus as ImagePlus, LuImageUp as ImageUp, LuKeyboard as Keyboard, LuKeyRound as KeyRound, LuLink as LinkIcon, LuListChecks as ListChecks, LuListTree as ListTree, LuMap as MapIcon, LuMegaphone as Megaphone, LuPlus as Plus, LuQrCode as QrCode, LuRefreshCw as RefreshCw, LuRotateCcw as RotateCcw, LuShare2 as Share2, LuSmartphone as Smartphone, LuTrash2 as Trash2, LuTriangleAlert as TriangleAlert, LuUpload as Upload, LuX as X } from 'react-icons/lu';
 import { bairroDe, imgSrc, veiculosData } from '../App';
 import { ALL_SUBS, Apoio, BaseImage, CATEGORIES, CATEGORY, CHARACTER_LABEL, CLASSE_SUB, CUSTOM_COLORS, CodigoApi, CategoryId, Character, ContaResumo, ConviteConta, Coords, LIMITE_DICA, CustomMarker, DADOS_EM, DATASET_SOURCE, DownloadsApi, FICHAS, FIELD, FOCUS, FONTES, FichaRascunho, Foto, FotosLocaisSection, ICON_BTN, KEYS, LOCAL_IMG, Legenda, MARKER, MESCLA, MODAL_BTN, MODAL_H4, MODAL_TA, MapMarker, Midia, Modal, Novidade, OCULTOS, PIX_COPIA_E_COLA, PIX_QR, PRIMARY, ProgressBar, REGION, REGIONS, REPORT_ENDPOINT, REPORT_TYPES, REWARD_LABEL, RegionId, Requirements, Reward, SELECT, SMALL_BTN, SUB, SubcategoryId, TextoMd, VEICULO, VEIC_SOURCE, WEATHER_LABEL, Weather, blob, cat, clamp, classeIndex, compartilharProgresso, contaNoProgresso, copiarTexto, cx, dataCurta, downloadText, fichaCampos, fichaParaRascunho, hoje, juntar, markersData, norm, novidadesValidas, numBR, onde, pendentesData, pl, prepararFoto, progressoDe, rascunhoParaFicha, regionAt, safeImageSrc, saveLocalImage, slugify, StatusCodigo } from '../App';
 
@@ -84,10 +84,15 @@ export function ProgressModal({ completed, onClose, onOpen, conta, toast }: { co
 
 declare global { interface Window { claude?: { use(name: string): Promise<unknown> } } }
 
-export function SaveModal({ exportText, completedCount, onImport, onReset, onClose, toast, downloads, conta }: {
-  exportText: string; completedCount: number; onImport(text: string): void; onReset(): void; onClose(): void; toast(msg: string): void; downloads: DownloadsApi | null; conta?: ContaResumo;
+export function SaveModal({ exportText, completedCount, onImport, onAnalisar, onReset, onClose, toast, downloads, conta }: {
+  exportText: string; completedCount: number; onImport(text: string, modo: 'somar' | 'substituir'): void;
+  /** 3.38: lê sem aplicar, para mostrar a prévia antes de importar */
+  onAnalisar(text: string): { achados: number; noMapa: number; atuais: number } | { erro: string };
+  onReset(): void; onClose(): void; toast(msg: string): void; downloads: DownloadsApi | null; conta?: ContaResumo;
 }) {
   const [importText, setImportText] = useState('');
+  const [previa, setPrevia] = useState<{ achados: number; noMapa: number; atuais: number } | { erro: string } | null>(null);
+  const analisar = (t: string) => setPrevia(t.trim() ? onAnalisar(t) : null);
   const [armed, setArmed] = useState(false);
   const exportRef = useRef<HTMLTextAreaElement>(null);
   const standalone = (() => { try { return window.top === window.self; } catch { return false; } })();
@@ -99,7 +104,7 @@ export function SaveModal({ exportText, completedCount, onImport, onReset, onClo
   };
   const download = () => downloadText(downloads, `gta6-leonida-save-${new Date().toISOString().slice(0, 10)}.json`, exportText, toast);
   return (
-    <Modal title="Progresso salvo (JSON)" onClose={onClose}>
+    <Modal title="Salvar em arquivo" onClose={onClose}>
       <section className="px-5 pb-4 pt-3">
         <ConviteConta conta={conta} className="mb-4" />
         <h4 className={MODAL_H4}>Exportar</h4>
@@ -112,16 +117,27 @@ export function SaveModal({ exportText, completedCount, onImport, onReset, onClo
       </section>
       <section className="border-t border-[#272B4D] px-5 py-4">
         <h4 className={MODAL_H4}>Importar</h4>
-        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]">Cole o progresso exportado ou escolha o arquivo. Os achados atuais são substituídos; arquivos antigos (só achados) também funcionam.</p>
-        <textarea value={importText} onChange={e => setImportText(e.target.value)} placeholder='{ "completed": ["vc-mis-001", "gr-vei-003"] }' className={MODAL_TA} aria-label="Progresso para importar" />
+        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]">Cole o progresso que você copiou ou escolha o arquivo. Antes de aplicar, você vê quantos achados tem e escolhe se soma aos seus ou substitui.</p>
+        <textarea value={importText} onChange={e => { setImportText(e.target.value); analisar(e.target.value); }} placeholder="Cole aqui o progresso copiado" className={MODAL_TA} aria-label="Progresso para importar" />
         <div className="mt-2.5 flex flex-wrap gap-2">
-          <label className={cx(MODAL_BTN, 'relative cursor-pointer')}>
+          <label className={cx(MODAL_BTN, 'relative cursor-pointer focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#00F0FF]')}>
             <Upload size={17} />Escolher arquivo
             <input type="file" accept=".json,application/json" className="absolute inset-0 cursor-pointer opacity-0"
-              onChange={e => { const f = e.target.files?.[0]; if (f) f.text().then(t => { setImportText(t); onImport(t); }, () => toast('Não foi possível ler o arquivo')); e.target.value = ''; }} />
+              onChange={e => { const f = e.target.files?.[0]; if (f) f.text().then(t => { setImportText(t); analisar(t); }, () => toast('Não foi possível ler o arquivo')); e.target.value = ''; }} />
           </label>
-          <button className={MODAL_BTN} onClick={() => onImport(importText)}><FileJson size={17} />Importar</button>
         </div>
+        {previa && ('erro' in previa
+          ? <p className="m-0 mt-3 rounded-xl border border-[#FFD84D]/40 bg-[#FFD84D]/[.08] px-3 py-2.5 text-[14px] text-[#F4F2FF]" role="status" data-import-erro>{previa.erro}</p>
+          : (
+            <div className="mt-3 rounded-xl border border-white/10 bg-white/[.03] p-3" role="status" data-import-previa>
+              <p className="m-0 text-[14px] text-[#F4F2FF]">Este progresso tem <b>{previa.achados.toLocaleString('pt-BR')} achados</b>{previa.noMapa < previa.achados ? ` (${previa.noMapa.toLocaleString('pt-BR')} no mapa de hoje)` : ''}. Você tem <b>{previa.atuais.toLocaleString('pt-BR')}</b> agora.</p>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                <button className={cx(MODAL_BTN, 'border-[#00F0FF]/60 bg-[#00F0FF]/10')} onClick={() => { onImport(importText, 'somar'); setPrevia(null); setImportText(''); }} data-import-somar><Plus size={17} />Somar aos meus</button>
+                <button className={MODAL_BTN} onClick={() => { onImport(importText, 'substituir'); setPrevia(null); setImportText(''); }} data-import-substituir><FileJson size={17} />Substituir os meus</button>
+              </div>
+              <p className="m-0 mt-2 text-[12.5px] text-[#C4C2E0]">Se não gostar do resultado, toque em Desfazer no aviso que aparece.</p>
+            </div>
+          ))}
       </section>
       <section className="border-t border-[#272B4D] px-5 pb-5 pt-4">
         <h4 className={MODAL_H4}>Zerar progresso</h4>

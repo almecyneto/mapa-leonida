@@ -1605,6 +1605,7 @@ const WORLD = (() => {
    6. ESTILOS DO MAPA E DOS PINS (camadas via variáveis CSS)
    ========================================================================= */
 const GLOBAL_CSS = `
+:root{--sa-t:env(safe-area-inset-top,0px);--sa-b:env(safe-area-inset-bottom,0px);--sa-l:env(safe-area-inset-left,0px);--sa-r:env(safe-area-inset-right,0px)}
 .ff-display{font-family:'Bebas Neue',Anton,Oswald,Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:.04em}
 .ff-body{font-family:'Plus Jakarta Sans',Inter,Montserrat,system-ui,-apple-system,'Segoe UI',sans-serif}
 .vidro{background:rgba(13,15,32,.66);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 18px 50px rgba(0,0,0,.45)}
@@ -2816,6 +2817,19 @@ export function rotuloVisual(m: MapMarker): string {
   if (!v) return '';
   return `Libera ${TIPOS_VISUAL[v.tipo].nome.toLowerCase()}${v.personagem ? ` · ${PERSONAGENS_VISUAL[v.personagem]}` : v.tipo === 'tatuagem' ? '' : ' · a fonte não diz de quem'}`;
 }
+/** 3.38: exemplos de busca quando nada bate (palavras que existem no mapa). */
+const mesmoConjunto = <T,>(a: Set<T>, b: Set<T>) => a.size === b.size && [...a].every(x => b.has(x));
+const BUSCAS_EXEMPLO = ['cofre', 'easter egg', 'carro raro', 'cabelo', 'meteorito'];
+/** 3.38: o navegador está com internet? (para não oferecer a IA sem conexão) */
+export function useOnline() {
+  const [on, setOn] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine !== false));
+  useEffect(() => {
+    const sim = () => setOn(true), nao = () => setOn(false);
+    window.addEventListener('online', sim); window.addEventListener('offline', nao);
+    return () => { window.removeEventListener('online', sim); window.removeEventListener('offline', nao); };
+  }, []);
+  return on;
+}
 interface SearchBoxProps {
   query: string; setQuery(q: string): void; onPick(hit: SearchHit): void; completed: Set<string>;
   customMarkers: CustomMarker[]; inputRef: RefObject<HTMLInputElement | null>; isMobile: boolean; dataVersion: number;
@@ -2973,6 +2987,7 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
   const [ia, setIa] = useState<RespostaIa | null>(null);
   useEffect(() => { let vivo = true; statusIa().then(v => { if (vivo) { setIaOn(v.provedor); setFotoOn(v.foto); } }); return () => { vivo = false; }; }, []);
   const comFoto = fotoOn && !!onFoto;
+  const online = useOnline();
   useEffect(() => { if (ia && ia.q !== query) setIa(null); }, [query]); // eslint-disable-line react-hooks/exhaustive-deps
   const perguntar = () => {
     const pergunta = query.trim();
@@ -2980,7 +2995,7 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
     setIa({ q: query, estado: 'pensando' });
     perguntarIa(pergunta)
       .then(r => setIa(atual => (atual?.q === query ? { q: query, estado: 'pronto', ...r } : atual)))
-      .catch((e: Error) => setIa(atual => (atual?.q === query ? { q: query, estado: 'erro', erro: ERRO_IA[e.message] ?? 'A IA não respondeu agora. Tente de novo daqui a pouco.' } : atual)));
+      .catch((e: Error) => setIa(atual => (atual?.q === query ? { q: query, estado: 'erro', erro: ERRO_IA[e.message] ?? (navigator.onLine === false ? 'Sem internet agora. A busca normal continua funcionando; pergunte à IA quando a conexão voltar.' : 'A IA não respondeu agora. Tente de novo daqui a pouco; a busca normal continua funcionando.') } : atual)));
   };
   const iaAchou = useMemo<{ hits: SearchHit[]; pontos: MapMarker[]; busca: string }>(() => {
     if (ia?.estado !== 'pronto' || !ia.buscas?.length) return { hits: [], pontos: [], busca: '' };
@@ -3144,7 +3159,19 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
               {semPersonagem && ehVisual ? ': a fonte não diz de quem é este estilo.' : semCor ? ': o catálogo não guarda a cor dos veículos.' : '.'}
             </p>
           ) : null}
-          {!comIa && results.length === 0 && <p className="m-0 p-3.5 text-[#C4C2E0]">Nada encontrado para “{query.trim()}”.</p>}
+          {!comIa && results.length === 0 && (
+            // 3.38: busca sem resultado com saída: o que tentar em vez de um beco sem saída
+            <div className="px-3 pb-2 pt-3" data-busca-vazia>
+              <p className="m-0 text-[14.5px] text-[#F4F2FF]">Nada encontrado para “{query.trim()}”.</p>
+              <p className="m-0 mt-1 text-[13px] leading-snug text-[#C4C2E0]">Confira a escrita ou tente outra palavra (o nome em inglês também vale). Buscas que funcionam:</p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {BUSCAS_EXEMPLO.map(b => (
+                  <button key={b} onClick={() => { setQuery(b); setOpen(true); inputRef.current?.focus(); }} data-busca-exemplo={b}
+                    className={cx('inline-flex h-11 items-center rounded-full border border-white/15 bg-white/[.05] px-3.5 text-[13.5px] font-bold text-[#F4F2FF] hover:bg-white/10', FOCUS)}>{b}</button>
+                ))}
+              </div>
+            </div>
+          )}
           {!comIa && results.length > 0 && parecidas.length > 0 && <p className="m-0 px-2.5 pb-1 pt-1.5 text-[13px] text-[#9A98BE]" data-busca-parecida>Mostrando resultados parecidos com <b className="text-[#F4F2FF]">{parecidas.join(', ')}</b></p>}
           {lista.map((h, i) => {
             const id = hitId(h), color = h.kind === 'marker' ? CATEGORY[h.m.category].color : h.c.color;
@@ -3164,7 +3191,12 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
               </button>
             );
           })}
-          {!!iaOn && !comIa && query.trim().length >= 3 && (
+          {!!iaOn && !comIa && query.trim().length >= 3 && !online && (
+            <p className="m-0 mt-1 rounded-xl border border-white/10 px-3 py-2.5 text-[13px] leading-snug text-[#C4C2E0]" data-ia-offline>
+              <b className="text-[#F4F2FF]">Sem internet agora.</b> A pergunta à IA volta quando a conexão voltar; a busca normal continua funcionando.
+            </p>
+          )}
+          {!!iaOn && !comIa && query.trim().length >= 3 && online && (
             <button onClick={perguntar} disabled={ia?.estado === 'pensando'} data-perguntar-ia
               className={cx('mt-1 flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition disabled:opacity-70', FOCUS,
                 results.length === 0 ? 'border-[#FFD84D]/45 bg-[#FFD84D]/[.08] hover:bg-[#FFD84D]/[.14]' : 'border-white/10 hover:bg-white/5')}>
@@ -3297,6 +3329,8 @@ function PlatinaPanel({ completed, manual, onToggle, onShow }: { completed: Set<
 interface SidebarProps {
   /** 3.26: bloco das famílias (o mesmo do painel Camadas), no topo da aba Mapa. */
   camadas?: ReactNode;
+  /** 3.38: a aba trocou as camadas do mapa; isto volta ao que estava antes */
+  voltarCamadas?: { label: string; run(): void } | null;
   open: boolean; tab: SidebarTab; onTab(t: SidebarTab): void;
   completed: Set<string>; hiddenSubs: Set<SubcategoryId>; region: RegionId | 'todas'; status: StatusFilter; noteIds: Set<string>;
   onRegion(r: RegionId | 'todas'): void; onStatus(s: StatusFilter): void;
@@ -4843,6 +4877,12 @@ function Sidebar(p: SidebarProps) {
             {p.activeFilters > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[#00F0FF] px-1 text-[13px] leading-none text-[#070913]">{p.activeFilters}</span>}
           </button>
         </div>
+        {p.voltarCamadas && (
+          <button onClick={p.voltarCamadas.run} data-voltar-camadas-lista
+            className={cx('mt-2 flex min-h-11 w-full items-center gap-2 rounded-xl border border-[#00F0FF]/35 bg-[#00F0FF]/[.07] px-3 text-left text-[13px] font-semibold text-[#C4C2E0] hover:bg-[#00F0FF]/[.12]', FOCUS)}>
+            <RotateCcw size={15} className="shrink-0 text-[#00F0FF]" /><span className="min-w-0 flex-1">O mapa mostra só {p.voltarCamadas.label}. <b className="text-[#F4F2FF]">Voltar ao que eu tinha</b></span>
+          </button>
+        )}
         <TipBubble /></>}
         {tab !== 'novos' && p.conta && !p.conta.codigo && (
           <button onClick={p.conta.abrir} className={cx('mt-3 flex w-full items-center gap-2.5 rounded-xl border border-[#FFB84D]/40 bg-[#FFB84D]/[.08] px-3 py-2.5 text-left text-sm', FOCUS)} data-convite-codigo>
@@ -5536,8 +5576,9 @@ function AquiTambem({ m, H4, onOpen, onIrVarios }: { m: MapMarker; H4: string; o
 /** Foto em tela cheia, com setas e teclado (← → Esc). */
 function TelaCheia({ midia, inicio, titulo, onClose }: { midia: Midia[]; inicio: number; titulo: string; onClose(): void }) {
   const [i, setI] = useState(inicio), n = midia.length, cur = midia[i];
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null), caixa = useRef<HTMLDivElement>(null);
   useEffect(() => { closeRef.current?.focus(); }, []);
+  usePrenderFoco(caixa);
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { e.stopImmediatePropagation(); onClose(); }
@@ -5549,7 +5590,7 @@ function TelaCheia({ midia, inicio, titulo, onClose }: { midia: Midia[]; inicio:
   }, [n, onClose]);
   const NAV = 'grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 ' + FOCUS;
   return (
-    <div role="dialog" aria-modal="true" aria-label={`Fotos: ${titulo}`} className="fixed inset-0 z-[70] flex flex-col bg-[#05020A]/95"
+    <div ref={caixa} role="dialog" aria-modal="true" aria-label={`Fotos: ${titulo}`} className="fixed inset-0 z-[70] flex flex-col bg-[#05020A]/95"
       onPointerDown={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="flex items-center justify-between gap-3 px-4 py-3 text-white">
         <p className="m-0 min-w-0 truncate font-semibold">{titulo}{n > 1 && <span className="ml-2 text-white/60 tabular-nums">{i + 1}/{n}</span>}</p>
@@ -6136,14 +6177,40 @@ function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, 
 }
 
 /* ---------- 7.7 Modais ---------- */
+/**
+ * 3.38: o foco fica preso dentro da janela (Tab e Shift+Tab dão a volta) e, ao fechar, volta para o botão que a abriu.
+ * Use em toda janela com aria-modal (Modal, ajuda, passo a passo, Onde estou?, Monte o visual).
+ */
+export function usePrenderFoco(ref: RefObject<HTMLElement | null>) {
+  // guardado no 1º render, antes de a janela puxar o foco para o ×
+  const quemAbriu = useRef<HTMLElement | null>(typeof document === 'undefined' ? null : document.activeElement as HTMLElement | null);
+  useEffect(() => {
+    const antes = quemAbriu.current;
+    const onKey = (e: KeyboardEvent) => {
+      const caixa = ref.current;
+      if (e.key !== 'Tab' || !caixa) return;
+      const itens = [...caixa.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])')]
+        .filter(el => el.offsetParent !== null || el === document.activeElement);
+      if (!itens.length) return;
+      const primeiro = itens[0], ultimo = itens[itens.length - 1], ativo = document.activeElement as HTMLElement | null;
+      if (!ativo || !caixa.contains(ativo)) { e.preventDefault(); primeiro.focus(); return; }
+      if (e.shiftKey && ativo === primeiro) { e.preventDefault(); ultimo.focus(); }
+      else if (!e.shiftKey && ativo === ultimo) { e.preventDefault(); primeiro.focus(); }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('keydown', onKey); if (antes && document.contains(antes)) antes.focus({ preventScroll: true }); };
+  }, [ref]);
+}
 export function Modal({ title, onClose, children, wide }: { title: string; onClose(): void; children: ReactNode; wide?: boolean | 'xl' }) {
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null), caixa = useRef<HTMLDivElement>(null);
   useEffect(() => { closeRef.current?.focus(); }, []);
+  usePrenderFoco(caixa);
   return (
-    <div className="fixed inset-0 z-[60] grid place-items-center bg-[#05020A]/75 p-4" onPointerDown={e => { if (e.target === e.currentTarget) onClose(); }}>
-      <div role="dialog" aria-modal="true" aria-label={title}
-        className={cx('thin-scroll max-h-[calc(100dvh_-_32px)] w-full overflow-auto rounded-[20px] border border-[#272B4D] bg-[#12142B] shadow-[0_30px_80px_rgba(0,0,0,.6)]', wide === 'xl' ? 'max-w-[1120px]' : wide ? 'max-w-[680px]' : 'max-w-[560px]')}>
-        <div className="flex items-center justify-between gap-3 px-5 pb-1 pt-4">
+    <div className="fixed inset-0 z-[60] grid place-items-center bg-[#05020A]/75 p-4 pb-[calc(16px+var(--sa-b))] pt-[calc(16px+var(--sa-t))]" onPointerDown={e => { if (e.target === e.currentTarget) onClose(); }}>
+      <div ref={caixa} role="dialog" aria-modal="true" aria-label={title}
+        className={cx('thin-scroll max-h-[calc(100dvh_-_32px_-_var(--sa-t)_-_var(--sa-b))] w-full overflow-auto rounded-[20px] border border-[#272B4D] bg-[#12142B] shadow-[0_30px_80px_rgba(0,0,0,.6)]', wide === 'xl' ? 'max-w-[1120px]' : wide ? 'max-w-[680px]' : 'max-w-[560px]')}>
+        {/* 3.38: o cabeçalho com o × fica preso no topo enquanto o conteúdo rola */}
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-[#12142B] px-5 pb-2 pt-4" data-modal-topo>
           <h3 className="ff-display m-0 text-[30px] uppercase leading-none">{title}</h3>
           <button ref={closeRef} className={ICON_BTN} onClick={onClose} aria-label="Fechar"><X size={18} /></button>
         </div>
@@ -6506,11 +6573,14 @@ function useMediaQuery(query: string) {
   }, [query]);
   return match;
 }
+/** 3.38: o aviso pode ter uma ação (Desfazer, Refazer); com ação, ele fica mais tempo na tela. */
+export interface AcaoAviso { rotulo: string; run(): void }
 function useToast() {
-  const [toast, setToast] = useState<{ msg: string; n: number } | null>(null);
-  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 2800); return () => clearTimeout(t); }, [toast]);
-  const show = useCallback((msg: string) => setToast(t => ({ msg, n: (t?.n ?? 0) + 1 })), []);
-  return [toast, show] as const;
+  const [toast, setToast] = useState<{ msg: string; n: number; acao?: AcaoAviso } | null>(null);
+  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), toast.acao ? 7000 : 2800); return () => clearTimeout(t); }, [toast]);
+  const show = useCallback((msg: string, acao?: AcaoAviso) => setToast(t => ({ msg, n: (t?.n ?? 0) + 1, acao })), []);
+  const fechar = useCallback(() => setToast(null), []);
+  return [toast, show, fechar] as const;
 }
 
 const STORAGE_KEY = 'gta6-leonida-mapa:v1';
@@ -7334,7 +7404,7 @@ export default function App() {
     window.addEventListener('resize', medir);
     return () => { ro?.disconnect(); window.removeEventListener('resize', medir); };
   }, [isMobile]);
-  const [toast, showToast] = useToast();
+  const [toast, showToast, fecharToast] = useToast();
   // primeiro acesso: o passo a passo abre sozinho (quem já usava o site recebe um convite, uma vez só)
   useEffect(() => {
     if (DATASET_SOURCE === 'editor' || tourEstado()) return;
@@ -7366,6 +7436,8 @@ export default function App() {
   const [novos, setNovos] = useState<{ ids: string[]; quando: Record<string, string> }>({ ids: [], quando: {} });
   /** Aba Novidades aberta: o mapa mostra só estas (a lista de quando a aba abriu, para o pin não sumir ao ser visto). */
   const [modoNovos, setModoNovos] = useState<string[] | null>(null);
+  /** 3.38: abrir uma aba deixa no mapa só o daquela aba; guarda o que estava para poder voltar */
+  const [antesDaAba, setAntesDaAba] = useState<{ antes: Set<SubcategoryId>; depois: Set<SubcategoryId>; label: string } | null>(null);
   const [avisoNovos, setAvisoNovos] = useState(false);
   const estadoNovos = useRef<EstadoNovos | null>(null);
   const guardarNovos = (e: EstadoNovos) => {
@@ -7565,17 +7637,20 @@ export default function App() {
   const toggleDone = useCallback((id: string) => {
     const had = completed.has(id);
     setCompleted(prev => { const n = new Set(prev); if (had) n.delete(id); else n.add(id); return n; });
+    // 3.38: desmarcar sem querer (um toque no botão grande) tem volta no próprio aviso
+    const refazer: AcaoAviso = { rotulo: 'Refazer', run: () => setCompleted(prev => new Set(prev).add(id)) };
     if (VEICULO[id]) {
       const n = veiculosData.filter(m => completed.has(m.id)).length + (had ? -1 : 1);
-      showToast(had ? 'Desmarcado' : `Já dirigi! ${n} de ${veiculosData.length} veículos`);
+      if (had) showToast('Desmarcado', refazer); else showToast(`Já dirigi! ${n} de ${veiculosData.length} veículos`);
       return;
     }
     const m0 = MARKER[id] ?? PENDENTE[id];
     if (!m0) return;
-    if (!contaNoProgresso(m0)) { showToast(had ? 'Marcação desfeita' : 'Marcado como visitado (não conta para os 100%)'); return; }
+    if (had) { showToast(`Desmarcado: ${m0.title}`, refazer); return; }
+    if (!contaNoProgresso(m0)) { showToast('Marcado como visitado (não conta para os 100%)'); return; }
     const novo = new Set(completed); if (had) novo.delete(id); else novo.add(id);
     const sub = progressoDe([m0.subcategory], novo), geral = progressoDe(ALL_SUBS, novo);
-    showToast(had ? 'Marcação desfeita' : `${m0.pendente ? 'Encontrado' : 'Concluído'}! ${SUB[m0.subcategory].label}: ${sub.done} de ${sub.total} · geral ${geral.done} de ${geral.total}`);
+    showToast(`${m0.pendente ? 'Encontrado' : 'Concluído'}! ${SUB[m0.subcategory].label}: ${sub.done} de ${sub.total} · geral ${geral.done} de ${geral.total}`);
   }, [completed, showToast]);
   const setNote = useCallback((id: string, text: string) => setNotes(prev => {
     const n = { ...prev }; if (text) n[id] = text.slice(0, 2000); else delete n[id]; return n;
@@ -7718,8 +7793,16 @@ export default function App() {
     setTab(t); setConvite(false);
     if (t === 'leonida') return;
     setFerramenta(null); setSidebarOpen(true); closeDrawer();
-    if (t !== 'veiculos') solo(SUBS_DA_ABA(t), TABS.find(x => x.id === t)?.label ?? ''); // Veículos é o catálogo: o mapa fica como está
+    if (t !== 'veiculos') { // Veículos é o catálogo: o mapa fica como está
+      const so = new Set(SUBS_DA_ABA(t)), label = TABS.find(x => x.id === t)?.label ?? '';
+      const depois = new Set(ALL_SUBS.filter(x => !so.has(x)));
+      if (!mesmoConjunto(hiddenSubs, depois)) setAntesDaAba(a => ({ antes: a && mesmoConjunto(hiddenSubs, a.depois) ? a.antes : new Set(hiddenSubs), depois, label }));
+      solo([...so], label);
+    }
   };
+  const voltarCamadas = antesDaAba && mesmoConjunto(hiddenSubs, antesDaAba.depois)
+    ? { label: antesDaAba.label, run: () => { setHiddenSubs(new Set(antesDaAba.antes)); setAntesDaAba(null); setRefino(null); showToast('Pronto: o mapa voltou ao que você tinha ligado'); } }
+    : null;
   const toggleStress = (v: boolean) => { setStress(v); if (v) showToast(`${STRESS_COUNT} pins de teste adicionados ao mapa`); };
   /** Mostra só estas subcategorias (Destaques, Meus atalhos, "Só esta"). */
   const solo = (ids: SubcategoryId[], label: string) => {
@@ -7845,22 +7928,35 @@ export default function App() {
     app: 'gta6-leonida-mapa', schemaVersion: 2, exportedAt: new Date().toISOString(),
     completed: [...completed].filter(id => !id.startsWith('teste-')).sort(), notes, customMarkers, manualTrophies: [...manualTrophies].sort(), favSubs: [...favSubs],
   }, null, 2), [completed, notes, customMarkers, manualTrophies, favSubs]);
-  const importSave = (text: string) => {
+  /** 3.38: lê o texto do progresso sem aplicar (a janela mostra a prévia e pergunta se soma ou substitui). */
+  const lerSave = (text: string): { ids: string[]; noMapa: number; obj: { favSubs?: unknown; notes?: unknown; customMarkers?: unknown; manualTrophies?: unknown } } | { erro: string } => {
     let data: unknown;
-    try { data = JSON.parse(text); } catch { showToast('JSON inválido'); return; }
+    try { data = JSON.parse(text); } catch { return { erro: 'Esse texto não é um progresso do O Corre. Cole o texto inteiro que você copiou ou escolha o arquivo .json.' }; }
     const obj = (Array.isArray(data) ? { completed: data } : data) as { completed?: unknown; notes?: unknown; customMarkers?: unknown; manualTrophies?: unknown; favSubs?: unknown } | null;
-    if (!obj || !Array.isArray(obj.completed)) { showToast('Formato não reconhecido: esperado { "completed": [...] }'); return; }
+    if (!obj || !Array.isArray(obj.completed)) return { erro: 'Esse arquivo não tem a lista de achados do O Corre. Confira se é o arquivo que você baixou aqui.' };
     const ids = obj.completed.filter((x): x is string => typeof x === 'string');
-    const valid = ids.filter(x => MARKER[x] || VEICULO[x]);
-    setCompleted(new Set(ids));
-    if (Array.isArray(obj.favSubs)) setFavSubs(new Set(obj.favSubs.filter((x): x is string => typeof x === 'string' && !!SUB[x])));
-    if (obj.notes !== undefined) setNotes(sanitizeNotes(obj.notes));
-    if (obj.customMarkers !== undefined) setCustomMarkers(sanitizeCustom(obj.customMarkers));
-    if (obj.manualTrophies !== undefined) setManualTrophies(new Set(sanitizeTrophies(obj.manualTrophies)));
-    const skipped = ids.length - valid.length;
-    showToast(`${valid.length} achados importados${skipped ? ` · ${skipped} não estão no mapa atual (guardados)` : ''}`);
+    return { ids, noMapa: ids.filter(x => MARKER[x] || VEICULO[x]).length, obj };
   };
-  const resetProgress = () => { setCompleted(new Set()); setManualTrophies(new Set()); showToast('Progresso zerado'); };
+  const analisarSave = (text: string) => { const r = lerSave(text); return 'erro' in r ? r : { achados: r.ids.length, noMapa: r.noMapa, atuais: completed.size }; };
+  /** Guarda o progresso de agora para o "Desfazer" do aviso (importar e zerar). */
+  const fotoDoProgresso = () => {
+    const c = new Set(completed), n = notes, cm = customMarkers, t = new Set(manualTrophies), f = new Set(favSubs);
+    return () => { setCompleted(c); setNotes(n); setCustomMarkers(cm); setManualTrophies(t); setFavSubs(f); showToast('Pronto: voltou como estava'); };
+  };
+  const importSave = (text: string, modo: 'somar' | 'substituir' = 'somar') => {
+    const r = lerSave(text);
+    if ('erro' in r) { showToast(r.erro); return; }
+    const { ids, noMapa, obj } = r;
+    const voltar = fotoDoProgresso();
+    setCompleted(prev => (modo === 'somar' ? new Set([...prev, ...ids]) : new Set(ids)));
+    if (Array.isArray(obj.favSubs)) { const fs = obj.favSubs.filter((x): x is string => typeof x === 'string' && !!SUB[x]); setFavSubs(prev => new Set(modo === 'somar' ? [...prev, ...fs] : fs)); }
+    if (obj.notes !== undefined) { const ns = sanitizeNotes(obj.notes); setNotes(prev => (modo === 'somar' ? { ...ns, ...prev } : ns)); }
+    if (obj.customMarkers !== undefined) { const cs = sanitizeCustom(obj.customMarkers); setCustomMarkers(prev => (modo === 'somar' ? [...prev, ...cs.filter(c => !prev.some(p => p.id === c.id))] : cs)); }
+    if (obj.manualTrophies !== undefined) { const ts = sanitizeTrophies(obj.manualTrophies); setManualTrophies(prev => new Set(modo === 'somar' ? [...prev, ...ts] : ts)); }
+    const skipped = ids.length - noMapa;
+    showToast(`${modo === 'somar' ? 'Somados' : 'Importados'}: ${noMapa} achados${skipped ? ` · ${skipped} não estão no mapa atual (guardados)` : ''}`, { rotulo: 'Desfazer', run: voltar });
+  };
+  const resetProgress = () => { const voltar = fotoDoProgresso(); setCompleted(new Set()); setManualTrophies(new Set()); showToast('Progresso zerado', { rotulo: 'Desfazer', run: voltar }); };
   const copyLink = () => {
     try { navigator.clipboard.writeText(location.href).then(() => showToast('Link copiado'), () => showToast('Não foi possível copiar')); } catch { showToast('Não foi possível copiar'); }
   };
@@ -8000,6 +8096,40 @@ export default function App() {
 
       {/* ---------- Mapa em tela cheia, com o HUD flutuando por cima ---------- */}
       <main className="no-scroll absolute inset-0">
+        {/* ---------- HUD: barra do topo (3.38: antes do mapa no HTML, para o Tab começar pela busca) ---------- */}
+        <header ref={topoRef} data-ui className={cx('vidro absolute z-50 flex items-center rounded-[18px]', isMobile ? 'left-2 right-2 top-2 gap-1.5 p-1.5' : 'left-3 right-3 top-3 gap-3 py-2 pl-2.5 pr-2.5')}>
+          <a href="#" onClick={e => { e.preventDefault(); clearFilters(true); closeDrawer(); }} className={cx('flex shrink-0 items-center gap-1 rounded-lg', FOCUS)} aria-label="O Corre, mapa 100% do GTA VI — voltar à visão geral">
+            <LogoCorre size={isMobile ? 36 : 44} />
+            <span className={cx('leading-none', isMobile ? 'sr-only' : 'hidden xl:block')}>
+              <span className="ff-display block -skew-x-[8deg] text-[28px] italic tracking-[.02em]">CORRE</span>
+              <span className="mt-0.5 block whitespace-nowrap text-[10.5px] font-bold tracking-[.14em] text-[#FFB84D]">MAPA 100% · GTA VI</span>
+            </span>
+          </a>
+          {!isMobile && <nav role="tablist" aria-label="Partes do mapa" className="flex shrink-0 gap-1 rounded-xl bg-white/[.05] p-1">
+            {TABS.map(t => (
+              <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => mudarAba(t.id)} data-aba={t.id}
+                className={cx('h-9 shrink-0 whitespace-nowrap rounded-[9px] font-bold transition', FOCUS, isMobile ? 'px-2.5 text-[12.5px]' : 'px-3 text-[14px] xl:px-3.5',
+                  tab === t.id ? 'bg-[#F4F2FF] text-[#0B0B18]' : 'text-[#C4C2E0] hover:bg-white/5 hover:text-[#F4F2FF]')}>
+                {t.curto && !largo ? <><span className="sr-only">{t.label}</span><span aria-hidden="true">{t.curto}</span></> : t.label}
+                {t.id === 'novos' && novos.ids.length > 0 && <span className="ml-1.5 inline-grid h-5 min-w-5 place-items-center rounded-full bg-[#FFD84D] px-1 align-[1px] text-[12px] leading-none text-[#070913]" data-aba-novos-n aria-label={`${novos.ids.length} novidades`}>{novos.ids.length > 99 ? '99+' : novos.ids.length}</span>}
+              </button>
+            ))}
+          </nav>}
+          <div className={isMobile ? 'flex min-w-0 flex-1 gap-1.5' : 'min-w-0 flex-1'}>
+            <div className="min-w-0 flex-1" data-tour="busca">
+              <SearchBox query={query} setQuery={setQuery} completed={completed} customMarkers={customMarkers} inputRef={searchRef} isMobile={isMobile} dataVersion={dataVersion}
+                onPick={h => (h.kind === 'marker' ? openMarker(h.m.id) : openCustom(h.c.id))} onVisual={abrirVisual} onVerVarios={irNoMapaVarios} onFoto={() => setModal('onde')} />
+            </div>
+            {isMobile && <BotaoCodigo salvo={salvo} compacto onClick={() => setModal('codigo')} />}
+          </div>
+          <button onClick={() => setModal('progresso')} title="Seu progresso rumo aos 100%" aria-label={`Progresso: ${pctAll}% de Leonida`} data-progresso
+            className={cx('flex shrink-0 items-center rounded-xl px-1 py-0.5 transition hover:bg-white/5', FOCUS)}>
+            <AnelProgresso pct={pctAll} compacto={isMobile || !largo} />
+          </button>
+          {/* 3.26: exportar ou importar o progresso (JSON) foi para Ferramentas */}
+          {!isMobile && <BotaoCodigo salvo={salvo} compacto={!largo} onClick={() => setModal('codigo')} />}
+        </header>
+
         <MapViewport ref={mapRef} markers={visibleMarkers} completed={completed} selectedId={selectedId ?? (foco.length === 1 ? foco[0] : null)} destaques={focoSet} layer={layer} onLayer={setLayer}
           hud={{ top: hud.filtros, left: esquerda, bottom: isMobile ? DOCK_BAIXO : 24 }} drawerOpen={!!selected} pinsHidden={pinsHidden} isMobile={isMobile} clustering={clustering} onSelect={openMarker} onReady={onReady}
           customMarkers={meusOcultos ? [] : customMarkers} noteIds={noteIds} placing={placing} onMapClick={onMapClick} onCustomSelect={openCustom}
@@ -8034,39 +8164,6 @@ export default function App() {
             </div>
           )} />
 
-        {/* ---------- HUD: barra do topo ---------- */}
-        <header ref={topoRef} data-ui className={cx('vidro absolute z-50 flex items-center rounded-[18px]', isMobile ? 'left-2 right-2 top-2 gap-1.5 p-1.5' : 'left-3 right-3 top-3 gap-3 py-2 pl-2.5 pr-2.5')}>
-          <a href="#" onClick={e => { e.preventDefault(); clearFilters(true); closeDrawer(); }} className={cx('flex shrink-0 items-center gap-1 rounded-lg', FOCUS)} aria-label="O Corre, mapa 100% do GTA VI — voltar à visão geral">
-            <LogoCorre size={isMobile ? 36 : 44} />
-            <span className={cx('leading-none', isMobile ? 'sr-only' : 'hidden xl:block')}>
-              <span className="ff-display block -skew-x-[8deg] text-[28px] italic tracking-[.02em]">CORRE</span>
-              <span className="mt-0.5 block whitespace-nowrap text-[10.5px] font-bold tracking-[.14em] text-[#FFB84D]">MAPA 100% · GTA VI</span>
-            </span>
-          </a>
-          {!isMobile && <nav role="tablist" aria-label="Partes do mapa" className="flex shrink-0 gap-1 rounded-xl bg-white/[.05] p-1">
-            {TABS.map(t => (
-              <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => mudarAba(t.id)} data-aba={t.id}
-                className={cx('h-9 shrink-0 whitespace-nowrap rounded-[9px] font-bold transition', FOCUS, isMobile ? 'px-2.5 text-[12.5px]' : 'px-3 text-[14px] xl:px-3.5',
-                  tab === t.id ? 'bg-[#F4F2FF] text-[#0B0B18]' : 'text-[#C4C2E0] hover:bg-white/5 hover:text-[#F4F2FF]')}>
-                {t.curto && !largo ? <><span className="sr-only">{t.label}</span><span aria-hidden="true">{t.curto}</span></> : t.label}
-                {t.id === 'novos' && novos.ids.length > 0 && <span className="ml-1.5 inline-grid h-5 min-w-5 place-items-center rounded-full bg-[#FFD84D] px-1 align-[1px] text-[12px] leading-none text-[#070913]" data-aba-novos-n aria-label={`${novos.ids.length} novidades`}>{novos.ids.length > 99 ? '99+' : novos.ids.length}</span>}
-              </button>
-            ))}
-          </nav>}
-          <div className={isMobile ? 'flex min-w-0 flex-1 gap-1.5' : 'min-w-0 flex-1'}>
-            <div className="min-w-0 flex-1" data-tour="busca">
-              <SearchBox query={query} setQuery={setQuery} completed={completed} customMarkers={customMarkers} inputRef={searchRef} isMobile={isMobile} dataVersion={dataVersion}
-                onPick={h => (h.kind === 'marker' ? openMarker(h.m.id) : openCustom(h.c.id))} onVisual={abrirVisual} onVerVarios={irNoMapaVarios} onFoto={() => setModal('onde')} />
-            </div>
-            {isMobile && <BotaoCodigo salvo={salvo} compacto onClick={() => setModal('codigo')} />}
-          </div>
-          <button onClick={() => setModal('progresso')} title="Seu progresso rumo aos 100%" aria-label={`Progresso: ${pctAll}% de Leonida`} data-progresso
-            className={cx('flex shrink-0 items-center rounded-xl px-1 py-0.5 transition hover:bg-white/5', FOCUS)}>
-            <AnelProgresso pct={pctAll} compacto={isMobile || !largo} />
-          </button>
-          {/* 3.26: exportar ou importar o progresso (JSON) foi para Ferramentas */}
-          {!isMobile && <BotaoCodigo salvo={salvo} compacto={!largo} onClick={() => setModal('codigo')} />}
-        </header>
 
         {/* ---------- HUD: barra de filtros (3.26: só no celular, com as 6 famílias; no computador, o painel Camadas) ---------- */}
         {isMobile && <BarraFiltros barRef={filtrosRef} hiddenSubs={hiddenSubs} status={status} onStatus={setStatus} onGrupo={escolherGrupo} onSubs={ligarSubs}
@@ -8107,7 +8204,17 @@ export default function App() {
             <button onClick={sairNovidades} className={cx(SMALL_BTN, 'shrink-0 whitespace-nowrap')} data-modo-novos-sair>{isMobile ? 'Mapa todo' : 'Ver o mapa todo'}</button>
           </div>
         )}
-        {conviteTour && !tour && !banner && !modal && !selected && !novaVersao && !avisoNovos && !modoNovos && (
+        {voltarCamadas && !banner && !modal && !selected && !modoNovos && !(isMobile && sidebarOpen) && (
+          <div data-ui data-voltar-camadas style={{ left: `calc(50% + ${bannerLeft / 2}px)`, top: hud.filtros + 8 + (calor && isMobile ? 46 : 0) }}
+            className={cx('absolute z-[46] flex max-w-[calc(100%_-_24px)] -translate-x-1/2 items-center gap-1 rounded-2xl py-1.5 pl-3 pr-1.5 text-sm font-semibold', PANEL)}>
+            <Layers size={16} className="shrink-0 text-[#00F0FF]" />
+            <span className="min-w-0 truncate">Só {voltarCamadas.label} no mapa</span>
+            <button onClick={voltarCamadas.run} className={cx('ml-1 inline-flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/15 bg-white/[.05] px-3 text-[13px] font-bold hover:bg-white/10', FOCUS)} data-voltar-camadas-btn>
+              <RotateCcw size={15} />Voltar ao que eu tinha
+            </button>
+          </div>
+        )}
+        {conviteTour && !tour && !banner && !modal && !selected && !novaVersao && !avisoNovos && !modoNovos && !voltarCamadas && (
           <div data-ui data-convite-tour style={{ left: `calc(50% + ${bannerLeft / 2}px)`, top: hud.filtros + 8 + (calor && isMobile ? 46 : 0) }}
             className={cx('absolute z-[46] flex max-w-[calc(100%_-_24px)] -translate-x-1/2 items-center gap-1 rounded-2xl py-1.5 pl-1.5 pr-1.5 text-sm font-semibold', PANEL)}>
             <button onClick={() => { marcarTour('oferecido'); abrirTour(); }} className={cx('flex min-w-0 items-center gap-2 rounded-xl py-1 pl-2 pr-3 hover:bg-white/5', FOCUS)}>
@@ -8171,7 +8278,7 @@ export default function App() {
             }} />
         )}
         {isMobile && sidebarOpen && <div className="absolute inset-x-0 top-0 z-[44] bg-[#05020A]/55" style={{ bottom: DOCK_BAIXO }} onClick={() => setSidebarOpen(false)} />}
-        <Sidebar open={sidebarOpen} tab={tab} onTab={mudarAba} completed={completed} hiddenSubs={hiddenSubs} region={region} status={status} noteIds={noteIds}
+        <Sidebar voltarCamadas={voltarCamadas} open={sidebarOpen} tab={tab} onTab={mudarAba} completed={completed} hiddenSubs={hiddenSubs} region={region} status={status} noteIds={noteIds}
           isMobile={isMobile} topo={hud.filtros + 8} baixo={DOCK_BAIXO} onClose={() => setSidebarOpen(false)} onSave={() => setModal('save')} conta={conta}
           onRegion={changeRegion} onStatus={setStatus} onToggleSub={toggleSub} onToggleGroup={toggleGroup} onSetSubsVisible={setSubsVisible}
           camadas={<CamadasFamilias {...propsCamadas} onTodas={undefined} />}
@@ -8218,7 +8325,7 @@ export default function App() {
       {modal === 'progresso' && <ProgressModal completed={completed} conta={conta} toast={showToast} onClose={() => setModal(null)} onOpen={id => { setModal(null); openMarker(id); }} />}
       {modal === 'save' && (
         <SaveModal exportText={exportText} completedCount={done} downloads={downloads} toast={showToast} onClose={() => setModal(null)}
-          onImport={importSave} onReset={resetProgress} conta={conta} />
+          onImport={importSave} onAnalisar={analisarSave} onReset={resetProgress} conta={conta} />
       )}
       {modal === 'ajuda' && <HelpModal onClose={fecharAjuda} onNovidades={abrirNovidades} onPix={copiarPix} onQr={() => setModal('pix')} onInstalar={onInstalar} onTour={abrirTour} secao={ajudaSecao} />}
       {modal === 'pix' && <PixModal onClose={() => setModal(null)} toast={showToast} />}
@@ -8253,11 +8360,19 @@ export default function App() {
       {reportFor && findMarker(reportFor) && <ReportModal marker={findMarker(reportFor)!} toast={showToast} onClose={() => setReportFor(null)} />}
       </Suspense>
 
-      <div role="status" aria-live="polite"
-        className={cx('pointer-events-none fixed left-1/2 z-[70] w-max max-w-[min(560px,calc(100%_-_32px))] -translate-x-1/2 rounded-xl border border-[#FF2A85]/50 bg-[#12142B] px-4 py-3 font-semibold shadow-[0_12px_30px_rgba(0,0,0,.5)] transition-all duration-200',
-          modal || customEdit || reportFor || editorTarget || dicaPara || (isMobile && (selected || sidebarOpen || ferramenta)) ? 'top-6' : isMobile ? 'bottom-[96px]' : 'bottom-6',
+      <div role="status" aria-live="polite" data-aviso
+        className={cx('pointer-events-none fixed left-1/2 z-[70] flex w-max max-w-[min(560px,calc(100%_-_32px))] -translate-x-1/2 items-center gap-3 rounded-xl border border-[#FF2A85]/50 bg-[#12142B] py-3 pl-4 font-semibold shadow-[0_12px_30px_rgba(0,0,0,.5)] transition-all duration-200',
+          toast?.acao ? 'pr-2' : 'pr-4',
+          // 3.38: com a ficha aberta no celular, o aviso fica logo acima da barra de ações (não cobre o nome do ponto)
+          modal || customEdit || reportFor || editorTarget || dicaPara || (isMobile && (sidebarOpen || ferramenta)) ? 'top-[calc(24px+var(--sa-t))]' : isMobile ? 'bottom-[calc(96px+var(--sa-b))]' : 'bottom-6',
           toast ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0')}>
-        {toast?.msg}
+        <span className="min-w-0">{toast?.msg}</span>
+        {toast?.acao && (
+          <button onClick={() => { const a = toast.acao; fecharToast(); a?.run(); }} data-aviso-acao
+            className={cx('pointer-events-auto h-11 shrink-0 rounded-lg bg-[#F4F2FF] px-3.5 text-[14px] font-extrabold text-[#0B0B18] transition hover:brightness-95', FOCUS)}>
+            {toast.acao.rotulo}
+          </button>
+        )}
       </div>
     </div>
     </ContribuirCtx.Provider>

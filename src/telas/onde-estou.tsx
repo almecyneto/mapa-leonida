@@ -10,7 +10,7 @@ import { BAIRROS } from '../bairros-base';
 import { acharLugar, acharPelaPaisagem, acharRegiao, fraseDoLugar, indiceDeLugares, pertoDaqui, type LugarAchado } from '../onde-estou.js';
 import { REGIOES } from '../dados/regioes';
 import { corComAlfa } from '../dados/familias';
-import { BotaoOuvir, ERRO_IA, FOCUS, ICON_BTN, NOME_IA, cx, fetchComPrazo, markersData } from '../App';
+import { BotaoOuvir, ERRO_IA, FOCUS, ICON_BTN, NOME_IA, cx, fetchComPrazo, markersData, usePrenderFoco } from '../App';
 
 type Coords = [number, number];
 const COR = '#00F0FF';
@@ -51,6 +51,8 @@ export function OndeEstouModal({ provedor, onClose, onVerArea, onVerVarios, onAq
   const [estado, setEstado] = useState<Estado>({ fase: 'vazio' });
   const arquivo = useRef<HTMLInputElement>(null);
   const resposta = useRef<HTMLDivElement>(null);
+  const caixa = useRef<HTMLDivElement>(null);
+  usePrenderFoco(caixa);
   const fechar = useRef<HTMLButtonElement>(null);
   useEffect(() => { fechar.current?.focus(); }, []);
   useEffect(() => {
@@ -123,7 +125,7 @@ export function OndeEstouModal({ provedor, onClose, onVerArea, onVerVarios, onAq
 
   return (
     <div className="fixed inset-0 z-[60] grid place-items-center bg-[#05020A]/75 md:p-4" onPointerDown={(e: RPointerEvent<HTMLDivElement>) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div role="dialog" aria-modal="true" aria-labelledby="onde-titulo" data-onde-estou
+      <div ref={caixa} role="dialog" aria-modal="true" aria-labelledby="onde-titulo" data-onde-estou
         className="flex max-h-[100dvh] w-full flex-col overflow-hidden bg-[#12142B] md:max-h-[min(860px,calc(100dvh_-_32px))] md:max-w-[620px] md:rounded-[20px] md:border md:border-[#272B4D] md:shadow-[0_30px_80px_rgba(0,0,0,.6)] max-md:h-[100dvh]">
         <header className="flex shrink-0 items-start gap-3 border-b border-[#272B4D] px-4 pb-3 pt-4 md:px-5">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl" style={{ background: corComAlfa(COR, .15), color: COR }}><Camera size={22} /></span>

@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerE
 import { LuCheck as Check, LuMapPin as MapPin, LuScissors as Scissors, LuX as X } from 'react-icons/lu';
 import { PERSONAGENS_VISUAL, TIPOS_VISUAL, visualDe, type PersonagemVisual, type TipoVisual, type Visual } from '../dados/visuais';
 import { FAMILIA, corComAlfa } from '../dados/familias';
-import { FOCUS, Foto, ICON_BTN, SMALL_BTN, cx, markersData, ondeFica, type MapMarker } from '../App';
+import { FOCUS, Foto, ICON_BTN, SMALL_BTN, cx, markersData, ondeFica, usePrenderFoco, type MapMarker } from '../App';
 
 export interface FiltroVisual { personagem?: PersonagemVisual | 'nao-diz' | null; tipo?: TipoVisual | null }
 const COR = FAMILIA.colecao.cor;
@@ -20,7 +20,8 @@ export function VisualModal({ completed, onClose, onOpen, onVerNoMapa, onToggle,
   const [tipo, setTipo] = useState<TipoVisual | null>(inicial?.tipo ?? null);
   const [faltam, setFaltam] = useState(false);
   const [semFoto, setSemFoto] = useState<ReadonlySet<string>>(new Set()); // foto que não carregou vira o ícone
-  const fechar = useRef<HTMLButtonElement>(null);
+  const fechar = useRef<HTMLButtonElement>(null), caixa = useRef<HTMLDivElement>(null);
+  usePrenderFoco(caixa);
   useEffect(() => { fechar.current?.focus(); }, []);
   useEffect(() => {
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } };
@@ -50,7 +51,7 @@ export function VisualModal({ completed, onClose, onOpen, onVerNoMapa, onToggle,
 
   return (
     <div className="fixed inset-0 z-[60] grid place-items-center bg-[#05020A]/75 md:p-4" onPointerDown={(e: RPointerEvent<HTMLDivElement>) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div role="dialog" aria-modal="true" aria-labelledby="visual-titulo" data-monte-o-visual
+      <div ref={caixa} role="dialog" aria-modal="true" aria-labelledby="visual-titulo" data-monte-o-visual
         className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[#12142B] md:h-[min(880px,calc(100dvh_-_32px))] md:max-w-[1040px] md:rounded-[20px] md:border md:border-[#272B4D] md:shadow-[0_30px_80px_rgba(0,0,0,.6)]">
         <header className="flex shrink-0 items-start gap-3 border-b border-[#272B4D] px-4 pb-3 pt-4 md:px-5">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl" style={{ background: corComAlfa(COR, .15), color: COR }}><Scissors size={22} /></span>

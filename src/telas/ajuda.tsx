@@ -14,7 +14,7 @@ import { ATALHOS_TECLADO, FAMILIAS_AJUDA, SECOES_AJUDA, TOTAL_ITENS_AJUDA, VERBO
 import { FAMILIA, FAMILIAS, corComAlfa, type FamiliaId } from '../dados/familias';
 import { GLIFOS } from '../dados/glifos';
 import { BrilhoRaro, DesenhoPino, FormaFamilia } from '../dados/pino';
-import { Apoio, FOCUS, ICON_BTN, SMALL_BTN, cx } from '../App';
+import { Apoio, FOCUS, ICON_BTN, SMALL_BTN, cx, usePrenderFoco } from '../App';
 
 const ICONE: Record<IconeAjuda, IconType> = {
   comecar: Rocket, tela: MonitorSmartphone, pins: MapPin, camadas: Layers, ficha: PanelRight, progresso: Trophy,
@@ -227,7 +227,8 @@ export interface GuiaAjudaProps {
 export function GuiaAjuda({ onClose, onNovidades, onPix, onQr, onInstalar, onTour, versao, paginaUrl, secaoInicial }: GuiaAjudaProps) {
   const [busca, setBusca] = useState('');
   const [ativa, setAtiva] = useState(secaoInicial && SECOES_AJUDA.some(s => s.id === secaoInicial) ? secaoInicial : SECOES_AJUDA[0].id);
-  const rolagem = useRef<HTMLDivElement>(null), fecharRef = useRef<HTMLButtonElement>(null), chipsRef = useRef<HTMLDivElement>(null);
+  const rolagem = useRef<HTMLDivElement>(null), fecharRef = useRef<HTMLButtonElement>(null), chipsRef = useRef<HTMLDivElement>(null), caixa = useRef<HTMLDivElement>(null);
+  usePrenderFoco(caixa);
   const resultados = useMemo(() => buscarAjuda(busca), [busca]);
   const buscando = busca.trim().length >= 2;
 
@@ -284,7 +285,7 @@ export function GuiaAjuda({ onClose, onNovidades, onPix, onQr, onInstalar, onTou
 
   return (
     <div className="fixed inset-0 z-[60] grid place-items-center bg-[#05020A]/75 md:p-4" onPointerDown={(e: RPointerEvent<HTMLDivElement>) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div role="dialog" aria-modal="true" aria-labelledby="ajuda-titulo" data-guia-ajuda
+      <div ref={caixa} role="dialog" aria-modal="true" aria-labelledby="ajuda-titulo" data-guia-ajuda
         className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[#12142B] md:h-[min(880px,calc(100dvh_-_32px))] md:max-w-[1080px] md:rounded-[20px] md:border md:border-[#272B4D] md:shadow-[0_30px_80px_rgba(0,0,0,.6)]">
         <header className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-[#272B4D] px-4 pb-3 pt-4 md:px-5">
           <div className="min-w-0 flex-1">
