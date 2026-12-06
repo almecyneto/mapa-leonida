@@ -1674,7 +1674,8 @@ const GLOBAL_CSS = `
  .dock-btn .dica{position:static;transform:none;opacity:1;padding:0;border:0;background:none;font-size:10.5px;line-height:1;color:inherit}
  .dock-btn .marca{right:10px;top:6px}
  [data-barra-celular] .dock-btn{flex:1 1 0;min-width:0}
- [data-barra-celular] .dock-btn .dica{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:700;letter-spacing:0}}
+ [data-barra-celular] .dock-btn .dica{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10px,2.85vw,11px);font-weight:700;letter-spacing:-.01em}
+ [data-barra-celular] .dock-btn{padding:0 1px}}
 button:not(:disabled),label[for],[role=switch]{cursor:pointer}
 .mp{position:absolute;inset:0;overflow:hidden;overflow:clip;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;background:var(--ocean2)}
 .mp.grabbing{cursor:grabbing}
