@@ -37,7 +37,7 @@ Feito em 06/12/2026 com a skill Impeccable 4.13.1: `init` (PRODUCT.md), `documen
 | # | Dimensão | Nota | Achado principal |
 |---|---|---|---|
 | 1 | Acessibilidade | 2 | Janelas não prendem o Tab (sai em 4 Tabs) nem devolvem o foco; texto lavanda-apagado sobre vidro fica entre 2,4 e 4,1:1 no mapa claro; texto branco nos botões de degradê com 3,1 a 3,5:1; o Tab começa pelo zoom e pelos créditos, antes do topo |
-| 2 | Desempenho | 2 | Até o convite aparecer: ~6,7 s sem limite de rede e ~17,6 s em 3G lento com processador 4× mais lento; o app baixa ~1 MB (`opengta6.json` 2,5 MB cru / 441 KB comprimido + JS principal de 860 KB / 263 KB) antes de mostrar o mapa; 10+ áreas com desfoque sobre o mapa no celular |
+| 2 | Desempenho | 2 | Até o convite aparecer: ~1,0 s sem limite, ~3,4 s com processador 4× mais lento e ~6,9 s em 3G lento + processador 4× mais lento (corrigido na fase 4: a 1ª medição, de 6,7 s e 17,6 s, foi feita com outro teste rodando junto e estava errada); o app baixa ~1 MB (`opengta6.json` 2,5 MB cru / 441 KB comprimido + JS principal de 860 KB / 263 KB) antes de mostrar o mapa; 10+ áreas com desfoque sobre o mapa no celular |
 | 3 | Tema / tokens | 2 | Cores escritas à mão em todo lugar (#F4F2FF 207×, #9A98BE 207×, #C4C2E0 182×) e 20 tamanhos de letra diferentes (13, 13,5, 14, 14,5, 15 px…); Inter e Oswald pedidas e nunca carregadas |
 | 4 | Responsivo | 2 | Em 768–~1000 px a busca encolhe para 94 px e o anel de progresso fica embaixo dela (não dá para tocar); sem `safe-area` com `viewport-fit=cover`; 140 a 250 alvos menores que 44 px por tamanho de tela |
 | 5 | Integridade | 3 | Sistema coerente e próprio; código morto (popover "Mais camadas", aba Platina) e páginas do guia fora da identidade |
@@ -50,7 +50,7 @@ Feito em 06/12/2026 com a skill Impeccable 4.13.1: `init` (PRODUCT.md), `documen
 3. Abrir uma aba (Roubos, Coleção, Segredos, Veículos) troca as camadas do mapa sem jeito de voltar: o jogador perde a montagem que fez.
 4. Importar um arquivo de progresso substitui tudo na hora, sem confirmar nem desfazer.
 5. No celular falta zoom por botão (afastar exige dois dedos) e nada respeita a área do entalhe e da barra de gestos.
-6. A primeira tela demora: ~7 s num PC e ~18 s num Android fraco com 3G, mostrando só "Carregando O Corre…" sem a marca.
+6. A primeira tela demora uns 7 s num Android fraco com 3G (cerca de 1 MB antes do mapa), mostrando só "Carregando O Corre…" sem a marca. *Corrigido na fase 4: a 1ª medição (7 s no PC e 18 s no Android) foi feita com outro teste rodando junto e exagerava.*
 7. Toda lista do celular abre com dois avisos ("Dica" e "Salve com código") antes do conteúdo; a folha Mais tem 15 ícones sem grupo e com nomes que não explicam ("Calor", "Achei", "Segunda tela").
 8. Contraste: o texto lavanda-apagado sobre o vidro e o texto branco nos botões de degradê não passam no mapa claro e no pôster; os créditos do mapa têm 10 px.
 9. Teclado: o Tab começa pelo zoom e escapa das janelas; o resto (/, ?, N, Esc, setas na busca) funciona bem.
@@ -113,8 +113,8 @@ Formato: **ID · prioridade · título** · onde · print · por que importa par
 
 **U06 · P1 · Primeira tela demora no Android fraco**
 - Onde: `src/main.tsx` (carrega os dados antes de montar), `dist/data/fontes/opengta6.json` (2,5 MB cru, 441 KB comprimido), `dist/assets/index-*.js` (860 KB, 263 KB comprimido); tela de espera `index.html:45`.
-- Print: medição em `rede` (não há print; tempos: ~6,7 s até o convite sem limite de rede, ~17,6 s em 3G lento + processador 4× mais lento, ~1 MB baixado).
-- Por que importa: o jogador abre entre uma missão e outra; 15 s de "Carregando O Corre…" em fonte genérica parece site quebrado.
+- Print: medição de rede (não há print). Medição refeita na fase 4, sem outro teste junto: ~1,0 s até o convite sem limite, ~3,4 s com processador 4× mais lento, ~6,9 s em 3G lento + processador 4× mais lento, ~1 MB baixado. A medição da fase 2 (6,7 s e 17,6 s) estava inflada.
+- Por que importa: o jogador abre entre uma missão e outra; 7 s de "Carregando O Corre…" em fonte genérica, numa tela branca até o CSS chegar, parece site quebrado.
 - Correção: mostrar o mapa e o convite primeiro e processar a base grande depois (ou em pedaços / num worker); separar o JS do editor e das listas; tela de espera com o fundo #070913 e o logo em SVG embutido (~1 KB). Medir de novo num Android real.
 - Subcomando: `optimize` (tela de espera: `polish`).
 

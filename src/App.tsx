@@ -6997,13 +6997,14 @@ async function carregarFontesLocais(): Promise<boolean> {
     const idx = await r.json() as { fontes?: Record<string, unknown>[]; atualizadoEm?: unknown };
     if (typeof idx.atualizadoEm === 'string' && !Number.isNaN(Date.parse(idx.atualizadoEm))) DADOS_EM = idx.atualizadoEm;
     const novas: typeof EXTRAS = [];
-    for (const f of Array.isArray(idx.fontes) ? idx.fontes : []) {
-      const id = str(f.id, 40), arquivo = str(f.arquivo, 80);
-      if (!/^[a-z0-9-]{2,40}$/.test(id) || !/^[a-z0-9-]+\.json$/.test(arquivo) || id === 'gtadb') continue;
+    // 3.38: as bases baixam ao mesmo tempo (antes, uma depois da outra); a ordem final continua a do índice
+    const lista = (Array.isArray(idx.fontes) ? idx.fontes : []).filter(f => /^[a-z0-9-]{2,40}$/.test(str(f.id, 40)) && /^[a-z0-9-]+\.json$/.test(str(f.arquivo, 80)) && str(f.id, 40) !== 'gtadb');
+    const baixadas = lista.map(f => fetchComPrazo('data/fontes/' + str(f.arquivo, 80), 15000, { cache: 'no-cache' }).then(rr => (rr.ok ? rr.json() : null)).catch(() => null));
+    for (const [k, f] of lista.entries()) {
+      const id = str(f.id, 40);
       try {
-        const rr = await fetchComPrazo('data/fontes/' + arquivo, 15000, { cache: 'no-cache' });
-        if (!rr.ok) continue;
-        const j = await rr.json() as { marcadores?: unknown; padrao?: unknown; semHistoria?: unknown };
+        const j = await baixadas[k] as { marcadores?: unknown; padrao?: unknown; semHistoria?: unknown } | null;
+        if (!j) continue;
         const ms = comFonte(sanitizeMarkers(expandirBase(j), { jaSemHistoria: j.semHistoria === 1 }), id); // arquivo compacto: volta a ter crédito, etiquetas e fotos em cada ponto
         novas.push({ info: { id, nome: str(f.nome, 80) || id, licenca: str(f.licenca, 40), url: safeUrl(str(f.url, 300)), credito: str(f.credito, 200), total: ms.length, origem: 'arquivo', geradoEm: str(f.geradoEm, 40) || undefined }, marcadores: ms });
       } catch { /* arquivo com problema: segue sem ele */ }
@@ -7054,7 +7055,8 @@ export function montarConjunto(proprios: unknown, fontes: { id: string; nome?: s
 
 /** Inicialização: fotos e dados. Chamado em main.tsx antes do render. */
 export async function bootstrap() {
-  await Promise.race([loadLocalImages(), new Promise(r => setTimeout(r, 1500))]); // fotos enviadas no editor (nunca trava a abertura)
+  // 3.38: as fotos do editor carregam junto com os dados (antes, até 1,5 s de espera antes de começar a baixar)
+  const fotosDoEditor = Promise.race([loadLocalImages(), new Promise(r => setTimeout(r, 1500))]); // nunca trava a abertura
   const marcacoes = async () => {
     try {
       const d = parseDatasetFile(JSON.parse(localStorage.getItem(DATA_KEY) || 'null'));
@@ -7062,7 +7064,7 @@ export async function bootstrap() {
     } catch { /* sem cópia de trabalho */ }
     await loadBaseDataset();
   };
-  const [temLocal] = await Promise.all([carregarFontesLocais(), marcacoes(), loadVeiculos()]);
+  const [temLocal] = await Promise.all([carregarFontesLocais(), marcacoes(), loadVeiculos(), fotosDoEditor]);
   setDataset(markersData); // junta as fontes que chegaram
   if (!temLocal) void carregarFontesRemotas().then(ok => { if (ok) { setDataset(markersData); window.dispatchEvent(new Event('leonida:fontes')); } });
 }

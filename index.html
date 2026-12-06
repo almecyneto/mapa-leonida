@@ -40,9 +40,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
+<body style="margin:0;background:#070913">
   <div id="root">
-    <div style="display:grid;place-items:center;height:100vh;font:600 15px Inter,system-ui,sans-serif;color:#C2B6D6">Carregando O Corre…</div>
+    <!-- 3.38: a tela de espera já tem a cara do O Corre (fundo, logo e texto legível) enquanto os dados chegam -->
+    <div role="status" style="display:grid;place-content:center;justify-items:center;gap:14px;height:100vh;height:100dvh;background:#070913;font:600 15px/1.4 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#C4C2E0;text-align:center">
+      <img src="icons/favicon.svg" alt="" width="64" height="64">
+      <span>Carregando o mapa de Leonida…</span>
+    </div>
   </div>
   <noscript><p style="color:#F8F9FA;font-family:system-ui;padding:24px">Ative o JavaScript para usar o mapa interativo.</p></noscript>
   <script type="module" src="/src/main.tsx"></script>
