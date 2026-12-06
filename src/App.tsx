@@ -1784,7 +1784,12 @@ button:not(:disabled),label[for],[role=switch]{cursor:pointer}
 .mp-dense .mp-pin:not(.mp-clu):not(.mp-custom) .mp-dot svg{width:13px;height:13px}
 .mp-dense .mp-check{left:3px;top:-20px;width:15px;height:15px}.mp-dense .mp-note{display:none}
 @media (max-width:767px){.mp-label{font-size:16px}.mp-label-cidade{font-size:15px}.mp-label-area{font-size:10.5px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+/* 3.38: um só momento animado, o ✓ ao marcar (transform, curto); com movimento reduzido, o ✓ só aparece */
+.feito-pulso{animation:feito-pulso .42s cubic-bezier(.16,1,.3,1)}
+@keyframes feito-pulso{0%{transform:scale(.4);opacity:.2}60%{transform:scale(1.25);opacity:1}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}
+ /* o ping do pin selecionado vira um anel fixo: a seleção continua visível sem movimento */
+ .mp-ping,.vista-ping{transform:scale(1.15);opacity:.75}}
 `;
 
 /* =========================================================================
@@ -6230,15 +6235,16 @@ function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, 
             )}
           </div>
           <div className="flex gap-2 border-t border-white/10 bg-[#070913]/45 px-4 py-3">
+            {/* 3.38: feito = botão cheio em ciano (a cor de "feito" do mapa) com o ✓ que pulsa uma vez; tocar de novo desmarca (o aviso tem Refazer) */}
             <button ref={doneBtn} onClick={onToggleDone} aria-pressed={done} data-acao="visitado" title={done ? 'Toque para desmarcar' : undefined}
+              aria-label={done ? `${verbo}: feito. Tocar desmarca` : undefined}
               className={cx('flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl px-2 text-[15px] font-extrabold transition', FOCUS,
-                done ? 'text-[#F4F2FF] hover:bg-white/5' : 'bg-[#F4F2FF] text-[#0B0B18] hover:brightness-95')}
-              style={done ? { boxShadow: `inset 0 0 0 1.5px ${fam.cor}` } : undefined}>
-              <Check size={19} className="shrink-0" style={done ? { color: fam.cor } : undefined} /><span className="truncate">{done ? `${verbo} ✓` : verbo}</span>
+                done ? 'bg-[#00F0FF] text-[#070913] hover:brightness-95' : 'bg-[#F4F2FF] text-[#0B0B18] hover:brightness-95')}>
+              <Check size={19} key={done ? 'feito' : 'aberto'} className={cx('shrink-0', done && 'feito-pulso')} strokeWidth={done ? 3 : 2} /><span className="truncate">{verbo}</span>
             </button>
             {done && perto?.proximo && onOpen && (
               <button onClick={() => onOpen(perto.proximo!.id)} data-acao="proximo" title={`Próximo que falta em ${SUB[m.subcategory].label}: ${perto.proximo.title} (atalho N)`}
-                className={cx('inline-flex h-12 shrink-0 items-center gap-1.5 rounded-xl bg-[#F4F2FF] px-3.5 text-[14px] font-extrabold text-[#0B0B18] transition hover:brightness-95', FOCUS)}>
+                className={cx('inline-flex h-12 shrink-0 items-center gap-1.5 rounded-xl border border-white/20 bg-white/[.06] px-3.5 text-[14px] font-extrabold text-[#F4F2FF] transition hover:bg-white/10', FOCUS)}>
                 Próximo<ArrowRight size={18} />
               </button>
             )}
