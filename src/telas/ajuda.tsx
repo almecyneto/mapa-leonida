@@ -284,7 +284,7 @@ export function GuiaAjuda({ onClose, onNovidades, onPix, onQr, onInstalar, onTou
   );
 
   return (
-    <div className="fixed inset-0 z-[60] grid place-items-center bg-[#05020A]/75 md:p-4" onPointerDown={(e: RPointerEvent<HTMLDivElement>) => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className="fixed inset-0 z-[60] grid place-items-center bg-[#05020A]/75 pb-[var(--sa-b)] pt-[var(--sa-t)] md:p-4" onPointerDown={(e: RPointerEvent<HTMLDivElement>) => { if (e.target === e.currentTarget) onClose(); }}>
       <div ref={caixa} role="dialog" aria-modal="true" aria-labelledby="ajuda-titulo" data-guia-ajuda
         className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[#12142B] md:h-[min(880px,calc(100dvh_-_32px))] md:max-w-[1080px] md:rounded-[20px] md:border md:border-[#272B4D] md:shadow-[0_30px_80px_rgba(0,0,0,.6)]">
         <header className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-[#272B4D] px-4 pb-3 pt-4 md:px-5">
@@ -296,7 +296,7 @@ export function GuiaAjuda({ onClose, onNovidades, onPix, onQr, onInstalar, onTou
             <Search size={17} className="shrink-0 text-[#9A98BE]" />
             <input value={busca} onChange={(e: { target: HTMLInputElement }) => setBusca(e.target.value)} placeholder="Procure uma dúvida: código, rota, cofre…" aria-label="Procurar na ajuda" data-ajuda-busca
               className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-[#F4F2FF] placeholder:text-[#9A98BE] focus:outline-none" />
-            {busca && <button onClick={() => setBusca('')} aria-label="Limpar a busca" className={cx('grid h-7 w-7 place-items-center rounded-md text-[#9A98BE] hover:text-[#F4F2FF]', FOCUS)}><X size={15} /></button>}
+            {busca && <button onClick={() => setBusca('')} aria-label="Limpar a busca" className={cx('alvo grid h-7 w-7 place-items-center rounded-md text-[#9A98BE] hover:text-[#F4F2FF]', FOCUS)}><X size={15} /></button>}
           </label>
           <button ref={fecharRef} className={ICON_BTN} onClick={onClose} aria-label="Fechar a ajuda"><X size={18} /></button>
         </header>

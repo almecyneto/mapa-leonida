@@ -50,7 +50,7 @@ export function VisualModal({ completed, onClose, onOpen, onVerNoMapa, onToggle,
   );
 
   return (
-    <div className="fixed inset-0 z-[60] grid place-items-center bg-[#05020A]/75 md:p-4" onPointerDown={(e: RPointerEvent<HTMLDivElement>) => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className="fixed inset-0 z-[60] grid place-items-center bg-[#05020A]/75 pb-[var(--sa-b)] pt-[var(--sa-t)] md:p-4" onPointerDown={(e: RPointerEvent<HTMLDivElement>) => { if (e.target === e.currentTarget) onClose(); }}>
       <div ref={caixa} role="dialog" aria-modal="true" aria-labelledby="visual-titulo" data-monte-o-visual
         className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[#12142B] md:h-[min(880px,calc(100dvh_-_32px))] md:max-w-[1040px] md:rounded-[20px] md:border md:border-[#272B4D] md:shadow-[0_30px_80px_rgba(0,0,0,.6)]">
         <header className="flex shrink-0 items-start gap-3 border-b border-[#272B4D] px-4 pb-3 pt-4 md:px-5">
