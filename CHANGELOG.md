@@ -7,6 +7,15 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.37.2 — 06/12/2026 · A checagem volta a passar
+
+- **Correção (só para quem cuida do site):** a checagem automática "Verificar o projeto" falhava em todo envio desde a
+  3.23.0. Ela ainda procurava a página `guia/historia/`, que saiu do site de propósito (zero spoiler). Agora ela confere
+  o contrário: que essa página **não** volte. Tipos, dados, testes e build já passavam.
+- Para quem joga, nada muda no mapa.
+
+---
+
 ## 3.37.1 — 05/12/2026 · O zip do robô volta a sair
 
 - **Correção:** desde a atualização de dados de 04/12 à noite (+168 pontos), o "Gerar site (zip completo)" falhava na

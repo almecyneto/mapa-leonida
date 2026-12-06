@@ -48,6 +48,7 @@ jobs:
           test -f dist/index.html
           test -f dist/guia/index.html
           test -f dist/guia/trofeus/index.html
-          test -f dist/guia/historia/index.html
+          # a página da História saiu na 3.23.0 (zero spoiler): ela não pode voltar
+          test ! -e dist/guia/historia
           grep -q "/guia/" dist/sitemap.xml
           echo "Páginas do guia: $(find dist/guia -name index.html | wc -l)"
