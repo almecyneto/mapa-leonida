@@ -1,6 +1,6 @@
 {
  "sobre": "Créditos das imagens dos veículos. Capturas e artes © Rockstar Games, usadas no GTA Wiki como uso justo (fair use); não cobertas pela licença CC do wiki. Convertidas para WebP (até 1280 px).",
- "geradoEm": "2026-12-05T18:09:55.838Z",
+ "geradoEm": "2026-12-06T17:59:20.224Z",
  "imagens": [
   {
    "id": "v-kit-car",
@@ -2764,6 +2764,42 @@
    "enviadoPor": "TheGoldenRetriever19",
    "credito": "Rockstar Games (via GTA Wiki)",
    "arquivo": "imagens/veiculos/v-enforcer-coquette-d10.webp"
+  },
+  {
+   "id": "v-riata",
+   "titulo": "Riata",
+   "arquivoNoWiki": "Riata-GTAVI-FrontQuarter.jpg",
+   "paginaDoArquivo": "https://gta.wiki/w/File:Riata-GTAVI-FrontQuarter.jpg",
+   "enviadoPor": "AutisticTorch",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-riata.webp"
+  },
+  {
+   "id": "v-street-blazer",
+   "titulo": "Street Blazer",
+   "arquivoNoWiki": "Blazer-GTAVI-Trailer1.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:Blazer-GTAVI-Trailer1.png",
+   "enviadoPor": "Bmxm",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-street-blazer.webp"
+  },
+  {
+   "id": "v-l20s",
+   "titulo": "L20S",
+   "arquivoNoWiki": "L20S-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:L20S-GTAVI-FrontQuarter.png",
+   "enviadoPor": "Monkeypolice188",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-l20s.webp"
+  },
+  {
+   "id": "v-granger-taxi",
+   "titulo": "Granger (táxi)",
+   "arquivoNoWiki": "TaxiGranger-GTAVI-AnExtendedLook.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:TaxiGranger-GTAVI-AnExtendedLook.png",
+   "enviadoPor": "Monkeypolice188",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-granger-taxi.webp"
   }
  ]
 }

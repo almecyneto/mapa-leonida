@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-05T18:09:55.835Z",
+  "atualizadoEm": "2026-12-06T17:59:20.221Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -817,6 +817,13 @@
         "resistencia": 3
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-granger-taxi.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ],
       "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-granger"
     },
     {
@@ -2243,6 +2250,7 @@
         "classe": "Motos",
         "fabricante": "Bravado",
         "estilo": "moto",
+        "lugares": 1,
         "velocidade": 2.1,
         "aceleracao": 3.6,
         "asfalto": 2.9,
@@ -2662,7 +2670,14 @@
         "fabricante": "Lure Predator",
         "estilo": "bay boat"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-l20s.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-l35p",
@@ -3726,6 +3741,7 @@
         "classe": "Musculosos e de luxo",
         "fabricante": "Vapid",
         "estilo": "conversível de 2 portas",
+        "lugares": 2,
         "velocidade": 6.3,
         "aceleracao": 6.8,
         "asfalto": 5.7,
@@ -3853,6 +3869,7 @@
         "classe": "Musculosos e de luxo",
         "fabricante": "Albany",
         "lugares": 2,
+        "era": "1977",
         "velocidade": 3.7,
         "aceleracao": 3.6,
         "asfalto": 3.4,
@@ -4057,6 +4074,7 @@
         "classe": "Musculosos e de luxo",
         "fabricante": "Declasse",
         "estilo": "conversível de 2 portas",
+        "lugares": 2,
         "velocidade": 6.6,
         "aceleracao": 6.8,
         "asfalto": 5.4,
@@ -4542,6 +4560,7 @@
         "classe": "Sedãs e peruas",
         "fabricante": "Pfister",
         "estilo": "saloon de 4 portas",
+        "lugares": 4,
         "velocidade": 7.1,
         "aceleracao": 7.4,
         "asfalto": 5.9,
@@ -5502,6 +5521,13 @@
         "resistencia": 3
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-riata.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ],
       "dadosGtaTown": "https://gtatown.com/garage/vehicles/vapid-riata"
     },
     {
@@ -5574,6 +5600,13 @@
         "resistencia": 4
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-street-blazer.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ],
       "dadosGtaTown": "https://gtatown.com/garage/vehicles/nagasaki-street-blazer"
     },
     {
@@ -7840,7 +7873,7 @@
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-06T11:50:27.838Z",
+    "lidoEm": "2026-12-06T17:59:20.284Z",
     "veiculos": 216,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"
