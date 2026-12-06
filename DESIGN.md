@@ -5,12 +5,14 @@ colors:
   noite: "#070913"
   noite-funda: "#0B0B18"
   vidro: "rgba(13,15,32,.66)"
+  vidro-leitura: "rgba(13,15,32,.8)"
+  chip-solido: "rgba(13,15,32,.88)"
   superficie: "#12142B"
   borda: "#272B4D"
   borda-forte: "#3A3F6A"
   texto: "#F4F2FF"
   texto-2: "#C4C2E0"
-  texto-3: "#9A98BE"
+  texto-3: "#ABA9CD"
   coral: "#FF5E62"
   magenta: "#FF2A85"
   dourado: "#FFB84D"
@@ -48,8 +50,8 @@ spacing:
   dock-btn: "48px"
 components:
   chip:
-    backgroundColor: "{colors.vidro}"
-    textColor: "{colors.texto-2}"
+    backgroundColor: "{colors.chip-solido}"
+    textColor: "{colors.texto}"
     rounded: "{rounded.full}"
     height: "40px"
   chip-ligado:
@@ -156,6 +158,13 @@ O pin próprio (marcador pessoal) é uma gota inclinada a 45°.
 
 ### Painéis e janelas
 - **Background:** `.vidro`; raio 16 a 20 px; título em Bebas Neue.
+
+### Regras da 3.38 (conflitos resolvidos com a identidade)
+**The Reading Glass Rule.** Painel em que se lê (ficha, listas, Camadas, ferramentas, folha Mais) usa `.vidro-leitura` (fundo a 80%, 86% na ficha do celular); o desfoque continua. Chips e botões pequenos são "vidro sólido" (fundo a 88%, sem desfoque).
+**The Dark-on-Sunset Rule.** Texto sobre o degradê coral → magenta é escuro (#0B0B18); branco ali fica em 3,1:1.
+**The Big-Number Gradient Rule.** Texto em degradê só em número de destaque com 48 px ou mais; título de página é claro, com um traço de 3 px em degradê embaixo.
+**The State Glow Rule.** Brilho (glow) só marca estado (ligado, selecionado, novidade), nunca repouso.
+**The 44 Rule.** No toque, todo controle tem 44 px de área (`.alvo` amplia sem mudar o desenho).
 
 ## Do's and Don'ts
 
