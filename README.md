@@ -621,3 +621,57 @@ Para usar o pacote oficial `lucide-react` em vez de `react-icons/lu`, troque o b
   Os requisitos dos troféus foram traduzidos; os resumos das missões do wiki não são usados.
 - Imagens de veículos baixadas pelo script: © Rockstar Games, usadas no GTA Wiki como uso justo; exibidas aqui com o crédito "Rockstar Games (via GTA Wiki)".
 - Pôster e nomes de Leonida: © Rockstar Games. Projeto de fã, gratuito, sem afiliação com a Rockstar Games ou a Take-Two.
+- Looks, peças de roupa e tatuagens: [GTA Town](https://gtatown.com), com autorização por escrito do site (resumo em
+  [`docs/licencas/gtatown.md`](docs/licencas/gtatown.md)). Crédito no site: "Dados e conteúdo: GTA Town", com link para o site e para a
+  página de cada look ou peça. Veja "Fontes e licenças" abaixo.
+- Imagens dos looks (quadros parados dos vídeos): dos criadores do YouTube que autorizaram por escrito, um por um — hoje
+  [TJRH](https://www.youtube.com/@TJRH), [HAUNTING](https://www.youtube.com/@HAUNTINGx) e [Dragonsubmann](https://www.youtube.com/@Dragonsubmann). Crédito no site: "Imagem: nome do criador",
+  com link para o canal, embaixo de cada imagem. Veja "Imagens dos looks" abaixo.
+
+## Fontes e licenças
+
+### GTA Town (looks, peças e tatuagens)
+
+- **Autorização:** por e-mail do dono do GTA Town, em 06/12/2026, só para o O Corre. Resumo e condições em
+  [`docs/licencas/gtatown.md`](docs/licencas/gtatown.md) (o e-mail original fica com o dono do projeto).
+- **Crédito obrigatório:** "Dados e conteúdo: GTA Town" com link para https://gtatown.com em toda tela com esses dados (janela
+  "Looks e tatuagens", "O que vende aqui" na ficha das lojas, créditos do painel e `privacidade.html`).
+- **Não coberto:** as fotos dos looks (quadros de vídeos de criadores do YouTube) e as miniaturas das peças e tatuagens. Nenhuma imagem é
+  puxada do YouTube. Fora os looks de criadores que autorizaram (ver "Imagens dos looks" abaixo), o look com vídeo mostra uma prévia
+  feita pelo site (só tema e texto) e, ao toque, vira o player do
+  `youtube-nocookie.com` já no segundo certo (um player por vez; código e segundo conferidos em `embedDoVideo`). Fica também
+  o link "Abrir no YouTube". As tatuagens seguem só com o link.
+- **Só os YouTubers principais** (revisão de 06/12/2026): ficam os vídeos dos canais de `src/dados/youtubers-permitidos.js`
+  (guia de loja, tutorial ou montagem, com 100 mil inscritos ou mais OU 10 looks ou mais; hoje 29 canais nos looks e 2 nas
+  tatuagens). Look de canal fora da lista perde o vídeo (sem player e sem link) e, se não tiver nenhuma peça identificada, sai
+  do mapa; tatuagem só perde o vídeo. Vale na importação e no `--reprocessar`; a checagem recusa vídeo de canal fora da lista.
+  Vídeos de glitch de nudez ficam bloqueados de vez em `VIDEOS_BLOQUEADOS` (`src/fontes/gtatown-estilo.js`).
+- **Arquivos** (apagar tudo isto e rodar `npm run build` tira os dados do site; o resto continua funcionando, e os testes conferem isso):
+  - `public/data/gtatown/looks.json`, `tatuagens.json` e `indice.json` (os dados);
+  - `scripts/importar-gtatown-estilo.mjs` (o importador: `node scripts/importar-gtatown-estilo.mjs`, 1 página por segundo;
+    `--reprocessar` refaz ids, nomes e o índice sem rede);
+  - `src/fontes/gtatown-estilo.js` (ids, correções de nome, filtros, casamento loja ↔ pin e checagem),
+    `src/telas/looks.tsx` (a janela) e `tests/gtatown.test.mjs`.
+- **Chaves:** o look usa o slug da página no GTA Town (o código de 5 letras do fim se repete); a tatuagem usa nome + zona do corpo +
+  personagens. `npm run validar-dados` confere campos obrigatórios, ids únicos e links (só gtatown.com e YouTube).
+- A ficha de uma loja de roupa ou estúdio de tatuagem mostra "O que vende aqui" quando o nome do pin casa com o do GTA Town
+  ("Slinger - Downtown" casa com "Slinger"). O app abre pelo link `#looks` ou `#tatuagens`.
+
+### Imagens dos looks (criadores do YouTube que autorizaram)
+
+- **Quem autorizou** (por escrito, em 06/12/2026, só para o O Corre; um arquivo por criador em `docs/licencas/criadores/`):
+  - [TJRH](https://www.youtube.com/@TJRH): quadros dos 60 looks que apontam para os vídeos dele ([`tjrh.md`](docs/licencas/criadores/tjrh.md));
+  - [HAUNTING](https://www.youtube.com/@HAUNTINGx): quadros dos 44 looks que apontam para os vídeos dele ([`haunting.md`](docs/licencas/criadores/haunting.md));
+  - [Dragonsubmann](https://www.youtube.com/@Dragonsubmann): quadros dos 53 looks que apontam para os vídeos dele ([`dragonsubmann.md`](docs/licencas/criadores/dragonsubmann.md)).
+- **Crédito obrigatório:** "Imagem: nome do criador" com link para o canal, logo abaixo de cada imagem na janela "Looks e tatuagens".
+- **Como foram feitas:** um quadro do player oficial embutido (`youtube-nocookie.com`), no segundo do look, sem baixar o vídeo; só
+  redimensionado (640×360, WebP; os 3 quadros de vídeo vertical só perderam as barras pretas, 360×590), sem edição e sem tirar marca
+  d'água. Quadro que não mostra a roupa do look (outra roupa, de costas, tela preta) ou com spoiler de história ficou de fora: hoje são
+  147 imagens (TJRH 51 de 60, HAUNTING 43 de 44, Dragonsubmann 53 de 53), cerca de 3 MB; os outros looks seguem com a prévia do vídeo.
+- **Arquivos:** `src/fontes/imagens-looks.js` (a lista `CRIADORES_AUTORIZADOS`, a checagem e o carregamento),
+  `public/data/gtatown/imagens-looks.json` (look → imagem, criador, vídeo e segundo), `public/imagens/looks/<criador>/` (as imagens)
+  e `tests/imagens-looks.test.mjs`.
+- **Para tirar um criador:** apagar `public/imagens/looks/<criador>/`, tirar o criador de `CRIADORES_AUTORIZADOS` e as entradas dele do
+  JSON, e rodar `npm run build`. Sem a pasta ou sem o JSON, o look volta a mostrar a prévia do vídeo (os testes conferem isso).
+- **Próximo criador que disser sim:** acrescentar em `CRIADORES_AUTORIZADOS`, criar `docs/licencas/criadores/<id>.md` e pôr as imagens
+  em `public/imagens/looks/<id>/`.

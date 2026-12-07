@@ -10,6 +10,7 @@ import { VERSAO, VERSAO_DATA, VERSAO_TITULO } from '../versao';
 import { GuiaAjuda } from './ajuda';
 export { VisualModal } from './visual';
 export { OndeEstouModal } from './onde-estou';
+export { LooksModal } from './looks';
 import { diaCurto, mudancasValidas, pinsNa } from '../mudancas.js';
 import type { Mudancas } from '../mudancas.js';
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react';

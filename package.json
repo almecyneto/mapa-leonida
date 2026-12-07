@@ -9,7 +9,7 @@
     "build": "vite build && node scripts/gerar-paginas.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/leitores.test.mjs",
+    "test": "node --test tests/leitores.test.mjs tests/gtatown.test.mjs tests/imagens-looks.test.mjs",
     "validar-dados": "node scripts/validar-dados.mjs",
     "auditar-dados": "node scripts/auditar-dados.mjs",
     "exportar-guias": "node scripts/exportar-guias.mjs",

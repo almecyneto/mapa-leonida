@@ -45,6 +45,38 @@ if (fs.existsSync(pastaFontes)) {
     console.log(`fontes/${nome}: ${ms.length} pontos (${f?.fonte?.nome ?? 'fonte'}, ${f?.fonte?.licenca ?? 'licença?'})`);
   }
 }
+// looks e tatuagens do GTA Town (public/data/gtatown, gerados por scripts/importar-gtatown-estilo.mjs).
+// A pasta é opcional: se o GTA Town revogar a autorização, ela é apagada e o site segue sem ela.
+const pastaGT = new URL('../public/data/gtatown/', import.meta.url);
+if (fs.existsSync(pastaGT)) {
+  const { validarGtaTown } = await import('../src/fontes/gtatown-estilo.js');
+  const ler = nome => {
+    const u = new URL(nome, pastaGT);
+    if (!fs.existsSync(u)) { erros.push(`gtatown/${nome}: arquivo ausente (a pasta existe, mas está incompleta)`); return undefined; }
+    try { return JSON.parse(fs.readFileSync(u, 'utf8')); } catch { erros.push(`gtatown/${nome}: JSON inválido`); return undefined; }
+  };
+  const looks = ler('looks.json'), tatuagens = ler('tatuagens.json'), indice = ler('indice.json');
+  const problemas = validarGtaTown({ looks, tatuagens, indice });
+  erros.push(...problemas.map(p => `gtatown/${p}`));
+  console.log(`gtatown: ${looks?.looks?.length ?? 0} looks, ${tatuagens?.tatuagens?.length ?? 0} tatuagens, ${indice?.lojas?.length ?? 0} lojas e ${indice?.estudios?.length ?? 0} estúdios no índice${problemas.length ? ` (${problemas.length} problema(s))` : ''}`);
+  // imagens dos looks de criadores que autorizaram (opcional; docs/licencas/criadores/)
+  const uImg = new URL('imagens-looks.json', pastaGT);
+  if (fs.existsSync(uImg)) {
+    const { validarImagensLooks, CRIADORES_AUTORIZADOS } = await import('../src/fontes/imagens-looks.js');
+    let dImg; try { dImg = JSON.parse(fs.readFileSync(uImg, 'utf8')); } catch { erros.push('gtatown/imagens-looks.json: JSON inválido'); }
+    if (dImg) {
+      const pi = validarImagensLooks(dImg, looks?.looks);
+      erros.push(...pi.map(p => `gtatown/${p}`));
+      const porCriador = CRIADORES_AUTORIZADOS.map(c => {
+        const es = Object.values(dImg.imagens ?? {}).filter(e => e?.criador === c.id);
+        const pasta = new URL(`../public/imagens/looks/${c.id}/`, import.meta.url);
+        if (fs.existsSync(pasta)) for (const e of es) if (!fs.existsSync(new URL(`../public/${e.arquivo}`, import.meta.url))) erros.push(`gtatown/imagens-looks: falta o arquivo ${e.arquivo}`);
+        return `${c.nome} ${es.length}${fs.existsSync(pasta) ? '' : ' (sem pasta)'}`;
+      });
+      console.log(`imagens dos looks: ${porCriador.join(', ')}${pi.length ? ` (${pi.length} problema(s))` : ''}`);
+    }
+  }
+} else console.log('gtatown: pasta ausente (looks e tatuagens desligados)');
 const exemplos = list.filter(m => m?.status === 'exemplo').length;
 console.log(`${list.length} marcações · ${exemplos} de exemplo · ${list.filter(m => m?.status === 'verificado').length} verificadas`);
 if (avisos.length) console.warn('Avisos:\n' + avisos.join('\n'));

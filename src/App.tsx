@@ -61,6 +61,8 @@ import { BAIRROS } from './bairros-base';
 import { bairroEm, dentroDoAnel } from './bairros.js';
 import { lerRuas, rotaPelasRuas, textoDistancia } from './ruas.js';
 import type { Ruas } from './ruas.js';
+import { GTATOWN, SUBS_LOJA_ROUPA, SUB_ESTUDIO, carregarIndice, casarPin, type IndiceGT } from './fontes/gtatown-estilo.js';
+import type { FiltroLooksInicial } from './telas/looks';
 import { FAMILIAS, FAMILIA, COR_MARCA, COR_RARO, corComAlfa, familiaDe, type Familia, type FamiliaId } from './dados/familias';
 import { GLIFOS, glifoDaCamada, type Glifo } from './dados/glifos';
 import { BrilhoRaro, DesenhoPino, DesenhoTipo, FormaFamilia } from './dados/pino';
@@ -4599,7 +4601,7 @@ type GrupoDock = 'mapa' | 'progresso' | 'ajuda';
 interface DockItem { id: string; label: string; curto: string; icon: Icon; on?: boolean; marca?: boolean; ferramenta?: Ferramenta; grupo?: GrupoDock; run(): void }
 const GRUPOS_DOCK: [GrupoDock, string][] = [['mapa', 'No mapa'], ['progresso', 'Meu progresso'], ['ajuda', 'Ajuda e site']];
 const GRUPO_DO_ITEM: Record<string, GrupoDock> = {
-  rota: 'mapa', aqui: 'mapa', achei: 'mapa', calor: 'mapa', fotos: 'mapa', visual: 'mapa', onde: 'mapa', marcador: 'mapa', pins: 'mapa',
+  rota: 'mapa', aqui: 'mapa', achei: 'mapa', calor: 'mapa', fotos: 'mapa', visual: 'mapa', looks: 'mapa', onde: 'mapa', marcador: 'mapa', pins: 'mapa',
   comparar: 'progresso', segunda: 'progresso', salvar: 'progresso', novos: 'progresso',
   ajuda: 'ajuda', tour: 'ajuda', novidades: 'ajuda', instalar: 'ajuda', pix: 'ajuda',
 };
@@ -5237,7 +5239,7 @@ function Sidebar(p: SidebarProps) {
           <ContadorAcessos />
           <Apoio onPix={p.onPix} onQr={p.onQr} variante="rodape" />
           <p className="m-0 mt-3 text-[13px] leading-relaxed text-[#ABA9CD]">
-            {DATASET_SOURCE === 'editor' ? 'Mostrando a sua cópia de trabalho do modo editor. ' : markersData.every(m => m.status === 'exemplo') ? 'Marcações e troféus de demonstração, não verificados no jogo. ' : ''}Mapa oficial de Leonida © Rockstar Games. Mapa detalhado e prédios: gtadb.org e colaboradores (CC BY 4.0).{FONTES.filter(f => f.id !== 'gtadb').map(f => ` Pontos: ${f.credito}.`).join('')} Bairros e ruas da rota: Open GTA 6 Map (fbritoferreira), CC BY 4.0. Veículos, missões e troféus: GTA Wiki (CC BY-NC-SA 3.0). Desempenho de carros e armas: <a href="https://gtatown.com" target="_blank" rel="noopener" className="underline decoration-dotted">GTA Town</a>, lido do jogo (o link de cada um fica na ficha). Referências dos easter eggs: GTA Wiki. Os pontos vêm de bases abertas, atualizadas sozinhas, e cada um mostra de onde veio. Gratuito, sem cadastro obrigatório. Projeto de fã, sem afiliação com a Rockstar Games.
+            {DATASET_SOURCE === 'editor' ? 'Mostrando a sua cópia de trabalho do modo editor. ' : markersData.every(m => m.status === 'exemplo') ? 'Marcações e troféus de demonstração, não verificados no jogo. ' : ''}Mapa oficial de Leonida © Rockstar Games. Mapa detalhado e prédios: gtadb.org e colaboradores (CC BY 4.0).{FONTES.filter(f => f.id !== 'gtadb').map(f => ` Pontos: ${f.credito}.`).join('')} Bairros e ruas da rota: Open GTA 6 Map (fbritoferreira), CC BY 4.0. Veículos, missões e troféus: GTA Wiki (CC BY-NC-SA 3.0). Desempenho de carros e armas: <a href="https://gtatown.com" target="_blank" rel="noopener" className="underline decoration-dotted">GTA Town</a>, lido do jogo (o link de cada um fica na ficha). Looks, peças e tatuagens: {GTATOWN.credito.replace(/GTA Town$/, '')}<a href={GTATOWN.site} target="_blank" rel="noopener" className="underline decoration-dotted" data-credito-gtatown>GTA Town</a>, com autorização do site. Referências dos easter eggs: GTA Wiki. Os pontos vêm de bases abertas, atualizadas sozinhas, e cada um mostra de onde veio. Gratuito, sem cadastro obrigatório. Projeto de fã, sem afiliação com a Rockstar Games.
           </p>
         </div>
       </div>
@@ -5924,6 +5926,53 @@ interface DrawerProps {
   completed: Set<string>;
   /** 3.30: abre "Monte o visual" */
   onVisual?: (filtro: { personagem?: PersonagemVisual | null; tipo?: TipoVisual | null }) => void;
+  /** 3.39: abre "Looks e tatuagens" já filtrada pela loja ou pelo estúdio */
+  onLooks?: (filtro: FiltroLooksInicial) => void;
+}
+/**
+ * 3.39: "O que vende aqui" na ficha das lojas de roupa e dos estúdios de tatuagem, quando o nome casa com uma loja
+ * ou um estúdio do GTA Town. Lê só public/data/gtatown/indice.json (poucos KB), uma vez, quando a primeira ficha
+ * desse tipo abre. Sem o arquivo (a pasta pode ser apagada), a seção não aparece.
+ */
+let pedidoIndiceGT: Promise<IndiceGT | null> | null = null;
+function useIndiceGtaTown(ligado: boolean) {
+  const [indice, setIndice] = useState<IndiceGT | null | undefined>(undefined);
+  useEffect(() => {
+    if (!ligado || indice !== undefined) return;
+    let vivo = true;
+    (pedidoIndiceGT ??= carregarIndice().then(i => { if (!i) pedidoIndiceGT = null; return i; })).then(i => { if (vivo) setIndice(i); });
+    return () => { vivo = false; };
+  }, [ligado, indice]);
+  return indice ?? null;
+}
+function OQueVendeAqui({ m, H4, cor, onLooks }: { m: MapMarker; H4: string; cor: string; onLooks?: (f: FiltroLooksInicial) => void }) {
+  const tipo = m.subcategory === SUB_ESTUDIO || SUBS_LOJA_ROUPA.includes(m.subcategory);
+  const indice = useIndiceGtaTown(tipo);
+  const c = tipo ? casarPin(m, indice) : null;
+  if (!c) return null;
+  const estudio = c.tipo === 'estudio';
+  return (
+    <div data-secao="vende-aqui" data-vende-aqui={c.nome}>
+      <h4 className={H4}>O que vende aqui</h4>
+      <div className="grid gap-2 rounded-2xl px-3.5 py-3" style={{ background: corComAlfa(cor, .09), boxShadow: `inset 0 0 0 1px ${corComAlfa(cor, .28)}` }}>
+        <span className="text-[14.5px] leading-snug">
+          {estudio
+            ? <><b>{c.tatuagens.toLocaleString('pt-BR')} {c.tatuagens === 1 ? 'tatuagem' : 'tatuagens'}</b> neste estúdio, com preço, zona do corpo e para quem.</>
+            : <><b>{c.pecas.toLocaleString('pt-BR')} {c.pecas === 1 ? 'peça' : 'peças'}</b> em {c.looks.toLocaleString('pt-BR')} {c.looks === 1 ? 'look' : 'looks'} prontos, com marca, cor e preço.</>}
+        </span>
+        {onLooks && (
+          <button onClick={() => onLooks(estudio ? { aba: 'tatuagens', estudio: c.nome } : { aba: 'looks', loja: c.nome })} data-ver-looks
+            className={cx('h-10 justify-self-start rounded-xl bg-[#F4F2FF] px-3.5 text-[13.5px] font-extrabold text-[#0B0B18] hover:brightness-95', FOCUS)}>
+            {estudio ? 'Ver as tatuagens' : 'Ver os looks'}
+          </button>
+        )}
+        <span className="text-[12px] leading-snug text-[#ABA9CD]" data-credito-gtatown>
+          {GTATOWN.credito.replace(/GTA Town$/, '')}<a href={GTATOWN.site} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted hover:text-[#F4F2FF]">GTA Town</a>
+          {c.url && <> · <a href={c.url} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted hover:text-[#F4F2FF]">{estudio ? 'o estúdio' : 'a loja'} no GTA Town</a></>}
+        </span>
+      </div>
+    </div>
+  );
 }
 /** 3.26: o verbo do botão principal muda conforme o tipo (Peguei, Já roubei, Já abri, Já fiz, Já fui…). */
 export function verboDoPin(m: MapMarker): string {
@@ -5950,7 +5999,7 @@ export function descricaoDoPin(m: Pick<MapMarker, 'description' | 'ficha'>): str
 }
 /** Descrição que diz onde o item está ("No quarto, na cômoda…"): vira a caixa "Onde exatamente". */
 const PARECE_LUGAR = /^(no|na|nos|nas|em|dentro|atr[aá]s|perto|embaixo|em cima|ao lado|sobre|debaixo|entre|[àa]o?|junto|do lado|no alto|no topo|no fundo|ao fundo|em frente)\b/i;
-function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, onCenter, onNote, onReport, onCopyLink, onOpen, onRotaAte, onIrNoMapa, onIrNoMapaVarios, perto, editor, completed, onVisual }: DrawerProps) {
+function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, onCenter, onNote, onReport, onCopyLink, onOpen, onRotaAte, onIrNoMapa, onIrNoMapaVarios, perto, editor, completed, onVisual, onLooks }: DrawerProps) {
   const [armedDel, setArmedDel] = useState(false);
   const [foto, setFoto] = useState<number | null>(null);
   const [menu, setMenu] = useState(false);
@@ -6112,6 +6161,7 @@ function PinDrawer({ marker, done, note, isMobile, topo, onToggleDone, onClose, 
                 {onVisual && <button onClick={() => onVisual({ personagem: visual.personagem, tipo: visual.tipo })} className={cx(SMALL_BTN, 'shrink-0')} data-ver-visuais>Ver todos</button>}
               </div>
             )}
+            <OQueVendeAqui m={m} H4={H4} cor={fam.cor} onLooks={onLooks} />
             {desc && (PARECE_LUGAR.test(desc) && desc.length < 200 ? (
               <div className="mt-3 flex gap-2.5 rounded-xl bg-white/[.05] px-3 py-2.5" data-onde-exatamente>
                 <MapPinned size={17} className="mt-0.5 shrink-0" style={{ color: fam.cor }} />
@@ -6385,6 +6435,7 @@ const HelpModal = janela('HelpModal') as unknown as typeof import('./telas/janel
 const FotosModal = janela('FotosModal') as unknown as typeof import('./telas/janelas').FotosModal;
 const VisualModal = janela('VisualModal') as unknown as typeof import('./telas/janelas').VisualModal;
 const OndeEstouModal = janela('OndeEstouModal') as unknown as typeof import('./telas/janelas').OndeEstouModal;
+const LooksModal = janela('LooksModal') as unknown as typeof import('./telas/janelas').LooksModal;
 const TourPrimeiroAcesso = janela('TourPrimeiroAcesso') as unknown as typeof import('./telas/janelas').TourPrimeiroAcesso;
 const CodigoModal = janela('CodigoModal') as unknown as typeof import('./telas/janelas').CodigoModal;
 const DatasetModal = janela('DatasetModal') as unknown as typeof import('./telas/janelas').DatasetModal;
@@ -7407,13 +7458,16 @@ export default function App() {
   const [calor, setCalor] = useState(false); // mapa de calor do que ainda falta
   const [pinsHidden, setPinsHidden] = useState(false);
   const [mais, setMais] = useState(false); // celular: folha "Mais" com as ferramentas
-  const [modal, setModal] = useState<null | 'progresso' | 'save' | 'ajuda' | 'dados' | 'conta' | 'novidades' | 'pix' | 'instalar' | 'codigo' | 'fotos' | 'visual' | 'onde'>(null);
+  const [modal, setModal] = useState<null | 'progresso' | 'save' | 'ajuda' | 'dados' | 'conta' | 'novidades' | 'pix' | 'instalar' | 'codigo' | 'fotos' | 'visual' | 'looks' | 'onde'>(null);
   // 3.34: "Onde estou?" pelo print (só quando a IA do servidor enxerga imagem)
   const [fotoIa, setFotoIa] = useState<StatusIa>({ provedor: '', foto: false });
   useEffect(() => { let vivo = true; statusIa().then(v => { if (vivo) setFotoIa(v); }); return () => { vivo = false; }; }, []);
   // 3.30: "Monte o visual" (cortes, barbas, maquiagens e tatuagens das revistas de estilo)
   const [filtroVisual, setFiltroVisual] = useState<{ personagem?: PersonagemVisual | null; tipo?: TipoVisual | null }>({});
   const abrirVisual = useCallback((f: { personagem?: PersonagemVisual | null; tipo?: TipoVisual | null } = {}) => { setFiltroVisual(f); setModal('visual'); }, []);
+  // 3.39: "Looks e tatuagens" (dados do GTA Town, carregados só quando a janela abre)
+  const [filtroLooks, setFiltroLooks] = useState<FiltroLooksInicial>({});
+  const abrirLooks = useCallback((f: FiltroLooksInicial = {}) => { setFiltroLooks(f); setModal('looks'); }, []);
   // quem já usava o site e voltou numa versão nova vê o aviso de novidades (quem chega pela primeira vez, não)
   const [novaVersao, setNovaVersao] = useState(() => {
     try {
@@ -8053,13 +8107,14 @@ export default function App() {
     const ver = () => {
       const m = location.hash.match(/^#ajuda(?:\/([a-z-]+))?$/); if (m) abrirAjuda(m[1]);
       const v = location.hash.match(/^#visual(?:\/(jason|lucia))?$/); if (v) abrirVisual({ personagem: (v[1] as PersonagemVisual | undefined) ?? null }); // 3.30
+      if (location.hash === '#looks' || location.hash === '#tatuagens') abrirLooks({ aba: location.hash === '#tatuagens' ? 'tatuagens' : 'looks' });
     };
     ver();
     window.addEventListener('hashchange', ver);
     return () => window.removeEventListener('hashchange', ver);
-  }, [abrirAjuda, abrirVisual]);
+  }, [abrirAjuda, abrirVisual, abrirLooks]);
   useEffect(() => {
-    const onHash = () => { const h = location.hash.slice(1); if (/^(ajuda|visual)(\/|$)/.test(h)) return; if (MARKER[h] || VEICULO[h] || PENDENTE[h]) { if (selectedRef.current !== h) openMarker(h); } else if (selectedRef.current) setSelectedId(null); };
+    const onHash = () => { const h = location.hash.slice(1); if (/^(ajuda|visual|looks|tatuagens)(\/|$)/.test(h)) return; if (MARKER[h] || VEICULO[h] || PENDENTE[h]) { if (selectedRef.current !== h) openMarker(h); } else if (selectedRef.current) setSelectedId(null); };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, [openMarker]);
@@ -8124,6 +8179,7 @@ export default function App() {
       run: () => { const v = !calor; setCalor(v); setConvite(false); if (v) showToast(algumaLigada ? 'Mapa de calor: quanto mais quente, mais coisa faltando nas camadas ligadas' : 'Mapa de calor: quanto mais quente, mais coisa faltando para os 100%'); } },
     { id: 'fotos', label: 'Explorar por fotos', curto: 'Por fotos', icon: ImageIcon, on: modal === 'fotos', run: () => { setMais(false); setModal('fotos'); } },
     { id: 'visual', label: 'Monte o visual: cabelo, barba, maquiagem, tatuagem', curto: 'Monte o visual', icon: Scissors, on: modal === 'visual', run: () => { setMais(false); abrirVisual(); } },
+    { id: 'looks', label: 'Looks e tatuagens: roupas peça por peça, lojas e preços', curto: 'Looks e tatuagens', icon: Shirt, on: modal === 'looks', run: () => { setMais(false); abrirLooks(); } },
     ...(fotoIa.foto ? [{ id: 'onde', label: 'Onde estou? (pelo print do jogo)', curto: 'Onde estou? (print)', icon: Camera, on: modal === 'onde', run: () => { setMais(false); setModal('onde'); } }] : []),
     'sep',
     ...(isMobile ? [] : [{ id: 'marcador', label: placing ? 'Cancelar marcador pessoal' : 'Criar marcador pessoal', curto: 'Marcador pessoal', icon: Star, on: placing, run: () => (placing ? setPlacing(false) : startPlacing()) }]),
@@ -8380,7 +8436,7 @@ export default function App() {
         <PinDrawer marker={selected} done={!!selected && completed.has(selected.id)} isMobile={isMobile} topo={hud.topo + 8} tiles={tiles} note={selected ? notes[selected.id] ?? '' : ''}
           onNote={t => selected && setNote(selected.id, t)} onReport={() => selected && setReportFor(selected.id)} onCopyLink={standalone ? copyLink : undefined}
           onToggleDone={() => selected && toggleDone(selected.id)} onClose={closeDrawer} onCenter={() => selected && mapRef.current?.flyTo(selected)} onOpen={openMarker}
-          onIrNoMapa={irNoMapa} onIrNoMapaVarios={irNoMapaVarios} perto={pertoDaqui} completed={completed} onVisual={abrirVisual}
+          onIrNoMapa={irNoMapa} onIrNoMapaVarios={irNoMapaVarios} perto={pertoDaqui} completed={completed} onVisual={abrirVisual} onLooks={abrirLooks}
           onRotaAte={() => {
             if (!selected) return;
             const inicio = aqui ?? mapRef.current?.center() ?? [500, 698];
@@ -8416,6 +8472,7 @@ export default function App() {
         onAbrir={id => { setModal(null); openMarker(id); }} />}
       {modal === 'visual' && <VisualModal completed={completed} inicial={filtroVisual} onClose={() => setModal(null)} onToggle={toggleDone}
         onOpen={id => { setModal(null); closeSidebarOnMobile(); openMarker(id); }} onVerNoMapa={ids => { setModal(null); closeSidebarOnMobile(); irNoMapaVarios(ids); }} />}
+      {modal === 'looks' && <LooksModal inicial={filtroLooks} onClose={() => setModal(null)} />}
       {modal === 'novidades' && <NovidadesModal onClose={() => setModal(null)} onAbrir={id => openMarker(id)} />}
       {modal === 'dados' && (
         <DatasetModal count={soProprios(markersData).length} baseImage={baseImage} downloads={downloads} toast={showToast} getExport={exportDataset}

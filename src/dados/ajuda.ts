@@ -408,6 +408,19 @@ export const SECOES_AJUDA: SecaoAjuda[] = [
         busca: 'visual look cabelo platinado loiro barba bigode cavanhaque maquiagem tatuagem revista de estilo corte penteado jason lucia',
       },
       {
+        id: 'looks', titulo: 'Looks e tatuagens: roupa peça por peça',
+        intro: 'Em Ferramentas › **Looks e tatuagens** (no celular, no Mais) estão os looks prontos do Jason e da Lucia e as tatuagens de cada estúdio, com os dados do GTA Town. Carrega só quando você abre.',
+        lista: [
+          ['Looks', 'cada peça com marca, cor, loja e preço, e o total do look. O que a fonte ainda não sabe aparece como “a confirmar”.'],
+          ['Tatuagens', 'zona do corpo, para quem, estúdio e preço; algumas dizem como liberar (em inglês, como na fonte).'],
+          ['Filtros', 'personagem, estilo (balada, praia, social…), loja e faixa de preço; nas tatuagens, zona do corpo e estúdio. A busca acha pelo nome do look, da peça ou da marca.'],
+          ['Ver o look no vídeo', 'quando o look aparece num vídeo, toque na prévia e o vídeo do criador toca ali mesmo, já no segundo do look (um por vez). Nada do YouTube carrega antes do toque. “Abrir no YouTube” abre no site deles. Nos looks dos criadores que autorizaram (TJRH, HAUNTING e Dragonsubmann), a prévia é um quadro do vídeo, com o crédito e o link do canal.'],
+          ['O que vende aqui', 'na ficha de uma loja de roupa ou de um estúdio de tatuagem do mapa, mostra quantas peças ou tatuagens tem e abre a lista já filtrada.'],
+        ],
+        texto: 'Os nomes ficam em inglês, como no jogo. Dados e conteúdo: GTA Town (gtatown.com), com autorização do site; cada look e peça tem o link da página dele lá. Link direto: **#looks** ou **#tatuagens**.',
+        busca: 'looks look roupa roupas outfit peca pecas marca loja comprar preco quanto custa tatuagem tatuagens estudio tattoo gtatown gta town video',
+      },
+      {
         id: 'onde-estou', titulo: 'Onde estou? (pelo print do jogo)',
         intro: 'Quando a IA do site está ligada, aparece uma câmera na busca (e em Ferramentas). Mande um print da tela do jogo:',
         lista: [
@@ -441,6 +454,7 @@ export const SECOES_AJUDA: SecaoAjuda[] = [
           ['Mapa de calor', 'pinta o mapa onde mais falta coisa: quanto mais quente, mais itens faltando.'],
           ['Explorar por fotos', 'as fotos do jogo dos lugares e veículos.'],
           ['Monte o visual', 'todos os cortes, barbas, maquiagens e tatuagens das revistas de estilo, do Jason e da Lucia.'],
+          ['Looks e tatuagens', 'looks prontos peça por peça (marca, cor, loja, preço) e as tatuagens de cada estúdio.'],
           ['Criar marcador pessoal', 'um pin só seu, com nome, cor e nota (no computador).'],
           ['Tela sempre acesa', 'a tela não apaga e os pins ficam maiores, para deixar o celular ao lado do jogo.'],
           ['Esconder os pins', 'mostra só o mapa, sem nenhum pin (no computador).'],
@@ -495,7 +509,7 @@ export const SECOES_AJUDA: SecaoAjuda[] = [
       },
       {
         id: 'dados', titulo: 'De onde vêm os pontos?',
-        texto: 'De bases abertas da comunidade: gtadb.org, Open GTA 6 Map e GTA Wiki, com os números de desempenho de carros e armas do GTA Town, e o mapa oficial da Rockstar. O robô do site confere as bases 4 vezes por dia: quando entra ou sai algum ponto, troféu ou veículo, aparece em **O que mudou no site**, em “Dados do mapa”. Os créditos completos ficam em Privacidade e créditos.',
+        texto: 'De bases abertas da comunidade: gtadb.org, Open GTA 6 Map e GTA Wiki, com os números de desempenho de carros e armas e os looks, peças e tatuagens do GTA Town (com autorização do site), e o mapa oficial da Rockstar. O robô do site confere as bases 4 vezes por dia: quando entra ou sai algum ponto, troféu ou veículo, aparece em **O que mudou no site**, em “Dados do mapa”. Os créditos completos ficam em Privacidade e créditos.',
         busca: 'fonte fontes creditos gtadb wiki open gta atualizado',
       },
       {
