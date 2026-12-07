@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-06T17:59:20.221Z",
+  "atualizadoEm": "2026-12-07T23:00:26.654Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -100,6 +100,7 @@
         "fabricante": "Benefactor",
         "lugares": 2,
         "estilo": "conversível de 2 portas",
+        "era": "2010s",
         "velocidade": 6.7,
         "aceleracao": 7.1,
         "asfalto": 5.9,
@@ -153,6 +154,7 @@
         "fabricante": "Dundreary",
         "estilo": "cupê de 2 portas",
         "era": "1993",
+        "lugares": 2,
         "velocidade": 4.7,
         "aceleracao": 5,
         "asfalto": 3.6,
@@ -559,6 +561,13 @@
         "resistencia": 3
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-parkland-1971.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ],
       "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-parkland-71"
     },
     {
@@ -625,6 +634,7 @@
         "fabricante": "Vapid",
         "estilo": "sedã de 2 portas",
         "era": "1955",
+        "lugares": 2,
         "velocidade": 3.9,
         "aceleracao": 3.7,
         "asfalto": 3.2,
@@ -1064,6 +1074,7 @@
         "fabricante": "Declasse",
         "estilo": "picape de 2 portas",
         "era": "1955",
+        "lugares": 2,
         "velocidade": 3,
         "aceleracao": 2.6,
         "asfalto": 3.1,
@@ -1114,9 +1125,17 @@
       "ficha": {
         "classe": "Picapes e off-road",
         "fabricante": "Vapid",
-        "estilo": "hotrod de 2 portas"
+        "estilo": "hotrod de 2 portas",
+        "era": "1932"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-golfer-1932.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-montagne-pickup",
@@ -1431,6 +1450,7 @@
         "classe": "Vans",
         "fabricante": "Karin",
         "estilo": "minivan de 5 portas",
+        "lugares": 3,
         "velocidade": 4.5,
         "aceleracao": 4.2,
         "asfalto": 4,
@@ -1438,6 +1458,13 @@
         "resistencia": 3
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-vivanite-taxi.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ],
       "dadosGtaTown": "https://gtatown.com/garage/vehicles/karin-vivanite"
     },
     {
@@ -1468,6 +1495,7 @@
         "classe": "Caminhões",
         "fabricante": "Declasse",
         "estilo": "caminhão de 2 portas",
+        "lugares": 2,
         "velocidade": 2.9,
         "aceleracao": 2.6,
         "asfalto": 2.7,
@@ -2725,7 +2753,8 @@
       "ficha": {
         "classe": "Barcos",
         "fabricante": "Hulls",
-        "estilo": "barge"
+        "estilo": "barge",
+        "lugares": 1
       },
       "midia": [
         {
@@ -3036,6 +3065,7 @@
         "classe": "Esportivos e supercarros",
         "fabricante": "Obey",
         "estilo": "cupê de 2 portas",
+        "lugares": 2,
         "velocidade": 5.3,
         "aceleracao": 6.6,
         "asfalto": 5,
@@ -3351,6 +3381,7 @@
         "fabricante": "Fathom",
         "estilo": "cupê de 2 portas",
         "era": "2003",
+        "lugares": 2,
         "velocidade": 5.3,
         "aceleracao": 5.8,
         "asfalto": 4.2,
@@ -3558,6 +3589,7 @@
         "fabricante": "Emperor",
         "lugares": 2,
         "estilo": "cupê de 2 portas",
+        "era": "2020s",
         "velocidade": 5.6,
         "aceleracao": 6.5,
         "asfalto": 5.1,
@@ -3664,6 +3696,7 @@
         "fabricante": "Schyster",
         "estilo": "cupê de 2 portas",
         "era": "1972",
+        "lugares": 2,
         "velocidade": 5.1,
         "aceleracao": 5.2,
         "asfalto": 3.7,
@@ -4181,6 +4214,7 @@
         "fabricante": "Maibatsu",
         "estilo": "coupé de 2 portas",
         "era": "2010s",
+        "lugares": 2,
         "velocidade": 5.3,
         "aceleracao": 5.7,
         "asfalto": 4.2,
@@ -5026,6 +5060,7 @@
         "fabricante": "Buckingham",
         "estilo": "SUV de 4 portas",
         "era": "2020",
+        "lugares": 4,
         "velocidade": 5.4,
         "aceleracao": 6.1,
         "asfalto": 4.4,
@@ -5154,6 +5189,7 @@
         "classe": "SUVs",
         "fabricante": "Pegassi",
         "estilo": "SUV de 4 portas",
+        "lugares": 4,
         "velocidade": 6,
         "aceleracao": 7,
         "asfalto": 4.6,
@@ -6301,7 +6337,14 @@
         "lugares": 1,
         "estilo": "bulldozer"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-bulldozer.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-bus",
@@ -6364,7 +6407,14 @@
         "lugares": 1,
         "estilo": "caminhão"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-dump.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-fieldmaster-1999",
@@ -6610,6 +6660,7 @@
         "classe": "Motos",
         "fabricante": "Liberty City Cycles",
         "estilo": "chopper",
+        "lugares": 1,
         "velocidade": 3.6,
         "aceleracao": 4.7,
         "asfalto": 4.8,
@@ -6759,6 +6810,7 @@
         "classe": "Motos",
         "fabricante": "Übermacht",
         "estilo": "cafe racer",
+        "lugares": 1,
         "velocidade": 5.9,
         "aceleracao": 7.4,
         "asfalto": 6.4,
@@ -7018,7 +7070,8 @@
       "ficha": {
         "classe": "Barcos",
         "fabricante": "Dingus",
-        "estilo": "rigid inflatable boat"
+        "estilo": "rigid inflatable boat",
+        "lugares": 4
       },
       "midia": [
         {
@@ -7630,7 +7683,8 @@
         "classe": "Trens",
         "estilo": "passenger train",
         "fabricante": "AmLoco",
-        "era": "2013"
+        "era": "2013",
+        "lugares": 1
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
       "fonteUrl": "https://gta.wiki/w/Unnamed_GTA_VI_GE_Genesis-inspired_locomotive",
@@ -7873,7 +7927,7 @@
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-07T13:18:00.657Z",
+    "lidoEm": "2026-12-07T23:00:26.699Z",
     "veiculos": 216,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"

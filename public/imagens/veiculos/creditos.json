@@ -1,6 +1,6 @@
 {
  "sobre": "Créditos das imagens dos veículos. Capturas e artes © Rockstar Games, usadas no GTA Wiki como uso justo (fair use); não cobertas pela licença CC do wiki. Convertidas para WebP (até 1280 px).",
- "geradoEm": "2026-12-06T17:59:20.224Z",
+ "geradoEm": "2026-12-07T23:00:26.656Z",
  "imagens": [
   {
    "id": "v-kit-car",
@@ -2800,6 +2800,51 @@
    "enviadoPor": "Monkeypolice188",
    "credito": "Rockstar Games (via GTA Wiki)",
    "arquivo": "imagens/veiculos/v-granger-taxi.webp"
+  },
+  {
+   "id": "v-parkland-1971",
+   "titulo": "Parkland (1971)",
+   "arquivoNoWiki": "GhostsExposedParkland-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:GhostsExposedParkland-GTAVI-FrontQuarter.png",
+   "enviadoPor": "Bmxm",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-parkland-1971.webp"
+  },
+  {
+   "id": "v-golfer-1932",
+   "titulo": "Golfer (1932)",
+   "arquivoNoWiki": "BrimstoneGolfer-GTAVI-FrontQuarter.webp",
+   "paginaDoArquivo": "https://gta.wiki/w/File:BrimstoneGolfer-GTAVI-FrontQuarter.webp",
+   "enviadoPor": "Boris1966",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-golfer-1932.webp"
+  },
+  {
+   "id": "v-bulldozer",
+   "titulo": "Bulldozer",
+   "arquivoNoWiki": "Bulldozer-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:Bulldozer-GTAVI-FrontQuarter.png",
+   "enviadoPor": "Monkeypolice188",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-bulldozer.webp"
+  },
+  {
+   "id": "v-dump",
+   "titulo": "Dump",
+   "arquivoNoWiki": "Dump-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:Dump-GTAVI-FrontQuarter.png",
+   "enviadoPor": "Monkeypolice188",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-dump.webp"
+  },
+  {
+   "id": "v-vivanite-taxi",
+   "titulo": "Vivanite (táxi)",
+   "arquivoNoWiki": "TaxiVivanite-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:TaxiVivanite-GTAVI-FrontQuarter.png",
+   "enviadoPor": "Monkeypolice188",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-vivanite-taxi.webp"
   }
  ]
 }
