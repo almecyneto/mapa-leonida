@@ -3241,19 +3241,21 @@ function SearchBox({ query, setQuery, onPick, completed, customMarkers, inputRef
 
 /* ---------- 7.5 Sidebar: abas, progresso, filtros, lista de itens, platina ---------- */
 /**
- * Logo do site "O Corre": o pino de mapa é o "O" do nome, com linhas de velocidade (o corre, a rota de coleta)
- * e as listras do pôr do sol. Desenho próprio: não usa nem imita o logo oficial do jogo.
+ * Logo do site "O Corre": rosa dos ventos de quatro pontas no degradê do site, com o norte em ciano.
+ * Desenho próprio: não usa nem imita o logo oficial do jogo.
  */
 export function LogoCorre({ size = 40 }: { size?: number }) {
   const id = useId().replace(/:/g, '');
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="shrink-0">
       <defs>
-        <linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFB84D" /><stop offset=".55" stopColor="#FF5E62" /><stop offset="1" stopColor="#FF2A85" /></linearGradient>
-        <mask id={`${id}m`} maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff" /><rect y="41" width="64" height="2.6" /><rect y="47" width="64" height="3.2" /></mask>
+        <linearGradient id={`${id}g`} gradientUnits="userSpaceOnUse" x1="8" y1="8" x2="56" y2="58"><stop offset="0" stopColor="#5B6FE0" /><stop offset=".35" stopColor="#9C49C7" /><stop offset=".7" stopColor="#F7538F" /><stop offset="1" stopColor="#FF9A5E" /></linearGradient>
       </defs>
-      <path fill={`url(#${id}g)`} fillRule="evenodd" mask={`url(#${id}m)`} d="M38 61C32 52 19 40 19 25a19 19 0 0 1 38 0c0 15-13 27-19 36ZM38 16.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Z" />
-      <g stroke="#00F0FF" strokeWidth="3.6" strokeLinecap="round"><path d="M4 17h9" /><path d="M1.8 25h11.4" /><path d="M5 33h8" /></g>
+      <circle cx="32" cy="32" r="20" fill="none" stroke={`url(#${id}g)`} strokeWidth="3.2" />
+      <path d="M32 3L38.5 25.5L61 32L38.5 38.5L32 61L25.5 38.5L3 32L25.5 25.5Z" fill={`url(#${id}g)`} stroke="#1D002E" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M32 3L38.5 25.5L32 32L25.5 25.5Z" fill="#6ED6DC" />
+      <path d="M32 32L38.5 38.5L32 61Z M32 32L25.5 25.5L3 32Z" fill="#000" fillOpacity=".22" />
+      <circle cx="32" cy="32" r="3.2" fill="#1D002E" />
     </svg>
   );
 }
@@ -8227,7 +8229,7 @@ export default function App() {
           <a href="#" onClick={e => { e.preventDefault(); clearFilters(true); closeDrawer(); }} className={cx('flex shrink-0 items-center gap-1 rounded-lg', FOCUS)} aria-label="O Corre, mapa 100% do GTA VI — voltar à visão geral">
             <LogoCorre size={isMobile ? 36 : 44} />
             <span className={cx('leading-none', isMobile ? 'sr-only' : 'hidden xl:block')}>
-              <span className="ff-display block -skew-x-[8deg] text-[28px] italic tracking-[.02em]">CORRE</span>
+              <span className="ff-display block text-[28px] tracking-[.05em]">O CORRE</span>
               <span className="mt-0.5 block whitespace-nowrap text-[10.5px] font-bold tracking-[.14em] text-[#FFB84D]">MAPA 100% · GTA VI</span>
             </span>
           </a>
