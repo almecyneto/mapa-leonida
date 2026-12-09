@@ -11,3 +11,5 @@ export declare function serializar(estado: EstadoNovos): string;
 export declare function atualizarNovos(estado: EstadoNovos | null, ids: string[], agora?: Date, opcoes?: { silenciosos?: string[] }): { estado: EstadoNovos; novos: string[] };
 export declare function ordenarNovos(novos: Record<string, string>): string[];
 export declare function dispensarNovos(estado: EstadoNovos | null, ids?: string[] | null): EstadoNovos | null;
+export declare const CHAVE_RECUPERADO: string;
+export declare function recuperarNovos(estado: EstadoNovos | null, ids: string[], hashes: string[], quando: string): EstadoNovos | null;

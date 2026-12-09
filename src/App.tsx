@@ -37,7 +37,8 @@ import { buscaNoYoutube, validarVideos, type VideoRef } from './videos.js';
 import { AVISO_VOZ, ehIphone, ehLinuxDesktop, falar, pararDeFalar, vozDisponivel, type ProblemaVoz } from './voz';
 import { PERSONAGENS_VISUAL, TIPOS_VISUAL, buscaDeVisual, personagemNaBusca, termosVisual, tipoNaBusca, visualDe, type PersonagemVisual, type TipoVisual } from './dados/visuais.js';
 import { CORES, MARCAS_REAIS, marcaRealNaBusca } from './dados/marcas.js';
-import { CHAVE_NOVOS, CHAVE_VISTOS_ANTIGA, atualizarNovos, dispensarNovos, lerEstado, ordenarNovos, serializar, type EstadoNovos } from './novos.js';
+import { CHAVE_NOVOS, CHAVE_RECUPERADO, CHAVE_VISTOS_ANTIGA, atualizarNovos, dispensarNovos, lerEstado, ordenarNovos, recuperarNovos, serializar, type EstadoNovos } from './novos.js';
+import { NOVOS_RECUPERADOS, RECUPERAR_DESDE } from './dados/novos-recuperados.js';
 import { CODIGO_KEY, codigoDoLink, codigoValido, gerarCodigo, mascararCodigo, normalizarCodigo } from './codigo-salvo.js';
 import { createPortal } from 'react-dom';
 import type { ComponentType, CSSProperties, HTMLAttributes, MouseEvent as RMouseEvent, PointerEvent as RPointerEvent, ReactNode, Ref, RefObject } from 'react';
@@ -7584,8 +7585,15 @@ export default function App() {
       const antes = estadoNovos.current ?? lerEstado(localStorage.getItem(CHAVE_NOVOS), localStorage.getItem(CHAVE_VISTOS_ANTIGA));
       // pins do mapa e veículos do catálogo; na primeira vez que os veículos contam (resumo de antes da 3.20.1), eles entram como vistos
       const veic = veiculosData.map(v => v.id);
-      const r = atualizarNovos(antes, [...markersData.map(m => m.id), ...veic], new Date(), { silenciosos: antes && (antes.versao ?? 1) < 2 ? veic : [] });
-      const ids = guardarNovos(r.estado);
+      const todos = [...markersData.map(m => m.id), ...veic];
+      const r = atualizarNovos(antes, todos, new Date(), { silenciosos: antes && (antes.versao ?? 1) < 2 ? veic : [] });
+      // 3.38.2: o que entrou de 06 a 09/12 volta uma vez como novidade (na 3.38.0/3.38.1 a aba veio vazia para muita gente)
+      let estado = r.estado;
+      if (!localStorage.getItem(CHAVE_RECUPERADO) && Date.now() - Date.parse(RECUPERAR_DESDE) < 30 * 864e5) {
+        estado = recuperarNovos(estado, todos, NOVOS_RECUPERADOS, RECUPERAR_DESDE) ?? estado;
+        localStorage.setItem(CHAVE_RECUPERADO, '1');
+      }
+      const ids = guardarNovos(estado);
       // avisa uma vez por sessão, quando há novos
       if (ids.length && !sessionStorage.getItem('o-corre:aviso-novos')) { sessionStorage.setItem('o-corre:aviso-novos', '1'); setAvisoNovos(true); }
     } catch { /* sem armazenamento: sem "novos" */ }

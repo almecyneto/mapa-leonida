@@ -77,6 +77,15 @@ export function ordenarNovos(novos) {
   return Object.keys(novos).sort((a, b) => Date.parse(novos[b]) - Date.parse(novos[a]) || a.localeCompare(b));
 }
 
+/** 3.38.2: marca de novo, uma vez, os ids atuais cujo resumo está em `hashes` (novidades que não apareceram na aba). */
+export const CHAVE_RECUPERADO = 'o-corre:novos-recuperados';
+export function recuperarNovos(estado, ids, hashes, quando) {
+  if (!estado) return estado;
+  const alvo = new Set(hashes), novos = { ...estado.novos };
+  for (const id of ids) if (!novos[id] && alvo.has(hashId(id))) novos[id] = quando;
+  return { ...estado, novos };
+}
+
 /** "Já vi": tira a marca de novo de tudo (ou só dos ids passados). */
 export function dispensarNovos(estado, ids = null) {
   if (!estado) return estado;

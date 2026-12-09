@@ -725,6 +725,8 @@ test('novos no mapa (e o modo sem spoiler saiu em 3.23)', async () => {
   const grande = Array.from({ length: 4000 }, (_, i) => `g${i}`), leva = Array.from({ length: 1600 }, (_, i) => `n${i}`);
   const visitaGrande = N.atualizarNovos(N.atualizarNovos(null, grande, t0).estado, [...grande, ...leva], depois(24 * 4));
   assert.equal(visitaGrande.novos.length, 1600, '3.38.1: 1.600 pontos novos de uma vez (dias sem publicar) continuam sendo novidade');
+  const rec = N.recuperarNovos(visitaGrande.estado, [...grande, ...leva], leva.slice(0, 5).map(N.hashId).concat(['naoexiste']), '2026-12-09T15:56:00.000Z');
+  assert.equal(Object.keys(N.dispensarNovos(rec).novos).length, 0); assert.equal(N.ordenarNovos(N.recuperarNovos(N.dispensarNovos(visitaGrande.estado), grande.concat(leva), leva.slice(0, 5).map(N.hashId), '2026-12-09T15:56:00.000Z').novos).length, 5, '3.38.2: recupera só os ids da lista');
   assert.equal(N.lerEstado('{lixo'), null, 'resumo estragado: sem erro');
   const antigo = JSON.stringify({ em: '2026-11-01T00:00:00Z', h: ids.map(N.hashId).join('.') });
   const migrado = N.atualizarNovos(N.lerEstado(null, antigo), [...ids, 'novo-3'], depois(1));
