@@ -27,7 +27,7 @@ export function ProgressModal({ completed, onClose, onOpen, conta, toast }: { co
       <div className="px-5 pb-5">
         <div className="mt-2 flex items-end gap-4">
           <p className="ff-display sunset-text m-0 text-[64px] leading-none">{pct}%</p>
-          <p className="m-0 pb-2 text-[#C4C2E0]"><b className="text-[#F4F2FF]">{done} de {total}</b> marcações concluídas em Leonida</p>
+          <p className="m-0 pb-2 text-[#E2C9E6]"><b className="text-[#FFF4F8]">{done} de {total}</b> marcações concluídas em Leonida</p>
         </div>
         <div className="mt-3"><ProgressBar value={pct} height="h-3" /></div>
         {/* 3.38: com 0 achados, compartilhar não é a ação principal da janela (o convite do código é) */}
@@ -35,13 +35,13 @@ export function ProgressModal({ completed, onClose, onOpen, conta, toast }: { co
         <ConviteConta conta={conta} className="mt-4" />
         <div className="mt-6 grid gap-6 sm:grid-cols-2">
           <div>
-            <h4 className="ff-display m-0 mb-3 text-[15px] uppercase tracking-[.06em] text-[#00F0FF]">Por categoria</h4>
+            <h4 className="ff-display m-0 mb-3 text-[15px] uppercase tracking-[.06em] text-[#6ED6DC]">Por categoria</h4>
             <div className="grid gap-3">
               {CATEGORIES.map(c => {
                 const pc = progressoDe(c.subs.map(s => s.id), completed);
                 return (
                   <div key={c.id}>
-                    <div className="mb-1 flex justify-between text-sm"><span>{c.label}</span><span className="tabular-nums text-[#C4C2E0]">{pc.done}/{pc.total}</span></div>
+                    <div className="mb-1 flex justify-between text-sm"><span>{c.label}</span><span className="tabular-nums text-[#E2C9E6]">{pc.done}/{pc.total}</span></div>
                     <ProgressBar value={pc.pct} color={c.color} height="h-2" />
                   </div>
                 );
@@ -49,30 +49,30 @@ export function ProgressModal({ completed, onClose, onOpen, conta, toast }: { co
             </div>
           </div>
           <div>
-            <h4 className="ff-display m-0 mb-3 text-[15px] uppercase tracking-[.06em] text-[#00F0FF]">Por região</h4>
-            <p className="m-0 -mt-1.5 mb-3 text-[13px] text-[#ABA9CD]">Só os pontos que já têm local no mapa. Os {pendentesData.length} itens sem local contam no total, mas ainda não têm região.</p>
+            <h4 className="ff-display m-0 mb-3 text-[15px] uppercase tracking-[.06em] text-[#6ED6DC]">Por região</h4>
+            <p className="m-0 -mt-1.5 mb-3 text-[13px] text-[#C7A9D6]">Só os pontos que já têm local no mapa. Os {pendentesData.length} itens sem local contam no total, mas ainda não têm região.</p>
             <div className="grid gap-3">
               {REGIONS.map(r => {
                 const ms = markersData.filter(m => m.region === r.id && contaNoProgresso(m)), d = ms.filter(m => completed.has(m.id)).length;
                 return (
                   <div key={r.id}>
-                    <div className="mb-1 flex justify-between text-sm"><span>{r.label}</span><span className="tabular-nums text-[#C4C2E0]">{d}/{ms.length}</span></div>
-                    <ProgressBar value={ms.length ? (d / ms.length) * 100 : 0} color="#4CC9F0" height="h-2" />
+                    <div className="mb-1 flex justify-between text-sm"><span>{r.label}</span><span className="tabular-nums text-[#E2C9E6]">{d}/{ms.length}</span></div>
+                    <ProgressBar value={ms.length ? (d / ms.length) * 100 : 0} color="#7A96F2" height="h-2" />
                   </div>
                 );
               })}
             </div>
           </div>
         </div>
-        <h4 className="ff-display m-0 mb-2 mt-6 flex items-center gap-2 text-[15px] uppercase tracking-[.06em] text-[#00F0FF]"><ListChecks size={16} />Faltam no mapa ({pending.length})</h4>
+        <h4 className="ff-display m-0 mb-2 mt-6 flex items-center gap-2 text-[15px] uppercase tracking-[.06em] text-[#6ED6DC]"><ListChecks size={16} />Faltam no mapa ({pending.length})</h4>
         {pending.length === 0
-          ? <p className="m-0 rounded-xl border border-[#00F0FF]/40 bg-[#00F0FF]/10 p-3 font-semibold text-[#00F0FF]">Leonida 100% concluída. Lenda!</p>
+          ? <p className="m-0 rounded-xl border border-[#6ED6DC]/40 bg-[#6ED6DC]/10 p-3 font-semibold text-[#6ED6DC]">Leonida 100% concluída. Lenda!</p>
           : <div className="thin-scroll grid max-h-56 gap-1 overflow-auto pr-1">
               {pending.slice(0, mostra).map(m => (
                 <button key={m.id} onClick={() => onOpen(m.id)} className={cx('flex items-center gap-3 rounded-lg px-2 py-2 text-left text-sm hover:bg-white/5', FOCUS)}>
                   <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: CATEGORY[m.category].color }} />
                   <span className="min-w-0 flex-1 truncate">{m.title}</span>
-                  <span className="shrink-0 text-[13px] text-[#ABA9CD]">{REGION[m.region].label}</span>
+                  <span className="shrink-0 text-[13px] text-[#C7A9D6]">{REGION[m.region].label}</span>
                 </button>
               ))}
               {pending.length > mostra && (
@@ -110,42 +110,42 @@ export function SaveModal({ exportText, completedCount, onImport, onAnalisar, on
       <section className="px-5 pb-4 pt-3">
         <ConviteConta conta={conta} className="mb-4" />
         <h4 className={MODAL_H4}>Exportar</h4>
-        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]">Inclui achados, notas, marcadores pessoais e troféus. Use para levar tudo a outro navegador ou aparelho.</p>
+        <p className="m-0 mb-2.5 text-sm text-[#E2C9E6]">Inclui achados, notas, marcadores pessoais e troféus. Use para levar tudo a outro navegador ou aparelho.</p>
         <textarea ref={exportRef} readOnly value={exportText} className={MODAL_TA} aria-label="Progresso em JSON" />
         <div className="mt-2.5 flex flex-wrap gap-2">
           <button className={MODAL_BTN} onClick={copy}><Copy size={17} />Copiar</button>
           {(downloads || standalone) && <button className={MODAL_BTN} onClick={download}><Download size={17} />Baixar .json</button>}
         </div>
       </section>
-      <section className="border-t border-[#272B4D] px-5 py-4">
+      <section className="border-t border-[#43205E] px-5 py-4">
         <h4 className={MODAL_H4}>Importar</h4>
-        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]">Cole o progresso que você copiou ou escolha o arquivo. Antes de aplicar, você vê quantos achados tem e escolhe se soma aos seus ou substitui.</p>
+        <p className="m-0 mb-2.5 text-sm text-[#E2C9E6]">Cole o progresso que você copiou ou escolha o arquivo. Antes de aplicar, você vê quantos achados tem e escolhe se soma aos seus ou substitui.</p>
         <textarea value={importText} onChange={e => { setImportText(e.target.value); analisar(e.target.value); }} placeholder="Cole aqui o progresso copiado" className={MODAL_TA} aria-label="Progresso para importar" />
         <div className="mt-2.5 flex flex-wrap gap-2">
-          <label className={cx(MODAL_BTN, 'relative cursor-pointer focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#00F0FF]')}>
+          <label className={cx(MODAL_BTN, 'relative cursor-pointer focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#6ED6DC]')}>
             <Upload size={17} />Escolher arquivo
             <input type="file" accept=".json,application/json" className="absolute inset-0 cursor-pointer opacity-0"
               onChange={e => { const f = e.target.files?.[0]; if (f) f.text().then(t => { setImportText(t); analisar(t); }, () => toast('Não foi possível ler o arquivo')); e.target.value = ''; }} />
           </label>
         </div>
         {previa && ('erro' in previa
-          ? <p className="m-0 mt-3 rounded-xl border border-[#FFD84D]/40 bg-[#FFD84D]/[.08] px-3 py-2.5 text-[14px] text-[#F4F2FF]" role="status" data-import-erro>{previa.erro}</p>
+          ? <p className="m-0 mt-3 rounded-xl border border-[#FFC680]/40 bg-[#FFC680]/[.08] px-3 py-2.5 text-[14px] text-[#FFF4F8]" role="status" data-import-erro>{previa.erro}</p>
           : (
             <div className="mt-3 rounded-xl border border-white/10 bg-white/[.03] p-3" role="status" data-import-previa>
-              <p className="m-0 text-[14px] text-[#F4F2FF]">Este progresso tem <b>{previa.achados.toLocaleString('pt-BR')} achados</b>{previa.noMapa < previa.achados ? ` (${previa.noMapa.toLocaleString('pt-BR')} no mapa de hoje)` : ''}. Você tem <b>{previa.atuais.toLocaleString('pt-BR')}</b> agora.</p>
+              <p className="m-0 text-[14px] text-[#FFF4F8]">Este progresso tem <b>{previa.achados.toLocaleString('pt-BR')} achados</b>{previa.noMapa < previa.achados ? ` (${previa.noMapa.toLocaleString('pt-BR')} no mapa de hoje)` : ''}. Você tem <b>{previa.atuais.toLocaleString('pt-BR')}</b> agora.</p>
               <div className="mt-2.5 flex flex-wrap gap-2">
-                <button className={cx(MODAL_BTN, 'border-[#00F0FF]/60 bg-[#00F0FF]/10')} onClick={() => { onImport(importText, 'somar'); setPrevia(null); setImportText(''); }} data-import-somar><Plus size={17} />Somar aos meus</button>
+                <button className={cx(MODAL_BTN, 'border-[#6ED6DC]/60 bg-[#6ED6DC]/10')} onClick={() => { onImport(importText, 'somar'); setPrevia(null); setImportText(''); }} data-import-somar><Plus size={17} />Somar aos meus</button>
                 <button className={MODAL_BTN} onClick={() => { onImport(importText, 'substituir'); setPrevia(null); setImportText(''); }} data-import-substituir><FileJson size={17} />Substituir os meus</button>
               </div>
-              <p className="m-0 mt-2 text-[12.5px] text-[#C4C2E0]">Se não gostar do resultado, toque em Desfazer no aviso que aparece.</p>
+              <p className="m-0 mt-2 text-[12.5px] text-[#E2C9E6]">Se não gostar do resultado, toque em Desfazer no aviso que aparece.</p>
             </div>
           ))}
       </section>
-      <section className="border-t border-[#272B4D] px-5 pb-5 pt-4">
+      <section className="border-t border-[#43205E] px-5 pb-5 pt-4">
         <h4 className={MODAL_H4}>Zerar progresso</h4>
-        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]">Apaga achados e troféus marcados à mão. Notas e marcadores pessoais são mantidos.</p>
+        <p className="m-0 mb-2.5 text-sm text-[#E2C9E6]">Apaga achados e troféus marcados à mão. Notas e marcadores pessoais são mantidos.</p>
         <button onClick={() => { if (!armed) { setArmed(true); return; } setArmed(false); onReset(); }}
-          className={cx('inline-flex h-11 items-center gap-2 rounded-xl px-4 font-semibold transition', FOCUS, armed ? 'bg-[#FF2A85] text-white' : 'border border-[#FF2A85]/45 bg-[#FF2A85]/10 text-[#FF7AB8]')}>
+          className={cx('inline-flex h-11 items-center gap-2 rounded-xl px-4 font-semibold transition', FOCUS, armed ? 'bg-[#F7538F] text-white' : 'border border-[#F7538F]/45 bg-[#F7538F]/10 text-[#FF8FB8]')}>
           <Trash2 size={17} />{armed ? `Confirmar: apagar ${completedCount} achados` : 'Zerar progresso'}
         </button>
       </section>
@@ -181,13 +181,13 @@ export function ReportModal({ marker, onClose, toast }: { marker: MapMarker; onC
   return (
     <Modal title="Reportar problema" onClose={onClose}>
       <form className="px-5 pb-5 pt-2" onSubmit={e => { e.preventDefault(); submit(); }}>
-        <p className="m-0 text-sm text-[#C4C2E0]"><b className="text-[#F4F2FF]">{marker.title}</b> · {REGION[marker.region].label} · <span className="tabular-nums">[{marker.coordinates[0]}, {marker.coordinates[1]}]</span></p>
+        <p className="m-0 text-sm text-[#E2C9E6]"><b className="text-[#FFF4F8]">{marker.title}</b> · {REGION[marker.region].label} · <span className="tabular-nums">[{marker.coordinates[0]}, {marker.coordinates[1]}]</span></p>
         <fieldset className="m-0 mt-4 border-0 p-0">
           <legend className="text-sm font-semibold">O que está errado?</legend>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {REPORT_TYPES.map(t => (
               <button type="button" key={t} aria-pressed={type === t} onClick={() => setType(t)}
-                className={cx('h-9 rounded-full border px-3 text-sm font-medium transition', FOCUS, type === t ? 'border-[#FF7B00]/70 bg-[#FF7B00]/15 text-[#F4F2FF]' : 'border-[#272B4D] text-[#C4C2E0] hover:text-[#F4F2FF]')}>{t}</button>
+                className={cx('h-9 rounded-full border px-3 text-sm font-medium transition', FOCUS, type === t ? 'border-[#FF7A4D]/70 bg-[#FF7A4D]/15 text-[#FFF4F8]' : 'border-[#43205E] text-[#E2C9E6] hover:text-[#FFF4F8]')}>{t}</button>
             ))}
           </div>
         </fieldset>
@@ -195,7 +195,7 @@ export function ReportModal({ marker, onClose, toast }: { marker: MapMarker; onC
           <textarea value={text} onChange={e => setText(e.target.value)} rows={4} maxLength={1500} placeholder="Ex.: o pacote fica no telhado do prédio ao lado, não no silo."
             className={cx(FIELD, 'resize-y py-2.5')} />
         </label>
-        {!REPORT_ENDPOINT && <p className="m-0 mt-2 text-[13px] text-[#ABA9CD]">O texto é copiado e o Instagram do {AUTOR.nome} abre: é só colar na mensagem.</p>}
+        {!REPORT_ENDPOINT && <p className="m-0 mt-2 text-[13px] text-[#C7A9D6]">O texto é copiado e o Instagram do {AUTOR.nome} abre: é só colar na mensagem.</p>}
         <button type="submit" disabled={sending} className={cx(PRIMARY, 'mt-4 w-full')}><TriangleAlert size={18} />{REPORT_ENDPOINT ? (sending ? 'Enviando…' : 'Enviar relatório') : 'Copiar e abrir o Instagram'}</button>
       </form>
     </Modal>
@@ -214,7 +214,7 @@ export function CustomMarkerModal({ marker, coordinates, onSave, onDelete, onClo
   return (
     <Modal title={marker ? 'Meu marcador' : 'Novo marcador'} onClose={onClose}>
       <form className="px-5 pb-5 pt-2" onSubmit={e => { e.preventDefault(); onSave({ title: title.trim() || 'Sem nome', note: note.trim(), color }); }}>
-        <p className="m-0 text-sm text-[#C4C2E0]">Visível só para você · posição <span className="tabular-nums">[{coordinates[0]}, {coordinates[1]}]</span></p>
+        <p className="m-0 text-sm text-[#E2C9E6]">Visível só para você · posição <span className="tabular-nums">[{coordinates[0]}, {coordinates[1]}]</span></p>
         <label className="mt-4 block text-sm font-semibold">Nome
           <input ref={titleRef} value={title} maxLength={80} onChange={e => setTitle(e.target.value)} placeholder="Ex.: Esconderijo de armas" className={cx(FIELD, 'h-11')} />
         </label>
@@ -226,7 +226,7 @@ export function CustomMarkerModal({ marker, coordinates, onSave, onDelete, onClo
           <div className="mt-2 flex flex-wrap gap-2">
             {CUSTOM_COLORS.map(([c, name]) => (
               <button type="button" key={c} aria-label={name} aria-pressed={color === c} onClick={() => setColor(c)}
-                className={cx('h-10 w-10 rounded-full border-2 transition', FOCUS, color === c ? 'scale-110 border-[#F4F2FF]' : 'border-transparent')} style={{ background: c }} />
+                className={cx('h-10 w-10 rounded-full border-2 transition', FOCUS, color === c ? 'scale-110 border-[#FFF4F8]' : 'border-transparent')} style={{ background: c }} />
             ))}
           </div>
         </fieldset>
@@ -234,7 +234,7 @@ export function CustomMarkerModal({ marker, coordinates, onSave, onDelete, onClo
           <button type="submit" className={cx(PRIMARY, 'flex-1')}><Check size={18} />{marker ? 'Salvar' : 'Criar marcador'}</button>
           {marker && onDelete && (
             <button type="button" onClick={() => { if (!armed) { setArmed(true); return; } onDelete(); }}
-              className={cx('inline-flex h-11 items-center gap-2 rounded-xl px-4 font-semibold transition', FOCUS, armed ? 'bg-[#FF2A85] text-white' : 'border border-[#FF2A85]/45 bg-[#FF2A85]/10 text-[#FF7AB8]')}>
+              className={cx('inline-flex h-11 items-center gap-2 rounded-xl px-4 font-semibold transition', FOCUS, armed ? 'bg-[#F7538F] text-white' : 'border border-[#F7538F]/45 bg-[#F7538F]/10 text-[#FF8FB8]')}>
               <Trash2 size={17} />{armed ? 'Confirmar exclusão' : 'Excluir'}
             </button>
           )}
@@ -252,18 +252,18 @@ export function FichaEditor({ cat, valor, onChange }: { cat: CategoryId; valor: 
   const set = (id: string, v: string | string[]) => onChange({ ...valor, [id]: v });
   const preenchidos = fichaCampos(cat).filter(c => { const v = valor[c.id]; return Array.isArray(v) ? v.length > 0 : !!v?.trim(); }).length;
   return (
-    <fieldset className="m-0 mt-5 rounded-2xl border border-[#272B4D] p-0">
-      <legend className="ml-3 px-1.5 text-sm font-semibold"><ListTree size={15} className="mr-1.5 inline align-[-2px] text-[#00F0FF]" />Ficha · {CATEGORY[cat].label} <span className="font-normal text-[#ABA9CD]">({preenchidos} de {fichaCampos(cat).length})</span></legend>
-      <p className="m-0 px-4 pt-1 text-[13px] text-[#ABA9CD]">Preencha só o que você conferiu. Campo vazio não aparece para quem joga; vira “o que falta”.</p>
+    <fieldset className="m-0 mt-5 rounded-2xl border border-[#43205E] p-0">
+      <legend className="ml-3 px-1.5 text-sm font-semibold"><ListTree size={15} className="mr-1.5 inline align-[-2px] text-[#6ED6DC]" />Ficha · {CATEGORY[cat].label} <span className="font-normal text-[#C7A9D6]">({preenchidos} de {fichaCampos(cat).length})</span></legend>
+      <p className="m-0 px-4 pt-1 text-[13px] text-[#C7A9D6]">Preencha só o que você conferiu. Campo vazio não aparece para quem joga; vira “o que falta”.</p>
       {grupos.map(g => (
-        <details key={g.id} open className="group border-t border-[#272B4D] first-of-type:border-t-0 [&:not(:first-of-type)]:mt-0">
-          <summary className={cx('flex cursor-pointer list-none items-center gap-2 px-4 py-2.5 text-[14px] font-semibold text-[#00F0FF]', FOCUS)}>
-            <g.icon size={15} />{g.label}<ChevronDown size={15} className="ml-auto text-[#ABA9CD] transition group-open:rotate-180" />
+        <details key={g.id} open className="group border-t border-[#43205E] first-of-type:border-t-0 [&:not(:first-of-type)]:mt-0">
+          <summary className={cx('flex cursor-pointer list-none items-center gap-2 px-4 py-2.5 text-[14px] font-semibold text-[#6ED6DC]', FOCUS)}>
+            <g.icon size={15} />{g.label}<ChevronDown size={15} className="ml-auto text-[#C7A9D6] transition group-open:rotate-180" />
           </summary>
           <div className="grid gap-x-3 px-4 pb-4 sm:grid-cols-2">
             {g.campos.map(c => {
               const id = `${uid}-${c.id}`, v = valor[c.id], txt = typeof v === 'string' ? v : '';
-              const label = <span className="flex items-center justify-between gap-2">{c.label}{c.destaque && <span aria-hidden="true" className="text-[11px] font-normal text-[#FFB84D]" title="Aparece na faixa de destaques do painel">destaque</span>}</span>;
+              const label = <span className="flex items-center justify-between gap-2">{c.label}{c.destaque && <span aria-hidden="true" className="text-[11px] font-normal text-[#FF9A5E]" title="Aparece na faixa de destaques do painel">destaque</span>}</span>;
               if (c.tipo === 'multi') return (
                 <div key={c.id} className="mt-3 sm:col-span-2">
                   <span className="block text-sm font-semibold">{label}</span>
@@ -271,7 +271,7 @@ export function FichaEditor({ cat, valor, onChange }: { cat: CategoryId; valor: 
                     {c.opcoes!.map(o => {
                       const arr = Array.isArray(v) ? v : [], on = arr.includes(o);
                       return <button type="button" key={o} aria-pressed={on} onClick={() => set(c.id, on ? arr.filter(x => x !== o) : [...arr, o])}
-                        className={cx('h-9 rounded-full border px-3 text-sm font-medium', FOCUS, on ? 'border-[#4CC9F0]/70 bg-[#4CC9F0]/15 text-[#F4F2FF]' : 'border-[#272B4D] text-[#C4C2E0]')}>{o}</button>;
+                        className={cx('h-9 rounded-full border px-3 text-sm font-medium', FOCUS, on ? 'border-[#7A96F2]/70 bg-[#7A96F2]/15 text-[#FFF4F8]' : 'border-[#43205E] text-[#E2C9E6]')}>{o}</button>;
                     })}
                   </div>
                 </div>
@@ -303,12 +303,12 @@ export function FichaEditor({ cat, valor, onChange }: { cat: CategoryId; valor: 
               return (
                 <label key={c.id} htmlFor={id} className="mt-3 block text-sm font-semibold">{label}
                   <span className="relative block">
-                    {c.tipo === 'dinheiro' && <span aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 mt-[3px] -translate-y-1/2 text-[#ABA9CD]">$</span>}
+                    {c.tipo === 'dinheiro' && <span aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 mt-[3px] -translate-y-1/2 text-[#C7A9D6]">$</span>}
                     <input id={id} value={txt} onChange={e => set(c.id, e.target.value)} list={c.sugestoes ? `${id}-sug` : undefined}
                       inputMode={c.tipo === 'dinheiro' ? 'numeric' : c.tipo === 'numero' ? 'decimal' : undefined} maxLength={400}
                       placeholder={c.dica ?? (c.tipo === 'dinheiro' ? 'Ex.: 12500' : '')}
                       className={cx(FIELD, 'h-11', c.tipo === 'dinheiro' && 'pl-7 tabular-nums', c.unidade && 'pr-20')} />
-                    {c.unidade && <span aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 mt-[3px] -translate-y-1/2 text-sm font-normal text-[#ABA9CD]">{c.unidade}</span>}
+                    {c.unidade && <span aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 mt-[3px] -translate-y-1/2 text-sm font-normal text-[#C7A9D6]">{c.unidade}</span>}
                   </span>
                   {c.sugestoes && <datalist id={`${id}-sug`}>{c.sugestoes.map(o => <option key={o} value={o} />)}</datalist>}
                 </label>
@@ -348,25 +348,25 @@ export function FotosEditor({ midia, onChange, nomeBase, toast }: { midia: Midia
     onChange([...midia, { src }]); setUrl('');
   };
   return (
-    <fieldset className="m-0 mt-5 rounded-2xl border border-[#272B4D] px-4 pb-4 pt-1">
-      <legend className="px-1.5 text-sm font-semibold"><ImageIcon size={15} className="mr-1.5 inline align-[-2px] text-[#00F0FF]" />Fotos <span className="font-normal text-[#ABA9CD]">({midia.length}/12 · a primeira é a capa)</span></legend>
+    <fieldset className="m-0 mt-5 rounded-2xl border border-[#43205E] px-4 pb-4 pt-1">
+      <legend className="px-1.5 text-sm font-semibold"><ImageIcon size={15} className="mr-1.5 inline align-[-2px] text-[#6ED6DC]" />Fotos <span className="font-normal text-[#C7A9D6]">({midia.length}/12 · a primeira é a capa)</span></legend>
       {midia.length > 0 && (
         <ul className="m-0 mt-1 grid list-none gap-2 p-0">
           {midia.map((f, i) => (
-            <li key={f.src + i} className="grid grid-cols-[88px_minmax(0,1fr)_auto] items-start gap-2.5 rounded-xl border border-[#272B4D] bg-white/[.03] p-2">
-              <span className="relative block h-[56px] w-[88px] overflow-hidden rounded-lg bg-[#070913]">
+            <li key={f.src + i} className="grid grid-cols-[88px_minmax(0,1fr)_auto] items-start gap-2.5 rounded-xl border border-[#43205E] bg-white/[.03] p-2">
+              <span className="relative block h-[56px] w-[88px] overflow-hidden rounded-lg bg-[#1D002E]">
                 <Foto m={f} alt="" className="h-full w-full object-cover" />
                 {i === 0 && <span className="absolute left-1 top-1 rounded bg-black/70 px-1.5 text-[10px] font-bold uppercase text-white">capa</span>}
               </span>
               <span className="grid min-w-0 gap-1.5">
                 <input value={f.legenda ?? ''} maxLength={160} onChange={e => set(i, { legenda: e.target.value })} placeholder="Legenda (ex.: vista de frente)" aria-label={`Legenda da foto ${i + 1}`} className={cx(FIELD, 'mt-0 h-9 text-sm')} />
                 <input value={f.credito ?? ''} maxLength={120} onChange={e => set(i, { credito: e.target.value })} placeholder="Crédito (quem tirou a foto)" aria-label={`Crédito da foto ${i + 1}`} className={cx(FIELD, 'mt-0 h-9 text-sm')} />
-                <small className="truncate text-[11px] text-[#ABA9CD]" title={f.src}>{f.src}{LOCAL_IMG.has(f.src) ? ' · enviada neste navegador' : ''}</small>
+                <small className="truncate text-[11px] text-[#C7A9D6]" title={f.src}>{f.src}{LOCAL_IMG.has(f.src) ? ' · enviada neste navegador' : ''}</small>
               </span>
               <span className="flex flex-col gap-1">
                 <button type="button" className={cx(ICON_BTN, 'h-8 w-8')} onClick={() => move(i, -1)} disabled={i === 0} aria-label="Subir foto"><ArrowUp size={15} /></button>
                 <button type="button" className={cx(ICON_BTN, 'h-8 w-8')} onClick={() => move(i, 1)} disabled={i === midia.length - 1} aria-label="Descer foto"><ArrowDown size={15} /></button>
-                <button type="button" className={cx(ICON_BTN, 'h-8 w-8 hover:text-[#FF7AB8]')} onClick={() => onChange(midia.filter((_, k) => k !== i))} aria-label="Remover foto"><Trash2 size={15} /></button>
+                <button type="button" className={cx(ICON_BTN, 'h-8 w-8 hover:text-[#FF8FB8]')} onClick={() => onChange(midia.filter((_, k) => k !== i))} aria-label="Remover foto"><Trash2 size={15} /></button>
               </span>
             </li>
           ))}
@@ -384,7 +384,7 @@ export function FotosEditor({ midia, onChange, nomeBase, toast }: { midia: Midia
           <button type="button" className={MODAL_BTN} onClick={addUrl} disabled={!url.trim() || midia.length >= 12}>Adicionar</button>
         </span>
       </div>
-      <p className="m-0 mt-2 text-[12px] leading-relaxed text-[#ABA9CD]">Use capturas suas do jogo ou fotos com permissão, e dê o crédito. As fotos enviadas são reduzidas (até 1600 px, WebP) e ficam neste navegador até você baixar o pacote em <b>Dados e mapa-base › Fotos</b>.</p>
+      <p className="m-0 mt-2 text-[12px] leading-relaxed text-[#C7A9D6]">Use capturas suas do jogo ou fotos com permissão, e dê o crédito. As fotos enviadas são reduzidas (até 1600 px, WebP) e ficam neste navegador até você baixar o pacote em <b>Dados e mapa-base › Fotos</b>.</p>
     </fieldset>
   );
 }
@@ -458,7 +458,7 @@ export function MarkerEditorModal({ marker, coordinates, defaultSub, onSave, onC
   return (
     <Modal title={doCatalogo ? (marker ? 'Editar veículo' : 'Novo veículo') : marker ? 'Editar marcação' : 'Nova marcação'} onClose={onClose} wide>
       <form className="px-5 pb-5 pt-2" onSubmit={e => { e.preventDefault(); submit(); }}>
-        <p className="m-0 text-sm text-[#C4C2E0]">{marker ? <>ID <code className="text-[#F4F2FF]">{marker.id}</code> (fixo: é a chave do progresso dos jogadores)</> : 'Fica na sua cópia de trabalho até você exportar o JSON.'}{doCatalogo && ' Veículo do catálogo: sem local fixo no mapa.'}</p>
+        <p className="m-0 text-sm text-[#E2C9E6]">{marker ? <>ID <code className="text-[#FFF4F8]">{marker.id}</code> (fixo: é a chave do progresso dos jogadores)</> : 'Fica na sua cópia de trabalho até você exportar o JSON.'}{doCatalogo && ' Veículo do catálogo: sem local fixo no mapa.'}</p>
         <div className="grid gap-x-3 sm:grid-cols-2">
           <label className={L}>Título
             <input ref={titleRef} value={f.title} maxLength={120} onChange={e => set('title', e.target.value)} placeholder="Ex.: Joalheria da Ocean Drive" className={cx(FIELD, 'h-11')} />
@@ -504,7 +504,7 @@ export function MarkerEditorModal({ marker, coordinates, defaultSub, onSave, onC
         <label className={L}>Descrição
           <textarea value={f.description} rows={3} maxLength={2000} onChange={e => set('description', e.target.value)} className={cx(FIELD, 'resize-y py-2.5')} />
         </label>
-        <label className={L}>Passo a passo <span className="font-normal text-[#ABA9CD]">(um passo por linha)</span>
+        <label className={L}>Passo a passo <span className="font-normal text-[#C7A9D6]">(um passo por linha)</span>
           <textarea value={f.steps} rows={4} onChange={e => set('steps', e.target.value)} className={cx(FIELD, 'resize-y py-2.5')} />
         </label>
         <FotosEditor midia={f.midia} onChange={v => set('midia', v)} nomeBase={f.id || f.title} toast={toast} />
@@ -519,13 +519,13 @@ export function MarkerEditorModal({ marker, coordinates, defaultSub, onSave, onC
           <label className={L}>até<input type="time" value={f.to} onChange={e => set('to', e.target.value)} className={cx(FIELD, 'h-11')} /></label>
         </div>
         <fieldset className="m-0 mt-3 border-0 p-0">
-          <legend className="text-sm font-semibold">Clima <span className="font-normal text-[#ABA9CD]">(nenhum = qualquer clima)</span></legend>
+          <legend className="text-sm font-semibold">Clima <span className="font-normal text-[#C7A9D6]">(nenhum = qualquer clima)</span></legend>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {(Object.keys(WEATHER_LABEL) as Weather[]).map(w => {
               const on = f.weather.has(w);
               return (
                 <button type="button" key={w} aria-pressed={on} onClick={() => { const n = new Set(f.weather); if (on) n.delete(w); else n.add(w); set('weather', n); }}
-                  className={cx('h-9 rounded-full border px-3 text-sm font-medium', FOCUS, on ? 'border-[#4CC9F0]/70 bg-[#4CC9F0]/15 text-[#F4F2FF]' : 'border-[#272B4D] text-[#C4C2E0]')}>{WEATHER_LABEL[w]}</button>
+                  className={cx('h-9 rounded-full border px-3 text-sm font-medium', FOCUS, on ? 'border-[#7A96F2]/70 bg-[#7A96F2]/15 text-[#FFF4F8]' : 'border-[#43205E] text-[#E2C9E6]')}>{WEATHER_LABEL[w]}</button>
               );
             })}
           </div>
@@ -534,14 +534,14 @@ export function MarkerEditorModal({ marker, coordinates, defaultSub, onSave, onC
           <label className={L}>Pré-requisito<input value={f.prerequisite} maxLength={200} onChange={e => set('prerequisite', e.target.value)} className={cx(FIELD, 'h-11')} /></label>
           <label className={L}>Observação<input value={f.notes} maxLength={300} onChange={e => set('notes', e.target.value)} className={cx(FIELD, 'h-11')} /></label>
         </div>
-        <label className={L}>Recompensas <span className="font-normal text-[#ABA9CD]">(uma por linha; prefixos opcionais: dinheiro:, veiculo:, desbloqueio:, conquista:)</span>
+        <label className={L}>Recompensas <span className="font-normal text-[#C7A9D6]">(uma por linha; prefixos opcionais: dinheiro:, veiculo:, desbloqueio:, conquista:)</span>
           <textarea value={f.rewards} rows={2} onChange={e => set('rewards', e.target.value)} placeholder={'dinheiro: $ 5.000\nColete leve'} className={cx(FIELD, 'resize-y py-2.5')} />
         </label>
-        <label className={L}>Fonte da informação <span className="font-normal text-[#ABA9CD]">(aparece no painel)</span>
+        <label className={L}>Fonte da informação <span className="font-normal text-[#C7A9D6]">(aparece no painel)</span>
           <input value={f.fonte} maxLength={300} onChange={e => set('fonte', e.target.value)} placeholder="Ex.: conferido no jogo (PS5)" className={cx(FIELD, 'h-11')} />
         </label>
-        {error && <p role="alert" className="m-0 mt-3 text-sm font-semibold text-[#FF7AB8]">{error}</p>}
-        <div className="sticky bottom-0 -mx-5 mt-5 flex gap-2 border-t border-[#272B4D] bg-[#12142B] px-5 pb-1 pt-3">
+        {error && <p role="alert" className="m-0 mt-3 text-sm font-semibold text-[#FF8FB8]">{error}</p>}
+        <div className="sticky bottom-0 -mx-5 mt-5 flex gap-2 border-t border-[#43205E] bg-[#2A0B40] px-5 pb-1 pt-3">
           <button type="submit" className={cx(PRIMARY, 'flex-1')}><Check size={18} />{marker ? 'Salvar alterações' : doCatalogo ? 'Adicionar veículo' : 'Criar marcação'}</button>
           <button type="button" onClick={onClose} className={MODAL_BTN}>Cancelar</button>
         </div>
@@ -565,15 +565,15 @@ export function DatasetModal({ count, baseImage, downloads, toast, getExport, on
     <Modal title="Dados e mapa-base" onClose={onClose}>
       <section className="px-5 pb-4 pt-3">
         <h4 className={MODAL_H4}>Marcações</h4>
-        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]"><b className="text-[#F4F2FF]">{count}</b> marcações próprias · fonte: {source}. Exporte e publique como <code>data/markers.json</code> para todos verem. Os pontos das bases abertas não entram no arquivo: eles se atualizam sozinhos.</p>
+        <p className="m-0 mb-2.5 text-sm text-[#E2C9E6]"><b className="text-[#FFF4F8]">{count}</b> marcações próprias · fonte: {source}. Exporte e publique como <code>data/markers.json</code> para todos verem. Os pontos das bases abertas não entram no arquivo: eles se atualizam sozinhos.</p>
         <div className="flex flex-wrap gap-2">
           <button className={MODAL_BTN} onClick={() => downloadText(downloads, 'markers.json', getExport(), toast)}><Download size={17} />Baixar markers.json</button>
           <button className={MODAL_BTN} onClick={copy}><Copy size={17} />Copiar JSON</button>
         </div>
       </section>
-      <section className="border-t border-[#272B4D] px-5 py-4">
+      <section className="border-t border-[#43205E] px-5 py-4">
         <h4 className={MODAL_H4}>Importar marcações</h4>
-        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]">Substitui a cópia de trabalho. Aceita o arquivo completo ou só a lista de marcações; itens inválidos são ignorados.</p>
+        <p className="m-0 mb-2.5 text-sm text-[#E2C9E6]">Substitui a cópia de trabalho. Aceita o arquivo completo ou só a lista de marcações; itens inválidos são ignorados.</p>
         <textarea value={text} onChange={e => setText(e.target.value)} placeholder='{ "marcadores": [ ... ] }' className={MODAL_TA} aria-label="JSON de marcações para importar" />
         <div className="mt-2.5 flex flex-wrap gap-2">
           <label className={cx(MODAL_BTN, 'relative cursor-pointer')}>
@@ -584,24 +584,24 @@ export function DatasetModal({ count, baseImage, downloads, toast, getExport, on
           <button className={MODAL_BTN} disabled={!text.trim()} onClick={() => onImport(text)}><FileJson size={17} />Importar</button>
         </div>
       </section>
-      <section className="border-t border-[#272B4D] px-5 py-4">
+      <section className="border-t border-[#43205E] px-5 py-4">
         <h4 className={MODAL_H4}>Bases abertas</h4>
-        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]">Os pontos chegam sozinhos destas bases (licenças abertas, com crédito). Pontos repetidos entre elas viram um só. Ponto que você editar vira seu; ponto que você excluir fica escondido.</p>
+        <p className="m-0 mb-2.5 text-sm text-[#E2C9E6]">Os pontos chegam sozinhos destas bases (licenças abertas, com crédito). Pontos repetidos entre elas viram um só. Ponto que você editar vira seu; ponto que você excluir fica escondido.</p>
         <ul className="m-0 grid list-none gap-1.5 p-0 text-sm">
           {FONTES.map(f => (
-            <li key={f.id} className="flex flex-wrap items-baseline justify-between gap-x-3 rounded-lg border border-[#272B4D] px-3 py-2">
-              <span><a className="font-semibold underline underline-offset-2 hover:text-[#00F0FF]" href={f.url} target="_blank" rel="noopener">{f.nome}</a> <span className="text-[#ABA9CD]">· {f.licenca}</span></span>
-              <span className="tabular-nums text-[#C4C2E0]">{f.total} pontos · {f.origem === 'embutida' ? 'embutida no site' : f.origem === 'arquivo' ? `arquivo do site${f.geradoEm ? ` (${f.geradoEm.slice(0, 10)})` : ''}` : 'baixada agora da fonte'}</span>
+            <li key={f.id} className="flex flex-wrap items-baseline justify-between gap-x-3 rounded-lg border border-[#43205E] px-3 py-2">
+              <span><a className="font-semibold underline underline-offset-2 hover:text-[#6ED6DC]" href={f.url} target="_blank" rel="noopener">{f.nome}</a> <span className="text-[#C7A9D6]">· {f.licenca}</span></span>
+              <span className="tabular-nums text-[#E2C9E6]">{f.total} pontos · {f.origem === 'embutida' ? 'embutida no site' : f.origem === 'arquivo' ? `arquivo do site${f.geradoEm ? ` (${f.geradoEm.slice(0, 10)})` : ''}` : 'baixada agora da fonte'}</span>
             </li>
           ))}
         </ul>
-        <p className="m-0 mt-2 text-[13px] text-[#ABA9CD]">Na última montagem: {MESCLA.adicionados} pontos novos e {MESCLA.juntados} juntados com outros iguais.{OCULTOS.size ? ` ${OCULTOS.size} escondidos pelo editor.` : ''}</p>
-        <p className="m-0 mt-1 text-[13px] text-[#ABA9CD]">Os bairros dos pins e as ruas da rota de coleta também vêm do Open GTA 6 Map (CC BY 4.0), refeitos pelo robô todo dia.</p>
+        <p className="m-0 mt-2 text-[13px] text-[#C7A9D6]">Na última montagem: {MESCLA.adicionados} pontos novos e {MESCLA.juntados} juntados com outros iguais.{OCULTOS.size ? ` ${OCULTOS.size} escondidos pelo editor.` : ''}</p>
+        <p className="m-0 mt-1 text-[13px] text-[#C7A9D6]">Os bairros dos pins e as ruas da rota de coleta também vêm do Open GTA 6 Map (CC BY 4.0), refeitos pelo robô todo dia.</p>
       </section>
-      <section className="border-t border-[#272B4D] px-5 py-4">
+      <section className="border-t border-[#43205E] px-5 py-4">
         <h4 className={MODAL_H4}>Catálogo de veículos</h4>
-        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]">
-          <b className="text-[#F4F2FF]">{veiculos.count}</b> veículos · fonte: {{ editor: 'cópia de trabalho do editor', arquivo: 'arquivo publicado data/veiculos.json', base: 'lista base (GTA Wiki)' }[VEIC_SOURCE]}.
+        <p className="m-0 mb-2.5 text-sm text-[#E2C9E6]">
+          <b className="text-[#FFF4F8]">{veiculos.count}</b> veículos · fonte: {{ editor: 'cópia de trabalho do editor', arquivo: 'arquivo publicado data/veiculos.json', base: 'lista base (GTA Wiki)' }[VEIC_SOURCE]}.
           {' '}Publique como <code>data/veiculos.json</code>. A lista de nomes e classes vem do GTA Wiki sob CC BY-NC-SA 3.0; o arquivo segue a mesma licença.
         </p>
         <div className="flex flex-wrap gap-2">
@@ -615,9 +615,9 @@ export function DatasetModal({ count, baseImage, downloads, toast, getExport, on
         </div>
       </section>
       <FotosLocaisSection toast={toast} />
-      <section className="border-t border-[#272B4D] px-5 py-4">
+      <section className="border-t border-[#43205E] px-5 py-4">
         <h4 className={MODAL_H4}>Imagem do mapa-base</h4>
-        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]">
+        <p className="m-0 mb-2.5 text-sm text-[#E2C9E6]">
           {!baseImage || baseImage.origem === 'oficial' ? 'Usando o mapa oficial de Leonida (Rockstar Games).' : <>Usando uma imagem {baseImage.origem === 'navegador' ? 'enviada neste navegador' : 'definida no arquivo publicado'} · coordenadas {baseImage.w} × {baseImage.h}.</>}
           {' '}Use só imagens que você tem direito de usar. Até ~8000 px de largura fica fluido.
         </p>
@@ -629,13 +629,13 @@ export function DatasetModal({ count, baseImage, downloads, toast, getExport, on
           </label>
           {baseImage && baseImage.origem !== 'oficial' && <button className={MODAL_BTN} onClick={onRemoveImage}><MapIcon size={17} />Voltar ao mapa oficial</button>}
         </div>
-        <p className="m-0 mt-2 text-[13px] leading-relaxed text-[#ABA9CD]">A largura vira 1000 unidades e a altura segue a proporção. Para publicar, coloque o arquivo em <code>public/mapa/</code>; o caminho já vai no campo “mapa” do JSON exportado.</p>
+        <p className="m-0 mt-2 text-[13px] leading-relaxed text-[#C7A9D6]">A largura vira 1000 unidades e a altura segue a proporção. Para publicar, coloque o arquivo em <code>public/mapa/</code>; o caminho já vai no campo “mapa” do JSON exportado.</p>
       </section>
-      <section className="border-t border-[#272B4D] px-5 pb-5 pt-4">
+      <section className="border-t border-[#43205E] px-5 pb-5 pt-4">
         <h4 className={MODAL_H4}>Restaurar originais</h4>
-        <p className="m-0 mb-2.5 text-sm text-[#C4C2E0]">Descarta a cópia de trabalho e volta aos dados publicados (ou aos exemplos). Exporte antes se quiser guardar.</p>
+        <p className="m-0 mb-2.5 text-sm text-[#E2C9E6]">Descarta a cópia de trabalho e volta aos dados publicados (ou aos exemplos). Exporte antes se quiser guardar.</p>
         <button onClick={() => { if (!armed) { setArmed(true); return; } setArmed(false); onRestore(); }}
-          className={cx('inline-flex h-11 items-center gap-2 rounded-xl px-4 font-semibold transition', FOCUS, armed ? 'bg-[#FF2A85] text-white' : 'border border-[#FF2A85]/45 bg-[#FF2A85]/10 text-[#FF7AB8]')}>
+          className={cx('inline-flex h-11 items-center gap-2 rounded-xl px-4 font-semibold transition', FOCUS, armed ? 'bg-[#F7538F] text-white' : 'border border-[#F7538F]/45 bg-[#F7538F]/10 text-[#FF8FB8]')}>
           <RotateCcw size={17} />{armed ? 'Confirmar: descartar edições' : 'Restaurar originais'}
         </button>
       </section>
@@ -646,14 +646,14 @@ export function DatasetModal({ count, baseImage, downloads, toast, getExport, on
 export function InstalarIphoneModal({ onClose }: { onClose(): void }) {
   return (
     <Modal title="Instalar no iPhone" onClose={onClose}>
-      <div className="px-5 pb-5 pt-2 text-[15px] text-[#C4C2E0]" data-instalar-iphone>
+      <div className="px-5 pb-5 pt-2 text-[15px] text-[#E2C9E6]" data-instalar-iphone>
         <p className="m-0">No iPhone e no iPad, o app entra pela tela de início, no Safari:</p>
         <ol className="m-0 mt-3 grid list-decimal gap-2 pl-5">
-          <li>Toque em <b className="text-[#F4F2FF]">Compartilhar</b> (o quadrado com a seta para cima, na barra do Safari).</li>
-          <li>Role e toque em <b className="text-[#F4F2FF]">Adicionar à Tela de Início</b>.</li>
-          <li>Toque em <b className="text-[#F4F2FF]">Adicionar</b>. O ícone do O Corre aparece junto dos seus apps e abre em tela cheia.</li>
+          <li>Toque em <b className="text-[#FFF4F8]">Compartilhar</b> (o quadrado com a seta para cima, na barra do Safari).</li>
+          <li>Role e toque em <b className="text-[#FFF4F8]">Adicionar à Tela de Início</b>.</li>
+          <li>Toque em <b className="text-[#FFF4F8]">Adicionar</b>. O ícone do O Corre aparece junto dos seus apps e abre em tela cheia.</li>
         </ol>
-        <p className="m-0 mt-3 text-[13.5px] text-[#ABA9CD]">Depois da primeira visita, o mapa também abre sem internet, com o que já foi carregado.</p>
+        <p className="m-0 mt-3 text-[13.5px] text-[#C7A9D6]">Depois da primeira visita, o mapa também abre sem internet, com o que já foi carregado.</p>
       </div>
     </Modal>
   );
@@ -664,23 +664,23 @@ export function PixModal({ onClose, toast }: { onClose(): void; toast(m: string)
   return (
     <Modal title="Apoie com um Pix" onClose={onClose}>
       <div className="grid justify-items-center gap-3 px-5 pb-5 pt-2 text-center" data-pix>
-        <p className="m-0 text-[15px] text-[#C4C2E0]">O Corre é grátis e feito por {AUTOR.nome}. Se quiser ajudar este e outros projetos, qualquer valor faz diferença.</p>
+        <p className="m-0 text-[15px] text-[#E2C9E6]">O Corre é grátis e feito por {AUTOR.nome}. Se quiser ajudar este e outros projetos, qualquer valor faz diferença.</p>
         {PIX_QR && (
           <svg viewBox={`0 0 ${PIX_QR.lado} ${PIX_QR.lado}`} role="img" aria-label="QR Code do Pix" data-pix-qr shapeRendering="crispEdges"
             className="h-[min(264px,64vw)] w-[min(264px,64vw)] rounded-2xl bg-white">
             <rect width={PIX_QR.lado} height={PIX_QR.lado} fill="#fff" /><path d={PIX_QR.caminho} fill="#0B0D1C" />
           </svg>
         )}
-        <p className="m-0 text-[13.5px] text-[#ABA9CD]">No app do banco: <b className="text-[#C4C2E0]">Pix › Ler QR Code</b>. Você escolhe o valor, e o app mostra o nome de quem recebe antes de confirmar.</p>
-        <div className="w-full rounded-xl border border-[#272B4D] bg-white/[.03] px-3 py-2 text-left">
-          <small className="block text-[12px] font-bold uppercase tracking-[.08em] text-[#ABA9CD]">Chave Pix aleatória</small>
-          <code className="block select-all break-all text-[14px] text-[#F4F2FF]" data-pix-chave>{PIX_APOIO}</code>
+        <p className="m-0 text-[13.5px] text-[#C7A9D6]">No app do banco: <b className="text-[#E2C9E6]">Pix › Ler QR Code</b>. Você escolhe o valor, e o app mostra o nome de quem recebe antes de confirmar.</p>
+        <div className="w-full rounded-xl border border-[#43205E] bg-white/[.03] px-3 py-2 text-left">
+          <small className="block text-[12px] font-bold uppercase tracking-[.08em] text-[#C7A9D6]">Chave Pix aleatória</small>
+          <code className="block select-all break-all text-[14px] text-[#FFF4F8]" data-pix-chave>{PIX_APOIO}</code>
         </div>
         <div className="flex flex-wrap justify-center gap-2">
           <button onClick={() => copiar(PIX_APOIO, 'Chave Pix copiada: cole no app do banco, em Pagar com Pix. Valeu!')} className={SMALL_BTN} data-copiar-chave><Copy size={13} />Copiar chave</button>
           <button onClick={() => copiar(PIX_COPIA_E_COLA, 'Pix copia e cola copiado: cole no app do banco, em Pix Copia e Cola. Valeu!')} className={SMALL_BTN} data-copiar-brcode><Copy size={13} />Copiar Pix copia e cola</button>
         </div>
-        <p className="m-0 text-[12.5px] text-[#ABA9CD]">Doar é opcional e não muda nada no que dá para usar no mapa.</p>
+        <p className="m-0 text-[12.5px] text-[#C7A9D6]">Doar é opcional e não muda nada no que dá para usar no mapa.</p>
       </div>
     </Modal>
   );
@@ -697,11 +697,11 @@ const abrivel = (id: string) => MARKER[id] ?? MARKER[`${id}-roubo`] ?? VEICULO[i
 function MudancasDados({ dados, onAbrir }: { dados: Mudancas; onAbrir?: (id: string) => void }) {
   const dias = dados.dias.slice(0, 14);
   return (
-    <details open className="mt-4 rounded-xl border border-[#4CC9F0]/30 bg-[#4CC9F0]/[.05] px-3.5 py-2.5" data-mudancas>
-      <summary className="cursor-pointer list-none font-bold text-[#7FE3F7] marker:hidden [&::-webkit-details-marker]:hidden">
+    <details open className="mt-4 rounded-xl border border-[#7A96F2]/30 bg-[#7A96F2]/[.05] px-3.5 py-2.5" data-mudancas>
+      <summary className="cursor-pointer list-none font-bold text-[#A8E6E8] marker:hidden [&::-webkit-details-marker]:hidden">
         <span className="flex items-center gap-2"><RefreshCw size={15} />Dados do mapa: o que mudou nos últimos dias<ChevronDown size={15} className="ml-auto" /></span>
       </summary>
-      <p className="m-0 mt-1.5 text-[13px] text-[#ABA9CD]">O robô confere as bases abertas todo dia{dados.desde ? ` (desde ${diaCurto(dados.desde)})` : ''} e conta o que entrou e o que saiu. Toque num item para abrir no mapa.</p>
+      <p className="m-0 mt-1.5 text-[13px] text-[#C7A9D6]">O robô confere as bases abertas todo dia{dados.desde ? ` (desde ${diaCurto(dados.desde)})` : ''} e conta o que entrou e o que saiu. Toque num item para abrir no mapa.</p>
       <ul className="m-0 mt-2 grid list-none gap-2 p-0">
         {dias.map(d => {
           const ent = pinsNa(d.entraram), sai = pinsNa(d.sairam);
@@ -709,22 +709,22 @@ function MudancasDados({ dados, onAbrir }: { dados: Mudancas; onAbrir?: (id: str
           const porSub = Object.entries(d.entraram).filter(([k]) => !['missao', 'trofeu', 'veiculo'].includes(k)).sort((a, b) => b[1] - a[1]);
           return (
             <li key={d.dia} className="rounded-lg border border-white/10 bg-white/[.03] px-3 py-2" data-mudanca-dia={d.dia}>
-              <p className="m-0 text-[14px] text-[#F4F2FF]">
+              <p className="m-0 text-[14px] text-[#FFF4F8]">
                 <b>{diaCurto(d.dia)}</b>
                 {ent > 0 && <> · <span className="font-semibold text-[#7CFFB2]">+{ent} {ent > 1 ? 'pontos' : 'ponto'}</span></>}
                 {sai > 0 && <> · <span className="text-[#FFB0C8]">{sai} {sai > 1 ? 'saíram' : 'saiu'}</span></>}
                 {extras.map(([k, n]) => <span key={k}> · +{n} {nomeMudanca(k, n)}</span>)}
               </p>
-              {porSub.length > 0 && <p className="m-0 mt-0.5 text-[12.5px] text-[#ABA9CD]">{porSub.slice(0, 6).map(([k, n]) => `${n} ${nomeMudanca(k, n)}`).join(' · ')}{porSub.length > 6 ? ` · e mais ${porSub.length - 6} tipos` : ''}</p>}
+              {porSub.length > 0 && <p className="m-0 mt-0.5 text-[12.5px] text-[#C7A9D6]">{porSub.slice(0, 6).map(([k, n]) => `${n} ${nomeMudanca(k, n)}`).join(' · ')}{porSub.length > 6 ? ` · e mais ${porSub.length - 6} tipos` : ''}</p>}
               {d.novos.length > 0 && (
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
                   {d.novos.slice(0, 8).map(x => {
                     const m = abrivel(x.id);
                     return m && onAbrir
                       ? <button key={x.id} onClick={() => onAbrir(m.id)} className={cx(SMALL_BTN, 'h-auto min-h-8 py-1 text-left')} data-mudanca-item={m.id}>{m.title}</button>
-                      : <span key={x.id} className="rounded-lg border border-white/10 px-2 py-1 text-[12.5px] text-[#C4C2E0]">{x.titulo}</span>;
+                      : <span key={x.id} className="rounded-lg border border-white/10 px-2 py-1 text-[12.5px] text-[#E2C9E6]">{x.titulo}</span>;
                   })}
-                  {d.novos.length > 8 && <span className="self-center text-[12.5px] text-[#ABA9CD]">e mais {ent + extras.reduce((a, [, n]) => a + n, 0) - 8}</span>}
+                  {d.novos.length > 8 && <span className="self-center text-[12.5px] text-[#C7A9D6]">e mais {ent + extras.reduce((a, [, n]) => a + n, 0) - 8}</span>}
                 </div>
               )}
             </li>
@@ -750,24 +750,24 @@ export function NovidadesModal({ onClose, onAbrir }: { onClose(): void; onAbrir?
   return (
     <Modal title="O que mudou no site" onClose={onClose} wide>
       <div className="px-5 pb-5 pt-2" data-novidades>
-        <p className="m-0 text-[15px] text-[#C4C2E0]">Você está na versão <b className="text-[#FFB84D]">{VERSAO}</b> ({VERSAO_TITULO}). Cada versão inclui tudo o que veio antes.</p>
+        <p className="m-0 text-[15px] text-[#E2C9E6]">Você está na versão <b className="text-[#FF9A5E]">{VERSAO}</b> ({VERSAO_TITULO}). Cada versão inclui tudo o que veio antes.</p>
         {mudancas && <MudancasDados dados={mudancas} onAbrir={onAbrir ? id => { onClose(); onAbrir(id); } : undefined} />}
-        {lista === null ? <p className="m-0 mt-4 text-sm text-[#ABA9CD]">Carregando as versões…</p>
+        {lista === null ? <p className="m-0 mt-4 text-sm text-[#C7A9D6]">Carregando as versões…</p>
           : lista === 'erro' || !lista.length ? (
-            <p className="m-0 mt-4 rounded-xl border border-white/10 bg-white/[.03] p-3 text-sm text-[#C4C2E0]">Não deu para carregar a lista agora. Ela também fica em <a href="guia/novidades/" className="text-[#7FE3F7] underline">guia/novidades</a>.</p>
+            <p className="m-0 mt-4 rounded-xl border border-white/10 bg-white/[.03] p-3 text-sm text-[#E2C9E6]">Não deu para carregar a lista agora. Ela também fica em <a href="guia/novidades/" className="text-[#A8E6E8] underline">guia/novidades</a>.</p>
           ) : (
             <div className="mt-4 grid grid-cols-1 gap-2">
               {lista.map((v, i) => (
-                <details key={v.versao} open={i === 0} className="group min-w-0 rounded-xl border border-[#272B4D] bg-white/[.03] px-3.5 py-2.5" data-versao-lista={v.versao}>
+                <details key={v.versao} open={i === 0} className="group min-w-0 rounded-xl border border-[#43205E] bg-white/[.03] px-3.5 py-2.5" data-versao-lista={v.versao}>
                   <summary className="cursor-pointer list-none marker:hidden [&::-webkit-details-marker]:hidden">
                     <span className="flex items-center gap-3">
-                      <span className={cx('ff-display shrink-0 rounded-lg px-2 py-0.5 text-[17px] leading-tight', v.versao === VERSAO ? 'sunset-bg text-[#0B0B18]' : 'bg-white/[.07] text-[#F4F2FF]')}>{v.versao}</span>
-                      <span className="min-w-0 flex-1"><b className="block truncate">{v.titulo || 'Ajustes'}</b><small className="block text-[12.5px] text-[#ABA9CD]">{v.data}{v.versao === VERSAO ? ' · a que você está usando' : ''}</small></span>
-                      <ChevronDown size={16} className="shrink-0 text-[#ABA9CD] transition-transform group-open:rotate-180" />
+                      <span className={cx('ff-display shrink-0 rounded-lg px-2 py-0.5 text-[17px] leading-tight', v.versao === VERSAO ? 'sunset-bg text-[#160024]' : 'bg-white/[.07] text-[#FFF4F8]')}>{v.versao}</span>
+                      <span className="min-w-0 flex-1"><b className="block truncate">{v.titulo || 'Ajustes'}</b><small className="block text-[12.5px] text-[#C7A9D6]">{v.data}{v.versao === VERSAO ? ' · a que você está usando' : ''}</small></span>
+                      <ChevronDown size={16} className="shrink-0 text-[#C7A9D6] transition-transform group-open:rotate-180" />
                     </span>
                   </summary>
-                  {v.nota && <p className="m-0 mt-2 text-[13px] text-[#ABA9CD]"><TextoMd t={v.nota} /></p>}
-                  <ul className="m-0 mt-2 grid list-disc gap-1.5 pl-5 text-[14.5px] leading-snug text-[#C4C2E0] marker:text-[#FF2A85]">
+                  {v.nota && <p className="m-0 mt-2 text-[13px] text-[#C7A9D6]"><TextoMd t={v.nota} /></p>}
+                  <ul className="m-0 mt-2 grid list-disc gap-1.5 pl-5 text-[14.5px] leading-snug text-[#E2C9E6] marker:text-[#F7538F]">
                     {v.itens.map((it, k) => (
                       <li key={k}><TextoMd t={it.t} />
                         {it.sub?.length ? <ul className="m-0 mt-1 grid list-[circle] gap-1 pl-4 text-[14px]">{it.sub.map((x, n) => <li key={n}><TextoMd t={x} /></li>)}</ul> : null}
@@ -821,8 +821,8 @@ export function ContribuirModal({ marker, perguntas, onClose, toast }: { marker:
   };
   if (feito) return (
     <Modal title="Valeu!" onClose={onClose}>
-      <div className="px-5 pb-5 pt-2 text-[15px] leading-relaxed text-[#C4C2E0]" data-dica-feita={feito}>
-        <p className="m-0">O texto da dica foi copiado. No Instagram que abriu, mande uma mensagem para <b className="text-[#F4F2FF]">{AUTOR.nome}</b> e cole. Se a dica conferir, ela entra no mapa.</p>
+      <div className="px-5 pb-5 pt-2 text-[15px] leading-relaxed text-[#E2C9E6]" data-dica-feita={feito}>
+        <p className="m-0">O texto da dica foi copiado. No Instagram que abriu, mande uma mensagem para <b className="text-[#FFF4F8]">{AUTOR.nome}</b> e cole. Se a dica conferir, ela entra no mapa.</p>
         <button className={cx(MODAL_BTN, 'mt-4')} onClick={onClose}><Check size={17} />Fechar</button>
       </div>
     </Modal>
@@ -830,14 +830,14 @@ export function ContribuirModal({ marker, perguntas, onClose, toast }: { marker:
   return (
     <Modal title="Eu sei como faz" onClose={onClose}>
       <form className="px-5 pb-5 pt-2" onSubmit={e => { e.preventDefault(); void enviar(); }} data-contribuir>
-        <p className="m-0 text-sm text-[#C4C2E0]">Conte o que a gente ainda não sabe sobre <b className="text-[#F4F2FF]">{marker.title}</b>. A dica vai por mensagem para o {AUTOR.nome} e entra no mapa depois de conferida, para todo mundo.</p>
+        <p className="m-0 text-sm text-[#E2C9E6]">Conte o que a gente ainda não sabe sobre <b className="text-[#FFF4F8]">{marker.title}</b>. A dica vai por mensagem para o {AUTOR.nome} e entra no mapa depois de conferida, para todo mundo.</p>
         {perguntas.length > 0 && (
           <fieldset className="m-0 mt-4 border-0 p-0">
             <legend className="text-sm font-semibold">Sobre o quê?</legend>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {[...perguntas, ''].map(q => (
                 <button type="button" key={q || 'outra'} aria-pressed={sobre === q} onClick={() => setSobre(q)} data-sobre={q || 'outra'}
-                  className={cx('min-h-9 rounded-full border px-3 py-1 text-left text-sm font-medium transition', FOCUS, sobre === q ? 'border-[#A3E635]/70 bg-[#A3E635]/15 text-[#F4F2FF]' : 'border-[#272B4D] text-[#C4C2E0] hover:text-[#F4F2FF]')}>{q || 'Outra coisa deste ponto'}</button>
+                  className={cx('min-h-9 rounded-full border px-3 py-1 text-left text-sm font-medium transition', FOCUS, sobre === q ? 'border-[#A3E635]/70 bg-[#A3E635]/15 text-[#FFF4F8]' : 'border-[#43205E] text-[#E2C9E6] hover:text-[#FFF4F8]')}>{q || 'Outra coisa deste ponto'}</button>
               ))}
             </div>
           </fieldset>
@@ -845,20 +845,20 @@ export function ContribuirModal({ marker, perguntas, onClose, toast }: { marker:
         <label className="mt-4 block text-sm font-semibold" htmlFor={`${id}-t`}>Como faz</label>
         <textarea id={`${id}-t`} value={texto} onChange={e => setTexto(e.target.value)} rows={5} maxLength={LIMITE_DICA.max + 200} required
           placeholder="Ex.: fale com o barman duas vezes depois das 22h; na segunda ele abre a porta dos fundos." className={cx(FIELD, 'resize-y py-2.5')} aria-describedby={`${id}-c`} />
-        <p id={`${id}-c`} className={cx('m-0 mt-1 text-right text-[12px] tabular-nums', limpo.length > LIMITE_DICA.max ? 'text-[#FF7B00]' : 'text-[#ABA9CD]')}>{limpo.length} / 1.500</p>
-        <label className="mt-2 block text-sm font-semibold">Como quer aparecer <span className="font-normal text-[#ABA9CD]">(opcional)</span>
+        <p id={`${id}-c`} className={cx('m-0 mt-1 text-right text-[12px] tabular-nums', limpo.length > LIMITE_DICA.max ? 'text-[#FF7A4D]' : 'text-[#C7A9D6]')}>{limpo.length} / 1.500</p>
+        <label className="mt-2 block text-sm font-semibold">Como quer aparecer <span className="font-normal text-[#C7A9D6]">(opcional)</span>
           <input value={apelido} onChange={e => setApelido(e.target.value)} maxLength={LIMITE_DICA.apelido} placeholder="@seu_insta ou um apelido" className={cx(FIELD, 'h-11')} autoComplete="nickname" />
         </label>
-        <p className="m-0 mt-1 text-[12px] text-[#ABA9CD]">Não ponha nome completo, e-mail nem telefone. Em branco, a dica vai sem nome.</p>
-        <label className="mt-3 flex items-start gap-2.5 text-[14px] text-[#C4C2E0]">
+        <p className="m-0 mt-1 text-[12px] text-[#C7A9D6]">Não ponha nome completo, e-mail nem telefone. Em branco, a dica vai sem nome.</p>
+        <label className="mt-3 flex items-start gap-2.5 text-[14px] text-[#E2C9E6]">
           <input type="checkbox" checked={proprias} onChange={e => setProprias(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#A3E635]" data-proprias />
           <span>Escrevi com as minhas palavras, pelo que vi no jogo. Não copiei de outro site, guia ou vídeo.</span>
         </label>
-        {erro && <p role="alert" className="m-0 mt-3 rounded-xl border border-[#FF4D6D]/45 bg-[#FF4D6D]/10 px-3 py-2.5 text-sm" data-erro-dica>{erro}</p>}
+        {erro && <p role="alert" className="m-0 mt-3 rounded-xl border border-[#FF5C7A]/45 bg-[#FF5C7A]/10 px-3 py-2.5 text-sm" data-erro-dica>{erro}</p>}
         <button type="submit" className={cx(PRIMARY, 'mt-4 w-full')}>
           <Copy size={18} />{`Copiar e abrir o Instagram (${AUTOR.nome})`}
         </button>
-        <p className="m-0 mt-2 text-[13px] text-[#ABA9CD]">O texto é copiado pronto: é só colar na mensagem.</p>
+        <p className="m-0 mt-2 text-[13px] text-[#C7A9D6]">O texto é copiado pronto: é só colar na mensagem.</p>
       </form>
     </Modal>
   );
@@ -897,9 +897,9 @@ export function CodigoModal({ salvo, pedido, onClose, onArquivo, toast }: { salv
     <Modal title="Salvar com código" onClose={onClose}>
       <div className="px-5 pb-5 pt-2" data-codigo-janela>
         {pedido && pedidoAberto && (
-          <section className="mb-4 rounded-xl border border-[#00F0FF]/40 bg-[#00F0FF]/[.07] p-3.5" data-codigo-pedido>
+          <section className="mb-4 rounded-xl border border-[#6ED6DC]/40 bg-[#6ED6DC]/[.07] p-3.5" data-codigo-pedido>
             <p className="m-0 text-[15px] leading-relaxed">Abrir o progresso salvo no código <b className="tabular-nums tracking-wide">{formatarCodigo(pedido)}</b>?</p>
-            <p className="m-0 mt-1.5 text-sm text-[#C4C2E0]">O que você já marcou neste aparelho é somado ao de lá, sem perder nada.{salvo.codigo ? ` Este aparelho deixa de usar o código ${mascararCodigo(salvo.codigo)}.` : ''}</p>
+            <p className="m-0 mt-1.5 text-sm text-[#E2C9E6]">O que você já marcou neste aparelho é somado ao de lá, sem perder nada.{salvo.codigo ? ` Este aparelho deixa de usar o código ${mascararCodigo(salvo.codigo)}.` : ''}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button className={PRIMARY} disabled={ocupado !== ''} onClick={() => void usar(pedido)} data-usar-pedido>
                 {ocupado === 'usar' ? <RefreshCw size={17} className="animate-spin" /> : <Check size={17} />}Usar este código
@@ -910,8 +910,8 @@ export function CodigoModal({ salvo, pedido, onClose, onArquivo, toast }: { salv
         )}
         {pedido && pedidoAberto ? null : salvo.codigo ? (
           <>
-            <p className="m-0 text-sm text-[#C4C2E0]">Seu progresso fica salvo neste código. Em outro aparelho, abra o mapa e use o mesmo código (ou leia o QR).</p>
-            <p className="ff-display m-0 mt-3 select-all rounded-xl border border-[#272B4D] bg-white/[.04] px-3 py-3 text-center text-[30px] leading-none tracking-[.12em] text-[#F4F2FF] tabular-nums" data-codigo-mostrado>{formatarCodigo(salvo.codigo)}</p>
+            <p className="m-0 text-sm text-[#E2C9E6]">Seu progresso fica salvo neste código. Em outro aparelho, abra o mapa e use o mesmo código (ou leia o QR).</p>
+            <p className="ff-display m-0 mt-3 select-all rounded-xl border border-[#43205E] bg-white/[.04] px-3 py-3 text-center text-[30px] leading-none tracking-[.12em] text-[#FFF4F8] tabular-nums" data-codigo-mostrado>{formatarCodigo(salvo.codigo)}</p>
             <div className="mt-2.5 flex flex-wrap gap-2">
               <button className={MODAL_BTN} onClick={() => void copiarTexto(formatarCodigo(salvo.codigo ?? '')).then(ok => toast(ok ? 'Código copiado' : 'Não deu para copiar: anote o código'))}><Copy size={17} />Copiar código</button>
               <button className={MODAL_BTN} aria-pressed={verQr} onClick={() => setVerQr(v => !v)} data-ver-qr><QrCode size={17} />{verQr ? 'Esconder QR' : 'Mostrar QR'}</button>
@@ -920,34 +920,34 @@ export function CodigoModal({ salvo, pedido, onClose, onArquivo, toast }: { salv
             {verQr && qr && (
               <figure className="m-0 mt-3 grid justify-items-center gap-2" data-qr-codigo>
                 <svg viewBox={`0 0 ${qr.lado} ${qr.lado}`} className="h-48 w-48 rounded-lg bg-white" role="img" aria-label="QR com o link do código">
-                  <path d={qr.caminho} fill="#070913" />
+                  <path d={qr.caminho} fill="#1D002E" />
                 </svg>
-                <figcaption className="text-center text-[13px] text-[#ABA9CD]">No outro aparelho, aponte a câmera para o QR: o mapa abre e pergunta se quer usar este código.</figcaption>
+                <figcaption className="text-center text-[13px] text-[#C7A9D6]">No outro aparelho, aponte a câmera para o QR: o mapa abre e pergunta se quer usar este código.</figcaption>
               </figure>
             )}
-            <p className={cx('m-0 mt-3 flex items-center gap-1.5 text-sm', ruim ? 'text-[#FF9F43]' : 'text-[#C4C2E0]')} data-codigo-status={salvo.status}>
-              {salvo.status === 'salvando' ? <RefreshCw size={15} className="animate-spin" /> : ruim ? <CloudOff size={15} /> : <Cloud size={15} className="text-[#00F0FF]" />}
+            <p className={cx('m-0 mt-3 flex items-center gap-1.5 text-sm', ruim ? 'text-[#FF9F43]' : 'text-[#E2C9E6]')} data-codigo-status={salvo.status}>
+              {salvo.status === 'salvando' ? <RefreshCw size={15} className="animate-spin" /> : ruim ? <CloudOff size={15} /> : <Cloud size={15} className="text-[#6ED6DC]" />}
               {ruim ? mensagemDoCodigo(salvo.erro ?? (salvo.status === 'sem-servidor' ? 'sem-servidor' : 'outro')) : `${STATUS_CODIGO[salvo.status]}${salvo.status === 'salvo' && hora ? ` às ${hora}` : ''}`}
             </p>
             <button className={cx(SMALL_BTN, 'mt-2')} disabled={salvo.status === 'salvando'} onClick={() => void salvo.sincronizar()}><RefreshCw size={14} />Salvar agora</button>
-            <p className="m-0 mt-4 rounded-xl border border-[#FFB84D]/40 bg-[#FFB84D]/[.08] px-3 py-2.5 text-[13.5px] leading-relaxed text-[#E4E2F5]">
+            <p className="m-0 mt-4 rounded-xl border border-[#FF9A5E]/40 bg-[#FF9A5E]/[.08] px-3 py-2.5 text-[13.5px] leading-relaxed text-[#E4E2F5]">
               <b>Guarde este código</b> (anote ou tire um print). Quem tiver o código vê e muda este progresso. Se perder, não tem como recuperar: não tem e-mail nem senha.
             </p>
-            <div className="mt-4 flex flex-wrap gap-2 border-t border-[#272B4D] pt-4">
+            <div className="mt-4 flex flex-wrap gap-2 border-t border-[#43205E] pt-4">
               <button className={SMALL_BTN} onClick={() => { salvo.esquecer(); toast('Este aparelho não usa mais o código. O progresso continua aqui.'); }} data-esquecer-codigo><X size={14} />Esquecer o código neste aparelho</button>
               <button onClick={() => void apagar()} disabled={ocupado !== ''} data-apagar-codigo
-                className={cx('inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-[13px] font-semibold transition', FOCUS, armado ? 'bg-[#FF2A85] text-white' : 'border border-[#FF2A85]/45 bg-[#FF2A85]/10 text-[#FF7AB8]')}>
+                className={cx('inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-[13px] font-semibold transition', FOCUS, armado ? 'bg-[#F7538F] text-white' : 'border border-[#F7538F]/45 bg-[#F7538F]/10 text-[#FF8FB8]')}>
                 <Trash2 size={14} />{armado ? 'Confirmar: apagar do servidor' : 'Apagar do servidor'}
               </button>
             </div>
           </>
         ) : (
           <>
-            <p className="m-0 text-[15px] leading-relaxed text-[#C4C2E0]">Crie um código para guardar seu progresso e abrir o mapa em outro aparelho. <b className="text-[#F4F2FF]">Sem cadastro e sem e-mail.</b></p>
+            <p className="m-0 text-[15px] leading-relaxed text-[#E2C9E6]">Crie um código para guardar seu progresso e abrir o mapa em outro aparelho. <b className="text-[#FFF4F8]">Sem cadastro e sem e-mail.</b></p>
             <button className={cx(PRIMARY, 'mt-4 h-12 w-full text-[15px]')} disabled={ocupado !== ''} onClick={() => void criar()} data-criar-codigo>
               {ocupado === 'criar' ? <RefreshCw size={18} className="animate-spin" /> : <KeyRound size={18} />}Criar meu código
             </button>
-            <form className="mt-5 border-t border-[#272B4D] pt-4" onSubmit={e => { e.preventDefault(); void usar(digitado); }} data-usar-codigo>
+            <form className="mt-5 border-t border-[#43205E] pt-4" onSubmit={e => { e.preventDefault(); void usar(digitado); }} data-usar-codigo>
               <label htmlFor={`${id}-c`} className="text-sm font-semibold">Já tenho um código</label>
               <div className="mt-2 flex flex-col gap-2 sm:flex-row">
                 <input id={`${id}-c`} value={formatarCodigo(digitado)} onChange={e => setDigitado(e.target.value)} placeholder="XXXX-XXXX-XXXX-XXXX" maxLength={19}
@@ -959,10 +959,10 @@ export function CodigoModal({ salvo, pedido, onClose, onArquivo, toast }: { salv
             </form>
           </>
         )}
-        {erro && <p role="alert" className="m-0 mt-3 rounded-xl border border-[#FF4D6D]/45 bg-[#FF4D6D]/10 px-3 py-2.5 text-sm" data-erro-codigo>{erro}</p>}
-        <p className="m-0 mt-4 text-[12.5px] leading-snug text-[#ABA9CD]">
+        {erro && <p role="alert" className="m-0 mt-3 rounded-xl border border-[#FF5C7A]/45 bg-[#FF5C7A]/10 px-3 py-2.5 text-sm" data-erro-codigo>{erro}</p>}
+        <p className="m-0 mt-4 text-[12.5px] leading-snug text-[#C7A9D6]">
           Vai junto: achados, notas, marcadores pessoais, troféus e atalhos. Fica guardado no servidor do O Corre, sem nada sobre você.{' '}
-          <button className="font-semibold text-[#7FE3F7] underline-offset-4 hover:underline" onClick={onArquivo}>Prefere um arquivo?</button>
+          <button className="font-semibold text-[#A8E6E8] underline-offset-4 hover:underline" onClick={onArquivo}>Prefere um arquivo?</button>
         </p>
       </div>
     </Modal>
@@ -1000,7 +1000,7 @@ export function FotosModal({ completed, onClose, onOpen }: { completed: Set<stri
     const c = new Map<string, number>();
     for (const it of todos) c.set(it.grupo, (c.get(it.grupo) ?? 0) + 1);
     const lista = CATEGORIES.filter(k => c.has(k.id)).map(k => ({ id: k.id, label: k.label, cor: k.color, n: c.get(k.id)! }));
-    if (c.has('catalogo')) lista.push({ id: 'catalogo', label: 'Veículos', cor: '#22D3EE', n: c.get('catalogo')! });
+    if (c.has('catalogo')) lista.push({ id: 'catalogo', label: 'Veículos', cor: '#6ED6DC', n: c.get('catalogo')! });
     return lista;
   }, [todos]);
   const lugares = useMemo(() => [...new Set(todos.map(it => it.onde).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR')), [todos]);
@@ -1014,16 +1014,16 @@ export function FotosModal({ completed, onClose, onOpen }: { completed: Set<stri
     return l;
   }, [todos, grupo, onde, faltam, ordem, quebradas, completed]);
   useEffect(() => setN(PAGINA), [grupo, onde, faltam, ordem]);
-  const chip = (on: boolean) => cx('inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[13px] font-semibold transition', FOCUS, on ? 'border-[#FF2A85] bg-[#FF2A85]/15 text-[#F4F2FF]' : 'border-[#272B4D] text-[#C4C2E0] hover:bg-white/5');
+  const chip = (on: boolean) => cx('inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[13px] font-semibold transition', FOCUS, on ? 'border-[#F7538F] bg-[#F7538F]/15 text-[#FFF4F8]' : 'border-[#43205E] text-[#E2C9E6] hover:bg-white/5');
   return (
     <Modal title="Explorar por fotos" onClose={onClose} wide="xl">
       <div className="px-5 pb-5 pt-2" data-fotos-janela>
-        <p className="m-0 text-[14px] text-[#C4C2E0]"><b className="text-[#F4F2FF]">{todos.length.toLocaleString('pt-BR')} fotos do jogo</b> dos lugares e veículos do mapa. Viu um lugar no jogo e não sabe onde fica? Procure pela foto e toque para abrir no mapa.</p>
+        <p className="m-0 text-[14px] text-[#E2C9E6]"><b className="text-[#FFF4F8]">{todos.length.toLocaleString('pt-BR')} fotos do jogo</b> dos lugares e veículos do mapa. Viu um lugar no jogo e não sabe onde fica? Procure pela foto e toque para abrir no mapa.</p>
         <div className="sem-barra mt-3 flex gap-1.5 overflow-x-auto pb-1" role="group" aria-label="Tipo de lugar" data-fotos-grupos>
-          <button className={chip(grupo === 'todos')} aria-pressed={grupo === 'todos'} onClick={() => setGrupo('todos')}>Tudo <span className="text-[#ABA9CD]">{todos.length}</span></button>
+          <button className={chip(grupo === 'todos')} aria-pressed={grupo === 'todos'} onClick={() => setGrupo('todos')}>Tudo <span className="text-[#C7A9D6]">{todos.length}</span></button>
           {grupos.map(g => (
             <button key={g.id} className={chip(grupo === g.id)} aria-pressed={grupo === g.id} onClick={() => setGrupo(g.id)} data-fotos-grupo={g.id}>
-              <span className="h-2.5 w-2.5 rounded-full" style={{ background: g.cor }} />{g.label} <span className="text-[#ABA9CD]">{g.n}</span>
+              <span className="h-2.5 w-2.5 rounded-full" style={{ background: g.cor }} />{g.label} <span className="text-[#C7A9D6]">{g.n}</span>
             </button>
           ))}
         </div>
@@ -1034,29 +1034,29 @@ export function FotosModal({ completed, onClose, onOpen }: { completed: Set<stri
               {lugares.map(l => <option key={l} value={l}>{l}</option>)}
             </select>
           </label>
-          <label className="flex cursor-pointer items-center gap-2 text-[13px] font-semibold"><input type="checkbox" checked={faltam} onChange={e => setFaltam(e.target.checked)} className="h-4 w-4 accent-[#FF2A85]" />Só o que falta</label>
+          <label className="flex cursor-pointer items-center gap-2 text-[13px] font-semibold"><input type="checkbox" checked={faltam} onChange={e => setFaltam(e.target.checked)} className="h-4 w-4 accent-[#F7538F]" />Só o que falta</label>
           <button className={SMALL_BTN} onClick={() => setOrdem(o => (o ? 0 : (Date.now() % 100000) + 1))} data-fotos-embaralhar>{ordem ? 'Voltar à ordem por tipo' : 'Embaralhar'}</button>
-          <span className="ml-auto text-[13px] text-[#ABA9CD]">{filtrados.length.toLocaleString('pt-BR')} {filtrados.length === 1 ? 'foto' : 'fotos'}</span>
+          <span className="ml-auto text-[13px] text-[#C7A9D6]">{filtrados.length.toLocaleString('pt-BR')} {filtrados.length === 1 ? 'foto' : 'fotos'}</span>
         </div>
-        {filtrados.length === 0 ? <p className="m-0 mt-4 rounded-xl border border-white/10 bg-white/[.03] p-4 text-sm text-[#C4C2E0]">Nenhuma foto com esses filtros.</p> : (
+        {filtrados.length === 0 ? <p className="m-0 mt-4 rounded-xl border border-white/10 bg-white/[.03] p-4 text-sm text-[#E2C9E6]">Nenhuma foto com esses filtros.</p> : (
           <ul className="m-0 mt-3 grid list-none gap-2 p-0 [grid-template-columns:repeat(auto-fill,minmax(150px,1fr))]" data-fotos-grade>
             {filtrados.slice(0, n).map(({ m, src, onde: o }) => (
               <li key={m.id} className="min-w-0">
-                <button onClick={() => onOpen(m.id)} className={cx('group relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#272B4D] bg-[#070913] text-left', FOCUS)} data-foto-item={m.id} title={m.title}>
+                <button onClick={() => onOpen(m.id)} className={cx('group relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#43205E] bg-[#1D002E] text-left', FOCUS)} data-foto-item={m.id} title={m.title}>
                   <img src={src} alt={m.title} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     onError={() => setQuebradas(q => new Set(q).add(m.id))} />
                   <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-2 pb-1.5 pt-5">
                     <b className="block truncate text-[13px] leading-tight text-white">{m.title}</b>
-                    <small className="block truncate text-[11.5px] text-[#C4C2E0]">{m.semLocal ? String(m.ficha?.classe ?? 'Veículo') : `${SUB[m.subcategory]?.label ?? ''}${o ? ` · ${o}` : ''}`}</small>
+                    <small className="block truncate text-[11.5px] text-[#E2C9E6]">{m.semLocal ? String(m.ficha?.classe ?? 'Veículo') : `${SUB[m.subcategory]?.label ?? ''}${o ? ` · ${o}` : ''}`}</small>
                   </span>
-                  {completed.has(m.id) && <span className="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-[#00F0FF] text-[#070913]" aria-label="já achado"><Check size={14} /></span>}
+                  {completed.has(m.id) && <span className="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-[#6ED6DC] text-[#1D002E]" aria-label="já achado"><Check size={14} /></span>}
                 </button>
               </li>
             ))}
           </ul>
         )}
         {filtrados.length > n && <div className="mt-3 text-center"><button className={PRIMARY} onClick={() => setN(x => x + PAGINA)} data-fotos-mais>Mostrar mais fotos ({(filtrados.length - n).toLocaleString('pt-BR')})</button></div>}
-        <p className="m-0 mt-4 text-[12px] text-[#ABA9CD]">Fotos: capturas do jogo © Rockstar Games, via Open GTA 6 Map, gtadb.org (CC BY 4.0) e GTA Wiki. O crédito de cada uma aparece na ficha.</p>
+        <p className="m-0 mt-4 text-[12px] text-[#C7A9D6]">Fotos: capturas do jogo © Rockstar Games, via Open GTA 6 Map, gtadb.org (CC BY 4.0) e GTA Wiki. O crédito de cada uma aparece na ficha.</p>
       </div>
     </Modal>
   );
@@ -1130,20 +1130,20 @@ export function TourPrimeiroAcesso({ passos = PASSOS_TOUR, isMobile, onFim, onIm
   return (
     <div className="fixed inset-0 z-[80]" data-tour-ativo={p.id} onPointerDown={e => { if (e.target === e.currentTarget) e.preventDefault(); }}>
       {r ? (
-        <div aria-hidden="true" className="pointer-events-none absolute rounded-2xl ring-2 ring-[#FFD84D] transition-all duration-300"
-          style={{ left: r.x, top: r.y, width: r.w, height: r.h, boxShadow: '0 0 0 200vmax rgba(5,2,10,.74), 0 0 24px rgba(255,216,77,.45)' }} data-tour-destaque />
-      ) : <div aria-hidden="true" className="absolute inset-0 bg-[#05020A]/75" />}
+        <div aria-hidden="true" className="pointer-events-none absolute rounded-2xl ring-2 ring-[#FFC680] transition-all duration-300"
+          style={{ left: r.x, top: r.y, width: r.w, height: r.h, boxShadow: '0 0 0 200vmax rgba(5,2,10,.74), 0 0 24px rgba(255,198,128,.45)' }} data-tour-destaque />
+      ) : <div aria-hidden="true" className="absolute inset-0 bg-[#0E0018]/75" />}
       <div ref={cardRef} role="dialog" aria-modal="true" aria-labelledby={tituloId} data-tour-cartao
-        className="absolute rounded-[20px] border border-[#272B4D] bg-[#12142B] p-4 shadow-[0_24px_70px_rgba(0,0,0,.6)] transition-all duration-300"
+        className="absolute rounded-[20px] border border-[#43205E] bg-[#2A0B40] p-4 shadow-[0_24px_70px_rgba(0,0,0,.6)] transition-all duration-300"
         style={{ ...pos, width: CW }}>
         <div className="flex items-center gap-2">
-          <span className="text-[12px] font-bold uppercase tracking-[.08em] text-[#FFD84D]" data-tour-contador>{i + 1} de {passos.length}</span>
-          <span className="flex flex-1 gap-1" aria-hidden="true">{passos.map((_, k) => <span key={k} className={cx('h-1 flex-1 rounded-full', k <= i ? 'bg-[#FFD84D]' : 'bg-white/15')} />)}</span>
+          <span className="text-[12px] font-bold uppercase tracking-[.08em] text-[#FFC680]" data-tour-contador>{i + 1} de {passos.length}</span>
+          <span className="flex flex-1 gap-1" aria-hidden="true">{passos.map((_, k) => <span key={k} className={cx('h-1 flex-1 rounded-full', k <= i ? 'bg-[#FFC680]' : 'bg-white/15')} />)}</span>
         </div>
         <h3 id={tituloId} className="ff-display m-0 mt-2 text-[24px] uppercase leading-none tracking-[.03em]">{p.titulo}</h3>
-        <p className="m-0 mt-2 text-[14.5px] leading-snug text-[#C4C2E0]">{p.texto}</p>
+        <p className="m-0 mt-2 text-[14.5px] leading-snug text-[#E2C9E6]">{p.texto}</p>
         <div className="mt-3.5 flex items-center gap-2">
-          {!ultimo && <button onClick={() => onFim('pulou')} className={cx('h-10 rounded-xl px-2 text-[13px] font-semibold text-[#ABA9CD] hover:text-[#F4F2FF]', FOCUS)} data-tour-pular>Pular</button>}
+          {!ultimo && <button onClick={() => onFim('pulou')} className={cx('h-10 rounded-xl px-2 text-[13px] font-semibold text-[#C7A9D6] hover:text-[#FFF4F8]', FOCUS)} data-tour-pular>Pular</button>}
           <span className="flex-1" />
           {i > 0 && <button onClick={() => setI(x => x - 1)} className={cx(SMALL_BTN, 'h-10 px-3')} data-tour-voltar>Voltar</button>}
           {ultimo && onImportantes

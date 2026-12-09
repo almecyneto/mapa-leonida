@@ -77,19 +77,19 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const idOk = id => /^[a-z0-9][a-z0-9-]{0,120}$/i.test(id);
 const num = n => Number(n).toLocaleString('pt-BR');
 const HOJE = new Date().toISOString().slice(0, 10);
-const CSS = `.guia-it{margin-bottom:6px}.guia-it details{margin:2px 0 8px}.guia-it summary{cursor:pointer;color:#C4C2E0;font-size:14px}.guia-it ol{margin:6px 0;padding-left:22px}.guia-it .nota{font-size:14px;color:#C4C2E0;margin:4px 0}
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#070913;color:#F4F2FF;font:16px/1.55 'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:#7FE3F7}a:hover{color:#FFB84D}header,main,footer{max-width:980px;margin:0 auto;padding:16px 20px}header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid #272B4D}
-.marca{font-weight:800;letter-spacing:.02em;color:#FF2A85;text-decoration:none;font-size:18px}.abrir{background:#FF2A85;color:#070913;font-weight:700;padding:9px 14px;border-radius:12px;text-decoration:none}.abrir:hover{background:#FFB84D;color:#070913}
-h1{font:400 36px/1.05 'Bebas Neue',Anton,Impact,sans-serif;letter-spacing:.03em;margin:18px 0 8px}h2{font:400 25px/1.1 'Bebas Neue',Anton,Impact,sans-serif;letter-spacing:.04em;margin:30px 0 8px;color:#FFB84D}h3{font-size:17px;margin:20px 0 6px;color:#FFB84D}p{color:#C4C2E0}
-nav.trilha{font-size:14px;color:#9A98BE}nav.trilha a{color:#C4C2E0}.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;padding:0;list-style:none}
-.grade li{border:1px solid #272B4D;border-radius:14px;padding:12px;background:rgba(255,255,255,.02)}.grade b{display:block}.grade span{color:#9A98BE;font-size:14px}
-ul.itens{columns:2 260px;column-gap:28px;padding-left:18px}ul.itens li{break-inside:avoid;margin:2px 0}.meta{color:#9A98BE;font-size:14px}
-table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid #272B4D;padding:8px 6px;text-align:left;vertical-align:top}th{color:#9A98BE;font-weight:600}
-code{background:rgba(255,255,255,.07);border-radius:4px;padding:0 4px;font-size:14px}.selo{display:inline-block;border:1px solid #272B4D;border-radius:999px;padding:1px 9px;font-size:13px;color:#C4C2E0}
-.ajuda-it{border:1px solid #272B4D;border-radius:14px;padding:4px 16px 8px;margin:10px 0;background:rgba(255,255,255,.02)}.ajuda-it h3{color:#F4F2FF}.ajuda-it li{color:#C4C2E0;margin:4px 0}.ajuda-it b{color:#F4F2FF}
-ul.fams{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}ul.fams li{display:flex;gap:10px;align-items:center;border:1px solid #272B4D;border-radius:12px;padding:8px 10px}
-ol.indice li{margin:4px 0}footer{border-top:1px solid #272B4D;font-size:13px;color:#9A98BE;margin-top:40px}footer p{color:#9A98BE}`;
+const CSS = `.guia-it{margin-bottom:6px}.guia-it details{margin:2px 0 8px}.guia-it summary{cursor:pointer;color:#E2C9E6;font-size:14px}.guia-it ol{margin:6px 0;padding-left:22px}.guia-it .nota{font-size:14px;color:#E2C9E6;margin:4px 0}
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#1D002E;color:#FFF4F8;font:16px/1.55 'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:#A8E6E8}a:hover{color:#FF9A5E}header,main,footer{max-width:980px;margin:0 auto;padding:16px 20px}header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid #43205E}
+.marca{font-weight:800;letter-spacing:.02em;color:#F7538F;text-decoration:none;font-size:18px}.abrir{background:#F7538F;color:#1D002E;font-weight:700;padding:9px 14px;border-radius:12px;text-decoration:none}.abrir:hover{background:#FF9A5E;color:#1D002E}
+h1{font:400 36px/1.05 'Bebas Neue',Anton,Impact,sans-serif;letter-spacing:.03em;margin:18px 0 8px}h2{font:400 25px/1.1 'Bebas Neue',Anton,Impact,sans-serif;letter-spacing:.04em;margin:30px 0 8px;color:#FF9A5E}h3{font-size:17px;margin:20px 0 6px;color:#FF9A5E}p{color:#E2C9E6}
+nav.trilha{font-size:14px;color:#B596C8}nav.trilha a{color:#E2C9E6}.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;padding:0;list-style:none}
+.grade li{border:1px solid #43205E;border-radius:14px;padding:12px;background:rgba(255,255,255,.02)}.grade b{display:block}.grade span{color:#B596C8;font-size:14px}
+ul.itens{columns:2 260px;column-gap:28px;padding-left:18px}ul.itens li{break-inside:avoid;margin:2px 0}.meta{color:#B596C8;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid #43205E;padding:8px 6px;text-align:left;vertical-align:top}th{color:#B596C8;font-weight:600}
+code{background:rgba(255,255,255,.07);border-radius:4px;padding:0 4px;font-size:14px}.selo{display:inline-block;border:1px solid #43205E;border-radius:999px;padding:1px 9px;font-size:13px;color:#E2C9E6}
+.ajuda-it{border:1px solid #43205E;border-radius:14px;padding:4px 16px 8px;margin:10px 0;background:rgba(255,255,255,.02)}.ajuda-it h3{color:#FFF4F8}.ajuda-it li{color:#E2C9E6;margin:4px 0}.ajuda-it b{color:#FFF4F8}
+ul.fams{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}ul.fams li{display:flex;gap:10px;align-items:center;border:1px solid #43205E;border-radius:12px;padding:8px 10px}
+ol.indice li{margin:4px 0}footer{border-top:1px solid #43205E;font-size:13px;color:#B596C8;margin-top:40px}footer p{color:#B596C8}`;
 function pagina({ caminho, titulo, descricao, h1, trilha = [], corpo, profundidade }) {
   const raiz = '../'.repeat(profundidade);
   const canon = `${SITE}/${caminho}`;
@@ -108,7 +108,7 @@ function pagina({ caminho, titulo, descricao, h1, trilha = [], corpo, profundida
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(descricao)}">
 <meta property="og:url" content="${esc(canon)}"><meta property="og:image" content="${esc(SITE)}/og-image.png">
-<meta name="theme-color" content="#070913">
+<meta name="theme-color" content="#1D002E">
 <link rel="icon" href="${raiz}icons/icon-192.png">
 <style>${CSS}</style>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'Mapa', url: `${SITE}/` }, { name: 'Guia', url: `${SITE}/guia/` }, ...trilha.map(t => ({ name: t.nome, url: `${SITE}/${t.caminho}` }))].map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, item: t.url })) }).replace(/</g, '\\u003c')}</script>
@@ -273,7 +273,7 @@ async function main() {
       const lista = (itens, f) => `<ul>${itens.map(f).join('')}</ul>`;
       let corpo = `<p>${[sub && `<span class="selo">${esc(sub)}</span>`, ...temas.map(t => `<span class="selo">${esc(TEMA[t].label)}</span>`), g.adulto && '<span class="selo">Conteúdo adulto (+18)</span>'].filter(Boolean).join(' ')}</p>
 <p><a class="abrir" href="${linkMapa(P, m.id)}">Ver este segredo no mapa interativo</a></p>\n`;
-      if (foto && !g.adulto) corpo += `<figure style="margin:16px 0"><img src="${esc(foto.src)}" alt="${esc(`${m.title} no GTA VI`)}" loading="lazy" width="640" style="max-width:100%;height:auto;border-radius:12px;border:1px solid #272B4D"><figcaption class="meta">${g.naFoto ? `Na foto: ${esc(g.naFoto)} ` : ''}Foto: ${esc(foto.credito || 'Rockstar Games')}.</figcaption></figure>\n`;
+      if (foto && !g.adulto) corpo += `<figure style="margin:16px 0"><img src="${esc(foto.src)}" alt="${esc(`${m.title} no GTA VI`)}" loading="lazy" width="640" style="max-width:100%;height:auto;border-radius:12px;border:1px solid #43205E"><figcaption class="meta">${g.naFoto ? `Na foto: ${esc(g.naFoto)} ` : ''}Foto: ${esc(foto.credito || 'Rockstar Games')}.</figcaption></figure>\n`;
       if (m.description) corpo += `<p>${esc(m.description)}</p>\n`;
       corpo += `<h2>Onde fica</h2>\n<p>${esc(onde(m) || 'Região ainda sem nome na base')}${lugar ? ` · ${lugar.junto ? 'fica em' : 'perto de'} <b>${esc(lugar.nome)}</b>` : ''}.</p>\n`;
       if (lugar?.inspirado) corpo += `<p class="meta">Esse lugar é inspirado em ${esc(lugar.inspirado)}, segundo a Open GTA 6 Map.</p>\n`;
@@ -341,7 +341,7 @@ ${porTema.map(({ t, ms }) => `<h2 id="${esc(t.id)}">${esc(t.label)} <span class=
       let corpo = `<p>${[`<span class="selo">${nivel === 'secreto' ? 'Raro · escondido ou por etapas' : 'Raro · variante especial'}</span>`, `<span class="selo">${esc(metodo)}</span>`, g.variante && `<span class="selo">${esc(g.variante)}</span>`, classe && `<span class="selo">${esc(classe)}</span>`, grupoDe.get(m.id) && `<span class="selo">${esc(grupoDe.get(m.id))}</span>`].filter(Boolean).join(' ')}</p>
 <p><a class="abrir" href="${linkMapa(P, m.id)}">Ver este carro no mapa interativo</a></p>\n`;
       if (g.raridade?.motivos?.length) corpo += `<p><b>Por que é raro:</b> ${esc(g.raridade.motivos.join(' · '))}.</p>\n`;
-      if (foto) corpo += `<figure style="margin:16px 0"><img src="${esc(foto.src)}" alt="${esc(`${m.title} no GTA VI`)}" loading="lazy" width="640" style="max-width:100%;height:auto;border-radius:12px;border:1px solid #272B4D"><figcaption class="meta">Foto: ${esc(foto.credito || 'Rockstar Games')}.</figcaption></figure>\n`;
+      if (foto) corpo += `<figure style="margin:16px 0"><img src="${esc(foto.src)}" alt="${esc(`${m.title} no GTA VI`)}" loading="lazy" width="640" style="max-width:100%;height:auto;border-radius:12px;border:1px solid #43205E"><figcaption class="meta">Foto: ${esc(foto.credito || 'Rockstar Games')}.</figcaption></figure>\n`;
       if (m.description) corpo += `<p>${esc(m.description)}</p>\n`;
       corpo += `<h2>Onde fica</h2>\n<p>${esc(onde(m) || 'Região ainda sem nome na base')}${lugar ? ` · ${lugar.junto ? 'fica em' : 'perto de'} <b>${esc(lugar.nome)}</b>` : ''}.</p>\n`;
       if (lugar?.inspirado) corpo += `<p class="meta">Esse lugar é inspirado em ${esc(lugar.inspirado)}, segundo a Open GTA 6 Map.</p>\n`;

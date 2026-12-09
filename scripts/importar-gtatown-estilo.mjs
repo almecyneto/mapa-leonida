@@ -7,8 +7,13 @@
  *   node scripts/importar-gtatown-estilo.mjs               lê tudo (≈ 975 páginas, 1 por segundo: ~17 min)
  *   node scripts/importar-gtatown-estilo.mjs --limite=20   só os 20 primeiros looks (para testar)
  *   node scripts/importar-gtatown-estilo.mjs --sem-tatuagens | --sem-looks
- *   node scripts/importar-gtatown-estilo.mjs --reprocessar  sem rede: refaz ids, nomes corrigidos e o índice
+ *   node scripts/importar-gtatown-estilo.mjs --reprocessar  sem rede: refaz ids, nomes corrigidos, a tradução e o índice
  *                                                           a partir dos arquivos já gravados
+ *
+ * Looks: só ficam os que têm imagem autorizada (public/data/gtatown/imagens-looks.json, ver src/fontes/imagens-looks.js)
+ * e saem em português pelo dicionário feito à mão scripts/dados/gtatown-looks-pt.json (o inglês fica em nomeOriginal e
+ * corOriginal). Atenção: o --reprocessar tira de vez do looks.json os looks sem imagem; para trazer de volta um look que
+ * ganhou imagem, rode a leitura completa.
  *
  * Grava (pasta própria: apagar public/data/gtatown/ tira tudo, se o GTA Town revogar):
  *   public/data/gtatown/looks.json       um look por linha (id = slug da página do look)
@@ -34,7 +39,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tirarHistoria, compilarNomes, avisoDeProgresso, RE_HISTORIA } from '../src/fontes/sem-historia.js';
-import { ajustarLook, ajustarTatuagem, indiceDe, nomeDaZona, validarGtaTown, semVideoBloqueado, soYoutubersPermitidos } from '../src/fontes/gtatown-estilo.js';
+import { ajustarLook, ajustarTatuagem, indiceDe, nomeDaZona, validarGtaTown, semVideoBloqueado, soYoutubersPermitidos, soComImagem, traduzirLook } from '../src/fontes/gtatown-estilo.js';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PASTA = join(RAIZ, 'public', 'data', 'gtatown');
@@ -329,13 +334,33 @@ function soPrincipais(itens, tipo) {
   if (r.semVideo.length || r.tirados.length) console.log(`  ${tipo}s de canal fora da lista: ${r.semVideo.length} sem vídeo${tipo === 'look' ? `, ${r.tirados.length} tirados (sem peça identificada)` : ''} — ${Object.entries(porCanal).map(([c, n]) => `${c} ${n}`).join(', ')}`);
   return r.itens;
 }
+/** Só looks com imagem autorizada, em português (scripts/dados/gtatown-looks-pt.json). */
+const semImagem = { tirados: 0 };
+let traducao = null;
+try { traducao = JSON.parse(readFileSync(join(RAIZ, 'scripts', 'dados', 'gtatown-looks-pt.json'), 'utf8')); } catch { console.warn('sem scripts/dados/gtatown-looks-pt.json: os looks ficam em inglês'); }
+const imagensLooks = lerGravado('imagens-looks.json')?.imagens ?? null;
+if (!imagensLooks) console.warn('sem public/data/gtatown/imagens-looks.json: nenhum look é tirado por falta de imagem');
+function comImagemEmPortugues(looks) {
+  const r = soComImagem(looks, imagensLooks);
+  semImagem.tirados += r.tirados.length;
+  if (r.tirados.length) console.log(`  looks sem imagem autorizada tirados: ${r.tirados.length}`);
+  const out = r.itens.map(l => traduzirLook(l, traducao));
+  const faltam = new Set();
+  for (const l of out) {
+    if (!l.nomeOriginal) faltam.add(`look "${l.nome}"`);
+    for (const p of l.pecas) if (!p.nomeOriginal) faltam.add(`peça "${p.nome}"`);
+  }
+  if (faltam.size) console.log(`  sem tradução (ficam em inglês): ${faltam.size}\n    ${[...faltam].slice(0, 30).join('\n    ')}`);
+  return out;
+}
 if (arg('reprocessar', false)) {
   const L = lerGravado('looks.json'), T = lerGravado('tatuagens.json');
   if (!L || !T) { console.error('--reprocessar precisa de public/data/gtatown/looks.json e tatuagens.json'); process.exit(1); }
-  const looks = soPrincipais(bloquear(L.looks, 'look'), 'look').map(ajustarLook), tats = soPrincipais(bloquear(T.tatuagens, 'tatuagem'), 'tatuagem').map(ajustarTatuagem);
+  const looks = comImagemEmPortugues(soPrincipais(bloquear(L.looks, 'look'), 'look').map(ajustarLook)), tats = soPrincipais(bloquear(T.tatuagens, 'tatuagem'), 'tatuagem').map(ajustarTatuagem);
   const { looks: _l, ...cabL } = L, { tatuagens: _t, ...cabT } = T;
   const pecasR = looks.flatMap(l => l.pecas ?? []);
-  if (cabL.contagem) cabL.contagem = { ...cabL.contagem, looks: looks.length, pecas: pecasR.length, pecasIdentificadas: pecasR.filter(x => x.identificada).length, pecasAConfirmar: pecasR.filter(x => !x.identificada).length, lojas: new Set(pecasR.flatMap(p => (p.lojas ?? []).map(l => l.nome))).size, semVideo: looks.filter(l => !l.video).length, tiradosPorVideoBloqueado: (cabL.contagem.tiradosPorVideoBloqueado ?? 0) + bloqueados.look, videoTiradoPorCanalForaDaLista: (cabL.contagem.videoTiradoPorCanalForaDaLista ?? 0) + foraDaLista.semVideo.look, tiradosPorCanalForaDaLista: (cabL.contagem.tiradosPorCanalForaDaLista ?? 0) + foraDaLista.tirados };
+  if (cabL.contagem) cabL.contagem = { ...cabL.contagem, looks: looks.length, pecas: pecasR.length, pecasIdentificadas: pecasR.filter(x => x.identificada).length, pecasAConfirmar: pecasR.filter(x => !x.identificada).length, lojas: new Set(pecasR.flatMap(p => (p.lojas ?? []).map(l => l.nome))).size, semVideo: looks.filter(l => !l.video).length, tiradosPorVideoBloqueado: (cabL.contagem.tiradosPorVideoBloqueado ?? 0) + bloqueados.look, videoTiradoPorCanalForaDaLista: (cabL.contagem.videoTiradoPorCanalForaDaLista ?? 0) + foraDaLista.semVideo.look, tiradosPorCanalForaDaLista: (cabL.contagem.tiradosPorCanalForaDaLista ?? 0) + foraDaLista.tirados, tiradosSemImagem: (cabL.contagem.tiradosSemImagem ?? 0) + semImagem.tirados };
+  cabL.idioma = 'pt-BR'; cabL.traducao = 'scripts/dados/gtatown-looks-pt.json';
   if (cabT.contagem) cabT.contagem = { ...cabT.contagem, tatuagens: tats.length, videoTiradoPorCanalForaDaLista: (cabT.contagem.videoTiradoPorCanalForaDaLista ?? 0) + foraDaLista.semVideo.tatuagem };
   gravar('looks.json', cabL, 'looks', looks);
   gravar('tatuagens.json', cabT, 'tatuagens', tats);
@@ -359,7 +384,7 @@ try {
       if ((i + 1) % 50 === 0) console.log(`  ${i + 1}/${slugs.length}`);
     }
     if (falhas > slugs.length / 10) throw new Error(`${falhas} looks falharam: não gravo`);
-    looks = soPrincipais(bloquear(looks.map(lookSemHistoria).filter(Boolean), 'look'), 'look').map(ajustarLook);
+    looks = comImagemEmPortugues(soPrincipais(bloquear(looks.map(lookSemHistoria).filter(Boolean), 'look'), 'look').map(ajustarLook));
   }
   if (!arg('sem-tatuagens', false)) tats = soPrincipais(bloquear((await tatuagens()).map(tatuagemSemHistoria).filter(Boolean), 'tatuagem'), 'tatuagem').map(ajustarTatuagem);
 
@@ -367,8 +392,8 @@ try {
     const pecas = looks.flatMap(l => l.pecas);
     const lojas = new Set(pecas.flatMap(p => p.lojas.map(l => l.nome)));
     const p = gravar('looks.json', {
-      ...CABECALHO, atualizadoEm: hoje, ...(LIMITE ? { parcial: true } : {}),
-      contagem: { looks: looks.length, pecas: pecas.length, pecasIdentificadas: pecas.filter(x => x.identificada).length, pecasAConfirmar: pecas.filter(x => !x.identificada).length, lojas: lojas.size, semVideo: looks.filter(l => !l.video).length, cortadosPorSpoiler: cortados.looks.length, tiradosPorVideoBloqueado: bloqueados.look, videoTiradoPorCanalForaDaLista: foraDaLista.semVideo.look, tiradosPorCanalForaDaLista: foraDaLista.tirados },
+      ...CABECALHO, idioma: 'pt-BR', traducao: 'scripts/dados/gtatown-looks-pt.json', atualizadoEm: hoje, ...(LIMITE ? { parcial: true } : {}),
+      contagem: { looks: looks.length, pecas: pecas.length, pecasIdentificadas: pecas.filter(x => x.identificada).length, pecasAConfirmar: pecas.filter(x => !x.identificada).length, lojas: lojas.size, semVideo: looks.filter(l => !l.video).length, cortadosPorSpoiler: cortados.looks.length, tiradosPorVideoBloqueado: bloqueados.look, videoTiradoPorCanalForaDaLista: foraDaLista.semVideo.look, tiradosPorCanalForaDaLista: foraDaLista.tirados, tiradosSemImagem: semImagem.tirados },
     }, 'looks', looks);
     console.log(`looks: ${looks.length} (${pecas.length} peças, ${pecas.filter(x => !x.identificada).length} a confirmar, ${lojas.size} lojas, ${looks.filter(l => !l.video).length} sem vídeo) → ${p}`);
   }

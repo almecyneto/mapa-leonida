@@ -646,6 +646,13 @@ Para usar o pacote oficial `lucide-react` em vez de `react-icons/lu`, troque o b
   tatuagens). Look de canal fora da lista perde o vídeo (sem player e sem link) e, se não tiver nenhuma peça identificada, sai
   do mapa; tatuagem só perde o vídeo. Vale na importação e no `--reprocessar`; a checagem recusa vídeo de canal fora da lista.
   Vídeos de glitch de nudez ficam bloqueados de vez em `VIDEOS_BLOQUEADOS` (`src/fontes/gtatown-estilo.js`).
+- **Só looks com imagem, em português** (07/12/2026): a aba Looks mostra só os looks que têm imagem autorizada
+  (`imagens-looks.json`, ver abaixo); os outros saem dos dados no importador e no `--reprocessar` (para trazer de volta um look que
+  ganhou imagem, rode a leitura completa). Nome do look, das peças e das cores saem em português pelo dicionário feito à mão
+  `scripts/dados/gtatown-looks-pt.json` (chave = texto em inglês; sem tradução clara, fica o original); marcas, lojas e nomes
+  próprios ficam como no jogo. O inglês fica ao lado (`nomeOriginal`, `corOriginal`) e a busca acha pelos dois. As tatuagens
+  seguem com o nome do jogo. O índice das lojas só tem loja com algum look, então "O que vende aqui" some das outras.
+  A janela abre pela aba **Looks** do topo (no celular, na barra de baixo), por Ferramentas e pelo link `#looks`.
 - **Arquivos** (apagar tudo isto e rodar `npm run build` tira os dados do site; o resto continua funcionando, e os testes conferem isso):
   - `public/data/gtatown/looks.json`, `tatuagens.json` e `indice.json` (os dados);
   - `scripts/importar-gtatown-estilo.mjs` (o importador: `node scripts/importar-gtatown-estilo.mjs`, 1 página por segundo;
@@ -667,7 +674,7 @@ Para usar o pacote oficial `lucide-react` em vez de `react-icons/lu`, troque o b
 - **Como foram feitas:** um quadro do player oficial embutido (`youtube-nocookie.com`), no segundo do look, sem baixar o vídeo; só
   redimensionado (640×360, WebP; os 3 quadros de vídeo vertical só perderam as barras pretas, 360×590), sem edição e sem tirar marca
   d'água. Quadro que não mostra a roupa do look (outra roupa, de costas, tela preta) ou com spoiler de história ficou de fora: hoje são
-  147 imagens (TJRH 51 de 60, HAUNTING 43 de 44, Dragonsubmann 53 de 53), cerca de 3 MB; os outros looks seguem com a prévia do vídeo.
+  147 imagens (TJRH 51 de 60, HAUNTING 43 de 44, Dragonsubmann 53 de 53), cerca de 3 MB; desde 07/12/2026, só esses looks ficam no site.
 - **Arquivos:** `src/fontes/imagens-looks.js` (a lista `CRIADORES_AUTORIZADOS`, a checagem e o carregamento),
   `public/data/gtatown/imagens-looks.json` (look → imagem, criador, vídeo e segundo), `public/imagens/looks/<criador>/` (as imagens)
   e `tests/imagens-looks.test.mjs`.

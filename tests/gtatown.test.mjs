@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import {
   GTATOWN, LINK_OK, idTatuagem, ajustarLook, ajustarTatuagem, indiceDe, chaveDeLoja, casarPin, nomeDaZona,
-  filtrarLooks, filtrarTatuagens, precoDoLook, embedDoVideo, VIDEOS_BLOQUEADOS, videoBloqueado, semVideoBloqueado, videoPermitido, soYoutubersPermitidos, FAIXAS_LOOK, FAIXAS_TATUAGEM, validarGtaTown, carregarEstilo, carregarIndice,
+  filtrarLooks, filtrarTatuagens, precoDoLook, embedDoVideo, VIDEOS_BLOQUEADOS, videoBloqueado, semVideoBloqueado, videoPermitido, soYoutubersPermitidos, soComImagem, traduzirLook, FAIXAS_LOOK, FAIXAS_TATUAGEM, validarGtaTown, carregarEstilo, carregarIndice,
 } from '../src/fontes/gtatown-estilo.js';
 import { YOUTUBERS_PERMITIDOS } from '../src/dados/youtubers-permitidos.js';
 
@@ -227,4 +227,37 @@ test('gtatown: o --reprocessar não perde o lado das pernas ("pernas (frente)" /
   assert.equal(ajustarTatuagem(t).zonaNome, 'pernas (frente)');
   assert.deepEqual(ajustarTatuagem(ajustarTatuagem(t)), ajustarTatuagem(t), 'ajustar duas vezes dá o mesmo');
   if (temDados) for (const x of ler('tatuagens.json').tatuagens) assert.deepEqual(ajustarTatuagem(x), x, `${x.id} não muda no --reprocessar`);
+});
+
+test('gtatown: só looks com imagem autorizada, em português (o inglês fica ao lado)', () => {
+  const a = look(), b = look({ id: 'sem-imagem-xyz99' });
+  const r = soComImagem([a, b], { [a.id]: { arquivo: 'x.webp' } });
+  assert.deepEqual(r.itens.map(x => x.id), [a.id]);
+  assert.deepEqual(r.tirados.map(x => x.id), [b.id]);
+  assert.equal(soComImagem([a, b], null).itens.length, 2, 'sem o mapa das imagens, não tira nada');
+
+  const tr = { looks: { 'Black tee': 'Camiseta preta' }, pecas: { tee: 'Camiseta' }, cores: { Black: 'Preto' } };
+  const pt = traduzirLook(look({ pecas: [peca(), peca({ nome: 'Eris Rook 1 High', cor: 'Sandstone Mist' })] }), tr);
+  assert.equal(pt.nome, 'Camiseta preta'); assert.equal(pt.nomeOriginal, 'Black tee');
+  assert.equal(pt.pecas[0].nome, 'Camiseta', 'acha sem diferença de maiúsculas'); assert.equal(pt.pecas[0].nomeOriginal, 'Tee');
+  assert.equal(pt.pecas[0].cor, 'Preto'); assert.equal(pt.pecas[0].corOriginal, 'Black');
+  assert.equal(pt.pecas[0].marca, 'Adorn', 'marca fica como no jogo'); assert.equal(pt.pecas[0].loja, 'Suburban', 'loja fica como no jogo');
+  assert.equal(pt.pecas[1].nome, 'Eris Rook 1 High', 'sem tradução, fica o original'); assert.ok(!('nomeOriginal' in pt.pecas[1]));
+  assert.deepEqual(traduzirLook(pt, tr), pt, 'traduzir de novo dá o mesmo');
+  assert.equal(filtrarLooks([pt], { busca: 'camiseta preta' }).length, 1, 'busca pelo nome em português');
+  assert.equal(filtrarLooks([pt], { busca: 'black tee' }).length, 1, 'busca pelo nome original');
+  assert.equal(filtrarLooks([pt], { busca: 'preto' }).length, 1, 'busca pela cor em português');
+
+  const dic = JSON.parse(readFileSync(new URL('../scripts/dados/gtatown-looks-pt.json', import.meta.url), 'utf8'));
+  for (const k of ['looks', 'pecas', 'cores']) for (const [en, ptTxt] of Object.entries(dic[k])) assert.ok(typeof ptTxt === 'string' && ptTxt.trim() && ptTxt !== en || ptTxt === en, `${k}: "${en}" com tradução vazia`);
+  if (!temDados) return;
+  const L = ler('looks.json').looks, I = ler('imagens-looks.json').imagens;
+  assert.ok(L.length > 0);
+  for (const l of L) {
+    assert.ok(I[l.id], `${l.id}: look sem imagem autorizada`);
+    assert.ok(l.nomeOriginal && l.nomeOriginal !== l.nome, `${l.id}: look sem tradução`);
+    assert.deepEqual(traduzirLook(l, dic), l, `${l.id} não muda no --reprocessar`);
+  }
+  const lojasNosLooks = new Set(L.flatMap(l => l.pecas.flatMap(p => (p.lojas ?? []).map(s => s.nome))));
+  for (const loja of ler('indice.json').lojas) assert.ok(lojasNosLooks.has(loja.nome), `${loja.nome}: loja no índice sem nenhum look`);
 });

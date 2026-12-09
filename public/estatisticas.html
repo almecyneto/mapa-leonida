@@ -5,36 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Acessos por dia — O Corre</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#070913">
+<meta name="theme-color" content="#1D002E">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root { color-scheme: dark; }
-  body { margin: 0; background: #070913; color: #F4F2FF; font: 16px/1.6 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { margin: 0; background: #1D002E; color: #FFF4F8; font: 16px/1.6 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
   main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
-  h1 { font: 400 38px/1.05 "Bebas Neue", Anton, Impact, "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 6px; color: #F4F2FF; }
-  h1::after { content: ""; display: block; width: 72px; height: 3px; margin-top: 10px; border-radius: 3px; background: linear-gradient(90deg,#FFB84D,#FF5E62,#FF2A85); }
-  p, li, td { color: #C4C2E0; } b, strong { color: #F4F2FF; }
-  a { color: #FF7AB8; } .muted { color: #9A98BE; font-size: 14px; }
+  h1 { font: 400 38px/1.05 "Bebas Neue", Anton, Impact, "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 6px; color: #FFF4F8; }
+  h1::after { content: ""; display: block; width: 72px; height: 3px; margin-top: 10px; border-radius: 3px; background: linear-gradient(90deg,#FF9A5E,#FF6683,#F7538F); }
+  p, li, td { color: #E2C9E6; } b, strong { color: #FFF4F8; }
+  a { color: #FF8FB8; } .muted { color: #B596C8; font-size: 14px; }
   .periodo { display: flex; gap: 8px; margin: 18px 0 14px; }
-  .periodo button { font: 600 14px "Plus Jakarta Sans", system-ui, sans-serif; color: #C4C2E0; background: transparent; border: 1px solid #272B4D; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
-  .periodo button[aria-pressed=true] { color: #F4F2FF; border-color: #00F0FF; background: rgba(0,240,255,.12); }
-  .periodo button:focus-visible { outline: 2px solid #FF2A85; outline-offset: 2px; }
+  .periodo button { font: 600 14px "Plus Jakarta Sans", system-ui, sans-serif; color: #E2C9E6; background: transparent; border: 1px solid #43205E; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+  .periodo button[aria-pressed=true] { color: #FFF4F8; border-color: #6ED6DC; background: rgba(110,214,220,.12); }
+  .periodo button:focus-visible { outline: 2px solid #F7538F; outline-offset: 2px; }
   .cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
-  .cartao { border: 1px solid #272B4D; background: #12142B; border-radius: 16px; padding: 12px 14px; display: grid; gap: 2px; }
-  .cartao span { font-size: 13px; color: #9A98BE; } .cartao b { font: 400 30px/1.1 "Bebas Neue", Anton, Impact, sans-serif; letter-spacing: .02em; }
-  .cartao small { font-size: 12.5px; color: #9A98BE; }
-  .grafico { margin: 18px 0 8px; border: 1px solid #272B4D; background: #0D0F20; border-radius: 16px; padding: 12px 8px 4px; overflow-x: auto; }
+  .cartao { border: 1px solid #43205E; background: #2A0B40; border-radius: 16px; padding: 12px 14px; display: grid; gap: 2px; }
+  .cartao span { font-size: 13px; color: #B596C8; } .cartao b { font: 400 30px/1.1 "Bebas Neue", Anton, Impact, sans-serif; letter-spacing: .02em; }
+  .cartao small { font-size: 12.5px; color: #B596C8; }
+  .grafico { margin: 18px 0 8px; border: 1px solid #43205E; background: #220837; border-radius: 16px; padding: 12px 8px 4px; overflow-x: auto; }
   .grafico svg { display: block; min-width: 100%; height: auto; }
-  .barra { fill: #00F0FF; opacity: .85; } .barra:hover { opacity: 1; } .barra.hoje { fill: #FF2A85; opacity: 1; }
-  .grade { stroke: #272B4D; stroke-width: 1; } .eixo { fill: #9A98BE; font: 11px "Plus Jakarta Sans", system-ui, sans-serif; }
-  .aviso { border: 1px solid rgba(255,184,77,.45); background: rgba(255,184,77,.08); border-radius: 12px; padding: 12px 14px; }
-  details { margin-top: 12px; } summary { cursor: pointer; font-weight: 600; color: #C4C2E0; }
+  .barra { fill: #6ED6DC; opacity: .85; } .barra:hover { opacity: 1; } .barra.hoje { fill: #F7538F; opacity: 1; }
+  .grade { stroke: #43205E; stroke-width: 1; } .eixo { fill: #B596C8; font: 11px "Plus Jakarta Sans", system-ui, sans-serif; }
+  .aviso { border: 1px solid rgba(255,154,94,.45); background: rgba(255,154,94,.08); border-radius: 12px; padding: 12px 14px; }
+  details { margin-top: 12px; } summary { cursor: pointer; font-weight: 600; color: #E2C9E6; }
   table { width: 100%; max-width: 420px; border-collapse: collapse; font-size: 15px; margin-top: 8px; }
-  td, th { text-align: left; border-bottom: 1px solid #272B4D; padding: 7px 8px; } th { color: #C4C2E0; font-weight: 600; } td + td, th + th { text-align: right; }
-  [aria-busy=true]::after { content: "Carregando…"; color: #9A98BE; }
+  td, th { text-align: left; border-bottom: 1px solid #43205E; padding: 7px 8px; } th { color: #E2C9E6; font-weight: 600; } td + td, th + th { text-align: right; }
+  [aria-busy=true]::after { content: "Carregando…"; color: #B596C8; }
 </style>
 </head>
 <body>

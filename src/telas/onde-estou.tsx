@@ -13,7 +13,7 @@ import { corComAlfa } from '../dados/familias';
 import { BotaoOuvir, ERRO_IA, FOCUS, ICON_BTN, NOME_IA, cx, fetchComPrazo, markersData, usePrenderFoco } from '../App';
 
 type Coords = [number, number];
-const COR = '#00F0FF';
+const COR = '#6ED6DC';
 const ERRO_FOTO: Record<string, string> = {
   ...ERRO_IA,
   'limite-por-hora': 'Você já mandou muitos prints nesta hora. Tente de novo mais tarde.',
@@ -124,14 +124,14 @@ export function OndeEstouModal({ provedor, onClose, onVerArea, onVerVarios, onAq
   const BTN = cx('inline-flex h-10 items-center gap-2 rounded-xl px-4 text-[14px] font-extrabold transition', FOCUS);
 
   return (
-    <div className="fixed inset-0 z-[60] grid place-items-center bg-[#05020A]/75 pb-[var(--sa-b)] pt-[var(--sa-t)] md:p-4" onPointerDown={(e: RPointerEvent<HTMLDivElement>) => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className="fixed inset-0 z-[60] grid place-items-center bg-[#0E0018]/75 pb-[var(--sa-b)] pt-[var(--sa-t)] md:p-4" onPointerDown={(e: RPointerEvent<HTMLDivElement>) => { if (e.target === e.currentTarget) onClose(); }}>
       <div ref={caixa} role="dialog" aria-modal="true" aria-labelledby="onde-titulo" data-onde-estou
-        className="flex max-h-[100dvh] w-full flex-col overflow-hidden bg-[#12142B] md:max-h-[min(860px,calc(100dvh_-_32px))] md:max-w-[620px] md:rounded-[20px] md:border md:border-[#272B4D] md:shadow-[0_30px_80px_rgba(0,0,0,.6)] max-md:h-[100dvh]">
-        <header className="flex shrink-0 items-start gap-3 border-b border-[#272B4D] px-4 pb-3 pt-4 md:px-5">
+        className="flex max-h-[100dvh] w-full flex-col overflow-hidden bg-[#2A0B40] md:max-h-[min(860px,calc(100dvh_-_32px))] md:max-w-[620px] md:rounded-[20px] md:border md:border-[#43205E] md:shadow-[0_30px_80px_rgba(0,0,0,.6)] max-md:h-[100dvh]">
+        <header className="flex shrink-0 items-start gap-3 border-b border-[#43205E] px-4 pb-3 pt-4 md:px-5">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl" style={{ background: corComAlfa(COR, .15), color: COR }}><Camera size={22} /></span>
           <div className="min-w-0 flex-1">
             <h2 id="onde-titulo" className="ff-display m-0 text-[30px] uppercase leading-none">Onde estou?</h2>
-            <p className="m-0 mt-1 text-[13.5px] leading-snug text-[#C4C2E0]">Mande um print da tela do jogo. A IA olha a imagem inteira (placas, prédios, praia, pontes, vegetação) e diz onde acha que você está, com referências. Placa lida é certeza; o resto vem marcado como palpite.</p>
+            <p className="m-0 mt-1 text-[13.5px] leading-snug text-[#E2C9E6]">Mande um print da tela do jogo. A IA olha a imagem inteira (placas, prédios, praia, pontes, vegetação) e diz onde acha que você está, com referências. Placa lida é certeza; o resto vem marcado como palpite.</p>
           </div>
           <button ref={fechar} className={ICON_BTN} onClick={onClose} aria-label="Fechar Onde estou?"><X size={18} /></button>
         </header>
@@ -139,38 +139,38 @@ export function OndeEstouModal({ provedor, onClose, onVerArea, onVerVarios, onAq
           <input ref={arquivo} type="file" accept="image/*" className="sr-only" tabIndex={-1} aria-hidden="true" data-onde-arquivo
             onChange={(e: { target: HTMLInputElement }) => { escolher(e.target.files?.[0]); e.target.value = ''; }} />
           {imagem ? (
-            <button onClick={() => arquivo.current?.click()} className={cx('relative block w-full overflow-hidden rounded-2xl border border-[#272B4D] bg-[#0B0B18]', FOCUS)} aria-label="Trocar o print">
+            <button onClick={() => arquivo.current?.click()} className={cx('relative block w-full overflow-hidden rounded-2xl border border-[#43205E] bg-[#160024]', FOCUS)} aria-label="Trocar o print">
               <img src={imagem} alt="O print que você mandou" className={cx('block w-full object-contain', estado.fase === 'resposta' ? 'max-h-[18vh]' : 'max-h-[38vh]')} data-onde-previa />
-              <span className="absolute bottom-2 right-2 rounded-full bg-[#0B0B18]/85 px-2.5 py-1 text-[12px] font-bold text-[#F4F2FF]">Trocar</span>
+              <span className="absolute bottom-2 right-2 rounded-full bg-[#160024]/85 px-2.5 py-1 text-[12px] font-bold text-[#FFF4F8]">Trocar</span>
             </button>
           ) : (
             <button onClick={() => arquivo.current?.click()} data-onde-escolher
               className={cx('grid w-full place-items-center gap-2 rounded-2xl border-2 border-dashed px-4 py-10 text-center transition hover:bg-white/[.03]', FOCUS)} style={{ borderColor: corComAlfa(COR, .45) }}>
               <ImagePlus size={34} style={{ color: COR }} />
               <b className="text-[16px]">Escolher print</b>
-              <span className="max-w-[360px] text-[13px] leading-snug text-[#C4C2E0]">Funciona melhor quando aparece uma placa de rua ou o nome do lugar na tela. No computador, dá para colar com Ctrl+V.</span>
+              <span className="max-w-[360px] text-[13px] leading-snug text-[#E2C9E6]">Funciona melhor quando aparece uma placa de rua ou o nome do lugar na tela. No computador, dá para colar com Ctrl+V.</span>
             </button>
           )}
 
           {estado.fase === 'resposta' && frase && (
-            <div ref={resposta} className="mt-4 scroll-mb-4 rounded-2xl border px-4 py-3.5" style={{ borderColor: corComAlfa(estado.lugar.tipo === 'certo' ? COR : '#FFD84D', .5), background: corComAlfa(estado.lugar.tipo === 'certo' ? COR : '#FFD84D', .08) }}
+            <div ref={resposta} className="mt-4 scroll-mb-4 rounded-2xl border px-4 py-3.5" style={{ borderColor: corComAlfa(estado.lugar.tipo === 'certo' ? COR : '#FFC680', .5), background: corComAlfa(estado.lugar.tipo === 'certo' ? COR : '#FFC680', .08) }}
               data-onde-resposta={estado.lugar.tipo}>
-              <p className="m-0 text-[16px] font-bold leading-snug text-[#F4F2FF]" data-onde-titulo>{frase.titulo}</p>
-              <p className="m-0 mt-1 text-[13.5px] leading-snug text-[#C4C2E0]">{frase.detalhe}</p>
+              <p className="m-0 text-[16px] font-bold leading-snug text-[#FFF4F8]" data-onde-titulo>{frase.titulo}</p>
+              <p className="m-0 mt-1 text-[13.5px] leading-snug text-[#E2C9E6]">{frase.detalhe}</p>
               {estado.referencias.length > 0 && (
                 <div className="mt-2.5" data-onde-referencias>
-                  <p className="m-0 text-[12px] font-bold uppercase tracking-wide text-[#ABA9CD]">O que a IA viu na imagem</p>
-                  <ul className="m-0 mt-1 list-disc space-y-0.5 pl-5 text-[13.5px] leading-snug text-[#E4E2F6]">
+                  <p className="m-0 text-[12px] font-bold uppercase tracking-wide text-[#C7A9D6]">O que a IA viu na imagem</p>
+                  <ul className="m-0 mt-1 list-disc space-y-0.5 pl-5 text-[13.5px] leading-snug text-[#F0E0F0]">
                     {estado.referencias.map(r => <li key={r}>{r}</li>)}
                   </ul>
                 </div>
               )}
               {estado.perto.length > 0 && (
                 <div className="mt-2.5" data-onde-perto>
-                  <p className="m-0 text-[12px] font-bold uppercase tracking-wide text-[#ABA9CD]">Perto daqui no mapa</p>
+                  <p className="m-0 text-[12px] font-bold uppercase tracking-wide text-[#C7A9D6]">Perto daqui no mapa</p>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {estado.perto.map(p => (
-                      <button key={p.id} onClick={() => onAbrir(p.id)} className={cx('inline-flex min-h-8 items-center gap-1.5 rounded-full border border-white/15 bg-white/[.05] px-3 py-1 text-left text-[13px] font-semibold text-[#F4F2FF] hover:bg-white/10', FOCUS)}>
+                      <button key={p.id} onClick={() => onAbrir(p.id)} className={cx('inline-flex min-h-8 items-center gap-1.5 rounded-full border border-white/15 bg-white/[.05] px-3 py-1 text-left text-[13px] font-semibold text-[#FFF4F8] hover:bg-white/10', FOCUS)}>
                         <MapPin size={13} className="shrink-0" style={{ color: COR }} />{p.titulo}
                       </button>
                     ))}
@@ -180,26 +180,26 @@ export function OndeEstouModal({ provedor, onClose, onVerArea, onVerVarios, onAq
               <div className="mt-3 flex flex-wrap gap-2">
                 {(estado.lugar.tipo === 'certo' || estado.lugar.tipo === 'parece' || estado.lugar.tipo === 'regiao') && (() => { const l = estado.lugar; return (
                   <>
-                    <button onClick={() => onVerArea(l.area)} className={cx(BTN, 'text-[#0B0B18] hover:brightness-110')} style={{ background: l.tipo === 'certo' ? COR : '#FFD84D' }} data-onde-ver><MapPin size={16} />Ver no mapa</button>
-                    {l.tipo !== 'regiao' && <button onClick={() => onAqui(l.centro)} className={cx(BTN, 'border border-white/15 bg-white/[.05] text-[#F4F2FF] hover:bg-white/10')} data-onde-aqui><LocateFixed size={16} />Marcar “Estou aqui”</button>}
+                    <button onClick={() => onVerArea(l.area)} className={cx(BTN, 'text-[#160024] hover:brightness-110')} style={{ background: l.tipo === 'certo' ? COR : '#FFC680' }} data-onde-ver><MapPin size={16} />Ver no mapa</button>
+                    {l.tipo !== 'regiao' && <button onClick={() => onAqui(l.centro)} className={cx(BTN, 'border border-white/15 bg-white/[.05] text-[#FFF4F8] hover:bg-white/10')} data-onde-aqui><LocateFixed size={16} />Marcar “Estou aqui”</button>}
                   </>
                 ); })()}
                 {estado.lugar.tipo === 'varios' && (() => { const l = estado.lugar; return (
-                  <button onClick={() => onVerVarios(l.ids)} className={cx(BTN, 'text-[#0B0B18] hover:brightness-110')} style={{ background: '#FFD84D' }} data-onde-varios><MapPinned size={16} />Mostrar os {l.n} no mapa</button>
+                  <button onClick={() => onVerVarios(l.ids)} className={cx(BTN, 'text-[#160024] hover:brightness-110')} style={{ background: '#FFC680' }} data-onde-varios><MapPinned size={16} />Mostrar os {l.n} no mapa</button>
                 ); })()}
                 <BotaoOuvir texto={fala} />
               </div>
               {estado.textos.length > 0 && (
-                <p className="m-0 mt-3 text-[12.5px] leading-snug text-[#ABA9CD]" data-onde-lidos>A IA leu: {estado.textos.map(t => `“${t}”`).join(', ')}</p>
+                <p className="m-0 mt-3 text-[12.5px] leading-snug text-[#C7A9D6]" data-onde-lidos>A IA leu: {estado.textos.map(t => `“${t}”`).join(', ')}</p>
               )}
             </div>
           )}
-          {estado.fase === 'erro' && <div ref={resposta}><p className="m-0 mt-4 rounded-2xl border border-[#FFD84D]/40 bg-[#FFD84D]/[.08] px-4 py-3 text-[14px] text-[#F4F2FF]" role="status" data-onde-erro>{estado.erro}</p></div>}
+          {estado.fase === 'erro' && <div ref={resposta}><p className="m-0 mt-4 rounded-2xl border border-[#FFC680]/40 bg-[#FFC680]/[.08] px-4 py-3 text-[14px] text-[#FFF4F8]" role="status" data-onde-erro>{estado.erro}</p></div>}
         </div>
-        <footer className="flex shrink-0 flex-col-reverse gap-2 border-t border-[#272B4D] px-4 py-3 md:flex-row md:items-center md:px-5">
-          <span className="min-w-0 flex-1 text-[12px] leading-snug text-[#ABA9CD]">A imagem é reduzida no seu aparelho, sem localização GPS nem dados da foto, e vai só para a {NOME_IA[provedor] ?? 'IA'}. Não guardamos a imagem. Prefira print do jogo, sem pessoas.</span>
+        <footer className="flex shrink-0 flex-col-reverse gap-2 border-t border-[#43205E] px-4 py-3 md:flex-row md:items-center md:px-5">
+          <span className="min-w-0 flex-1 text-[12px] leading-snug text-[#C7A9D6]">A imagem é reduzida no seu aparelho, sem localização GPS nem dados da foto, e vai só para a {NOME_IA[provedor] ?? 'IA'}. Não guardamos a imagem. Prefira print do jogo, sem pessoas.</span>
           <button onClick={ler} disabled={estado.fase !== 'pronto' && !(estado.fase === 'erro' && !!estado.imagem)} data-onde-ler
-            className={cx(BTN, 'justify-center text-[#0B0B18] hover:brightness-110 disabled:cursor-not-allowed disabled:bg-[#272B4D] disabled:text-[#ABA9CD] max-md:h-11 max-md:w-full')}
+            className={cx(BTN, 'justify-center text-[#160024] hover:brightness-110 disabled:cursor-not-allowed disabled:bg-[#43205E] disabled:text-[#C7A9D6] max-md:h-11 max-md:w-full')}
             style={estado.fase === 'pronto' || estado.fase === 'lendo' || (estado.fase === 'erro' && !!estado.imagem) ? { background: COR } : undefined}>
             <Camera size={16} />{estado.fase === 'lendo' ? 'Lendo o print…' : estado.fase === 'vazio' ? 'Escolha um print primeiro' : 'Descobrir onde estou'}
           </button>

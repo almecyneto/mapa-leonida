@@ -114,7 +114,7 @@ export const SECOES_AJUDA: SecaoAjuda[] = [
       {
         id: 'computador', titulo: 'No computador', visual: 'tela-pc',
         lista: [
-          ['No topo', 'o logo, as abas (Mapa, Veículos, Colecionáveis, Easter eggs, Roubos e Novidades), a **busca**, o **anel de progresso** e o botão **Salvar**.'],
+          ['No topo', 'o logo, as abas (Mapa, Veículos, Colecionáveis, Easter eggs, Roubos, Looks e Novidades), a **busca**, o **anel de progresso** e o botão **Salvar**.'],
           ['À esquerda', 'o painel **Camadas**: o que aparece no mapa. A setinha no alto recolhe o painel.'],
           ['À direita', 'três botões: **Estilo do mapa**, **Ferramentas** e **Ajuda**. Quando uma ficha abre, ela aparece desse lado.'],
           ['Embaixo, à direita', 'o zoom (+ e −) e o botão que volta para **Leonida inteira**.'],
@@ -127,7 +127,7 @@ export const SECOES_AJUDA: SecaoAjuda[] = [
           ['No topo', 'a busca, o **Salvar** (a nuvem) e o anel de progresso.'],
           ['Logo abaixo', 'os chips das famílias (Grana, Coleção, Veículos…): um toque liga ou desliga a família inteira. O último chip, **Filtros**, traz o condado, só com foto e esconder o que já fez.'],
           ['À direita', 'o botão de **estilo do mapa** e, embaixo, o zoom (+, − e Leonida inteira), que dá para usar com uma mão.'],
-          ['Embaixo', 'a barra com **Camadas** (o painel completo, com os tipos de cada família), **Veículos, Coleção, Segredos, Roubos** e **Mais**, com as ferramentas em três grupos: No mapa, Meu progresso e Ajuda e site.'],
+          ['Embaixo', 'a barra com **Camadas** (o painel completo, com os tipos de cada família), **Veículos, Coleção, Segredos, Roubos, Looks** e **Mais**, com as ferramentas em três grupos: No mapa, Meu progresso e Ajuda e site.'],
         ],
         texto: 'A ficha de um ponto abre baixa, só com o nome e o botão principal, para o mapa continuar à vista. Toque no nome ou arraste a alça para cima para ver tudo; arraste para baixo para baixar ou fechar.',
         busca: 'celular telefone mobile android iphone barra de baixo',
@@ -409,15 +409,15 @@ export const SECOES_AJUDA: SecaoAjuda[] = [
       },
       {
         id: 'looks', titulo: 'Looks e tatuagens: roupa peça por peça',
-        intro: 'Em Ferramentas › **Looks e tatuagens** (no celular, no Mais) estão os looks prontos do Jason e da Lucia e as tatuagens de cada estúdio, com os dados do GTA Town. Carrega só quando você abre.',
+        intro: 'Na aba **Looks**, no topo, entre Roubos e Novidades (no celular, na barra de baixo; também em Ferramentas › Looks e tatuagens), estão os looks prontos do Jason e da Lucia e as tatuagens de cada estúdio, com os dados do GTA Town. Carrega só quando você abre.',
         lista: [
-          ['Looks', 'cada peça com marca, cor, loja e preço, e o total do look. O que a fonte ainda não sabe aparece como “a confirmar”.'],
+          ['Looks', 'só os looks com imagem dos criadores que autorizaram, em português: cada peça com marca, cor, loja e preço, e o total do look. O que a fonte ainda não sabe aparece como “a confirmar”.'],
           ['Tatuagens', 'zona do corpo, para quem, estúdio e preço; algumas dizem como liberar (em inglês, como na fonte).'],
-          ['Filtros', 'personagem, estilo (balada, praia, social…), loja e faixa de preço; nas tatuagens, zona do corpo e estúdio. A busca acha pelo nome do look, da peça ou da marca.'],
+          ['Filtros', 'personagem, estilo (balada, praia, social…), loja e faixa de preço; nas tatuagens, zona do corpo e estúdio. A busca acha pelo nome do look, da peça, da cor ou da marca, em português ou no nome em inglês do jogo.'],
           ['Ver o look no vídeo', 'quando o look aparece num vídeo, toque na prévia e o vídeo do criador toca ali mesmo, já no segundo do look (um por vez). Nada do YouTube carrega antes do toque. “Abrir no YouTube” abre no site deles. Nos looks dos criadores que autorizaram (TJRH, HAUNTING e Dragonsubmann), a prévia é um quadro do vídeo, com o crédito e o link do canal.'],
           ['O que vende aqui', 'na ficha de uma loja de roupa ou de um estúdio de tatuagem do mapa, mostra quantas peças ou tatuagens tem e abre a lista já filtrada.'],
         ],
-        texto: 'Os nomes ficam em inglês, como no jogo. Dados e conteúdo: GTA Town (gtatown.com), com autorização do site; cada look e peça tem o link da página dele lá. Link direto: **#looks** ou **#tatuagens**.',
+        texto: 'Os looks foram traduzidos à mão; marcas, lojas e nomes próprios ficam como no jogo, e as tatuagens seguem com o nome do jogo. Dados e conteúdo: GTA Town (gtatown.com), com autorização do site; cada look e peça tem o link da página dele lá. Link direto: **#looks** ou **#tatuagens**.',
         busca: 'looks look roupa roupas outfit peca pecas marca loja comprar preco quanto custa tatuagem tatuagens estudio tattoo gtatown gta town video',
       },
       {

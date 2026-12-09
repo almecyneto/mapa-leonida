@@ -3,8 +3,10 @@ export interface VideoGT { criador: string | null; url: string; inicio: number }
 export interface PecaGT {
   nome: string; cor: string | null; marca: string | null; loja: string | null; lojaUrl: string | null; lojas: LojaGT[];
   vendidaEmLoja?: false; preco: number | null; url: string | null; identificada: boolean; casadaPor?: string; status?: string;
+  /** o nome e a cor em inglês, como na fonte, quando foram traduzidos */
+  nomeOriginal?: string; corOriginal?: string | null;
 }
-export interface LookGT { id: string; nome: string; personagem: string; estilos: string[]; pecas: PecaGT[]; video: VideoGT | null; urlGtaTown: string }
+export interface LookGT { id: string; nome: string; nomeOriginal?: string; personagem: string; estilos: string[]; pecas: PecaGT[]; video: VideoGT | null; urlGtaTown: string }
 export interface TatuagemGT {
   id: string; nome: string; zona: string; zonaNome: string; personagens: string[]; preco: number | null;
   estudio: string | string[]; estudios: LojaGT[]; condicao: string | null; video: VideoGT | null; urlGtaTown: string;
@@ -33,6 +35,10 @@ export declare function idTatuagem(t: { nome: string; zona?: string | null; pers
 export declare const CORRECOES_ESTUDIO: Record<string, { nome: string; url: string }>;
 export declare const ZONAS: Record<string, string>;
 export declare function nomeDaZona(zona: string | null | undefined, nomeDaFonte?: string | null): string;
+/** Tradução à mão dos looks (scripts/dados/gtatown-looks-pt.json): chave em inglês → português. */
+export interface TraducaoLooks { looks?: Record<string, string>; pecas?: Record<string, string>; cores?: Record<string, string> }
+export declare function soComImagem<T extends { id?: string; slug?: string }>(looks: T[], imagens: Record<string, unknown> | null | undefined): { itens: T[]; tirados: T[] };
+export declare function traduzirLook<T extends { nome: string; nomeOriginal?: string; pecas?: { nome: string; cor?: string | null }[] }>(l: T, tr: TraducaoLooks | null | undefined): T;
 export declare function ajustarLook<T extends { id?: string; slug?: string }>(l: T): Omit<T, 'slug'> & { id: string };
 export declare function ajustarTatuagem<T extends Record<string, unknown>>(t: T): TatuagemGT;
 export declare function indiceDe(looks: LookGT[], tatuagens: TatuagemGT[]): IndiceGT;

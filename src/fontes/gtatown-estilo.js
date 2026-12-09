@@ -115,6 +115,41 @@ export function ajustarLook(l) {
   const { slug: s, ...resto } = l;
   return { ...resto, id: s ?? l.id };
 }
+/**
+ * Só os looks com imagem autorizada (public/data/gtatown/imagens-looks.json). `imagens` é o mapa id → imagem.
+ * Devolve { itens, tirados }. Sem o mapa (pasta das imagens apagada), não tira nada.
+ */
+export function soComImagem(looks, imagens) {
+  if (!imagens || typeof imagens !== 'object') return { itens: looks, tirados: [] };
+  const itens = [], tirados = [];
+  for (const l of looks) (imagens[l.id ?? l.slug] ? itens : tirados).push(l);
+  return { itens, tirados };
+}
+/** Procura a tradução: primeiro do jeito que está escrito, depois sem diferença de maiúsculas. */
+function traduzido(mapa, t) {
+  if (!mapa || typeof t !== 'string' || !t) return null;
+  if (Object.hasOwn(mapa, t)) return mapa[t] || null;
+  const k = t.toLowerCase();
+  for (const [en, pt] of Object.entries(mapa)) if (en.toLowerCase() === k) return pt || null;
+  return null;
+}
+/**
+ * Look em português com o dicionário de scripts/dados/gtatown-looks-pt.json ({ looks, pecas, cores }, chave em inglês).
+ * O inglês fica ao lado (nomeOriginal, corOriginal) para a busca e para conferir. Sem tradução: fica o original.
+ * Pode rodar de novo sobre um look já traduzido (parte sempre do original).
+ */
+export function traduzirLook(l, tr) {
+  const nomeEn = l.nomeOriginal ?? l.nome;
+  const nome = traduzido(tr?.looks, nomeEn);
+  const pecas = (l.pecas ?? []).map(p => {
+    const { nomeOriginal: _n, corOriginal: _c, ...resto } = p;
+    const pNomeEn = p.nomeOriginal ?? p.nome, corEn = p.corOriginal ?? p.cor;
+    const pNome = traduzido(tr?.pecas, pNomeEn), cor = traduzido(tr?.cores, corEn);
+    return { ...resto, nome: pNome ?? pNomeEn, ...(pNome ? { nomeOriginal: pNomeEn } : {}), cor: cor ?? corEn, ...(cor ? { corOriginal: corEn } : {}) };
+  });
+  const { nomeOriginal: _o, ...resto } = l;
+  return { ...resto, nome: nome ?? nomeEn, ...(nome ? { nomeOriginal: nomeEn } : {}), pecas };
+}
 function estudioCorrigido(e) {
   const chave = String(e.url ?? '').replace(/^.*\/style\/parlors\//, '');
   const c = CORRECOES_ESTUDIO[chave] ?? CORRECOES_ESTUDIO[e.nome];
@@ -232,7 +267,7 @@ export function filtrarLooks(looks, f = {}) {
     && (!f.estilo || l.estilos.includes(f.estilo))
     && (!f.loja || l.pecas.some(p => (p.lojas ?? []).some(s => s.nome === f.loja)))
     && naFaixa(precoDoLook(l).total, faixa)
-    && bate(f.busca, l.nome, l.pecas.map(p => [p.nome, p.marca, p.cor])));
+    && bate(f.busca, l.nome, l.nomeOriginal, l.pecas.map(p => [p.nome, p.nomeOriginal, p.marca, p.cor, p.corOriginal])));
 }
 /** f: { personagem, zona, estudio, faixa (id de FAIXAS_TATUAGEM), busca } */
 export function filtrarTatuagens(tats, f = {}) {
