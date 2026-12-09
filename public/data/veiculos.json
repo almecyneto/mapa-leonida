@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-08T21:27:37.139Z",
+  "atualizadoEm": "2026-12-09T15:52:10.648Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -947,6 +947,7 @@
         "fabricante": "Bravado",
         "estilo": "picape de 2 portas",
         "era": "1995",
+        "lugares": 2,
         "velocidade": 4.1,
         "aceleracao": 4.6,
         "asfalto": 2.8,
@@ -5480,7 +5481,8 @@
         "classe": "Picapes e off-road",
         "fabricante": "Mammoth",
         "estilo": "picape",
-        "era": "1992"
+        "era": "1992",
+        "lugares": 4
       },
       "midia": [
         {
@@ -6651,7 +6653,14 @@
         "lugares": 2,
         "estilo": "tanque"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-rhino-tank.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-avarus",
@@ -7929,7 +7938,7 @@
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-09T01:18:38.298Z",
+    "lidoEm": "2026-12-09T15:52:10.704Z",
     "veiculos": 216,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"

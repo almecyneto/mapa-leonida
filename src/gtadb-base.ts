@@ -481,7 +481,7 @@ export const GTADB_BASE: GtadbLinha[] = [
   ["L430","ponto","Bobcat Key Experimental Home",295.3,921.4,"Bobcat Key","Cape Romano Dome House (Marco Island, FL)",64,10,""],
   ["L438","ponto","Dock Ring",754.4,745.2,"Shoreline, Vice City","Skyviews Miami Observation Wheel (Miami, FL)",64,7,""],
   ["L285","ponto","Marco · Port Gellhorn",296.3,528.1,"Port Gellhorn","Central Panhandle Fair in Bay County (Panama City, FL)",14,7,""],
-  ["L5863","ponto","Tallaloko Amphitheater",578.6,261.5,"Lummox County","Rock Garden (Calhoun, GA)",66,-1,""],
+  ["L5863","ponto","Tallaloko Amphitheater",578.6,261.5,"Lummox County","Cathedral Shrine of the Transfiguration (Orkney Springs, VA)",64,-1,""],
   ["L274","ponto","Thicc Herbie",443.3,1230.3,"Maroon Key","Fat Albert Blimp (Cudjoe Key, FL)",64,-1,""],
   ["L3789","ponto","Wild Hog Point Radar Base",227.5,527.5,"Port Gellhorn","Teufelsberg (Berlin, Alemanha)",64,-1,""],
   ["L2016","posto","Abandoned Gas Station",523.9,959.4,"Hamlet","",64,-1,""],
@@ -596,6 +596,7 @@ export const GTADB_BASE: GtadbLinha[] = [
   ["L3492","tuning","Oficina · Key Lento",536.7,1216.7,"Key Lento","",12,-1,""],
   ["L282","tuning","Oficina · Port Gellhorn",302.9,572.7,"Port Gellhorn","Wine Country Motor Sports (Sebring, FL)",77,5,""],
   ["L2402","tuning","Stockyard Speedshop",735.9,617.5,"Stockyard, Vice City","Miami, FL",65,5,""],
+  ["L2394","tuning","Vice Auto Customs",640.0,725.9,"NW 17th St, Balsero, Vice Sity","",64,5,""],
 ];
 /** Lugares do mapa oficial que já existem: só ganham a inspiração real. */
 export const GTADB_INSPIRA: Record<string, string> = {
