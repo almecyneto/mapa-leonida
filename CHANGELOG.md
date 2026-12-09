@@ -7,6 +7,20 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.38.1 — 09/12/2026 · Looks, cores do GTA 6 e novidades de volta
+
+- **Looks em português:** a aba **Looks** (no topo e na barra do celular) mostra os visuais do GTA Town com imagem
+  e nomes traduzidos, com o crédito de cada criador.
+- **Cores da arte oficial do GTA 6:** fundo roxo, verde-água, rosa e pêssego no lugar do azul-marinho e do ciano.
+  Todos os textos continuam bem legíveis.
+- **Logo novo:** a rosa dos ventos, também no ícone do app e na imagem de compartilhamento.
+- **Novidades de volta:** quando entravam muitos pontos de uma vez (mais de 1.500, depois de alguns dias sem
+  atualizar o site), a aba Novidades achava que era uma troca de nomes e não mostrava nada. Agora mostra.
+  Se você abriu o site nas últimas horas e a aba veio vazia, o **Histórico do que mudou nos dados** tem tudo, dia a dia.
+- **Dados de 09/12:** mais de 1.000 pontos novos desde a última atualização do site, e fotos e fichas novas de veículos.
+
+---
+
 ## 3.38.0 — 06/12/2026 · Mais fácil no celular
 
 Uma revisão de todas as telas e botões, pensando em quem usa o celular com uma mão e o jogo aberto ao lado.

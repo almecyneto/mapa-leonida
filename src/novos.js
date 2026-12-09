@@ -8,7 +8,8 @@
  * • primeira visita: nada é novo, e o que chega nos primeiros 30 minutos (bases que carregam depois) também entra
  *   como já visto;
  * • os vistos só crescem (uma base que falhou num dia não faz os pontos dela parecerem novos no outro);
- * • se a fonte trocar os ids de quase tudo de uma vez, não chama isso de novo.
+ * • se a fonte trocar os ids de quase metade do mapa de uma vez, não chama isso de novo (uma leva grande de
+ *   pontos novos, como 1.500 depois de dias sem publicar, continua sendo novidade).
  */
 export const CHAVE_NOVOS = 'o-corre:novos:v2';
 export const CHAVE_VISTOS_ANTIGA = 'o-corre:ids-vistos';
@@ -61,7 +62,8 @@ export function atualizarNovos(estado, ids, agora = new Date(), { silenciosos = 
   const quietos = new Set(silenciosos);
   const desconhecidos = ids.filter(id => !quietos.has(id) && !estado.vistos.has(hashId(id)));
   const inicio = t - Date.parse(estado.em) < JANELA_INICIAL_MS;
-  const trocouTudo = desconhecidos.length > Math.min(1500, ids.length * 0.4);
+  // 3.38.1: sem o teto de 1.500 (uma leva grande de verdade, depois de dias sem publicar, era confundida com troca de ids)
+  const trocouTudo = desconhecidos.length > ids.length * 0.45;
   const novos = {};
   for (const [id, q] of Object.entries(estado.novos)) if (t - Date.parse(q) < DIAS_NOVO * DIA_MS) novos[id] = q;
   if (!inicio && !trocouTudo) for (const id of desconhecidos) if (!novos[id]) novos[id] = iso;

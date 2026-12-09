@@ -722,6 +722,9 @@ test('novos no mapa (e o modo sem spoiler saiu em 3.23)', async () => {
   assert.deepEqual(N.atualizarNovos(N.dispensarNovos(volta.estado), ids, depois(25)).novos, [], '"Já vi" tira a marca');
   assert.deepEqual(N.atualizarNovos(N.dispensarNovos(volta.estado, ['novo-1']), ids, depois(25)).novos, ['novo-2']);
   assert.deepEqual(N.atualizarNovos(primeira.estado, ids.map(i => 'x' + i), depois(24)).novos, [], 'fonte trocou quase todos os ids: não é "novo"');
+  const grande = Array.from({ length: 4000 }, (_, i) => `g${i}`), leva = Array.from({ length: 1600 }, (_, i) => `n${i}`);
+  const visitaGrande = N.atualizarNovos(N.atualizarNovos(null, grande, t0).estado, [...grande, ...leva], depois(24 * 4));
+  assert.equal(visitaGrande.novos.length, 1600, '3.38.1: 1.600 pontos novos de uma vez (dias sem publicar) continuam sendo novidade');
   assert.equal(N.lerEstado('{lixo'), null, 'resumo estragado: sem erro');
   const antigo = JSON.stringify({ em: '2026-11-01T00:00:00Z', h: ids.map(N.hashId).join('.') });
   const migrado = N.atualizarNovos(N.lerEstado(null, antigo), [...ids, 'novo-3'], depois(1));
