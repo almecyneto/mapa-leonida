@@ -5,7 +5,7 @@
  * Zero spoiler (3.23): nada da história (missões, capítulos e os troféus ligados a eles) entra aqui.
  */
 export interface WikiFonte { nome: string; url: string; licenca: string; credito: string; geradoEm: string; paginas: string[] }
-export const WIKI_FONTE: WikiFonte = {"nome":"GTA Wiki","url":"https://gta.wiki","licenca":"CC BY-NC-SA 3.0","credito":"GTA Wiki e colaboradores (CC BY-NC-SA 3.0)","geradoEm":"2026-12-05","paginas":["https://gta.wiki/w/Missions_in_GTA_VI","https://gta.wiki/w/Achievements_and_Trophies_in_GTA_VI"]};
+export const WIKI_FONTE: WikiFonte = {"nome":"GTA Wiki","url":"https://gta.wiki","licenca":"CC BY-NC-SA 3.0","credito":"GTA Wiki e colaboradores (CC BY-NC-SA 3.0)","geradoEm":"2026-12-10","paginas":["https://gta.wiki/w/Missions_in_GTA_VI","https://gta.wiki/w/Achievements_and_Trophies_in_GTA_VI"]};
 /** [nome oficial, grau (platinum | gold | silver | bronze), gamerscore, requisito (inglês), página no wiki ('' = o próprio nome)]; sem os da história */
 export type WikiTrofeu = [nome: string, grau: string, gamerscore: number, requisito: string, pagina: string];
 export const TROFEUS_WIKI: WikiTrofeu[] = [
@@ -50,6 +50,8 @@ export const TROFEUS_WIKI: WikiTrofeu[] = [
 /** Totais dos colecionáveis publicados no wiki: [página, total, quantos contam para os 100% (0 = todos), itens a procurar (0 = o total)] */
 export type WikiTotal = [pagina: string, total: number, para100: number, itens: number];
 export const TOTAIS_WIKI: WikiTotal[] = [
+  ["1010 Murals", 5, 0, 0],
+  ["Ahol Street Art", 112, 0, 0],
   ["Book Swaps", 7, 0, 0],
   ["Cocaine Flamingos", 125, 100, 0],
   ["Collectible Card Sets", 480, 0, 0],
@@ -59,6 +61,8 @@ export const TOTAIS_WIKI: WikiTotal[] = [
   ["Luxury Watches", 34, 0, 0],
   ["Magazine Tattoos", 17, 0, 0],
   ["Magazines, Books & Comics", 27, 0, 0],
+  ["SCOOP Containers", 173, 0, 0],
+  ["Standard Issue Weapons", 66, 0, 0],
   ["Stunt Jumps in GTA VI", 130, 0, 0],
   ["Under the Bridge in GTA VI", 130, 0, 0],
   ["Unique Playlists", 2, 0, 5],

@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-09T15:52:10.648Z",
+  "atualizadoEm": "2026-12-10T00:12:35.885Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -2576,7 +2576,9 @@
       "ficha": {
         "classe": "Barcos",
         "fabricante": "Clarion",
-        "estilo": "power boat"
+        "estilo": "power boat",
+        "lugares": 5,
+        "era": "2010s"
       },
       "midia": [
         {
@@ -2604,7 +2606,9 @@
       "status": "nao-verificado",
       "ficha": {
         "classe": "Barcos",
-        "fabricante": "Calder"
+        "fabricante": "Calder",
+        "lugares": 2,
+        "era": "2010s"
       },
       "midia": [
         {
@@ -7938,7 +7942,7 @@
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-09T16:37:37.242Z",
+    "lidoEm": "2026-12-10T00:12:46.996Z",
     "veiculos": 216,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"
