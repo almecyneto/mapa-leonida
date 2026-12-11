@@ -1,7 +1,7 @@
 {
   "name": "mapa-leonida",
   "private": true,
-  "version": "3.38.2",
+  "version": "3.38.3",
   "description": "Mapa interativo gratuito de Leonida (GTA VI) — projeto de fã, sem afiliação com a Rockstar Games.",
   "type": "module",
   "scripts": {

@@ -7,6 +7,25 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.38.3 — 11/12/2026 · Lugares no lugar certo
+
+Revisão da posição dos pins. Dos mais de 10 mil pontos do mapa, os que estavam fora do lugar eram os **110 nomes do
+mapa oficial** (cidades, bairros, ilhas, parques e pontos turísticos): eles tinham sido marcados em cima do pôster da
+Rockstar, que é desenhado à mão e não bate ponto a ponto com o mapa detalhado. Alguns caíam no mar, outros no mato ao
+lado da cidade.
+
+- **51 lugares mudaram de posição**, cada um para onde o mesmo lugar está no **gtadb.org** ou na **Open GTA 6 Map**
+  (as duas bases abertas, CC BY 4.0, que o mapa já usa). Exemplos: Zephyr Islands, Vinewood Beach, Rialto Islands,
+  Sandbars, Shoeless Keys, Riquezas Keys e Maroon Key saíram da água; Waning Sands, Millport, Bluegrass, Moreau,
+  Tucker's Citrus Farms e Howe Dairy foram para a cidade ou a fazenda de verdade.
+- A ficha desses lugares agora diz de onde veio a posição ("posição: gtadb.org…" ou "posição: Open GTA 6 Map…").
+- Lugar que aparecia **duas vezes** (o nome do mapa oficial e o mesmo lugar na Open GTA 6 Map, longe um do outro)
+  volta a ser um pin só.
+- Os outros 59 já estavam no lugar ou não têm fonte aberta que confirme outra posição: ficaram como estavam.
+- Os pins das bases abertas (lojas, colecionáveis, eventos…) já seguiam o mapa detalhado e não mudaram.
+
+---
+
 ## 3.38.2 — 09/12/2026 · As novidades de 06 a 09/12 voltam
 
 - **Novidades que não apareceram:** quem abriu o site depois da atualização de 09/12 e encontrou a aba Novidades vazia
