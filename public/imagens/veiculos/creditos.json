@@ -1,6 +1,6 @@
 {
  "sobre": "Créditos das imagens dos veículos. Capturas e artes © Rockstar Games, usadas no GTA Wiki como uso justo (fair use); não cobertas pela licença CC do wiki. Convertidas para WebP (até 1280 px).",
- "geradoEm": "2026-12-11T02:45:02.356Z",
+ "geradoEm": "2026-12-11T15:34:33.402Z",
  "imagens": [
   {
    "id": "v-kit-car",
@@ -2863,6 +2863,15 @@
    "enviadoPor": "Ricketts Landon",
    "credito": "Rockstar Games (via GTA Wiki)",
    "arquivo": "imagens/veiculos/v-impaler-sz-policia.webp"
+  },
+  {
+   "id": "v-apc",
+   "titulo": "APC",
+   "arquivoNoWiki": "APC-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:APC-GTAVI-FrontQuarter.png",
+   "enviadoPor": "Civicferret8403",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-apc.webp"
   }
  ]
 }

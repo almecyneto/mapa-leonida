@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-11T02:45:02.354Z",
+  "atualizadoEm": "2026-12-11T15:34:33.401Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -1637,7 +1637,8 @@
       "ficha": {
         "classe": "Reboques",
         "estilo": "car transporter trailer",
-        "fabricante": "Stolly"
+        "fabricante": "Stolly",
+        "lugares": 1
       },
       "midia": [
         {
@@ -6527,7 +6528,14 @@
         "fabricante": "Hauners",
         "estilo": "armored personal carrier"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-apc.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-enforcer-coquette-d10",
@@ -7952,7 +7960,7 @@
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-11T07:37:14.529Z",
+    "lidoEm": "2026-12-11T15:34:33.440Z",
     "veiculos": 216,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"
