@@ -7,6 +7,18 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.38.5 — 11/12/2026 · Nomes em português e menos repetição
+
+- **Nomes traduzidos:** cerca de 900 pins da Open GTA 6 Map ainda tinham o nome em inglês (eventos, pacotes, easter
+  eggs, armas, caça...). Agora estão em português, como "Baleia-jubarte", "Pantera na árvore" e "Caixa de correio".
+  Nomes próprios de lojas, bares e prédios continuam como no jogo. Os pontos mudam na próxima atualização automática
+  dos dados, que roda logo depois desta versão.
+- **Pins repetidos:** lugar com o mesmo nome a menos de 40 m, em bases ou camadas diferentes, vira um pin só. Saíram 16
+  repetidos, entre eles os 5 naufrágios marcados duas vezes, Effluvia, The Rusty Anchor, Mount Hailes Country Club,
+  Tucker's Citrus Farms e a Casa de Halloween.
+
+---
+
 ## 3.38.4 — 11/12/2026 · Dicas em português e pins sem repetição
 
 - **Dicas traduzidas:** as cerca de 2.600 dicas da Open GTA 6 Map que ainda apareciam em inglês ("texto da fonte, em

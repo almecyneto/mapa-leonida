@@ -1185,11 +1185,22 @@ function mesclarFontes(proprios: MapMarker[]): MapMarker[] {
   let adicionados = 0, juntados = 0;
   // cada ponto absorve no máximo um ponto de cada base: três cursos de drone no mesmo lugar, numa base, são três itens
   const absorveu = new Map<number, Set<string>>();
+  // 3.38.5: nome próprio igual (que aparece no máximo 4 vezes no mapa todo) a até 3 unidades (~40 m) é o mesmo lugar,
+  // mesmo em subcategorias diferentes (bar e boate, naufrágio e ponto subaquático) ou na mesma base
+  const contagem = new Map<string, number>();
+  for (const m of [...proprios, ...EXTRAS.flatMap(x => x.marcadores)]) { const k = nomeLimpo(m.title); contagem.set(k, (contagem.get(k) ?? 0) + 1); }
+  const nomeUnico = (a: MapMarker, b: MapMarker) => { if (a.id.endsWith('-roubo') || b.id.endsWith('-roubo')) return false;
+    // na mesma base e na mesma subcategoria, dois pontos de nome igual são vagas ou itens diferentes (3 vagas de caminhão no mesmo pátio)
+    if (a.subcategory === b.subcategory && (a.tags ?? []).some(t => t !== 'fonte-externa' && (b.tags ?? []).includes(t) && ['gtadb', 'opengta6', 'gtawiki'].includes(t))) return false; const k = nomeLimpo(a.title); return k.length > 2 && k === nomeLimpo(b.title) && (contagem.get(k) ?? 0) <= 4; };
   for (const { info, marcadores } of EXTRAS) for (const e of marcadores) {
     if (ids.has(e.id) || OCULTOS.has(e.id)) continue;
     const [x, y] = e.coordinates, cx = Math.floor(x / 6), cy = Math.floor(y / 6);
     let alvo = -1, melhor = Infinity;
-    if (e.tags?.includes('lugar')) for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) for (const i of todos.get(`${cx + dx}|${cy + dy}`) ?? []) {
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const i of todos.get(`${cx + dx}|${cy + dy}`) ?? []) {
+      const m = out[i], d = Math.hypot(m.coordinates[0] - x, m.coordinates[1] - y);
+      if (d <= 3 && d < melhor && nomeUnico(m, e)) { alvo = i; melhor = d; }
+    }
+    if (alvo < 0 && e.tags?.includes('lugar')) for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) for (const i of todos.get(`${cx + dx}|${cy + dy}`) ?? []) {
       const m = out[i];
       if (m.tags?.includes(info.id) && m.tags?.includes('lugar')) continue;
       const d = Math.hypot(m.coordinates[0] - x, m.coordinates[1] - y);

@@ -3,6 +3,6 @@
  * e conte o que mudou no CHANGELOG.md. O número aparece no rodapé do painel e em "Dúvidas e atalhos".
  *   3.4.1 = correção pequena · 3.5.0 = coisa nova · 4.0.0 = mudança grande (visual, organização)
  */
-export const VERSAO = '3.38.4';
+export const VERSAO = '3.38.5';
 export const VERSAO_DATA = '2026-12-11';
 export const VERSAO_TITULO = 'Lugares no lugar certo';
