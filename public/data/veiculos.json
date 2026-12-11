@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-11T15:34:33.401Z",
+  "atualizadoEm": "2026-12-11T19:15:04.673Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -1855,6 +1855,7 @@
         "classe": "Emergência, resgate e governo",
         "fabricante": "Bravado",
         "estilo": "picape",
+        "lugares": 4,
         "velocidade": 4,
         "aceleracao": 4.7,
         "asfalto": 3.2,
@@ -2704,7 +2705,8 @@
       "ficha": {
         "classe": "Barcos",
         "fabricante": "Lure Predator",
-        "estilo": "bay boat"
+        "estilo": "bay boat",
+        "lugares": 2
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
       "midia": [
@@ -7960,7 +7962,7 @@
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-11T17:03:08.578Z",
+    "lidoEm": "2026-12-11T19:15:13.922Z",
     "veiculos": 216,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"
