@@ -38,6 +38,8 @@ on:
       - 'src/fontes/**'
       - 'scripts/importar-fontes.mjs'
       - 'scripts/importar-wiki.mjs'
+      - 'scripts/lib/**'
+      - 'public/data/traducoes/**'
       - 'scripts/importar-gtatown.mjs'
       - 'src/dados/**'
       - 'scripts/baixar-imagens-veiculos.mjs'

@@ -1198,7 +1198,8 @@ function mesclarFontes(proprios: MapMarker[]): MapMarker[] {
     if (alvo < 0) for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const i of grade.get(chave(e.subcategory, cx + dx, cy + dy)) ?? []) {
       const m = out[i];
       if (m.tags?.includes(info.id)) continue; // dentro da mesma base, pontos vizinhos são coisas diferentes (dois cofres no mesmo prédio, por ex.)
-      if (absorveu.get(i)?.has(info.id)) continue;
+      // 3.38.4: o de nome igual ainda junta, mesmo que esse ponto já tenha absorvido outro da base (antes ficava repetido)
+      if (absorveu.get(i)?.has(info.id) && !mesmoNome(m, e)) continue;
       const d = Math.hypot(m.coordinates[0] - x, m.coordinates[1] - y);
       if ((d <= 2 || (d <= 5 && nomesParecidos(m.title, e.title))) && d < melhor) { alvo = i; melhor = d; }
     }

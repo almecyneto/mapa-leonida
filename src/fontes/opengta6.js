@@ -441,7 +441,8 @@ export function traduzirPeloDicionario(texto, frases) {
     if (typeof t !== 'string') return null;
     if (t.trim()) pt.push(t.trim());
   }
-  if (!pt.length) return null;
+  // 3.38.4: todas as frases conhecidas e vazias (spoiler ou lixo da fonte) = sem descrição, em vez de mostrar o inglês
+  if (!pt.length) return '';
   return pt.join(' ').replace(/([.!?])\s*;/g, '$1').replace(/;\s*$/, '.');
 }
 /** Descrição inteira em português, ou null quando algum trecho não tem tradução segura. */
@@ -492,8 +493,8 @@ export function converterOpenGta6(lista, { traducoes, lugares, nomesHistoria } =
     vistos.add(id);
     const desc = String(r.description || '').trim(), nomeLimpo = nome.trim();
     const ue = /ultimate edition/i.test(desc);
-    const ptDic = desc ? traduzirPeloDicionario(desc, dicFrases) : null, ptAuto = desc && !ptDic ? traduzirDescricao(desc) : null;
-    if (ptDic) rel.traduzidos.descricoes++; else if (desc && !ptAuto) rel.traduzidos.descricoesEmIngles++;
+    const ptDic = desc ? traduzirPeloDicionario(desc, dicFrases) : null, ptAuto = desc && ptDic === null ? traduzirDescricao(desc) : null;
+    if (ptDic !== null) rel.traduzidos.descricoes++; else if (desc && !ptAuto) rel.traduzidos.descricoesEmIngles++;
     let tituloPt = dicNomes[nomeLimpo] ?? titulo(nomeLimpo, tipo);
     // a camada já diz que é easter egg (3.13): "Easter egg: casa de Halloween" vira "Casa de Halloween"
     if (sub === 'easter') tituloPt = tituloPt.replace(/^easter egg:\s*/i, '').replace(/^\S/, c => c.toUpperCase());

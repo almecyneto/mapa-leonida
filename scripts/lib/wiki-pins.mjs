@@ -22,12 +22,33 @@ export const FONTE_GTAWIKI = {
 const slug = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
 const wikiUrl = p => `https://gta.wiki/w/${encodeURIComponent(p.replace(/ /g, '_')).replace(/%2F/g, '/').replace(/'/g, '%27')}`;
 
+/*
+ * 3.38.4: no wiki, os pins das corridas #7 a #14 estão com o nome deslocado (o #7 "Dalton Island" fica em Vice Beach,
+ * o #8 "Vice Beach" em Waning Sands... e o #14 "Millport" em Dalton Island). O bairro de cada posição foi conferido no
+ * gtadb (áreas) e na Open GTA 6 Map ("Location"). Aqui o pin ganha o nome do circuito que fica naquele lugar.
+ * Só vale enquanto o wiki mantiver o mesmo nome no mesmo lugar (até 3 unidades, ~40 m): se o wiki corrigir, nada muda.
+ */
+const DRONES_TROCADOS = {
+  'Top Fun Drones #7 – Dalton Island': [847.2, 596.8, 'Top Fun Drones #8 – Vice Beach'],
+  'Top Fun Drones #8 – Vice Beach': [732.4, 498.8, 'Top Fun Drones #9 – Waning Sands'],
+  'Top Fun Drones #9 – Waning Sands': [565.5, 526.4, 'Top Fun Drones #10 – Ambrosia'],
+  'Top Fun Drones #10 – Ambrosia': [361, 400.9, 'Top Fun Drones #11 – Port Gellhorn'],
+  'Top Fun Drones #11 – Port Gellhorn': [234.7, 399.5, 'Top Fun Drones #12 – Draper Island'],
+  'Top Fun Drones #12 – Draper Island': [506.3, 225.1, 'Top Fun Drones #13 – Moreau Sawmill'],
+  'Top Fun Drones #13 – Moreau Sawmill': [701.1, 322.7, 'Top Fun Drones #14 – Millport'],
+  'Top Fun Drones #14 – Millport': [876.8, 815.9, 'Top Fun Drones #7 – Dalton Island'],
+};
+export function nomeDoDrone(p) {
+  const nome = p.titulo || p.linha || 'Corrida de drone Top Fun', troca = DRONES_TROCADOS[nome], [x, y] = p.mundo ?? [];
+  return troca && Math.hypot(x - troca[0], y - troca[1]) <= 3 ? troca[2] : nome;
+}
+
 /** Regras por página do wiki: [teste do título da página, função(pin, página) -> { sub, titulo } | null]. */
 const POR_PAGINA = [
   [/^Strangers & Freaks in GTA VI$/, 'MISSAO'],
   [/^Unique Playlists$/, (p) => ({ sub: 'playlist', titulo: `Pôster de playlist${p.secao ? ` (${p.secao})` : ''}: ${p.linha || p.titulo || 'local'}` })],
   [/^Collectible Card Sets(\/locations)?$/, 'CARTA'],
-  [/^Top Fun Drone Races$/, (p) => ({ sub: 'drone', titulo: p.titulo || p.linha || 'Corrida de drone Top Fun' })],
+  [/^Top Fun Drone Races$/, (p) => ({ sub: 'drone', titulo: nomeDoDrone(p) })],
   [/^Smash 'n' Grabs$/, (p) => ({ sub: /pawn|penhor|empeñ/i.test(`${p.linha} ${p.titulo}`) ? 'penhor' : 'joalheria', titulo: p.titulo || p.linha || "Smash 'n' Grab" })],
   [/^Payday Loans$/, (p) => ({ sub: 'agiota', titulo: p.titulo || p.linha || 'Payday Loans' })],
   [/^Weapon Stores in GTA VI$/, (p) => ({ sub: 'loja-armas', titulo: p.titulo || p.linha || 'Loja de armas' })],

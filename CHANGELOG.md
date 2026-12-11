@@ -7,6 +7,18 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.38.4 — 11/12/2026 · Dicas em português e pins sem repetição
+
+- **Dicas traduzidas:** as cerca de 2.600 dicas da Open GTA 6 Map que ainda apareciam em inglês ("texto da fonte, em
+  inglês") agora estão em português. Frases que contavam parte da história foram tiradas, como sempre. Os pontos
+  mudam na próxima atualização automática dos dados, que roda logo depois desta versão.
+- **Pins repetidos:** três lugares que apareciam duas vezes no mesmo ponto (dois bares e um café) voltam a ser um pin só.
+- **Corridas de drone:** as corridas Top Fun Drones #7 a #14 do GTA Wiki estavam com o bairro trocado (a de Vice Beach
+  aparecia como Dalton Island, e assim por diante). Agora cada pin tem o nome do circuito que fica naquele lugar,
+  conferido no gtadb.org e na Open GTA 6 Map.
+
+---
+
 ## 3.38.3 — 11/12/2026 · Lugares no lugar certo
 
 Revisão da posição dos pins. Dos mais de 10 mil pontos do mapa, os que estavam fora do lugar eram os **110 nomes do
