@@ -303,6 +303,7 @@ export const GUIAS_EASTER = {
   },
   "og-hidden-package-018": {
     temas: ['enigma', 'bichos'],
+    naFoto: "Num cômodo de madeira com papel de parede descascando: um cofre cinza de porta aberta, papéis presos na parede, um relógio acima da porta escura e uma janela à direita.",
     tipoAtivacao: 'pistas',
     cadeia: { id: 'lab-caranguejos', nome: 'Laboratório dos caranguejos', total: 3 },
     acesso: "No pântano de Pelican Valley: um aerobarco (airboat) ajuda — há um Airgator e um Seashark parados ali perto.",
