@@ -1,6 +1,6 @@
 {
  "sobre": "Créditos das imagens dos veículos. Capturas e artes © Rockstar Games, usadas no GTA Wiki como uso justo (fair use); não cobertas pela licença CC do wiki. Convertidas para WebP (até 1280 px).",
- "geradoEm": "2026-12-09T15:52:10.650Z",
+ "geradoEm": "2026-12-11T02:45:02.356Z",
  "imagens": [
   {
    "id": "v-kit-car",
@@ -2854,6 +2854,15 @@
    "enviadoPor": "Monkeypolice188",
    "credito": "Rockstar Games (via GTA Wiki)",
    "arquivo": "imagens/veiculos/v-rhino-tank.webp"
+  },
+  {
+   "id": "v-impaler-sz-policia",
+   "titulo": "Impaler SZ (polícia)",
+   "arquivoNoWiki": "PoliceImpalerSZ-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:PoliceImpalerSZ-GTAVI-FrontQuarter.png",
+   "enviadoPor": "Ricketts Landon",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-impaler-sz-policia.webp"
   }
  ]
 }
