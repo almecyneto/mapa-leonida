@@ -54,6 +54,7 @@ export const GUIAS_EASTER = {
   },
   "og-easter-egg-039": {
     temas: ['filmes'],
+    naFoto: "Um homem careca de costas num café com guarda-sóis vermelhos e mesas e cadeiras derrubadas; na avenida, um carro antigo vermelho e palmeiras.",
     etapas: ["Vá até o hotel marcado na Shore Drive, em Ocean Beach (Vice Beach).", "Chegue em frente ao prédio: a cena começa e três homens fogem com o carro.", "Entre no quarto do hotel: há uma cadeira no meio, como no filme."],
     recompensaOuReferencia: { referencia: "O filme Scarface (1983).", confirmada: true, explicacao: "Filme de 1983 com Al Pacino como Tony Montana, imigrante cubano que vira chefão do tráfico em Miami. A cena da motosserra, num quarto de hotel, é uma das mais lembradas do cinema." },
     contexto: [
@@ -135,6 +136,7 @@ export const GUIAS_EASTER = {
   /* ================= Lendas da Flórida e da internet ================= */
   "og-easter-egg-047": {
     temas: ['lendas'],
+    naFoto: "Um mural de recados com o panfleto escrito à mão “Have you seen Skunk Ape???”, ao lado de fotos de comida e de um anúncio procurando músicos.",
     etapas: ["Vá até o ponto marcado no nordeste de Key Lento, perto do Jeb's Snack Bar.", "Pegue o panfleto do Skunk Ape."],
     recompensaOuReferencia: { desfecho: ["Começa a série do Skunk Ape."], referencia: "Skunk Ape (lenda da Flórida)", confirmada: true, explicacao: null },
     contexto: [SKUNK_APE, SKUNK_SERIE],
@@ -163,6 +165,7 @@ export const GUIAS_EASTER = {
   },
   "og-hidden-package-129": {
     temas: ['lendas'],
+    naFoto: "Uma placa de pedra com o título “Fuente de la Eterna Juventud” e um texto em inglês do turismo de Capri, sob um enfeite de pedra entalhada.",
     etapas: ["Vá até o gazebo marcado em Capri.", "Beba um gole no bebedouro embaixo dele."],
     recompensaOuReferencia: { desfecho: ["Vida, fôlego e a terceira barra enchem até o máximo temporário."] },
     contexto: ["Pela lenda, o explorador espanhol Juan Ponce de León procurava a Fonte da Juventude quando chegou à Flórida, em 1513. Em St. Augustine existe até hoje um parque turístico com esse nome."],
@@ -198,6 +201,7 @@ export const GUIAS_EASTER = {
   /* ================= Sobrenatural e terror ================= */
   "og-easter-egg-005": {
     temas: ['sobrenatural'],
+    naFoto: "Quase tudo escuro: um vulto parado num quintal à noite, ao lado de um portão de grade, com poucas luzes ao fundo.",
     etapas: ["À meia-noite, vá até os motoqueiros em Port Gellhorn e beba com eles.", "Espere: uma van chega.", "Fique olhando para a fogueira.", "Um portal se abre: entre nele.", "Do outro lado, mate o Satanás."],
     prerequisitos: { horario: "À meia-noite", outros: ["Uma arma: no fim é preciso matar o Satanás"] },
     recompensaOuReferencia: { desfecho: ["Você atravessa o portal e enfrenta o próprio Satanás."] },
@@ -207,6 +211,7 @@ export const GUIAS_EASTER = {
   },
   "og-easter-egg-006": {
     temas: ['sobrenatural'],
+    naFoto: "Um cômodo iluminado de rosa e roxo, com velas acesas no chão, uma pessoa sentada ao fundo, uma frase pintada de vermelho na parede e um vulto encapuzado de costas em primeiro plano.",
     etapas: ["Vá até a fábrica abandonada perto da estação de trem de Capri.", "Entre e explore a fábrica."],
     recompensaOuReferencia: { desfecho: ["A fonte só diz que a fábrica guarda um segredo paranormal; o nome indica que a Lucia fica possuída."] },
     contexto: ["No mesmo prédio acontece o evento “O ritual de sacrifício”: há um ícone lá dentro e, levando um cadáver humano até ele, começa uma minimissão. A fonte não liga os dois, mas tudo indica que é o caminho."],
@@ -234,6 +239,7 @@ export const GUIAS_EASTER = {
   },
   "og-easter-egg-012": {
     temas: ['sobrenatural'],
+    naFoto: "Dentro de um túnel de mina escuro: uma pessoa de costas, iluminando com a lanterna marcas vermelhas na rocha.",
     etapas: ["Vá até a mina perto do Mount Lummox (Moreau).", "Desça pelo poço da mina.", "Vá até a escada quebrada."],
     recompensaOuReferencia: { desfecho: ["Ao lado da escada há pilhas de carcaças e frutas encharcadas de sangue."] },
     contexto: ["Na entrada de uma mina ali perto acontece o evento “O turista de San Fierro”: um turista foge apavorado, com medo de ser atacado."],
@@ -243,6 +249,7 @@ export const GUIAS_EASTER = {
   },
   "og-easter-egg-042": {
     temas: ['sobrenatural'],
+    naFoto: "Do banco do motorista, à noite: um vulto azulado e translúcido aparece na frente do para-brisa.",
     etapas: ["Dirija até este trecho de estrada por volta das 3h da madrugada, perto da ponte de trem (Lummox County).", "A neblina cobre um trecho curto da estrada: pode ficar dentro do carro."],
     prerequisitos: { horario: "Por volta das 3h da madrugada" },
     recompensaOuReferencia: { desfecho: ["Aparece o fantasma da estrada com neblina."] },
@@ -260,6 +267,7 @@ export const GUIAS_EASTER = {
   /* ================= Alienígenas ================= */
   "og-easter-egg-019": {
     temas: ['alien', 'enigma'],
+    naFoto: "Duas pessoas de costas num pátio de concreto rachado, olhando para prédios abandonados, torres metálicas e uma antena parabólica ao fundo.",
     tipoAtivacao: 'pistas',
     acesso: "Pelo telhado: suba numa das torres do prédio (um pouco de parkour) e entre pela escotilha.",
     etapas: [
@@ -364,6 +372,7 @@ export const GUIAS_EASTER = {
   },
   "og-easter-egg-048": {
     temas: ['enigma'],
+    naFoto: "Num banheiro de azulejos escuros: uma mulher de costas, olhando para um cartaz pequeno colado na parede.",
     tipoAtivacao: 'interacao',
     etapas: ["Vá até o posto Huck's Pump N Go, em Grayson.", "Procure o cartaz #NoFlushers com o QR code.", "Escaneie o código: os outros cartazes da série funcionam com o WAiNK (no jogo) ou com a câmera de um celular de verdade."],
     contexto: [NOFLUSHERS],
@@ -511,6 +520,7 @@ export const GUIAS_EASTER = {
   },
   "og-easter-egg-041": {
     temas: ['bichos'],
+    naFoto: "Uma mulher de óculos escuros em primeiro plano e, atrás dela, um urso preto saindo de uma caçamba de lixo verde com a placa “No parking”.",
     etapas: ["Vá até o prédio marcado perto da Tucker's Tower (Kelly County), ao lado do Black Bear Cafe.", "Ache a porta da lateral do prédio.", "Jogue-se contra a porta (a fonte diz “run into the door”: dá para entender correndo ou batendo com o carro)."],
     recompensaOuReferencia: { desfecho: ["A porta cede e um urso-pardo sai do cercado."] },
     alertas: ["O urso fica solto perto de você: deixe o carro ou uma rota de fuga por perto."],
@@ -519,6 +529,7 @@ export const GUIAS_EASTER = {
   },
   "og-hidden-package-107": {
     temas: ['bichos'],
+    naFoto: "Vista de cima de um barraco de madeira apertado: uma pessoa agachada ao lado de uma luz acesa, com telas de arame e caixas em volta.",
     acesso: "O prédio fica escondido: procure com calma em volta do ponto, perto de Emerald Springs.",
     etapas: ["Ache o prédio escondido marcado no mapa.", "Na varanda há drogas e uma caixa de plástico.", "O sapo está dentro da caixa: dá para lamber."],
     contexto: ["Na Flórida, o sapo-cururu é uma espécie invasora e venenosa. A piada de “lamber sapo para ficar doidão” vem de outro sapo, o do deserto de Sonora, que solta uma substância alucinógena."],
@@ -528,6 +539,7 @@ export const GUIAS_EASTER = {
   },
   "og-hidden-package-076": {
     temas: ['bichos'],
+    naFoto: "No alto do mastro de rádio: uma pessoa de boné e máscara na plataforma de grade, segurando um ovo listrado de rosa e amarelo, com a cidade lá embaixo.",
     acesso: "Escalada longa: o ninho fica no alto do mastro de rádio de Bluegrass.",
     etapas: ["Vá até o mastro de rádio de Bluegrass (Hamlet).", "Suba o mastro até o topo.", "Lá em cima, pegue o ovo do ninho."],
     recompensaOuReferencia: { desfecho: ["O ovo não fica com você: a única coisa que dá para fazer é arremessá-lo."] },
@@ -537,6 +549,7 @@ export const GUIAS_EASTER = {
   },
   "og-easter-egg-031": {
     temas: ['bichos'],
+    naFoto: "Na areia: um homem agachado mexendo numa caixa, cercado por seis cachorros.",
     etapas: ["Nade para bem longe da costa, mar adentro.", "Um cachorro aparece e leva você até a Corsair Key."],
     recompensaOuReferencia: { desfecho: ["O cachorro resgata você no mar e leva até a família de cachorros."] },
     faltaSaber: ["quão longe é preciso nadar"],
@@ -551,6 +564,7 @@ export const GUIAS_EASTER = {
   },
   "og-easter-egg-032": {
     temas: ['bichos', 'crime'],
+    naFoto: "Uma sala escura e bagunçada: sofá rosa, chão coberto de lixo e caixas, e uma pessoa de boné no meio do cômodo.",
     etapas: ["Vá até a casa marcada em Kelly County.", "Entre: a casa está cheia de gatos.", "Estude os gatos para as suas coleções de animais.", "Na sala há um cadáver."],
     dicas: ["Perto dali, um fazendeiro roda de trator em círculos (evento), e numa estufa (entre pelas caixas dos fundos) há sacos de maconha."],
   },
@@ -580,6 +594,7 @@ export const GUIAS_EASTER = {
   },
   "og-easter-egg-017": {
     temas: ['crime'],
+    naFoto: "À noite, no mato: o casco comprido e enferrujado de uma embarcação baixa, parado na beira da água.",
     etapas: ["Vá até o semissubmersível abandonado, perto da Wetman Bay (Mariana County).", "Pule no barco para abrir a trava do alçapão.", "Olhe dentro: há um cadáver e drogas."],
     recompensaOuReferencia: { recompensa: ["Cocaína na lancha (pacote escondido)"] },
     contexto: ["Semissubmersíveis — os “narcossubmarinos” — são barcos baixinhos, quase debaixo d'água, que cartéis usam para levar cocaína sem aparecer no radar."],
@@ -681,6 +696,7 @@ export const GUIAS_EASTER = {
   /* ================= Conteúdo adulto (+18) ================= */
   "og-hidden-package-093": {
     temas: ['adulto'],
+    naFoto: "Uma parede de painel perfurado com correntes, cordas e acessórios pendurados, sobre prateleiras com caixas e dois caixotes verdes.",
     adulto: true,
     etapas: ["Vá até a casa marcada em Key Lento.", "Entre na garagem.", "Ache o quarto de sexo escondido lá dentro."],
     recompensaOuReferencia: { desfecho: ["É um quarto de sexo secreto montado na garagem."] },
@@ -707,6 +723,7 @@ export const GUIAS_EASTER = {
   },
   "og-easter-egg-040": {
     temas: ['adulto'],
+    naFoto: "Beira de piscina num quintal com cerca de madeira: uma câmera num tripé, toalha listrada, boia, colchão inflável, cadeira de praia e uma tenda verde ao fundo.",
     adulto: true,
     etapas: ["Vá até a casa marcada em Port Gellhorn.", "Vá até a piscina.", "Veja o set montado: câmera, iluminação e um objeto suspeito."],
     dicas: ["Ali perto há um bazar de garagem com um chapéu do Arthur Morgan, o protagonista de Red Dead Redemption 2."],
