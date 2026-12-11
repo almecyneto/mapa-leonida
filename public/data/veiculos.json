@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-09T15:52:10.648Z",
+  "atualizadoEm": "2026-12-11T02:45:02.354Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -2576,7 +2576,9 @@
       "ficha": {
         "classe": "Barcos",
         "fabricante": "Clarion",
-        "estilo": "power boat"
+        "estilo": "power boat",
+        "lugares": 5,
+        "era": "2010s"
       },
       "midia": [
         {
@@ -2604,7 +2606,9 @@
       "status": "nao-verificado",
       "ficha": {
         "classe": "Barcos",
-        "fabricante": "Calder"
+        "fabricante": "Calder",
+        "lugares": 2,
+        "era": "2010s"
       },
       "midia": [
         {
@@ -2947,7 +2951,8 @@
         "classe": "Aviões e dirigíveis",
         "fabricante": "Bottcher",
         "estilo": "wide-body twinjet plane",
-        "era": "2010s (WAiNK)"
+        "era": "2010s (WAiNK)",
+        "lugares": 2
       },
       "midia": [
         {
@@ -4572,6 +4577,7 @@
         "fabricante": "Ocelot",
         "estilo": "sports saloon de 4 portas",
         "era": "2019",
+        "lugares": 4,
         "velocidade": 6.5,
         "aceleracao": 7.3,
         "asfalto": 5.8,
@@ -7160,7 +7166,8 @@
       "ficha": {
         "classe": "Aviões e dirigíveis",
         "fabricante": "Bottcher",
-        "estilo": "wide-body jet plane"
+        "estilo": "wide-body jet plane",
+        "lugares": 2
       },
       "midia": [
         {
@@ -7850,6 +7857,13 @@
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
       "fonteUrl": "https://gta.wiki/w/Impaler_SZ_Cruiser",
       "atualizadoEm": "2026-12-04",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-impaler-sz-policia.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ],
       "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-impaler-sz-95"
     },
     {
@@ -7938,7 +7952,7 @@
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-09T15:52:10.704Z",
+    "lidoEm": "2026-12-11T07:37:14.529Z",
     "veiculos": 216,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"
