@@ -759,6 +759,30 @@ const GTADB_CREDITO = `Nome e posição: ${GTADB_FONTE.nome} (${GTADB_FONTE.lice
    o site mostra direto de lá, como os blocos do mapa. Foto nova no gtadb aparece no próximo robô (marca 64 em src/gtadb-base.ts). */
 export const GTADB_FOTOS = 'https://raw.githubusercontent.com/rolux/gtadb.org/main/map/photos/6/';
 const GTADB_FOTO_CREDITO = 'Rockstar Games (captura via gtadb.org, CC BY 4.0)';
+/*
+ * 3.38.6: pins sem foto que são o mesmo lugar de uma captura do gtadb (mesmo nome, a menos de ~85 m) ganham essa foto.
+ * Conferido em 11/12/2026: cada arquivo <chave>,ig.jpg existe no repositório do gtadb.
+ */
+const FOTOS_GTADB_EXTRA: Record<string, string> = {
+  'lg-richard-barebone-state-park': 'L2499',
+  'lg-lake-leonida': 'L1000',
+  'lg-thrillbilly-mud-club': 'L512',
+  'lg-ambrosia-raceway-park': 'L590',
+  'lg-leonida-state-prison': 'L527',
+  'lg-tisha-wocka-flea-market': 'L1006',
+  'lg-sahara-arena': 'L187',
+  'lg-tortoise-lake': 'L1551',
+  'lg-vice-city-oceanarium': 'L2215',
+  'lg-boone-speedway': 'L1570',
+  'og-golf-001': 'L431',
+  'og-bar-001': 'L511',
+  'og-food-and-drink-009': 'L48',
+  'og-gang-operation-002': 'L265',
+  'og-cafe-takeout-052': 'L2189',
+  'og-under-the-bridge-139': 'L1548',
+  'og-l1108': 'L1108',
+  'og-l2490': 'L2490',
+};
 const INSPIRA_LC: Record<string, string> = Object.fromEntries(Object.entries(GTADB_INSPIRA).map(([k, v]) => [k.toLowerCase(), v]));
 /*
  * Lugar nomeado no mapa oficial. A região é calculada pela posição (pointInPoly é declarada mais abaixo).
@@ -1221,6 +1245,10 @@ function mesclarFontes(proprios: MapMarker[]): MapMarker[] {
       juntados++; continue;
     }
     out.push(e); ids.add(e.id); indexar(out.length - 1); adicionados++;
+  }
+  for (let i = 0; i < out.length; i++) {
+    const chave = FOTOS_GTADB_EXTRA[out[i].id];
+    if (chave && !out[i].midia?.length) out[i] = { ...out[i], midia: [{ src: `${GTADB_FOTOS}${chave},ig.jpg`, legenda: 'Captura do local no jogo', credito: GTADB_FOTO_CREDITO }] };
   }
   MESCLA = { adicionados, juntados };
   return out;

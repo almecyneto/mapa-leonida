@@ -7,6 +7,16 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.38.6 — 11/12/2026 · Mais fotos dos lugares
+
+- **18 pins ganharam foto:** lugares que não tinham imagem, mas que o gtadb.org já fotografou no jogo com o mesmo nome e
+  no mesmo ponto, agora mostram essa captura. Entre eles Lake Leonida, Leonida State Prison, Sahara Arena, Boone
+  Speedway, Vice City Oceanarium, Leaf Links Golf Club e Sunrise RV Park.
+- Os outros pins sem foto (cofres, eventos, meteoritos, caixas eletrônicos...) não têm captura do lugar em nenhuma fonte
+  aberta. Eles continuam sem foto, porque o mapa não usa imagem de outro lugar.
+
+---
+
 ## 3.38.5 — 11/12/2026 · Nomes em português e menos repetição
 
 - **Nomes traduzidos:** cerca de 900 pins da Open GTA 6 Map ainda tinham o nome em inglês (eventos, pacotes, easter
