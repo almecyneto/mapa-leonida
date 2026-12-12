@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-11T19:15:04.673Z",
+  "atualizadoEm": "2026-12-12T02:36:03.993Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -3233,6 +3233,7 @@
         "classe": "Esportivos e supercarros",
         "fabricante": "Pfister",
         "estilo": "cabriolet de 2 portas",
+        "era": "2020",
         "velocidade": 7.7,
         "aceleracao": 8,
         "asfalto": 7.6,
@@ -7962,7 +7963,7 @@
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-11T19:15:13.922Z",
+    "lidoEm": "2026-12-12T02:36:13.740Z",
     "veiculos": 216,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"
