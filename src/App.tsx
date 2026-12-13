@@ -1172,7 +1172,8 @@ export let MESCLA = { adicionados: 0, juntados: 0 };
 const tokens = (s: string) => new Set(norm(s).split(/[^a-z0-9]+/).filter(t => t.length >= 4 && !['station', 'store', 'shop', 'posto', 'loja', 'gas'].includes(t)));
 const nomesParecidos = (a: string, b: string) => { const ta = tokens(a); for (const t of tokens(b)) if (ta.has(t)) return true; const na = norm(a), nb = norm(b); return na.includes(nb) || nb.includes(na); };
 /** Subcategorias que podem ser o mesmo lugar visto por bases diferentes (ex.: a agência que outra base sabe que tem cofre-forte). */
-const GRUPO_DEDUPE: Record<string, string> = { agencia: 'banco', 'banco-grande': 'banco', cafe: 'comer', restaurante: 'comer' };
+// 3.38.7: barraca de comida e loja de celular entram no grupo do café e da loja de eletrônicos (o gtadb chama a barraca de "Café e lanches")
+const GRUPO_DEDUPE: Record<string, string> = { agencia: 'banco', 'banco-grande': 'banco', cafe: 'comer', restaurante: 'comer', 'comida-rua': 'comer', celular: 'eletronico' };
 const grupoDe = (sub: string) => GRUPO_DEDUPE[sub] ?? sub;
 export function juntar(a: MapMarker, e: MapMarker, nomeFonte: string): MapMarker {
   if (a.subcategory === 'agencia' && e.subcategory === 'banco-grande') {
@@ -1195,6 +1196,7 @@ export function juntar(a: MapMarker, e: MapMarker, nomeFonte: string): MapMarker
   };
 }
 /* Lugar com nome (só informativo) que outra base já tem com o mesmo nome perto, em qualquer subcategoria: é o mesmo lugar. */
+const PALAVRAS_SOLTAS = new Set(['de', 'da', 'do', 'das', 'dos', 'the', 'of', 'em', 'no', 'na', 'and', 'e', 'o', 'a', 'os', 'as', 'by', 'at', 'in', 'on']);
 const nomeLimpo = (s: string) => norm(s).replace(/^the /, '').replace(/\s*\(\w{1,2}\)$/, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const mesmoNome = (a: MapMarker, b: MapMarker) => { const na = [a.title, a.tituloOriginal].filter(Boolean).map(x => nomeLimpo(x!)); return [b.title, b.tituloOriginal].some(x => x && na.includes(nomeLimpo(x))); };
 function mesclarFontes(proprios: MapMarker[]): MapMarker[] {
@@ -1240,12 +1242,45 @@ function mesclarFontes(proprios: MapMarker[]): MapMarker[] {
     }
     if (alvo >= 0) {
       // ponto próprio do mapa manda; ponto de outra fonte ganha as informações desta
-      if (out[alvo].tags?.includes('fonte-externa')) out[alvo] = juntar(out[alvo], e, info.nome);
+      if (out[alvo].tags?.includes('fonte-externa')) {
+        const generico = out[alvo].tags?.includes('gtadb') && out[alvo].title.includes(' · ') && !e.title.includes(' · ');
+        out[alvo] = juntar(out[alvo], e, info.nome);
+        // 3.38.7: o gtadb só sabe o tipo ("Café e lanches · Balsero"); a outra base sabe o nome da barraca, e ele passa a valer
+        if (generico) out[alvo] = { ...out[alvo], title: e.title, ...(e.tituloOriginal ? { tituloOriginal: e.tituloOriginal } : {}) };
+      }
       const ja = absorveu.get(alvo); if (ja) ja.add(info.id); else absorveu.set(alvo, new Set([info.id]));
       juntados++; continue;
     }
     out.push(e); ids.add(e.id); indexar(out.length - 1); adicionados++;
   }
+  // 3.38.7: o mesmo item no mesmo ponto (até 1,5 unidade, ~20 m), com o nome de um contido no do outro, vira um pin só:
+  // carta da wiki e a mesma carta no Open GTA 6 Map, carro de destaque e o mesmo carro na vaga, arma única e a casa onde ela fica.
+  // Fica de fora: peixe no ponto de pesca, tesouro e naufrágio, peças do carro do Wyman, roubo do posto,
+  // e, dentro da mesma base, dois pontos da mesma camada (vagas, caixotes, cartas diferentes).
+  const fora = new Set<number>();
+  const BASES = ['gtadb', 'opengta6', 'gtawiki'];
+  // peças do carro do Wyman são itens à parte, mesmo paradas onde o carro aparece
+  const SEM_JUNTAR = new Set(['peixe', 'pesca', 'subaquatico', 'naufragio', 'tesouro', 'wyman']);
+  const nucleo = (m: MapMarker) => [m.title, m.tituloOriginal].filter(Boolean).map(t => new Set(norm(t!).replace(/\([^)]*\)/g, ' ').split(/[^a-z0-9]+/).filter(w => w.length >= 2 && !PALAVRAS_SOLTAS.has(w))));
+  const contido = (a: Set<string>, b: Set<string>) => a.size > 0 && [...a].every(w => b.has(w));
+  const mesmoItem = (a: MapMarker, b: MapMarker) => {
+    if (a.id.endsWith('-roubo') || b.id.endsWith('-roubo') || a.category !== b.category) return false;
+    if (SEM_JUNTAR.has(a.subcategory) || SEM_JUNTAR.has(b.subcategory)) return false;
+    if (a.subcategory === b.subcategory && BASES.some(t => a.tags?.includes(t) && b.tags?.includes(t))) return false;
+    const na = nucleo(a), nb = nucleo(b);
+    return na.some(x => nb.some(y => (x.size >= 2 || y.size >= 2) && (contido(x, y) || contido(y, x))));
+  };
+  for (let j = proprios.length; j < out.length; j++) {
+    const e = out[j], [x, y] = e.coordinates, cx = Math.floor(x / 6), cy = Math.floor(y / 6);
+    for (let dx = -1; dx <= 1 && !fora.has(j); dx++) for (let dy = -1; dy <= 1 && !fora.has(j); dy++) for (const i of todos.get(`${cx + dx}|${cy + dy}`) ?? []) {
+      if (i >= j || fora.has(i)) continue;
+      const m = out[i];
+      if (Math.hypot(m.coordinates[0] - x, m.coordinates[1] - y) > 1.5 || !mesmoItem(m, e)) continue;
+      if (m.tags?.includes('fonte-externa')) out[i] = juntar(m, e, EXTRAS.find(b => e.tags?.includes(b.info.id))?.info.nome ?? 'outra base');
+      fora.add(j); juntados++; adicionados--; break;
+    }
+  }
+  if (fora.size) { const resto = out.filter((_, i) => !fora.has(i)); out.length = 0; out.push(...resto); }
   for (let i = 0; i < out.length; i++) {
     const chave = FOTOS_GTADB_EXTRA[out[i].id];
     if (chave && !out[i].midia?.length) out[i] = { ...out[i], midia: [{ src: `${GTADB_FOTOS}${chave},ig.jpg`, legenda: 'Captura do local no jogo', credito: GTADB_FOTO_CREDITO }] };

@@ -7,6 +7,12 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.38.7 — 12/12/2026 · Menos pin repetido
+
+- **28 pins repetidos viraram um só:** o mesmo item, no mesmo ponto, vindo de duas bases ou de duas camadas. Exemplos: a carta da wiki e a mesma carta no Open GTA 6 Map, o curso de drone das duas bases, o carro de destaque e o mesmo carro na vaga, a arma única e a casa onde ela fica, a loja Nola ou Ferruccio Tucci das duas bases.
+- **Feira de Tisha-Wocka (Balsero) e outros lugares:** o gtadb marcava as barracas só como "Café e lanches · Balsero", e a outra base marcava a mesma barraca com o nome. Agora é um pin só, com o nome da barraca. O mesmo vale para lojas de celular, bares, postos, pontos de ônibus e estações que tinham nome genérico (93 pins ganharam o nome certo).
+- Continuam separados, de propósito: barracas diferentes da mesma feira, o peixe no ponto de pesca, o tesouro no naufrágio, as peças do carro do Wyman e o assalto da loja (que é outra atividade no mesmo lugar).
+
 ## 3.38.6 — 11/12/2026 · Mais fotos dos lugares
 
 - **18 pins ganharam foto:** lugares que não tinham imagem, mas que o gtadb.org já fotografou no jogo com o mesmo nome e
