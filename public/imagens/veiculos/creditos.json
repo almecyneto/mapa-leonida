@@ -1,6 +1,6 @@
 {
  "sobre": "Créditos das imagens dos veículos. Capturas e artes © Rockstar Games, usadas no GTA Wiki como uso justo (fair use); não cobertas pela licença CC do wiki. Convertidas para WebP (até 1280 px).",
- "geradoEm": "2026-12-11T15:34:33.402Z",
+ "geradoEm": "2026-12-14T01:06:51.500Z",
  "imagens": [
   {
    "id": "v-kit-car",
@@ -2872,6 +2872,51 @@
    "enviadoPor": "Civicferret8403",
    "credito": "Rockstar Games (via GTA Wiki)",
    "arquivo": "imagens/veiculos/v-apc.webp"
+  },
+  {
+   "id": "v-vamos-1974",
+   "titulo": "Vamos (1974)",
+   "arquivoNoWiki": "Vamos-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:Vamos-GTAVI-FrontQuarter.png",
+   "enviadoPor": "MGgames100",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-vamos-1974.webp"
+  },
+  {
+   "id": "v-yosemite-1967",
+   "titulo": "Yosemite (1967)",
+   "arquivoNoWiki": "Yosemite1967-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:Yosemite1967-GTAVI-FrontQuarter.png",
+   "enviadoPor": "MGgames100",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-yosemite-1967.webp"
+  },
+  {
+   "id": "v-taco-van",
+   "titulo": "Taco Van",
+   "arquivoNoWiki": "TacoVan-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:TacoVan-GTAVI-FrontQuarter.png",
+   "enviadoPor": "Dauby",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-taco-van.webp"
+  },
+  {
+   "id": "v-furrow-tc2350",
+   "titulo": "Furrow TC2350",
+   "arquivoNoWiki": "FurrowTC2350-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:FurrowTC2350-GTAVI-FrontQuarter.png",
+   "enviadoPor": "MGgames100",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-furrow-tc2350.webp"
+  },
+  {
+   "id": "v-fieldmaster-1999",
+   "titulo": "Fieldmaster (1999)",
+   "arquivoNoWiki": "Fieldmaster-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:Fieldmaster-GTAVI-FrontQuarter.png",
+   "enviadoPor": "MGgames100",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-fieldmaster-1999.webp"
   }
  ]
 }

@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-12T02:36:03.993Z",
+  "atualizadoEm": "2026-12-14T01:06:51.498Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -1761,7 +1761,14 @@
         "classe": "Industriais, obras e serviço público",
         "fabricante": "Stanley"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-furrow-tc2350.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-th42-telehandler",
@@ -4108,6 +4115,13 @@
         "resistencia": 3
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-vamos-1974.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ],
       "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-vamos-74"
     },
     {
@@ -5753,6 +5767,13 @@
         "resistencia": 3
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-yosemite-1967.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ],
       "dadosGtaTown": "https://gtatown.com/garage/vehicles/declasse-yosemite-67"
     },
     {
@@ -5899,7 +5920,14 @@
         "lugares": 1,
         "estilo": "caminhão"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-taco-van.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-vivanite",
@@ -6442,7 +6470,14 @@
         "estilo": "tractor de 2 portas",
         "era": "1999"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-fieldmaster-1999.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-lifta",
@@ -7963,7 +7998,7 @@
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-13T05:57:14.300Z",
+    "lidoEm": "2026-12-14T01:06:51.553Z",
     "veiculos": 216,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"
