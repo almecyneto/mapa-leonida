@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-14T01:06:51.498Z",
+  "atualizadoEm": "2026-12-15T06:48:55.536Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -3768,6 +3768,7 @@
         "fabricante": "Vapid",
         "lugares": 2,
         "estilo": "cupê de 2 portas",
+        "era": "2000s",
         "velocidade": 5.7,
         "aceleracao": 6.2,
         "asfalto": 4.6,
@@ -7998,7 +7999,7 @@
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-14T05:40:31.081Z",
+    "lidoEm": "2026-12-15T06:49:05.581Z",
     "veiculos": 216,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"
