@@ -5,7 +5,7 @@
  * Zero spoiler (3.23): nada da história (missões, capítulos e os troféus ligados a eles) entra aqui.
  */
 export interface WikiFonte { nome: string; url: string; licenca: string; credito: string; geradoEm: string; paginas: string[] }
-export const WIKI_FONTE: WikiFonte = {"nome":"GTA Wiki","url":"https://gta.wiki","licenca":"CC BY-NC-SA 3.0","credito":"GTA Wiki e colaboradores (CC BY-NC-SA 3.0)","geradoEm":"2026-12-10","paginas":["https://gta.wiki/w/Missions_in_GTA_VI","https://gta.wiki/w/Achievements_and_Trophies_in_GTA_VI"]};
+export const WIKI_FONTE: WikiFonte = {"nome":"GTA Wiki","url":"https://gta.wiki","licenca":"CC BY-NC-SA 3.0","credito":"GTA Wiki e colaboradores (CC BY-NC-SA 3.0)","geradoEm":"2026-12-16","paginas":["https://gta.wiki/w/Missions_in_GTA_VI","https://gta.wiki/w/Achievements_and_Trophies_in_GTA_VI"]};
 /** [nome oficial, grau (platinum | gold | silver | bronze), gamerscore, requisito (inglês), página no wiki ('' = o próprio nome)]; sem os da história */
 export type WikiTrofeu = [nome: string, grau: string, gamerscore: number, requisito: string, pagina: string];
 export const TROFEUS_WIKI: WikiTrofeu[] = [
@@ -63,8 +63,9 @@ export const TOTAIS_WIKI: WikiTotal[] = [
   ["Magazines, Books & Comics", 27, 0, 0],
   ["SCOOP Containers", 173, 0, 0],
   ["Standard Issue Weapons", 66, 0, 0],
+  ["Standout Vehicles", 281, 0, 0],
   ["Stunt Jumps in GTA VI", 130, 0, 0],
-  ["Under the Bridge in GTA VI", 130, 0, 0],
+  ["Under the Bridge in GTA VI", 202, 0, 0],
   ["Unique Playlists", 2, 0, 5],
-  ["WAiNK Scans", 100, 0, 0],
+  ["WAiNK Scans", 108, 0, 0],
 ];

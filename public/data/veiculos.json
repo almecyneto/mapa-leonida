@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-15T06:48:55.536Z",
+  "atualizadoEm": "2026-12-16T04:24:40.138Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -822,6 +822,7 @@
         "classe": "SUVs",
         "fabricante": "Declasse",
         "estilo": "SUV de 4 portas",
+        "lugares": 4,
         "velocidade": 3.6,
         "aceleracao": 4,
         "asfalto": 3.7,
@@ -3374,6 +3375,7 @@
         "fabricante": "Progen",
         "lugares": 2,
         "estilo": "coupé de 2 portas",
+        "era": "2010s",
         "velocidade": 8.3,
         "aceleracao": 8.3,
         "asfalto": 8.4,
@@ -3742,6 +3744,7 @@
         "fabricante": "Vapid",
         "lugares": 2,
         "estilo": "cupê de 2 portas",
+        "era": "2000s",
         "velocidade": 5.6,
         "aceleracao": 6,
         "asfalto": 4.4,
@@ -3795,6 +3798,7 @@
         "fabricante": "Vapid",
         "estilo": "conversível de 2 portas",
         "lugares": 2,
+        "era": "2020s",
         "velocidade": 6.3,
         "aceleracao": 6.8,
         "asfalto": 5.7,
@@ -7999,7 +8003,7 @@
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-15T11:59:48.985Z",
+    "lidoEm": "2026-12-16T04:24:49.575Z",
     "veiculos": 216,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"
