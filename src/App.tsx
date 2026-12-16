@@ -1199,6 +1199,22 @@ export function juntar(a: MapMarker, e: MapMarker, nomeFonte: string): MapMarker
 const PALAVRAS_SOLTAS = new Set(['de', 'da', 'do', 'das', 'dos', 'the', 'of', 'em', 'no', 'na', 'and', 'e', 'o', 'a', 'os', 'as', 'by', 'at', 'in', 'on']);
 const nomeLimpo = (s: string) => norm(s).replace(/^the /, '').replace(/\s*\(\w{1,2}\)$/, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const mesmoNome = (a: MapMarker, b: MapMarker) => { const na = [a.title, a.tituloOriginal].filter(Boolean).map(x => nomeLimpo(x!)); return [b.title, b.tituloOriginal].some(x => x && na.includes(nomeLimpo(x))); };
+/** 3.38.8: pares [fica, sai] do mesmo item marcado duas vezes (checagem de 16/12/2026, pins/repetidos-16-12.md). */
+export const REPETIDOS_CONFERIDOS: [string, string][] = [
+  ['og-card-los-santos-corkers-033', 'og-collectible-card-092'], // carta Victor Maravilla
+  ['og-standout-vehicle-001', 'og-vehicle-spawn-023'], // Vamos da Martha
+  ['og-standout-vehicle-075', 'og-vehicle-spawn-266'], // LCC Midnight Sun Avarus
+  ['og-hidden-package-029', 'og-cocaine-flamingo-061'], // flamingo da cocaína na quina da casa
+  ['og-scoop-container-047', 'og-scoop-container-389'], // contêiner SCOOP atrás dos paletes
+  ['og-yellow-loot-box-273', 'og-yellow-loot-box-019'], // caixa amarela na cabine telefônica (Port Gellhorn #41)
+  ['og-yellow-loot-box-437', 'og-yellow-loot-box-387'], // caixa amarela na garagem
+  ['og-magazine-135', 'og-comics-005'], // gibi Children of Wizard Zang
+  ['gd-l1608', 'og-l1608'], // Two Wheel Fury Motorsports (oficina de motos)
+  ['og-random-event-035', 'og-random-event-862'], // pessoa desaparecida (trailer)
+  ['og-waink-curiosity-048', 'og-waink-curiosity-074'], // #NoFlushers na igreja
+  ['og-random-event-892', 'og-random-event-926'], // acidente com carga no porta-malas
+  ['og-easter-egg-036', 'og-hidden-package-128'], // laboratório dos caranguejos
+];
 function mesclarFontes(proprios: MapMarker[]): MapMarker[] {
   const out = [...proprios], ids = new Set(out.map(m => m.id)), grade = new Map<string, number[]>(), todos = new Map<string, number[]>();
   const chave = (sub: string, cx: number, cy: number) => `${grupoDe(sub)}|${cx}|${cy}`;
@@ -1279,6 +1295,16 @@ function mesclarFontes(proprios: MapMarker[]): MapMarker[] {
       if (m.tags?.includes('fonte-externa')) out[i] = juntar(m, e, EXTRAS.find(b => e.tags?.includes(b.info.id))?.info.nome ?? 'outra base');
       fora.add(j); juntados++; adicionados--; break;
     }
+  }
+  // 3.38.8: repetidos conferidos um a um (16/12): o mesmo item marcado em duas camadas da mesma base, que a regra acima
+  // não junta de propósito (na mesma base, pontos vizinhos costumam ser itens diferentes). Fica o primeiro, o segundo entra nele.
+  const posDe = new Map(out.map((m, i) => [m.id, i]));
+  for (const [fica, sai] of REPETIDOS_CONFERIDOS) {
+    const i = posDe.get(fica), j = posDe.get(sai);
+    if (i === undefined || j === undefined || fora.has(i) || fora.has(j)) continue;
+    if (Math.hypot(out[i].coordinates[0] - out[j].coordinates[0], out[i].coordinates[1] - out[j].coordinates[1]) > 2) continue; // a base moveu um deles: não junta
+    out[i] = juntar(out[i], out[j], EXTRAS.find(b => out[j].tags?.includes(b.info.id))?.info.nome ?? 'outra base');
+    fora.add(j); juntados++; adicionados--;
   }
   if (fora.size) { const resto = out.filter((_, i) => !fora.has(i)); out.length = 0; out.push(...resto); }
   for (let i = 0; i < out.length; i++) {

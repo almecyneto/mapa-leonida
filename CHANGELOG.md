@@ -7,6 +7,11 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.38.8 — 16/12/2026 · Mais repetidos juntados e cartas na coleção certa
+
+- **13 pins repetidos viraram um só:** o mesmo item marcado duas vezes pela Open GTA 6 Map, em duas camadas diferentes. Entre eles o Vamos da Martha, a moto LCC Avarus, a carta Victor Maravilla, um flamingo da cocaína, um contêiner SCOOP, duas caixas amarelas, o gibi Children of Wizard Zang, a oficina de motos Two Wheel Fury, o cartaz #NoFlushers da igreja e o laboratório dos caranguejos.
+- **3 cartas estavam na coleção errada:** Georgia agora está em Nine1Nine, Jacob Schneeman em Vice City Manatees e Sue Prettyman em Vice City Club De Fútbol. Elas entram no lugar certo na próxima atualização automática dos dados.
+
 ## 3.38.7 — 12/12/2026 · Menos pin repetido
 
 - **28 pins repetidos viraram um só:** o mesmo item, no mesmo ponto, vindo de duas bases ou de duas camadas. Exemplos: a carta da wiki e a mesma carta no Open GTA 6 Map, o curso de drone das duas bases, o carro de destaque e o mesmo carro na vaga, a arma única e a casa onde ela fica, a loja Nola ou Ferruccio Tucci das duas bases.

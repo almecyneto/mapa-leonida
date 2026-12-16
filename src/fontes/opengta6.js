@@ -473,8 +473,9 @@ export function converterOpenGta6(lista, { traducoes, lugares, nomesHistoria } =
     const idFonte = String(r.id || '');
     let sub = POR_NOME.find(([re]) => re.test(nome))?.[1] ?? POR_TIPO.find(([re]) => re.test(tipo))?.[1] ?? POR_ID.find(([re]) => re.test(idFonte))?.[1] ?? (regra ? regra[2] : null);
     if (sub === 'CARTA') {
-      const txt = `${nome} ${tipo} ${r.description || ''}`.toLowerCase();
-      sub = (SERIES_CARTAS.find(([, ks]) => ks.some(k => txt.includes(k))) || ['carta-outras'])[0]; // série que não deu para ler: entra assim mesmo
+      // 3.38.8: o nome manda, depois o tipo, por último a dica (a dica "na mesma sala da carta do Nine1Nine" jogava a carta na série errada)
+      const serie = (t) => SERIES_CARTAS.find(([, ks]) => ks.some(k => t.toLowerCase().includes(k)))?.[0];
+      sub = serie(nome) ?? serie(tipo) ?? serie(String(r.description || '')) ?? 'carta-outras'; // série que não deu para ler: entra assim mesmo
     } else if (sub === 'BANCO') {
       sub = /vault/i.test(`${tipo} ${r.description || ''}`) ? 'banco-grande' : 'agencia';
     } else if (/^clothes shop$/i.test(tipo) && sub !== 'peca') {
