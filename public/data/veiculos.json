@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-16T04:24:40.138Z",
+  "atualizadoEm": "2026-12-17T15:53:20.273Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -4324,6 +4324,7 @@
         "fabricante": "Dinka",
         "lugares": 4,
         "estilo": "hatch de 5 portas",
+        "era": "2020s",
         "velocidade": 5,
         "aceleracao": 5.8,
         "asfalto": 4.3,
@@ -6867,6 +6868,13 @@
         "resistencia": 4
       },
       "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-esskey.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ],
       "dadosGtaTown": "https://gtatown.com/garage/vehicles/principe-esskey"
     },
     {
@@ -8003,7 +8011,7 @@
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-17T09:45:16.858Z",
+    "lidoEm": "2026-12-17T15:53:20.321Z",
     "veiculos": 216,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"

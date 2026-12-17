@@ -1,6 +1,6 @@
 {
  "sobre": "Créditos das imagens dos veículos. Capturas e artes © Rockstar Games, usadas no GTA Wiki como uso justo (fair use); não cobertas pela licença CC do wiki. Convertidas para WebP (até 1280 px).",
- "geradoEm": "2026-12-14T01:06:51.500Z",
+ "geradoEm": "2026-12-17T15:53:20.274Z",
  "imagens": [
   {
    "id": "v-kit-car",
@@ -2917,6 +2917,15 @@
    "enviadoPor": "MGgames100",
    "credito": "Rockstar Games (via GTA Wiki)",
    "arquivo": "imagens/veiculos/v-fieldmaster-1999.webp"
+  },
+  {
+   "id": "v-esskey",
+   "titulo": "Esskey",
+   "arquivoNoWiki": "Esskey-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:Esskey-GTAVI-FrontQuarter.png",
+   "enviadoPor": "MGgames100",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-esskey.webp"
   }
  ]
 }
