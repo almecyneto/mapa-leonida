@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-17T15:53:20.273Z",
+  "atualizadoEm": "2026-12-21T19:11:42.064Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -7248,7 +7248,14 @@
         "lugares": 1,
         "estilo": "piston plane"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-300-h.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-dodo",
@@ -8011,7 +8018,7 @@
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-21T10:29:34.125Z",
+    "lidoEm": "2026-12-21T19:11:42.122Z",
     "veiculos": 216,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"

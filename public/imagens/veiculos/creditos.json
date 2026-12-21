@@ -1,6 +1,6 @@
 {
  "sobre": "Créditos das imagens dos veículos. Capturas e artes © Rockstar Games, usadas no GTA Wiki como uso justo (fair use); não cobertas pela licença CC do wiki. Convertidas para WebP (até 1280 px).",
- "geradoEm": "2026-12-17T15:53:20.274Z",
+ "geradoEm": "2026-12-21T19:11:42.066Z",
  "imagens": [
   {
    "id": "v-kit-car",
@@ -2926,6 +2926,15 @@
    "enviadoPor": "MGgames100",
    "credito": "Rockstar Games (via GTA Wiki)",
    "arquivo": "imagens/veiculos/v-esskey.webp"
+  },
+  {
+   "id": "v-300-h",
+   "titulo": "300-H",
+   "arquivoNoWiki": "StolenValor300H-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:StolenValor300H-GTAVI-FrontQuarter.png",
+   "enviadoPor": "Grade Echo",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-300-h.webp"
   }
  ]
 }
