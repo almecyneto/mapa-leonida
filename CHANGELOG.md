@@ -7,6 +7,13 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.38.9 — 23/12/2026 · Dados da semana de volta
+
+- **Cerca de 790 pontos novos** que as bases trouxeram de 18 a 22/12 (eventos, veículos, caixas amarelas, pacotes, easter eggs…) entram no site. Eles estavam parados porque a montagem automática do site travou em 16/12.
+- **3 cartas na coleção certa:** Georgia em Nine1Nine, Jacob Schneeman em Vice City Manatees e Sue Prettyman em Vice City Club De Fútbol.
+- **Pontos de ônibus:** o gtadb.org tirou os pontos de ônibus da base dele. Os pontos de ônibus do mapa continuam, vindos da Open GTA 6 Map (mais de 300).
+- Por dentro: duas conferências automáticas dependiam de números exatos das bases (ônibus no gtadb e 17 revistas de tatuagem). Agora aceitam que a base tire um ou outro ponto, e o site volta a ser montado sozinho a cada atualização.
+
 ## 3.38.8 — 16/12/2026 · Mais repetidos juntados e cartas na coleção certa
 
 - **13 pins repetidos viraram um só:** o mesmo item marcado duas vezes pela Open GTA 6 Map, em duas camadas diferentes. Entre eles o Vamos da Martha, a moto LCC Avarus, a carta Victor Maravilla, um flamingo da cocaína, um contêiner SCOOP, duas caixas amarelas, o gibi Children of Wizard Zang, a oficina de motos Two Wheel Fury, o cartaz #NoFlushers da igreja e o laboratório dos caranguejos.

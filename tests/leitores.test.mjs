@@ -1652,7 +1652,8 @@ test('3.28 camadas de gameplay de volta: no catálogo, no painel, nos dados, des
   try { pins = JSON.parse(readFileSync(new URL('../public/data/fontes/opengta6.json', import.meta.url), 'utf8')).marcadores; } catch { /* sem o arquivo gerado */ }
   if (pins) for (const s of ['atm', 'posto', 'onibus', 'cafe', 'bar', 'restaurante', 'comida-rua', 'meditacao']) assert.ok(pins.some(m => m.subcategory === s), `dados com ${s}`);
   const gtadb = readFileSync(new URL('../src/gtadb-base.ts', import.meta.url), 'utf8');
-  for (const s of ['posto', 'onibus', 'bar', 'restaurante']) assert.ok(gtadb.includes(`","${s}","`), `gtadb com ${s}`); // os cafés do gtadb são lanchonetes (dá para roubar)
+  // 3.38.9: o gtadb tirou os pontos de ônibus em 16/12 (os ids viraram "?"); eles continuam vindo da Open GTA 6 Map (conferido acima)
+  for (const s of ['posto', 'bar', 'restaurante']) assert.ok(gtadb.includes(`","${s}","`), `gtadb com ${s}`); // os cafés do gtadb são lanchonetes (dá para roubar)
 });
 
 /* ---------- 3.29: a pasta do site se arruma sozinha (limpeza.php + arquivos-do-site.json) ---------- */
@@ -1732,8 +1733,9 @@ test('3.30 visuais: cada revista de estilo diz o que libera e de quem é (só qu
   const og = JSON.parse(readFileSync(new URL('../public/data/fontes/opengta6.json', import.meta.url), 'utf8')).marcadores.filter(m => m.subcategory === 'revista-estilo');
   assert.ok(og.length >= 40);
   const vs = og.map(m => ({ m, v: visualDe(m) }));
-  // 3.37.1: a base cresce (o robô traz revistas novas): no mínimo as 17 tatuagens do GTA Wiki, não um número fixo
-  assert.ok(vs.filter(x => x.v.tipo === 'tatuagem').length >= 17, 'pelo menos as 17 tatuagens do GTA Wiki');
+  // 3.37.1: a base cresce (o robô traz revistas novas), não um número fixo.
+  // 3.38.9: e também pode tirar uma ou outra (em 19/12 a Open GTA 6 Map tirou a revista "embaixo da ponte"): folga para baixo
+  assert.ok(vs.filter(x => x.v.tipo === 'tatuagem').length >= 12, 'pelo menos 12 revistas de tatuagem');
   const por = id => vs.find(x => x.m.id === id).v;
   assert.deepEqual(por('og-style-magazine-014'), { tipo: 'cabelo', personagem: null, nome: 'Mullet platinado com undercut' }, 'o cabelo platinado: a fonte não diz de quem é');
   assert.equal(por('og-magazine-080').personagem, 'jason', 'loiro-claro: "A revista do Jason"');
