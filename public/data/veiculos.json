@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-22T16:57:49.355Z",
+  "atualizadoEm": "2026-12-23T16:43:45.192Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -1798,7 +1798,8 @@
       "ficha": {
         "classe": "Emergência, resgate e governo",
         "fabricante": "Airgator Airboats",
-        "estilo": "aerobarco"
+        "estilo": "aerobarco",
+        "lugares": 3
       },
       "midia": [
         {
@@ -2529,7 +2530,8 @@
       "ficha": {
         "classe": "Barcos",
         "fabricante": "Airgator Airboats",
-        "estilo": "aerobarco"
+        "estilo": "aerobarco",
+        "lugares": 3
       },
       "midia": [
         {
@@ -4788,6 +4790,7 @@
         "fabricante": "Albany",
         "lugares": 4,
         "estilo": "sedã de 4 portas",
+        "era": "2010s",
         "velocidade": 7,
         "aceleracao": 7.2,
         "asfalto": 4.5,
@@ -7531,7 +7534,8 @@
       "ficha": {
         "classe": "Helicópteros",
         "fabricante": "Buckingham",
-        "estilo": "helicóptero"
+        "estilo": "helicóptero",
+        "lugares": 4
       },
       "midia": [
         {
@@ -8021,7 +8025,7 @@
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-23T09:55:35.725Z",
+    "lidoEm": "2026-12-23T16:43:54.827Z",
     "veiculos": 216,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"
