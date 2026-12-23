@@ -7,6 +7,10 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.38.10 — 23/12/2026 · Mais repetidos juntados
+
+- **5 pins repetidos viraram um só:** o Riata '70 (o carro que o Wyman pede), o Mammacita's (que também aparecia como "Mamma Cita's Cafe - Downtown"), a barraca de roupas do Thrillbilly Mud Club, o Pearl House Hair Salon e o posto Oyster Point.
+
 ## 3.38.9 — 23/12/2026 · Dados da semana de volta
 
 - **Cerca de 790 pontos novos** que as bases trouxeram de 18 a 22/12 (eventos, veículos, caixas amarelas, pacotes, easter eggs…) entram no site. Eles estavam parados porque a montagem automática do site travou em 16/12.

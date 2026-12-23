@@ -1214,6 +1214,12 @@ export const REPETIDOS_CONFERIDOS: [string, string][] = [
   ['og-waink-curiosity-048', 'og-waink-curiosity-074'], // #NoFlushers na igreja
   ['og-random-event-892', 'og-random-event-926'], // acidente com carga no porta-malas
   ['og-easter-egg-036', 'og-hidden-package-128'], // laboratório dos caranguejos
+  // 3.38.10 (revisão de 23/12/2026, pins/repetidos-23-12.md)
+  ['og-vehicle-spawn-036', 'og-vehicle-spawn-513'], // Riata '70 (o carro que o Wyman pede)
+  ['gd-l3228', 'og-cafe-takeout-099'], // Mammacita's / Mamma Cita's Cafe - Downtown
+  ['og-clothing-pickups-9081', 'og-street-food-190'], // barraca de roupas do Thrillbilly Mud Club
+  ['gd-l6066', 'gd-l952'], // Pearl House Hair Salon (o gtadb marca o salão e o prédio inteiro)
+  ['gd-l292', 'gd-l2875'], // posto Oyster Point (Gas Stop / Gas Station)
 ];
 function mesclarFontes(proprios: MapMarker[]): MapMarker[] {
   const out = [...proprios], ids = new Set(out.map(m => m.id)), grade = new Map<string, number[]>(), todos = new Map<string, number[]>();
@@ -1302,7 +1308,7 @@ function mesclarFontes(proprios: MapMarker[]): MapMarker[] {
   for (const [fica, sai] of REPETIDOS_CONFERIDOS) {
     const i = posDe.get(fica), j = posDe.get(sai);
     if (i === undefined || j === undefined || fora.has(i) || fora.has(j)) continue;
-    if (Math.hypot(out[i].coordinates[0] - out[j].coordinates[0], out[i].coordinates[1] - out[j].coordinates[1]) > 2) continue; // a base moveu um deles: não junta
+    if (Math.hypot(out[i].coordinates[0] - out[j].coordinates[0], out[i].coordinates[1] - out[j].coordinates[1]) > 3) continue; // a base moveu um deles (mais de ~40 m): não junta
     out[i] = juntar(out[i], out[j], EXTRAS.find(b => out[j].tags?.includes(b.info.id))?.info.nome ?? 'outra base');
     fora.add(j); juntados++; adicionados--;
   }
