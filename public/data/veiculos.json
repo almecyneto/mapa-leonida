@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-23T16:43:45.192Z",
+  "atualizadoEm": "2026-12-24T16:37:52.118Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -21,6 +21,7 @@
         "classe": "Esportivos e supercarros",
         "fabricante": "Reynolds",
         "estilo": "coupé de 2 portas",
+        "lugares": 2,
         "velocidade": 6,
         "aceleracao": 6.5,
         "asfalto": 5.5,
@@ -288,6 +289,7 @@
         "fabricante": "Sirius",
         "estilo": "cupê de 2 portas",
         "era": "1967",
+        "lugares": 2,
         "velocidade": 4.5,
         "aceleracao": 5.1,
         "asfalto": 3.3,
@@ -1481,6 +1483,7 @@
         "fabricante": "Bravado",
         "estilo": "van",
         "era": "1979",
+        "lugares": 4,
         "velocidade": 3.2,
         "aceleracao": 3.1,
         "asfalto": 3.2,
@@ -8025,7 +8028,7 @@
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-24T10:17:06.119Z",
+    "lidoEm": "2026-12-24T16:38:01.344Z",
     "veiculos": 216,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"
