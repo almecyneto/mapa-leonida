@@ -1220,6 +1220,12 @@ export const REPETIDOS_CONFERIDOS: [string, string][] = [
   ['og-clothing-pickups-9081', 'og-street-food-190'], // barraca de roupas do Thrillbilly Mud Club
   ['gd-l6066', 'gd-l952'], // Pearl House Hair Salon (o gtadb marca o salão e o prédio inteiro)
   ['gd-l292', 'gd-l2875'], // posto Oyster Point (Gas Stop / Gas Station)
+  // 3.38.11 (revisão de 24/12/2026, pins/repetidos-24-12.md)
+  ['og-random-event-1215', 'og-random-event-9002'], // Beefslap pede carona
+  ['og-magazine-127', 'og-easter-egg-326'], // diário da torre de vigia (Mount Kalaga)
+  ['og-magazine-136', 'og-easter-egg-327'], // diário da torre de vigia (Switchback)
+  ['og-luxury-watch-014', 'og-luxury-watch-050'], // relógio B&G Ark Royal Quantum (cofre da casa do gamer de VR)
+  ['og-weapon-spawn-242', 'og-weapon-spawn-292'], // revólver Wortham WCR-1 no sofá
 ];
 function mesclarFontes(proprios: MapMarker[]): MapMarker[] {
   const out = [...proprios], ids = new Set(out.map(m => m.id)), grade = new Map<string, number[]>(), todos = new Map<string, number[]>();

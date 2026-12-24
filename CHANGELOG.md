@@ -7,6 +7,11 @@ Como ler o número: **3.4.1** = correção pequena · **3.5.0** = coisa nova · 
 
 ---
 
+## 3.38.11 — 24/12/2026 · Mais repetidos juntados
+
+- **5 pins repetidos viraram um só:** o Beefslap pedindo carona, os diários das torres de vigia de Mount Kalaga e de Switchback, o relógio B&G Ark Royal Quantum do cofre do gamer de VR e o revólver Wortham WCR-1 no sofá.
+- Traz também os pontos novos que as bases trouxeram até 24/12.
+
 ## 3.38.10 — 23/12/2026 · Mais repetidos juntados
 
 - **5 pins repetidos viraram um só:** o Riata '70 (o carro que o Wyman pede), o Mammacita's (que também aparecia como "Mamma Cita's Cafe - Downtown"), a barraca de roupas do Thrillbilly Mud Club, o Pearl House Hair Salon e o posto Oyster Point.
