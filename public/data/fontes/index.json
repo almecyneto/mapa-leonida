@@ -1,7 +1,7 @@
 {
   "app": "gta6-leonida-mapa",
   "tipo": "indice-fontes",
-  "atualizadoEm": "2026-12-25T10:26:47.325Z",
+  "atualizadoEm": "2026-12-25T16:40:55.944Z",
   "fontes": [
     {
       "id": "gtawiki",
@@ -10,8 +10,8 @@
       "licenca": "CC BY-NC-SA 3.0",
       "url": "https://gta.wiki",
       "credito": "GTA Wiki e colaboradores (CC BY-NC-SA 3.0)",
-      "total": 677,
-      "geradoEm": "2026-12-22T16:57:35.011Z"
+      "total": 679,
+      "geradoEm": "2026-12-25T16:40:55.939Z"
     },
     {
       "id": "opengta6",
@@ -21,7 +21,7 @@
       "url": "https://github.com/fbritoferreira/gta6",
       "credito": "Open GTA 6 Map (fbritoferreira), CC BY 4.0",
       "total": 10053,
-      "geradoEm": "2026-12-25T10:26:44.830Z"
+      "geradoEm": "2026-12-25T16:40:37.388Z"
     }
   ]
 }
