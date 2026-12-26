@@ -5,7 +5,7 @@
  * Zero spoiler (3.23): nada da história (missões, capítulos e os troféus ligados a eles) entra aqui.
  */
 export interface WikiFonte { nome: string; url: string; licenca: string; credito: string; geradoEm: string; paginas: string[] }
-export const WIKI_FONTE: WikiFonte = {"nome":"GTA Wiki","url":"https://gta.wiki","licenca":"CC BY-NC-SA 3.0","credito":"GTA Wiki e colaboradores (CC BY-NC-SA 3.0)","geradoEm":"2026-12-25","paginas":["https://gta.wiki/w/Missions_in_GTA_VI","https://gta.wiki/w/Achievements_and_Trophies_in_GTA_VI"]};
+export const WIKI_FONTE: WikiFonte = {"nome":"GTA Wiki","url":"https://gta.wiki","licenca":"CC BY-NC-SA 3.0","credito":"GTA Wiki e colaboradores (CC BY-NC-SA 3.0)","geradoEm":"2026-12-26","paginas":["https://gta.wiki/w/Missions_in_GTA_VI","https://gta.wiki/w/Achievements_and_Trophies_in_GTA_VI"]};
 /** [nome oficial, grau (platinum | gold | silver | bronze), gamerscore, requisito (inglês), página no wiki ('' = o próprio nome)]; sem os da história */
 export type WikiTrofeu = [nome: string, grau: string, gamerscore: number, requisito: string, pagina: string];
 export const TROFEUS_WIKI: WikiTrofeu[] = [
@@ -73,6 +73,7 @@ export const TOTAIS_WIKI: WikiTotal[] = [
   ["Book Swaps", 7, 0, 0],
   ["Cocaine Flamingos", 125, 0, 0],
   ["Collectible Card Sets", 480, 0, 0],
+  ["Doubloons", 99, 0, 0],
   ["Jason's Magazine Styles", 13, 0, 0],
   ["Knife Flights in GTA VI", 40, 0, 0],
   ["Lucia's Magazine Styles", 15, 0, 0],
@@ -83,7 +84,6 @@ export const TOTAIS_WIKI: WikiTotal[] = [
   ["Meteorites", 312, 0, 0],
   ["No Flusher Tags", 15, 0, 0],
   ["Peewees Scavenger Hunt", 4, 0, 0],
-  ["SCOOP Containers", 173, 0, 0],
   ["Standard Issue Weapons", 66, 0, 0],
   ["Standout Vehicles", 281, 0, 0],
   ["Stunt Jumps in GTA VI", 130, 0, 0],
