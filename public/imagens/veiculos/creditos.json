@@ -1,6 +1,6 @@
 {
  "sobre": "Créditos das imagens dos veículos. Capturas e artes © Rockstar Games, usadas no GTA Wiki como uso justo (fair use); não cobertas pela licença CC do wiki. Convertidas para WebP (até 1280 px).",
- "geradoEm": "2026-12-21T19:11:42.066Z",
+ "geradoEm": "2026-12-28T20:10:54.383Z",
  "imagens": [
   {
    "id": "v-kit-car",
@@ -2935,6 +2935,15 @@
    "enviadoPor": "Grade Echo",
    "credito": "Rockstar Games (via GTA Wiki)",
    "arquivo": "imagens/veiculos/v-300-h.webp"
+  },
+  {
+   "id": "v-cretacean",
+   "titulo": "Cretacean",
+   "arquivoNoWiki": "Cretacean-GTAVI-FrontQuarter.png",
+   "paginaDoArquivo": "https://gta.wiki/w/File:Cretacean-GTAVI-FrontQuarter.png",
+   "enviadoPor": "Monkeypolice188",
+   "credito": "Rockstar Games (via GTA Wiki)",
+   "arquivo": "imagens/veiculos/v-cretacean.webp"
   }
  ]
 }

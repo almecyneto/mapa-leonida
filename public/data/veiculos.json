@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-24T16:37:52.118Z",
+  "atualizadoEm": "2026-12-28T20:10:54.381Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -2610,9 +2610,20 @@
       "estreia": "novo",
       "status": "nao-verificado",
       "ficha": {
-        "classe": "Barcos"
+        "classe": "Barcos",
+        "fabricante": "Rugger",
+        "lugares": 1,
+        "estilo": "fishing boat",
+        "era": "1998"
       },
-      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0)"
+      "fonte": "Nome e classe: GTA Wiki (CC BY-NC-SA 3.0) · Ficha: GTA Wiki (CC BY-NC-SA 3.0)",
+      "midia": [
+        {
+          "src": "imagens/veiculos/v-cretacean.webp",
+          "legenda": "Imagem de divulgação",
+          "credito": "Rockstar Games (via GTA Wiki)"
+        }
+      ]
     },
     {
       "id": "v-dibnah",
@@ -3460,6 +3471,7 @@
         "classe": "Esportivos e supercarros",
         "fabricante": "Pfister",
         "estilo": "cupê de 2 portas",
+        "lugares": 2,
         "velocidade": 5.5,
         "aceleracao": 6.3,
         "asfalto": 6.8,
@@ -8028,7 +8040,7 @@
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-28T11:24:24.287Z",
+    "lidoEm": "2026-12-28T20:10:54.426Z",
     "veiculos": 216,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"
