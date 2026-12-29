@@ -90,7 +90,7 @@ export const GTADB_BASE: GtadbLinha[] = [
   ["L6294","bar","Paradise RV Park Bar",466.8,970.1,"Mariana County","",0,-1,""],
   ["L3081","bar","Riverbank",668.1,762.5,"Little Cuba, Vice City","Miami, FL",64,-1,""],
   ["L4795","bar","Romeo Cole Restaurant & Bar",892.5,758.6,"Ocean Beach, Vice Beach","",0,-1,""],
-  ["L4719","bar","Skeeter's",571.7,1025.1,"Aminita Rd, Hamlet","",64,-1,""],
+  ["L4719","bar","Skeeter's",571.7,1025.1,"Aminita Rd, Hamlet","Alabama Jacks (Key Largo, FL)",64,-1,""],
   ["L4031","bar","Tequesta East Bar",694.9,854.0,"Tequesta, Vice City","",0,-1,""],
   ["L3416","bar","The Atoll - Bar & Grill",899.1,673.5,"Ocean Beach, Vice Beach","",64,-1,""],
   ["L43","bar","The Banana Hole",887.3,719.7,"Shore Dr, Ocean Beach, Vice Beach","Miami Beach, FL",65,-1,""],
