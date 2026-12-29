@@ -456,7 +456,7 @@ export const GTADB_BASE: GtadbLinha[] = [
   ["L1895","hospital","Capri Regional Medical Center",272.1,762.8,"Capri","Heritage Healthcare & Rehabilitation Center (Naples, FL)",64,-1,""],
   ["L3872","hospital","Donald West Medical Center",653.7,553.3,"Belville","Ocala, FL",64,-1,""],
   ["L363","hospital","Hamlet Medical Center",574.5,990.4,"Cicada Ave, Hamlet","Homestead, FL",65,5,""],
-  ["L963","hospital","Henderson Medical Center",307.1,495.8,"I-404, Port Gellhorn","",64,-1,""],
+  ["L963","hospital","Henderson Medical Center",307.1,495.8,"I-404, Port Gellhorn","Springfield Medical Center (Panama City, FL)",64,-1,""],
   ["L780","hospital","Sandy's Scoops/Timeless Peculiars/Carla's Pantry/Birchers Medical Center",412.4,993.3,"Watson Bay","Cedar Key, FL",66,2,""],
   ["L96","hospital","St. Vitus Medical Center",825.3,606.9,"Vice Beach","Polly & Baron DeHirsch Meyer Tower (Miami, FL)",64,-1,""],
   ["L2760","hospital","Vice City Hospital",680.2,689.9,"Rockridge, Vice City","Jackson Behavioral Health Hospital (Miami, FL)",64,13,""],
