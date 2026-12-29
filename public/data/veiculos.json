@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-28T20:10:54.381Z",
+  "atualizadoEm": "2026-12-29T17:23:35.748Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -1003,6 +1003,7 @@
         "fabricante": "Bravado",
         "estilo": "picape",
         "era": "2018",
+        "lugares": 4,
         "velocidade": 4,
         "aceleracao": 4.7,
         "asfalto": 3.2,
@@ -8040,7 +8041,7 @@
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-29T10:54:40.007Z",
+    "lidoEm": "2026-12-29T17:23:44.325Z",
     "veiculos": 216,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"
