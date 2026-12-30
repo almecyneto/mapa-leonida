@@ -2,7 +2,7 @@
   "app": "gta6-leonida-mapa",
   "tipo": "veiculos",
   "schemaVersion": 1,
-  "atualizadoEm": "2026-12-29T17:23:35.748Z",
+  "atualizadoEm": "2026-12-30T17:08:17.446Z",
   "fonteDaLista": {
     "titulo": "GTA Wiki: Vehicles in Grand Theft Auto VI",
     "url": "https://gta.wiki/w/Vehicles_in_GTA_VI",
@@ -4701,6 +4701,7 @@
         "fabricante": "Coil",
         "estilo": "sedã de 4 portas",
         "era": "2010",
+        "lugares": 4,
         "velocidade": 6.7,
         "aceleracao": 7.7,
         "asfalto": 4.7,
@@ -8041,7 +8042,7 @@
     }
   ],
   "gtatown": {
-    "lidoEm": "2026-12-30T10:41:28.651Z",
+    "lidoEm": "2026-12-30T17:08:27.229Z",
     "veiculos": 216,
     "fonte": "https://gtatown.com",
     "licenca": "https://gtatown.com/licence/data"
